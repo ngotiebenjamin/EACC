@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="es-MX" original="Please update this value">
+    <body>
+      <group id="body">
+        <trans-unit id="Codeunit 546175927 - Method 4180012591 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GIFI</source>
+          <target>GIFI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create NetPay File - Method FnOpenExcelFile - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3362385068 - Method 4180012591 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GIFI</source>
+          <target>GIFI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create P10 Excell File - Method FnOpenExcelFile - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2727022571 - Method 4180012591 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GIFI</source>
+          <target>GIFI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Excell File - Method FnOpenExcelFile - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2727022571 - Method 4210126896 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GIFI</source>
+          <target>GIFI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Excell File - Method FnCreateBookExcelFile - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2727022571 - Method 3051949743 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GIFI</source>
+          <target>GIFI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Excell File - Method FnCreateExcelFile - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3015624047 - Method 4180012591 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GIFI</source>
+          <target>GIFI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create CBS Payroll File - Method FnOpenExcelFile - NamedType Text001</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

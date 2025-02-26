@@ -1,0 +1,128 @@
+codeunit 52203491 "Document Attachment Mgmt Ext"
+{
+    [EventSubscriber(ObjectType::Page, Page::"Document Attachment Factbox", 'OnBeforeDrillDown', '', false, false)]
+    local procedure DocumentAttachmentOnBeforeDrillDown(DocumentAttachment: Record "Document Attachment"; var RecRef: RecordRef)
+    var
+        RequestHeader: Record "Request Header";
+        BankAccReconciliation: Record "Bank Acc. Reconciliation";
+        LeaveApplication: Record "leave Application";
+        TrainingApp: Record "Training Application";
+    begin
+        case DocumentAttachment."Table ID" of
+          
+            DATABASE::"Request Header":
+                begin
+                    RecRef.Open(DATABASE::"Request Header");
+                    if RequestHeader.Get(DocumentAttachment."No.") then RecRef.GetTable(RequestHeader);
+                end;
+         
+            DATABASE::"Bank Acc. Reconciliation":
+                begin
+                    RecRef.Open(DATABASE::"Bank Acc. Reconciliation");
+                    BankAccReconciliation.Reset();
+                    BankAccReconciliation.SetRange("Bank Account No.", DocumentAttachment."No.");
+                    if BankAccReconciliation.FindFirst then
+                        RecRef.GetTable(BankAccReconciliation);
+                end;
+                Database::"leave Application":
+                begin
+                    RecRef.Open(DATABASE::"leave Application");
+                    if LeaveApplication.Get(DocumentAttachment."No.") then
+                     RecRef.GetTable(LeaveApplication);
+                end;
+                Database::"Training Application":
+                begin
+                    RecRef.Open(DATABASE::"Training Application");
+                    if LeaveApplication.Get(DocumentAttachment."No.") then
+                     RecRef.GetTable(TrainingApp);
+                end;
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Page, Page::"Document Attachment Details", 'OnAfterOpenForRecRef', '', false, false)]
+    local procedure DocumentAtachmentOnAfterOpenForRecRef(var DocumentAttachment: Record "Document Attachment"; var RecRef: RecordRef)
+    var
+        FieldRef: FieldRef;
+        RecNo: Code[20];
+        LineNo: Integer;
+    begin
+        case RecRef.Number of
+            DATABASE::"Bank Acc. Reconciliation":
+                begin
+                    FieldRef := RecRef.Field(489);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                end;
+            Database::"leave Application":
+                begin
+                     FieldRef := RecRef.Field(2);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                end;
+                Database::"Training Application":
+                begin
+                       FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                end;
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Document Attachment", 'OnAfterInitFieldsFromRecRef', '', false, false)]
+    local procedure DocAttachmentOnAfterInitFieldsFromRecRef(var DocumentAttachment: Record "Document Attachment"; var RecRef: RecordRef)
+    var
+        FieldRef: FieldRef;
+        RecNo: Code[20];
+        LineNo: Integer;
+    begin
+        DocumentAttachment.Validate("Table ID", RecRef.Number);
+        case RecRef.Number of
+                Database::"leave Application":
+                begin
+                    FieldRef := RecRef.Field(2);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                end;
+                Database::"Training Application":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                end;
+        end;
+    end;
+
+    procedure PortalDocumentAttchment(RecordID: RecordID; Base64: Text; FileName: Text)
+    var
+        DocAttachment: Record "Document Attachment";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+        RecNo: Code[20];
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        varInstream: InStream;
+        varOutstream: OutStream;
+    begin
+        RecRef := RecordID.GetRecord;
+        case RecRef.Number of 
+          Database::"leave Application":
+                begin
+                     FieldRef := RecRef.Field(2);
+                    RecNo := FieldRef.Value;
+                end;
+                Database::"Training Application":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    
+                end;
+                end;
+        TempBlob.CreateOutStream(varOutstream);
+        TempBlob.CreateInStream(varInstream);
+        Base64Convert.FromBase64(Base64, VarOutStream);
+        DocAttachment.InitFieldsFromRecRef(RecRef);
+        DocAttachment."Document Flow Sales" := RecRef.Number() = Database::"Sales Header";
+        DocAttachment."Document Flow Purchase" := RecRef.Number() = Database::"Purchase Header";
+        DocAttachment.SaveAttachmentFromStream(varInstream, RecRef, StrSubstNo('%1.pdf', FileName));
+    end;
+}

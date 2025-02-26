@@ -1,0 +1,1569 @@
+tableextension 52203427 "Employee Ext" extends Employee
+{
+
+    fields
+    {
+        modify(Title)
+        {
+            TableRelation = Title;
+        }
+        // modify("Company E-Mail")
+        // {
+        //     trigger OnAfterValidate()
+        //     begin
+        //         if "Company E-Mail" = '' then
+        //             exit;
+        //     end;
+        // }
+        modify("Birth Date")
+        {
+            trigger OnAfterValidate()
+            begin
+                if CalcDate('-18Y', Today) < "Birth Date" then
+                    Error('You Must be 18 Years and Above');
+            end;
+        }
+        modify("Global Dimension 1 Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                DimensionValue.Reset();
+                DimensionValue.SetRange(Code, "Global Dimension 1 Code");
+                DimensionValue.SetRange("Global Dimension No.", 1);
+                if DimensionValue.FindFirst() then
+                    "Global Dimension 1 Name" := DimensionValue.Name;
+                "Division Name" := "Global Dimension 1 Name";
+            end;
+        }
+        modify("Global Dimension 2 Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                DimensionValue.Reset();
+                DimensionValue.SetRange(Code, "Global Dimension 2 Code");
+                DimensionValue.SetRange("Global Dimension No.", 2);
+                if DimensionValue.FindFirst() then
+                    "Department Name" := DimensionValue.Name;
+            end;
+        }
+        modify("Job Title")
+        {
+            TableRelation = "HR Jobs" where(Status = const(Approved));
+            trigger OnAfterValidate()
+            begin
+                if hrJobs.Get("Job Title") then
+                    "Job Description" := hrJobs."Job Description"
+                else
+                    "Job Description" := '';
+            end;
+        }
+      
+        modify(County)
+        {
+            TableRelation = Counties;
+        }
+        modify("First Name")
+        {
+            trigger OnAfterValidate()
+            begin
+                "Full Name" := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
+            end;
+        }
+        modify("Middle Name")
+        {
+            trigger OnAfterValidate()
+            begin
+                "Full Name" := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
+            end;
+        }
+        modify("Last Name")
+        {
+            trigger OnAfterValidate()
+            begin
+                "Full Name" := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
+            end;
+        }
+        modify("Manager No.")
+        {
+            Caption = 'Line Manager';
+            trigger OnAfterValidate()
+            var
+                AppraisalHeader: Record "Appraisal Header";
+                Employee1, Employee : Record Employee;
+            begin
+                if Employee.Get("Manager No.") then begin
+                    "Line Manager Name" := Employee."Full Name";
+                    AppraisalHeader.Reset();
+                    AppraisalHeader.SetRange("Employee No", Rec."No.");
+                    if AppraisalHeader.FindSet() then begin
+                        AppraisalHeader.ModifyAll("Supervisor No", "Manager No.", true);
+                        if Employee1.Get(Rec."Manager No.") then
+                            AppraisalHeader.ModifyAll("Supervisor Name", Employee1."First Name" + ' ' + Employee1."Middle Name" + ' ' + Employee1."Last Name");
+                    end;
+                    if not GrantApprovers.Get("Manager No.", GrantApprovers.Level::"Line Manager") then begin
+                        GrantApprovers.Init;
+                        GrantApprovers."Emp No" := "Manager No.";
+                        GrantApprovers.Level := GrantApprovers.Level::"Line Manager";
+                        GrantApprovers.Insert;
+                    end;
+                end;
+            end;
+        }
+        field(70000; "Full Name"; Text[150])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(70001; "National ID"; Code[10])
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Employee: Record employee;
+                HasLower: Boolean;
+                HasUpper: Boolean;
+                HasNumeric: Boolean;
+                KeyLen: Integer;
+                i: Integer;
+            begin
+                if "National ID" = '' then
+                    exit;
+                Employee.Reset();
+                Employee.SetRange("National ID", Rec."National ID");
+                if Employee.FindFirst() then
+                    Error('%1 has this ID number', Employee."Full Name");
+
+                if "National ID" = '' then
+                    exit;
+
+                "National ID" := UpperCase("National ID");
+
+                HasLower := false;
+                HasUpper := false;
+                HasNumeric := false;
+
+                KeyLen := StrLen("National ID");
+
+                for i := 1 to StrLen("National ID") do begin
+                    case "National ID"[i] of
+                        'A' .. 'Z':
+                            HasUpper := true;
+                        'a' .. 'z':
+                            HasLower := true;
+                        '0' .. '9':
+                            HasNumeric := true;
+                    end;
+                end;
+
+                if (HasUpper) or (HasLower) then
+                    Error('National ID must be numeric');
+
+                if KeyLen < 6 then
+                    Error('Length cannot be less than six characters');
+            end;
+        }
+        field(70002; Age; Text[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70003; "Physical Address"; Text[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70004; Grade; Code[10])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Employee Payroll Scales".Scale;
+
+            trigger OnValidate()
+            var
+                EmployeePayrollScales: record "Employee Payroll Scales";
+            begin
+                if EmployeePayrollScales.Get(Grade) then begin
+
+                    "Notice Period" := EmployeePayrollScales."Notice Period";
+                    if "Long Term" then
+                        "Inpatient Ward Entitlement" := EmployeePayrollScales."Inpatient Ward Entitlement";
+                end;
+
+                if Grade = '' then begin
+                    "Payroll Grade" := '';
+                    "Payroll Scale" := '';
+                    Validate(Pointer, '');
+                end;
+
+                if xRec.Grade <> Rec.Grade then begin
+                    "Payroll Grade" := '';
+                    "Payroll Scale" := '';
+                    Validate(Pointer);
+                end;
+
+
+                "Payroll Grade" := Grade + '.' + Pointer;
+                "Payroll Scale" := Grade + '.' + Pointer;
+            end;
+        }
+        field(70005; "Nature Of Employment"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionCaption = ' ,Contract,Permanent,Board,Secondary';
+            OptionMembers = " ",Contract,Permanent,Board,Secondary;
+        }
+        field(70006; "Global Dimension 1 Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70007; "NHIF Number"; Code[15])
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Employee: Record employee;
+                HasLower: Boolean;
+                HasUpper: Boolean;
+                HasNumeric: Boolean;
+                KeyLen: Integer;
+                i: Integer;
+            begin
+                if "NHIF Number" = '' then
+                    exit;
+
+                Employee.Reset();
+                Employee.SetRange("NHIF Number", Rec."NHIF Number");
+                if Employee.FindFirst() then
+                    Error('%1 has this nhif number', Employee."Full Name");
+
+                if "NHIF Number" = Format(0) then
+                    Error('NHIF No. cannot be 0');
+
+                "NHIF Number" := UpperCase("NHIF Number");
+
+                HasLower := false;
+                HasUpper := false;
+                HasNumeric := false;
+
+                KeyLen := StrLen("NHIF Number");
+
+                for i := 1 to StrLen("NHIF Number") do begin
+                    case "NHIF Number"[i] of
+                        'A' .. 'Z':
+                            HasUpper := true;
+                        'a' .. 'z':
+                            HasLower := true;
+                        '0' .. '9':
+                            HasNumeric := true;
+                    end;
+                end;
+
+                if (not HasUpper) and (not HasNumeric) and (not HasNumeric) then
+                    Error('NHIF No. Must be alphanumeric');
+            end;
+        }
+        field(70008; "NSSF Number"; Code[15])
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Employee: Record employee;
+                HasLower: Boolean;
+                HasUpper: Boolean;
+                HasNumeric: Boolean;
+                KeyLen: Integer;
+                i: Integer;
+            begin
+                if "NSSF Number" = '' then
+                    exit;
+
+                Employee.Reset();
+                Employee.SetRange("NSSF Number", Rec."NSSF Number");
+                if Employee.FindFirst() then
+                    Error('%1 has this nssf number', Employee."Full Name");
+
+                /*"NSSF Number":=UPPERCASE("NSSF Number");
+                
+                HasLower:=FALSE;
+                HasUpper:=FALSE;
+                HasNumeric:=FALSE;
+                
+                KeyLen := STRLEN("NSSF Number");
+                
+                FOR i := 1 TO STRLEN("NSSF Number") DO BEGIN
+                  CASE "NSSF Number"[i] OF
+                    'A'..'Z':
+                      HasUpper := TRUE;
+                    'a'..'z':
+                      HasLower := TRUE;
+                    '0'..'9':
+                      HasNumeric := TRUE;
+                  END;
+                END;
+                
+                IF (HasUpper) OR (HasLower) THEN
+                  ERROR('NSSF No. Must be numeric');
+                */
+
+            end;
+        }
+        field(70009; "KRA Number"; Code[15])
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Employee: Record employee;
+                HasLower: Boolean;
+                HasUpper: Boolean;
+                HasNumeric: Boolean;
+                KeyLen: Integer;
+                i: Integer;
+            begin
+                if "KRA Number" = '' then
+                    exit;
+
+
+                Employee.Reset();
+                Employee.SetRange("KRA Number", Rec."KRA Number");
+                if Employee.FindFirst() then
+                    Error('%1 has this kra number', Employee."Full Name");
+
+                "KRA Number" := UpperCase("KRA Number");
+
+                HasLower := false;
+                HasUpper := false;
+                HasNumeric := false;
+
+                KeyLen := StrLen("KRA Number");
+
+                for i := 1 to StrLen("KRA Number") do begin
+                    case "KRA Number"[i] of
+                        'A' .. 'Z':
+                            HasUpper := true;
+                        'a' .. 'z':
+                            HasLower := true;
+                        '0' .. '9':
+                            HasNumeric := true;
+                    end;
+                end;
+
+                if (not HasUpper) or (not HasNumeric) then
+                    Error('KRA No. Must be alphanumeric');
+                if KeyLen <> 11 then
+                    Error('KRA No. Must be 11 Characters');
+            end;
+        }
+        field(70010; "Marital Status"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionCaption = ' ,Single,Married,Separated,Divorced,Widow(er),Other';
+            OptionMembers = " ",Single,Married,Separated,Divorced,"Widow(er)",Other;
+        }
+        field(70011; "Suspend Leave Application"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70012; "Suspend Pay"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70013; "Date of Leaving"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70014; Disabled; Boolean)
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                if not Disabled then
+                    "Disability Id" := '';
+            end;
+        }
+        field(70015; "Describe Disability"; Text[250])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70017; "Surrendered Imprest"; Integer)
+        {
+            CalcFormula = Count("Request Header" WHERE("Employee No." = FIELD("No."),
+                                                        "Request Type" = CONST(Imprest),
+                                                        Surrendered = CONST(true),
+                                                        Status = CONST(Approved),
+                                                        Posted = CONST(true)));
+            FieldClass = FlowField;
+        }
+        field(70018; "Unserended Imprest"; Integer)
+        {
+            CalcFormula = Count("Request Header" WHERE("Employee No." = FIELD("No."),
+                                                        "Request Type" = CONST(Imprest),
+                                                        Surrendered = CONST(true),
+                                                        Status = CONST(Approved),
+                                                        Posted = CONST(true)));
+            FieldClass = FlowField;
+        }
+        field(70019; "Cust. Balance (LCY)"; Decimal)
+        {
+            CalcFormula = Sum("Detailed Employee Ledger Entry"."Amount (LCY)" WHERE("Employee No." = FIELD("No."),
+                                                                                     "Initial Entry Global Dim. 1" = FIELD("Global Dimension 1 Filter"),
+                                                                                     "Initial Entry Global Dim. 2" = FIELD("Global Dimension 2 Filter"),
+                                                                                     "Posting Date" = FIELD("Date Filter")));
+            FieldClass = FlowField;
+        }
+        field(70020; "End of Probation Period"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70021; "End of Contract Date"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70022; "Annual Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false),
+                                                                     "Leave Entry Type" = FILTER(<> Earned)));
+            FieldClass = FlowField;
+        }
+        field(70023; "Martenity Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('MAT'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70024; "Study Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('EXAM'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70025; "Partenity Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('PAT'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70026; "Compasionate Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('COMPASSIONATE'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70027; "Compulsory Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('COMPULSORY'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70028; "Terminal Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('TERMINAL'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70029; "Unpaid Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(70030; "Max Imprest Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70031; "Global Dimension 3 Code"; Code[50])
+        {
+            CaptionClass = '1,2,3';
+            DataClassification = CustomerContent;
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(3),
+                                                          "Dimension Value Type" = CONST(Standard),
+                                                          Blocked = CONST(false),
+                                                          "Dimension 2 Link Code" = FIELD("Global Dimension 2 Code"));
+
+            trigger OnValidate()
+            var
+                DimensionValue: record "dimension value";
+            begin
+                DimensionValue.Reset();
+                DimensionValue.SetRange("Dimension Code", 'SECTIONS');
+                DimensionValue.SetRange(Code, "Global Dimension 3 Code");
+                if DimensionValue.FindFirst() then
+                    "Section Name" := DimensionValue.Name;
+            end;
+        }
+        field(70032; "Period To Retirement"; Text[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70033; "Job Description"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70034; "Service Period"; Text[40])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70035; "Payroll Scale"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Employee Payroll Scales".Scale;
+        }
+        field(70036; "Notice Period"; DateFormula)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70037; "Maximum Applicable Trainings"; Integer)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70038; "Passport Number"; Code[50])
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Employee: Record Employee;
+            begin
+                if "Passport Number" = '' then
+                    exit;
+                Employee.Reset();
+                Employee.SetRange("Passport Number", Rec."Passport Number");
+                if Employee.FindFirst() then
+                    Error('%1 has this passport number', Employee."Full Name");
+            end;
+        }
+        field(70039; "Reason For Pay Suspension"; Text[200])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70040; "Percentage To Hold"; Decimal)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70041; "Probabtion Extended By"; DateFormula)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70042; "New Probation Period End Date"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70043; "Reasons For Extension"; Text[250])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70044; "County of Origin"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Counties.County;
+        }
+        field(70045; "User ID"; Code[50])
+        {
+            Caption = 'User ID';
+            DataClassification = CustomerContent;
+            TableRelation = "User Setup"."User ID";
+
+            trigger OnLookup()
+            var
+                UserMgt: Codeunit "User Management";
+            begin
+            end;
+        }
+        field(70046; "Probation Status"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionCaption = ' ,On Probation,Terminated,Confirmed,Extended';
+            OptionMembers = " ","On Probation",Terminated,Confirmed,Extended;
+
+            trigger OnValidate()
+            var
+                EmployeePayrollScales: record "Employee Payroll Scales";
+            begin
+                if "Probation Status" in ["Probation Status"::"On Probation", "Probation Status"::Extended] then begin
+                    EmployeePayrollScales.Get(Grade);
+                    "Notice Period" := EmployeePayrollScales."Probation Notice Period";
+                end;
+
+                if "Probation Status" in ["Probation Status"::Confirmed] then begin
+                    EmployeePayrollScales.Get(Grade);
+                    "Notice Period" := EmployeePayrollScales."Notice Period";
+                end;
+            end;
+        }
+        field(70047; "Probation Period Extended"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70048; "Payroll Number"; Code[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70049; "Board Member"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70050; "Sub-County"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Sub-Counties"."Sub-County" WHERE(County = FIELD("County of Origin"));
+        }
+        field(70051; "Approval Entries"; Integer)
+        {
+            CalcFormula = Count("Approval Entry" WHERE("Document No." = FIELD("No.")));
+            FieldClass = FlowField;
+        }
+        field(70052; Location; Text[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70053; "Sub-Location"; Text[50])
+        {
+        }
+        field(70054; Village; Text[50])
+        {
+        }
+        field(70055; "Medical Limit Amount"; Decimal)
+        {
+            CalcFormula = Sum("Medical Ledger Entries".Amount WHERE("Employee No." = FIELD("No."),
+                                                                     Closed = CONST(false),
+                                                                     "Medical Entry Type" = CONST(OpeinigBalance)));
+            FieldClass = FlowField;
+        }
+        field(70056; "Payment Methods"; Code[30])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Payment Method".Code;
+        }
+        field(70070; "Location Code"; Code[30])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Location.Code;
+        }
+        field(70071; "Grant Approver"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Employee;
+
+            trigger OnValidate()
+            var
+                Employee: record Employee;
+                GrantApprovers: record "Grant Approvers";
+            begin
+                if xRec."Grant Approver" <> Rec."Grant Approver" then begin
+                    if xRec."Grant Approver" <> '' then begin
+                        Employee.Reset();
+                        Employee.SetRange("Grant Approver", xRec."Grant Approver");
+                        if not Employee.FindFirst() then
+                            if GrantApprovers.Get(xRec."Grant Approver", GrantApprovers.Level::"Grant Approver") then
+                                GrantApprovers.Delete;
+                    end;
+
+                    if (xRec."Grant Approver" = '') and (Rec."Grant Approver" <> '') then begin
+                        if not GrantApprovers.Get("Grant Approver", GrantApprovers.Level::"Grant Approver") then begin
+                            GrantApprovers.Init;
+                            GrantApprovers."Emp No" := "Grant Approver";
+                            GrantApprovers.Level := GrantApprovers.Level::"Grant Approver";
+                            GrantApprovers.Insert;
+                        end;
+                    end;
+
+                    if (xRec."Grant Approver" <> '') and (Rec."Grant Approver" <> '') then begin
+                        if not GrantApprovers.Get("Grant Approver", GrantApprovers.Level::"Grant Approver") then begin
+                            GrantApprovers.Init;
+                            GrantApprovers."Emp No" := "Grant Approver";
+                            GrantApprovers.Level := GrantApprovers.Level::"Grant Approver";
+                            GrantApprovers.Insert;
+                        end;
+                    end;
+                end;
+
+                if Employee.Get("Grant Approver") then
+                    "Grant Approver Name" := Employee."Full Name";
+            end;
+        }
+        field(70072; ProfileID; Code[20])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70073; "Employee Category"; Text[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(70074; Pointer; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD(Grade));
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                PayrollEmployeeTransaction: record "Payroll Employee Transaction";
+                PayrollSalaryCard: record "Payroll Salary Card";
+                IncomeDeductionConfiguration: record "Income/Deduction Configuration";
+                SalaryScalePointers: record "Salary Scale Pointers";
+            begin
+                if Grade = '' then
+                    exit;
+
+                if (Rec.Pointer <> xRec.Pointer) and (xRec.Pointer <> '') then begin
+                    if not Confirm('You are about to change the grade of Employee ' + Format("No." + ':' + "Full Name") +
+                                    '\ The impact of doing this will be \' +
+                                    '\ 1. Payroll Earnings and deductions only related to the previous pointer will be replaced' +
+                                     'with earnings and deductions of new notch' +
+                                     '\ 2. Basic pay of the employee will be replaced with the basic pay linked to the new notch' +
+                                     '\ Do you still wish to continue?') then begin
+                        Grade := xRec.Pointer;
+                        Rec.Modify(true);
+                        exit;
+                    end;
+                end;
+
+                if (Rec.Pointer = '') and (xRec.Pointer <> '') then begin
+                    if PayrollSalaryCard.Get("No.") then begin
+                        PayrollSalaryCard."Basic Pay" := 0;
+                        PayrollSalaryCard."Pays NHIF" := false;
+                        PayrollSalaryCard."Pays NSSF" := false;
+                        PayrollSalaryCard."Pays PAYE" := false;
+                        PayrollSalaryCard.Modify(true);
+                    end;
+
+                    PayrollEmployeeTransaction.Reset();
+                    PayrollEmployeeTransaction.SetRange("Employee Code", "No.");
+                    //    IF PayrollEmployeeTransaction.FINDSET THEN
+                    //      PayrollEmployeeTransaction.DELETEALL;
+                end;
+
+                if (Rec.Pointer <> xRec.Pointer) then begin
+                    if PayrollSalaryCard.Get("No.") then begin
+                        PayrollSalaryCard."Basic Pay" := 0;
+                        PayrollSalaryCard."Pays NHIF" := false;
+                        PayrollSalaryCard."Pays NSSF" := false;
+                        PayrollSalaryCard."Pays PAYE" := false;
+                        PayrollSalaryCard.Modify(true);
+                    end;
+
+
+                    IncomeDeductionConfiguration.Reset();
+                    IncomeDeductionConfiguration.SetRange(Scale, Grade);
+                    IncomeDeductionConfiguration.SetRange(Pointer, Rec.Pointer);
+                    if IncomeDeductionConfiguration.FindSet then begin
+                        repeat
+                            PayrollEmployeeTransaction.Reset();
+                            PayrollEmployeeTransaction.SetRange("Employee Code", "No.");
+                            PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
+                        //IF PayrollEmployeeTransaction.FIND('-') THEN
+                        //PayrollEmployeeTransaction.DELETEALL;
+                        until IncomeDeductionConfiguration.Next = 0;
+                    end;
+
+                end;
+
+
+                if SalaryScalePointers.Get(Grade, Pointer) then begin
+                    if PayrollSalaryCard.Get("No.") then begin
+                        PayrollSalaryCard."Basic Pay" := SalaryScalePointers."Basic Pay";
+                        if not Disabled then begin
+                            PayrollSalaryCard."Pays NHIF" := true;
+                            PayrollSalaryCard."Pays NSSF" := true;
+                            PayrollSalaryCard."Pays PAYE" := true;
+                        end;
+                        PayrollSalaryCard.Modify(true);
+                    end;
+                    if not PayrollSalaryCard.Get("No.") then begin
+                        PayrollSalaryCard.Init;
+                        PayrollSalaryCard.Validate("Employee Code", "No.");
+                        if not Disabled then begin
+                            PayrollSalaryCard."Pays NHIF" := true;
+                            PayrollSalaryCard."Pays NSSF" := true;
+                            PayrollSalaryCard."Pays PAYE" := true;
+                        end;
+                        PayrollSalaryCard."Basic Pay" := SalaryScalePointers."Basic Pay";
+                        PayrollSalaryCard.Insert(true);
+                    end;
+                    IncomeDeductionConfiguration.Reset();
+                    IncomeDeductionConfiguration.SetRange(Scale, Grade);
+                    IncomeDeductionConfiguration.SetRange(Pointer, Rec.Pointer);
+                    if IncomeDeductionConfiguration.FindSet then begin
+                        repeat
+                            PayrollEmployeeTransaction.Init;
+                            PayrollEmployeeTransaction."Employee Code" := "No.";
+                            PayrollEmployeeTransaction.Validate("Employee Code");
+                            PayrollEmployeeTransaction."Transaction Code" := IncomeDeductionConfiguration."Transaction Code";
+                            PayrollEmployeeTransaction.Validate("Transaction Code");
+                            PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                            PayrollEmployeeTransaction.Insert(true);
+                        until IncomeDeductionConfiguration.Next = 0;
+                    end;
+                end;
+
+                "Payroll Grade" := Grade + '.' + Pointer;
+                "Payroll Scale" := Grade + '.' + Pointer;
+            end;
+        }
+        field(71000; "Ethnic Origin"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Tribes;
+        }
+        field(71001; "Driving License"; Code[50])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71002; "Personal E-mail"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71003; "Reimbursed Leave Days"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false),
+                                                                     "Leave Entry Type" = CONST(Reimbursement)));
+            FieldClass = FlowField;
+        }
+        field(71004; "Allocated Leave Days"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false),
+                                                                     "Leave Entry Type" = FILTER(Accrued | Positive | OpeinigBalance)));
+            FieldClass = FlowField;
+        }
+        field(71005; "Total Leave Days Taken"; Decimal)
+        {
+            CalcFormula = - Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                      "Posting Date" = FIELD("Date Filter"),
+                                                                      "Leave Type" = CONST('ANNUAL'),
+                                                                      Closed = CONST(false),
+                                                                      "Leave Entry Type" = CONST(Negative)));
+            FieldClass = FlowField;
+        }
+        field(71006; "Type of Employee"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionCaption = 'Contract,Expertriate(Payable),Expertriate(Non-Payable),Casual,Part Time,Seconded,Arch';
+            OptionMembers = Contract,"Expertriate-Payable","Expertriate-Non-Payable",Casual,"Part Time",Seconded,Arch;
+        }
+        field(71007; Religion; Code[50])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Religions.Religion;
+        }
+        field(71008; "Health Conditions"; Text[250])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71009; "Date of joining Medical Scheme"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71010; Currency; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Currency;
+        }
+        field(71011; "Bank Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Kenya Bank Codes";
+
+            trigger OnValidate()
+            var
+                KenyaBankCodes: Record "Kenya Bank Codes";
+            begin
+                if KenyaBankCodes.Get("Bank Code") then
+                    "Bank Name" := KenyaBankCodes."Bank Name";
+            end;
+        }
+        field(71012; "Bank Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71013; "Branch Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(71014; "Active Contract Code"; Code[50])
+        {
+            CalcFormula = Lookup("Employee Contract Details"."Contract Code" WHERE("Employee No" = FIELD("No."),
+                                                                                    "Contract Status" = CONST(Active)));
+            FieldClass = FlowField;
+            TableRelation = "Employment Contract".Code;
+        }
+        field(71015; "Contract Start Date"; Date)
+        {
+            CalcFormula = Lookup("Employee Contract Details"."Contract Start Date" WHERE("Employee No" = FIELD("No."),
+                                                                                          "Contract Status" = CONST(Active)));
+            FieldClass = FlowField;
+        }
+        field(71016; "Contract End Date"; Date)
+        {
+            CalcFormula = Lookup("Employee Contract Details"."Contract End Date" WHERE("Employee No" = FIELD("No."),
+                                                                                        "Contract Status" = CONST(Active)));
+            FieldClass = FlowField;
+        }
+        field(71017; "Disability Id"; Code[30])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71019; "Global Dimension 4 Code"; Code[50])
+        {
+            //CaptionClass = '1,2,4';
+            DataClassification = CustomerContent;
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(4),
+                                                          "Dimension Value Type" = CONST(Standard),
+                                                          Blocked = CONST(false),
+                                                          "Dimension 3 Link Code" = FIELD("Global Dimension 3 Code"));
+
+            trigger OnValidate()
+            var
+                DimensionValue: record "Dimension Value";
+            begin
+                DimensionValue.Reset();
+                DimensionValue.SetRange("Dimension Code", 'UNIT');
+                DimensionValue.SetRange(Code, "Global Dimension 4 Code");
+                if DimensionValue.FindFirst() then
+                    "Unit Name" := DimensionValue.Name;
+            end;
+        }
+        field(71020; "Payroll Grade"; Code[10])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71021; "Long Term"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71022; "Overview Manager"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Employee;
+
+            trigger OnValidate()
+            var
+                Employee: Record Employee;
+                GrantApprovers: record "Grant Approvers";
+                AppraisalHeader: record "Appraisal Header";
+            begin
+
+                if xRec."Overview Manager" <> Rec."Overview Manager" then begin
+                    if xRec."Overview Manager" <> '' then begin
+                        Employee.Reset();
+                        Employee.SetRange("Overview Manager", xRec."Overview Manager");
+                        if not Employee.FindFirst() then
+                            if GrantApprovers.Get(xRec."Overview Manager", GrantApprovers.Level::OverView) then
+                                GrantApprovers.Delete;
+                    end;
+
+                    if (xRec."Overview Manager" = '') and (Rec."Overview Manager" <> '') then begin
+                        if not GrantApprovers.Get("Overview Manager", GrantApprovers.Level::OverView) then begin
+                            GrantApprovers.Init;
+                            GrantApprovers."Emp No" := "Overview Manager";
+                            GrantApprovers.Level := GrantApprovers.Level::OverView;
+                            GrantApprovers.Insert;
+                        end;
+                    end;
+
+                    if (xRec."Overview Manager" <> '') and (Rec."Overview Manager" <> '') then begin
+                        if not GrantApprovers.Get("Overview Manager", GrantApprovers.Level::OverView) then begin
+                            GrantApprovers.Init;
+                            GrantApprovers."Emp No" := "Overview Manager";
+                            GrantApprovers.Level := GrantApprovers.Level::OverView;
+                            GrantApprovers.Insert;
+                        end;
+                    end;
+                end;
+
+                if Employee.Get("Overview Manager") then
+                    "Overview Manager Name" := Employee."Full Name";
+
+                if Rec."Overview Manager" <> '' then begin
+                    AppraisalHeader.Reset();
+                    //AppraisalHeader.SETRANGE("Overview Manager",xRec."Overview Manager");
+                    AppraisalHeader.SetRange("Employee No", Rec."No.");
+                    AppraisalHeader.SetFilter("EY Appraisal Status", '<>%1', AppraisalHeader."EY Appraisal Status"::Closed);
+                    if AppraisalHeader.FindFirst() then begin
+                        repeat
+                            AppraisalHeader.Validate("Overview Manager", Rec."Overview Manager");
+                            AppraisalHeader.Modify(true);
+                        until AppraisalHeader.Next = 0;
+                    end;
+                end;
+            end;
+        }
+        field(71023; "Alternative Phone No."; Code[13])
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Employee: Record employee;
+                HasLower: Boolean;
+                HasUpper: Boolean;
+                HasNumeric: Boolean;
+                KeyLen: Integer;
+                i: Integer;
+            begin
+                if "Alternative Phone No." = '' then
+                    exit;
+
+                "Alternative Phone No." := UpperCase("Alternative Phone No.");
+
+                HasLower := false;
+                HasUpper := false;
+                HasNumeric := false;
+
+                KeyLen := StrLen("Alternative Phone No.");
+
+                for i := 1 to StrLen("Phone No.") do begin
+                    case "Alternative Phone No."[i] of
+                        'A' .. 'Z':
+                            HasUpper := true;
+                        'a' .. 'z':
+                            HasLower := true;
+                        '0' .. '9':
+                            HasNumeric := true;
+                    end;
+                end;
+
+                if (HasUpper) or (HasLower) then
+                    Error('Phone Number must be numeric');
+            end;
+        }
+        field(71024; "Global Dimension 5 Code"; Code[50])
+        {
+            CaptionClass = '1,2,5';
+            DataClassification = CustomerContent;
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(5),
+                                                          "Dimension Value Type" = CONST(Standard),
+                                                          Blocked = CONST(false));
+        }
+        field(71025; "Covered Medically"; Option)
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+            OptionCaption = ' ,Yes,No';
+            OptionMembers = " ",Yes,No;
+        }
+        field(71026; "Global Dimension 6 Code"; Code[50])
+        {
+            Caption = 'Payroll Type';
+            DataClassification = CustomerContent;
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(6),
+                                                          "Dimension Value Type" = CONST(Standard),
+                                                          Blocked = CONST(false));
+        }
+        field(71027; "Probation Period"; DateFormula)
+        {
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                //EVALUATE("Probation Period",ProbationDurationText);
+                if Format("Probation Period") = '' then
+                    exit;
+                "End of Probation Period" := CalcDate("Probation Period", "Employment Date");
+                "End of Probation Period" := CalcDate('-1D', "End of Probation Period");
+            end;
+        }
+        field(71028; "Flout 1/3 Rule"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71029; "Inpatient Word Entitlment"; Option)
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+            OptionCaption = ' ,General,Semi Private,Private';
+            OptionMembers = " ",General,"Semi Private",Private;
+        }
+        field(71030; "Sick Leave Balance"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('SCK'),
+                                                                     Closed = CONST(false)));
+            FieldClass = FlowField;
+        }
+        field(71031; "Inpatient Ward Entitlement"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionCaption = ' ,General,Semi Private,Private';
+            OptionMembers = " ",General,"Semi Private",Private;
+        }
+        field(71032; "Line Manager Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(71033; "Overview Manager Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(71034; "Grant Approver Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(71035; "Division Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71036; "Department Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71037; "Section Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71038; "Unit Name"; Text[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71039; "Dont Pay Gratuity"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71040; "Created By"; Code[70])
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71041; "Is HOD"; Boolean)
+        {
+            CalcFormula = Exist("User Setup" WHERE("Employee No." = FIELD("No."),
+                                                    "Head of Department" = FILTER(<> '')));
+            FieldClass = FlowField;
+        }
+        field(71042; "Serving Notice"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71043; "Start of Notice"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71044; "End of Notice"; Date)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71045; Budy; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Employee."No." WHERE("Global Dimension 2 Code" = FIELD("Global Dimension 2 Code"));
+        }
+        field(71046; "Earned Leave Days"; Decimal)
+        {
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false),
+                                                                     "Leave Entry Type" = FILTER(Earned)));
+            FieldClass = FlowField;
+        }
+        field(71047; "Under Disciplinary"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
+        field(71048; "Employee Status"; option)
+        {
+            InitValue = New;
+            OptionMembers = Active,Inactive,Terminated,OnLeave,New,"Pending Approval","Pending Final Payment";
+        }
+        field(71049; "Branch Code"; Code[20])
+        {
+            TableRelation = "Kenya Bank Branches"."Branch Code" where("Bank Code" = field("Bank Code"));
+            trigger OnValidate()
+            var
+                Branches: Record "Kenya Bank Branches";
+            begin
+                Branches.Reset();
+                Branches.SetRange("Bank Code", Rec."Bank Code");
+                Branches.SetRange("Branch Code", Rec."Branch Code");
+                if Branches.FindFirst() then
+                    "Branch Name" := Branches."Branch Name";
+            end;
+        }
+        field(71050; "Pay Period Filter"; Date)
+        {
+           TableRelation = "Payroll Periods"."Start Date";
+           FieldClass = FlowFilter;
+        }
+    }
+
+    trigger OnDelete()
+    var
+        AlternativeAddr: Record "Alternative Address";
+        EmployeeQualification: Record "Employee Qualification";
+        Relative: Record "Employee Relative";
+        EmployeeAbsence: Record "Employee Absence";
+        MiscArticleInformation: Record "Misc. Article Information";
+        ConfidentialInformation: Record "Confidential Information";
+        HumanResComment: Record "Human Resource Comment Line";
+    begin
+        AlternativeAddr.SetRange("Employee No.", "No.");
+        AlternativeAddr.DeleteAll;
+
+        EmployeeQualification.SetRange("Employee No.", "No.");
+        EmployeeQualification.DeleteAll;
+
+        Relative.SetRange("Employee No.", "No.");
+        Relative.DeleteAll;
+
+        EmployeeAbsence.SetRange("Employee No.", "No.");
+        EmployeeAbsence.DeleteAll;
+
+        MiscArticleInformation.SetRange("Employee No.", "No.");
+        MiscArticleInformation.DeleteAll;
+
+        ConfidentialInformation.SetRange("Employee No.", "No.");
+        ConfidentialInformation.DeleteAll;
+
+        HumanResComment.SetRange("No.", "No.");
+        HumanResComment.DeleteAll;
+
+        DimMgt.DeleteDefaultDim(DATABASE::Employee, "No.");
+    end;
+
+    trigger OnInsert()
+    var
+        HumanResSetup: Record "Human Resources Setup";
+        NoSeriesMgts: Codeunit "No. Series";
+        DimMgts: Codeunit DimensionManagement;
+    begin
+        "Last Modified Date Time" := CurrentDateTime;
+        "Created By" := UserId;
+        if "No." = '' then begin
+
+            //    BEGIN
+            HumanResSetup.Get;
+            HumanResSetup.TestField("New Employee Nos.");
+            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."New Employee Nos.", Today, true);
+            Status := Status::Active;
+            if "Type of Employee" in ["Type of Employee"::Contract] then
+                "Probation Status" := "Probation Status"::"On Probation";
+        end;
+
+        IF "Type of Employee" IN ["Type of Employee"::"Part Time"] THEN BEGIN
+            HumanResSetup.GET;
+            HumanResSetup.TESTFIELD("Part Time Employee Nos.");
+            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."Part Time Employee Nos.", Today, true);
+        END;
+
+        IF "Type of Employee" IN ["Type of Employee"::"Expertriate-Payable"] THEN BEGIN
+            HumanResSetup.GET;
+            HumanResSetup.TESTFIELD("Expertriate Nos.");
+            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."New Employee Nos.", Today, true);
+        END;
+
+        IF "Type of Employee" IN ["Type of Employee"::"Expertriate-Non-Payable"] THEN BEGIN
+            HumanResSetup.GET;
+            HumanResSetup.TESTFIELD("Expertriate Nos.");
+            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."New Employee Nos.", Today, true);
+        END;
+
+        IF "Type of Employee" IN ["Type of Employee"::Seconded] THEN BEGIN
+            HumanResSetup.GET;
+            HumanResSetup.TESTFIELD("Seconded Nos.");
+            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."Seconded Nos.", Today, true);
+        end;
+    End;
+
+    trigger OnModify()
+    begin
+        "Last Modified Date Time" := CurrentDateTime;
+        "Last Date Modified" := Today;
+        if Res.ReadPermission then
+            EmployeeResUpdate.HumanResToRes(xRec, Rec);
+        if SalespersonPurchaser.ReadPermission then
+            EmployeeSalespersonUpdate.HumanResToSalesPerson(xRec, Rec);
+        UpdateSearchName;
+    end;
+
+    trigger OnRename()
+    var
+        EmployeeBeneficiaries: Record "Employee Beneficiaries";
+        EmployeeProffesionalBodies: Record "Employee Proffesional Bodies";
+        EmployeeEmergencyContacts: Record "Employee Emergency Contacts";
+        EmployeeRelative: Record "Employee Relative";
+        EmployeeDepandants: Record "Employee Depandants";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        EmployeeContractDetails: Record "Employee Contract Details";
+        EmployeeDonors: Record "Employee Donors";
+        AlternativeAddress: Record "Alternative Address";
+        EmployeeQualification: Record "Employee Qualification";
+        EmployeeWorkHistory: Record "Employee Work History";
+    begin
+        DimMgt.RenameDefaultDim(DATABASE::Employee, xRec."No.", "No.");
+        "Last Modified Date Time" := CurrentDateTime;
+        "Last Date Modified" := Today;
+        UpdateSearchName;
+
+
+
+        EmployeeBeneficiaries.Reset();
+        EmployeeBeneficiaries.SetRange("Employee No.", xRec."No.");
+        if EmployeeBeneficiaries.FindSet then begin
+            repeat
+                EmployeeBeneficiaries.Rename(EmployeeBeneficiaries."No.", Rec."No.");
+            until EmployeeBeneficiaries.Next = 0;
+        end;
+
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", xRec."No.");
+        if EmployeeContractDetails.FindSet then begin
+            repeat
+                EmployeeContractDetails.Rename(Rec."No.", EmployeeContractDetails."Line No");
+                EmployeeDonors.Reset();
+                EmployeeDonors.SetRange("Employee No", xRec."No.");
+                if EmployeeDonors.FindSet then begin
+                    repeat
+                        EmployeeDonors.Rename(Rec."No.", EmployeeDonors."Donor Code", EmployeeContractDetails."Line No", EmployeeContractDetails."Contract Code");
+                    until EmployeeDonors.Next = 0;
+                end;
+            until EmployeeContractDetails.Next = 0;
+        end;
+
+        EmployeeDepandants.Reset();
+        EmployeeDepandants.SetRange("Employee No.", xRec."No.");
+        if EmployeeDepandants.FindSet then begin
+            repeat
+                EmployeeDepandants.Rename(EmployeeDepandants."Line No.", Rec."No.");
+            until EmployeeDepandants.Next = 0;
+        end;
+
+        EmployeeEmergencyContacts.Reset();
+        EmployeeEmergencyContacts.SetRange("Employee No.", xRec."No.");
+        if EmployeeEmergencyContacts.FindSet then begin
+            repeat
+                EmployeeEmergencyContacts.Rename(EmployeeEmergencyContacts."Line No", Rec."No.");
+            until EmployeeEmergencyContacts.Next = 0;
+        end;
+
+        EmployeeProffesionalBodies.Reset();
+        EmployeeProffesionalBodies.SetRange("Employee No.", xRec."No.");
+        if EmployeeProffesionalBodies.FindSet then begin
+            repeat
+                EmployeeProffesionalBodies.Rename(Rec."No.", EmployeeProffesionalBodies."Line No.");
+            until EmployeeProffesionalBodies.Next = 0;
+        end;
+
+        EmployeeQualification.Reset();
+        EmployeeQualification.SetRange("Employee No.", xRec."No.");
+        if EmployeeQualification.FindSet then begin
+            repeat
+                EmployeeQualification.Rename(Rec."No.", EmployeeQualification."Line No.");
+            until EmployeeQualification.Next = 0;
+        end;
+
+        EmployeeRelative.Reset();
+        EmployeeRelative.SetRange("Employee No.", xRec."No.");
+        if EmployeeRelative.FindSet then begin
+            repeat
+                EmployeeRelative.Rename(Rec."No.", EmployeeRelative."Line No.");
+            until EmployeeRelative.Next = 0;
+        end;
+
+        EmployeeWorkHistory.Reset();
+        EmployeeWorkHistory.SetRange("Employee No.", xRec."No.");
+        if EmployeeWorkHistory.FindSet then begin
+            repeat
+                EmployeeWorkHistory.Rename(Rec."No.", EmployeeWorkHistory."Line No.");
+            until EmployeeWorkHistory.Next = 0;
+        end;
+    end;
+
+    var
+        HumanResSetup: Record "Human Resources Setup";
+        Res: Record Resource;
+        PostCode: Record "Post Code";
+        AlternativeAddr: Record "Alternative Address";
+        EmployeeQualification: Record "Employee Qualification";
+        Relative: Record "Employee Relative";
+        EmployeeAbsence: Record "Employee Absence";
+        MiscArticleInformation: Record "Misc. Article Information";
+        ConfidentialInformation: Record "Confidential Information";
+        HumanResComment: Record "Human Resource Comment Line";
+        SalespersonPurchaser: Record "Salesperson/Purchaser";
+        NoSeriesMgt: Codeunit "No. Series";
+        EmployeeResUpdate: Codeunit "Employee/Resource Update";
+        EmployeeSalespersonUpdate: Codeunit "Employee/Salesperson Update";
+        DimMgt: Codeunit DimensionManagement;
+        Text000: Label 'Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
+        BlockedEmplForJnrlErr: Label 'You cannot create this document because employee %1 is blocked due to privacy.', Comment = '%1 = employee no.';
+        BlockedEmplForJnrlPostingErr: Label 'You cannot post this document because employee %1 is blocked due to privacy.', Comment = '%1 = employee no.';
+        EmployeeLinkedToResourceErr: Label 'You cannot link multiple employees to the same resource. Employee %1 is already linked to that resource.', Comment = '%1 = employee no.';
+        HRDates: Codeunit "HR Dates";
+        KeyLen: Integer;
+        i: Integer;
+        HasUpper: Boolean;
+        HasLower: Boolean;
+        HasNumeric: Boolean;
+        EmployeePayrollScales: Record "Employee Payroll Scales";
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+        HRJobs: Record "HR Jobs";
+        Dimension: Record Dimension;
+        Employee: Record Employee;
+        NoEmployees: Integer;
+        DimensionValue: Record "Dimension Value";
+        SalaryScalePointers: Record "Salary Scale Pointers";
+        KenyaBankCodes: Record "Kenya Bank Codes";
+        KenyaBankBranches: Record "Kenya Bank Branches";
+        UserSetup: Record "User Setup";
+        GrantApprovers: Record "Grant Approvers";
+        ProbationDurationText: Text;
+        AppraisalHeader: Record "Appraisal Header";
+        TrainingApplication: Record "Training Application";
+
+    /*//[Scope('Personalization')]
+    procedure AssistEdit(): Boolean
+    begin
+        HumanResSetup.Get;
+        HumanResSetup.TestField("Employee Nos.");
+        if NoSeriesMgt.SelectSeries(HumanResSetup."Employee Nos.", xRec."No. Series", "No. Series") then begin
+            NoSeriesMgt.SetSeries("No.");
+            exit(true);
+        end;
+    end;
+
+    //[Scope('Personalization')]
+    procedure FullName(): Text[100]
+    var
+        NewFullName: Text[100];
+        Handled: Boolean;
+    begin
+        OnBeforeGetFullName(Rec, NewFullName, Handled);
+        if Handled then
+            exit(NewFullName);
+
+        if "Middle Name" = '' then
+            exit("First Name" + ' ' + "Last Name");
+
+        exit("First Name" + ' ' + "Middle Name" + ' ' + "Last Name");
+    end;
+
+    //[Scope('Personalization')]
+    procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+        DimMgt.ValidateDimValueCode(FieldNumber, ShortcutDimCode);
+        DimMgt.SaveDefaultDim(DATABASE::Employee, "No.", FieldNumber, ShortcutDimCode);
+        Modify;
+    end;
+
+    //[Scope('Personalization')]
+    procedure DisplayMap()
+    var
+        MapPoint: Record "Online Map Setup";
+        MapMgt: Codeunit "Online Map Management";
+    begin
+        if MapPoint.FindFirst() then
+            MapMgt.MakeSelection(DATABASE::Employee, GetPosition)
+        else
+            Message(Text000);
+    end;*/
+
+    local procedure UpdateSearchName()
+    var
+        PrevSearchName: Code[250];
+    begin
+        PrevSearchName := xRec.FullName + ' ' + xRec.Initials;
+        if ((("First Name" <> xRec."First Name") or ("Middle Name" <> xRec."Middle Name") or ("Last Name" <> xRec."Last Name") or
+             (Initials <> xRec.Initials)) and ("Search Name" = PrevSearchName))
+        then
+            "Search Name" := SetSearchNameToFullnameAndInitials;
+    end;
+
+    local procedure SetSearchNameToFullnameAndInitials(): Code[250]
+    begin
+        exit(FullName);
+    end;
+
+    /* //[Scope('Personalization')]
+     procedure GetBankAccountNo(): Text
+     begin
+         if IBAN <> '' then
+             exit(DelChr(IBAN, '=<>'));
+
+         if "Bank Account No." <> '' then
+             exit("Bank Account No.");
+     end;
+
+     //[Scope('Personalization')]
+     procedure CheckBlockedEmployeeOnJnls(IsPosting: Boolean)
+     begin
+         if "Privacy Blocked" then begin
+             if IsPosting then
+                 Error(BlockedEmplForJnrlPostingErr, "No.");
+             Error(BlockedEmplForJnrlErr, "No.")
+         end;
+     end;
+
+     [IntegrationEvent(false, false)]
+     local procedure OnBeforeGetFullName(Employee: Record Employee; var NewFullName: Text[100]; var Handled: Boolean)
+     begin
+     end;*/
+
+    local procedure CheckIfAnEmployeeIsLinkedToTheResource(ResourceNo: Code[20])
+    var
+        Employee: Record Employee;
+    begin
+        Employee.SetFilter("No.", '<>%1', "No.");
+        Employee.SetRange("Resource No.", ResourceNo);
+        if Employee.FindFirst() then
+            Error(EmployeeLinkedToResourceErr, Employee."No.");
+    end;
+
+    local procedure fn_FullName()
+    begin
+        "Full Name" := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
+    end;
+
+    Procedure GetEmployeeAge(): Text
+    var
+        HRDates: Codeunit "HR Dates";
+    begin
+        HRDates.DetermineAge("Birth Date", Today);
+    end;
+
+    Procedure GetServicePeriod(): Text
+    var
+        HRDates: Codeunit "HR Dates";
+    begin
+        if Rec."Employment Date" <> 0D then
+            exit(HRDates.DetermineAge(Rec."Employment Date", Today));
+    end;
+
+    Procedure GetPeriodToRetirement(): Text
+    var
+        HRDates: Codeunit "HR Dates";
+    begin
+        exit(HRDates.DetermineAge(Today, CalcDate(HumanResSetup."Retirement Age", Rec."Birth Date")));
+    end;
+}
+

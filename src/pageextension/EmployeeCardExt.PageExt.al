@@ -1,0 +1,1071 @@
+pageextension 52203425 "Employee Card Ext" extends "Employee Card"
+{
+    PromotedActionCategories = 'New,Process,Report,Employee,Navigate,Request Approval,Workflow,Attachments';
+
+    layout
+    {
+        //Add changes to page layout here
+        modify(Pager)
+        {
+            Visible = false;
+        }
+        modify("Application Method")
+        {
+            Visible = false;
+        }
+        modify("No.")
+        {
+            Editable = false;
+        }
+        addafter("Salespers./Purch. Code")
+        {
+            field("Serving Notice";Rec."Serving Notice")
+            {
+                ApplicationArea = all;
+            }
+        }
+        addafter("No.")
+        {
+            field(Title; Rec.Title)
+            {
+                ApplicationArea = all;
+            }
+        }
+        addafter("Last Name")
+        {
+            field("Full Name"; Rec."Full Name")
+            {
+                ApplicationArea = all;
+            }
+            field("County of Origin"; Rec."County of Origin")
+            {
+                Applicationarea = all;
+            }
+            field("Sub-County"; Rec."Sub-County")
+            {
+                Applicationarea = all;
+
+            }
+            field(Location; Rec.Location)
+            {
+                Applicationarea = all;
+
+            }
+            field("Sub-Location"; Rec."Sub-Location")
+            {
+                Applicationarea = all;
+
+            }
+            field(Village; Rec.Village)
+            {
+                Applicationarea = all;
+
+            }
+            field("Ethnic Origin"; Rec."Ethnic Origin")
+            {
+                Applicationarea = all;
+
+            }
+            field("National ID"; Rec."National ID")
+            {
+                Applicationarea = all;
+
+            }
+            field("Passport Number"; Rec."Passport Number")
+            {
+                Applicationarea = all;
+
+            }
+            field("Marital Status"; Rec."Marital Status")
+            {
+                Applicationarea = all;
+
+            }
+            field(Religion; Rec.Religion)
+            {
+                Applicationarea = all;
+            }
+            field("Driving License"; Rec."Driving License")
+            {
+                Applicationarea = all;
+            }
+            field("Health Conditions"; Rec."Health Conditions")
+            {
+                Applicationarea = all;
+            }
+        }
+
+        addafter("Address & Contact")
+        {
+            group("Important Dates")
+            {
+                field(Age; Rec.Age)
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
+                field("Service Period"; Rec."Service Period")
+                {
+                    ApplicationArea = all;
+                    editable = false;
+                }
+                field("Probation Period"; Rec."Probation Period")
+                {
+                    ApplicationArea = all;
+                }
+                field("Period To Retirement"; Rec."Period To Retirement")
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
+                field("Contract Start Date"; Rec."Contract Start Date")
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
+                field("Contract End Date"; Rec."Contract End Date")
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
+                field("Date of joining Medical Scheme"; Rec."Date of joining Medical Scheme")
+                {
+                    ApplicationArea = all;
+
+                }
+            }
+
+        }
+        addafter("Important Dates")
+        {
+            group("Job Details")
+            {
+                field(Grade; Rec.Grade)
+                {
+                    Applicationarea = all;
+                }
+                field(Pointer; Rec.Pointer)
+                {
+                    Applicationarea = all;
+                }
+                field("Payroll Grade"; Rec."Payroll Grade")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+                }
+
+                field("Job Description"; Rec."Job Description")
+                {
+                    Applicationarea = all;
+                }
+                field("Nature Of Employment"; Rec."Nature Of Employment")
+                {
+                    Applicationarea = all;
+                }
+                field("Global Dimension 6 Code"; Rec."Global Dimension 6 Code")
+                {
+                    ShowCaption = true;
+                    Applicationarea = all;
+                    Caption = 'Payroll Type';
+                }
+                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Division Name"; Rec."Division Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Department Name"; Rec."Department Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Global Dimension 3 Code"; Rec."Global Dimension 3 Code")
+                {
+                    Applicationarea = all;
+                    Caption = 'Section Code';
+
+                }
+                field("Section Name"; Rec."Section Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Global Dimension 4 Code"; Rec."Global Dimension 4 Code")
+                {
+                    Applicationarea = all;
+                    ShowCaption = true;
+                    Caption = 'Unit Code';
+
+                }
+                field("Unit Name"; Rec."Unit Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Global Dimension 5 Code"; Rec."Global Dimension 5 Code")
+                {
+                    Applicationarea = all;
+                    ShowCaption = true;
+                    Caption = 'Location';
+
+                }
+                field("Type of Employee"; Rec."Type of Employee")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Probation Status"; Rec."Probation Status")
+                {
+                    Applicationarea = all;
+
+                }
+                field("End of Probation Period"; Rec."End of Probation Period")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Probation Period Extended"; Rec."Probation Period Extended")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("New Probation Period End Date"; Rec."New Probation Period End Date")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Reasons For Extension"; Rec."Reasons For Extension")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Probabtion Extended By"; Rec."Probabtion Extended By")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Notice Period"; Rec."Notice Period")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Manager No."; Rec."Manager No.")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Line Manager Name"; Rec."Line Manager Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Overview Manager"; Rec."Overview Manager")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Overview Manager Name"; Rec."Overview Manager Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Grant Approver"; Rec."Grant Approver")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Grant Approver Name"; Rec."Grant Approver Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field(Budy; Rec.Budy) { Applicationarea = all; }
+                field("Long Term"; Rec."Long Term")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Suspend Leave Application"; Rec."Suspend Leave Application")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Under Disciplinary"; Rec."Under Disciplinary")
+                {
+                    Applicationarea = all;
+
+                }
+                field(Disabled; Rec.Disabled)
+                {
+                    Applicationarea = all;
+                    trigger OnValidate()
+                    Begin
+                        DisabledEditable := Rec.Disabled;
+                        CurrPage.Update();
+                    End;
+
+                }
+                field("Describe Disability"; Rec."Describe Disability")
+                {
+                    Editable = DisabledEditable;
+                    Applicationarea = all;
+
+                }
+                field("Disability Id"; Rec."Disability Id")
+                {
+                    ApplicationArea = all;
+
+                    Editable = DisabledEditable;
+                }
+                field("Covered Medically"; Rec."Covered Medically")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+
+                }
+                field("Inpatient Ward Entitlement"; Rec."Inpatient Ward Entitlement")
+                {
+                    Applicationarea = all;
+
+                }
+                field("Employee Status"; Rec."Employee Status")
+                {
+                    Applicationarea = all;
+
+                }
+            }
+        }
+        modify(iban)
+        {
+            Visible = false;
+        }
+        modify("SWIFT Code")
+        {
+            Visible = false;
+        }
+        modify("Bank Branch No.")
+        {
+            Visible = false;
+        }
+
+        addafter(IBAN)
+        {
+            field("Payment Methods"; Rec."Payment Methods")
+            {
+                Applicationarea = all;
+
+            }
+            field(Currency; Rec.Currency)
+            {
+                Applicationarea = all;
+                Visible = false;
+
+            }
+            field("KRA Number"; Rec."KRA Number")
+            {
+                Applicationarea = all;
+
+            }
+            field("NHIF Number"; Rec."NHIF Number")
+            {
+                Applicationarea = all;
+
+            }
+            field("NSSF Number"; Rec."NSSF Number")
+            {
+                Applicationarea = all;
+
+            }
+            field("Bank Code"; Rec."Bank Code")
+            {
+                Applicationarea = all;
+
+            }
+            field("Bank Name"; Rec."Bank Name")
+            {
+                Applicationarea = all;
+                Editable = false;
+
+            }
+            field("Branch Code"; Rec."Branch Code")
+            {
+                ApplicationArea = all;
+            }
+            field("Branch Name"; Rec."Branch Name")
+            {
+                Applicationarea = all;
+            }
+
+        }
+        moveafter("Bank Name"; "Bank Branch No.")
+        moveafter("Branch Name"; "Bank Account No.")
+        moveafter("NSSF Number"; "Employee Posting Group")
+        moveafter("Payroll Grade"; "Job Title")
+        moveafter(Age; "Employment Date")
+        moveafter("Employment Date"; "Birth Date")
+        moveafter("E-Mail"; "Company E-Mail")
+        // modify(Extension)
+        // {
+        //     Visible = false;
+        // }
+        // modify(ShowMap)
+        // {
+        //     Visible = false;
+        // }
+        // modify("Alt. Address Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Alt. Address End Date")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Alt. Address Start Date")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Address 2")
+        // {
+        //     Visible = false;
+        // }
+
+        // modify("Salespers./Purch. Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify(Status)
+        // {
+        //     Visible = false;
+        // }
+        // modify("Resource No.")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Phone No.2")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Search Name")
+        // {
+        //     Visible = false;
+        // }
+
+        // modify(Personal)
+        // {
+        //     Visible = false;
+        // }
+        // modify("Cause of Inactivity Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Termination Date")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Grounds for Term. Code")
+        // {
+        //     Visible = false;
+        // }
+        addafter(Control1905767507)
+        {
+            part(Control5; "Employee Statistics Factbox")
+            {
+                ApplicationArea = all;
+                SubPageLink = "No." = FIELD("No.");
+            }
+            part(Control17; "Leave Statistics Factbox")
+            {
+                ApplicationArea = all;
+                SubPageLink = "No." = FIELD("No.");
+            }
+        }
+
+    }
+    actions
+    {
+        // modify("Mi&sc. Article Information")
+        // {
+        //     Caption = 'Asset Assignment';
+        // }
+        // modify("&Confidential Information") { Visible = false; }
+        // modify("Co&nfidential Info. Overview") { Visible = false; }
+        addbefore(AlternativeAddresses)
+        {
+            action("Exit Card")
+            {
+                ApplicationArea = All;
+                Image = ContractPayment;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = Rec."Employee Status" = Rec."Employee Status"::Inactive;
+                RunObject = Page "Employee Exit Card";
+                RunPageLink = "Employee No" = FIELD("No."), Status = const(Approved);
+            }
+
+            action("Contract Details")
+            {
+                ApplicationArea = All;
+                Image = ContractPayment;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page "Employee Contract Details";
+                RunPageLink = "Employee No" = FIELD("No.");
+            }
+        }
+        addafter(AlternativeAddresses)
+        {
+            action(Beneficiaries)
+            {
+                ApplicationArea = all;
+                Caption = 'Beneficiaries';
+                Image = BulletList;
+                RunObject = Page "Employee Beneficiaries";
+                RunPageLink = "Employee No." = FIELD("No.");
+                ToolTip = 'Open the list of relatives that are registered for the employee.';
+            }
+            action("Work Permits")
+            {
+                ApplicationArea = all;
+                Caption = 'Work Permits';
+                Image = BulletList;
+                RunObject = Page "Employee Work Permits";
+                RunPageLink = "Employee No" = FIELD("No.");
+                ToolTip = 'Open the list of work permits that are resgistered to the employee.';
+            }
+        }
+        addafter("Q&ualifications")
+        {
+            action("<Page Employee Work History>")
+            {
+                ApplicationArea = all;
+                Caption = 'Work History';
+                Image = Workdays;
+                RunObject = Page "Employee Work History";
+                RunPageLink = "Employee No." = FIELD("No.");
+                ToolTip = 'Open the list of qualifications that are registered for the employee.';
+            }
+            action("Employee Certifications")
+            {
+                ApplicationArea = all;
+                Image = Translations;
+                RunObject = Page "Employee Certifications";
+                RunPageLink = "Employee No" = FIELD("No.");
+            }
+            action("Trainings")
+            {
+                ApplicationArea = all;
+                Image = Translations;
+                RunObject = Page "Training Application List";
+                RunPageLink = "Employee No" = FIELD("No."), Status = const(Closed);
+            }
+            action("Appraisals")
+            {
+                ApplicationArea = all;
+                Image = ApplicationWorksheet;
+                RunObject = Page "Closed Appraisal";
+                RunPageLink = "Employee No" = FIELD("No."), "EY Appraisal Status" = const(Closed);
+            }
+            action("<Page Proffesional Bodies>")
+            {
+                ApplicationArea = all;
+                Caption = 'Proffesional Bodies';
+                Image = Company;
+                RunObject = Page "Employee Proffessional Bodies";
+                RunPageLink = "Employee No." = FIELD("No.");
+                ToolTip = 'Open the list of qualifications that are registered for the employee.';
+            }
+            action("<Page Medical Dependants>")
+            {
+                ApplicationArea = all;
+                Caption = 'Medical Dependats';
+                Image = Relatives;
+                RunObject = Page "Employee Dependants";
+                RunPageLink = "Employee No." = FIELD("No.");
+                ToolTip = 'Open the list of qualifications that are registered for the employee.';
+            }
+        }
+        addafter("A&bsences")
+        {
+            action("<Page Employee Languages>")
+            {
+                ApplicationArea = all;
+                Caption = 'Langauges';
+                Image = Language;
+                RunObject = Page "Employee Languages";
+                RunPageLink = "Employee No" = FIELD("No.");
+                ToolTip = 'View absence information for the employee.';
+            }
+        }
+        addlast("E&mployee")
+        {
+            action("Initiate Sick Leave")
+            {
+                ApplicationArea = All;
+                Image = ImplementRegAbsence;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                trigger OnAction()
+                begin
+
+                    if not Confirm('Are you sure you want to initiate sick leave for employee no. ' + Format(Rec."No.") + ' ?') then
+                        exit;
+                    LeaveTypes.Reset();
+                    LeaveTypes.SetRange("Special Categorization", LeaveTypes."Special Categorization"::Sick);
+                    if LeaveTypes.FindFirst() then
+                        IanSoftFactory.IanCreateLeaveApplication(Rec."No.", LeaveTypes.Code)
+                    else
+                        Error('No leave type adhering to the filter(s) (%1) was found', LeaveTypes.GetFilters);
+                end;
+            }
+            action("Convert overtime to Leave")
+            {
+                ApplicationArea = All;
+                Image = Compress;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = OvertimeActionVisible;
+                trigger OnAction()
+                begin
+                    if not Confirm('Are you sure you want to convert overtime for Employee ' + Format(Rec."No.") + ' To leave days') then
+                        exit;
+
+                    IanSoftFactory.IanOnConvertOvertimeToLeave(Rec);
+                    Message('Successfully Converted, Please check Leave Balance of the employee');
+                end;
+            }
+            action(Payslip)
+            {
+                ApplicationArea = All;
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+
+                    REPORT.Run(Report::"Individual Payslip", true, false, Rec);
+                end;
+            }
+            action("Leave Statement")
+            {
+                ApplicationArea = All;
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    Employee: Record Employee;
+                begin
+                    Employee.Reset();
+                    Employee.SetRange("No.", Rec."No.");
+                    if Employee.FindSet() then
+                        REPORT.Run(Report::"Leave Statement", true, false, Employee);
+                end;
+            }
+            action("End Probation Period")
+            {
+                ApplicationArea = All;
+                Image = Close;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                trigger OnAction()
+                begin
+                    if not Confirm('Are you sure you want to end probation period?') then
+                        exit;
+
+                    SelectedOption := StrMenu(Text0001, 3, 'How do you wish to proceed?');
+                    if SelectedOption = 1 then begin
+                        Clear(ProbationExtension);
+                        ProbationExtension.RunModal();
+                        Rec."Reasons For Extension" := ProbationExtension.IanGetReasons;
+                        Evaluate(Rec."Probabtion Extended By", ProbationExtension.IanGetExtensionPeriod());
+                        if Rec.Modify then
+                            Message('Successfully extended');
+                    end;
+
+
+                    if SelectedOption = 2 then begin
+                        HumanResSetup.Get;
+                        HumanResSetup.TestField("Exit Nos");
+                        EmployeeExit.Init;
+                        GeneratedExitNo := NoSeriesManagement.GetNextNo(HumanResSetup."Exit Nos", 0D, true);
+                        EmployeeExit."Exit No" := GeneratedExitNo;
+                        EmployeeExit."Employee No" := Rec."No.";
+                        EmployeeExit.Validate("Employee No");
+                        if EmployeeExit.Insert then
+                            Message('Employee exit no. %1 has been generated/Initiated', GeneratedExitNo);
+                    end;
+
+
+                    if SelectedOption = 3 then begin
+                        Rec."Nature Of Employment" := Rec."Nature Of Employment"::Permanent;
+                        Rec."Probation Status" := Rec."Probation Status"::Confirmed;
+                        if Rec.Modify then
+                            Message('Successfully confirmed');
+                    end;
+                end;
+            }
+            action("Confirmation Letter")
+            {
+                ApplicationArea = All;
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+                trigger OnAction()
+                begin
+                    Rec.Reset();
+                    Rec.SetRange("No.", Rec."No.");
+                    REPORT.Run(Report::"Confirmation Letter", true, false, Rec);
+                end;
+            }
+        }
+        addafter(Attachments)
+        {
+            action("Send Approval Request")
+            {
+                ApplicationArea = All;
+                Image = SendApprovalRequest;
+                Promoted = true;
+                PromotedCategory = Category6;
+                PromotedIsBig = true;
+                Visible = SendApprovalVisible;
+                trigger OnAction()
+                begin
+                    Rec.Testfield("Employee Status", Rec."Employee Status"::New);
+                    if not Confirm('Are you sure you want to send it for approval?') then
+                        exit else begin
+                        ApprovalsMgmt.OnSendEmployeeForApproval(Rec);
+                        CurrPage.Close();
+                        CurrPage.Close();
+                    end;
+                end;
+            }
+            action("Cancel Approval Request")
+            {
+                ApplicationArea = all;
+                Image = CancelApprovalRequest;
+                Promoted = true;
+                PromotedCategory = Category6;
+                PromotedIsBig = true;
+                Visible = CancelApprovalVisible;
+                trigger OnAction()
+                begin
+                    Rec.Testfield("Employee Status", Rec."Employee Status"::"Pending Approval");
+                    if not Confirm('Are you sure you want to cancel approval request?') then
+                        exit else begin
+                        ApprovalsMgmt.OnCancelEmployeeApprovalRequest(Rec);
+                        CurrPage.Close();
+                        CurrPage.Close();
+                    end;
+                end;
+            }
+            group(Approval)
+            {
+                Caption = 'Approval';
+                action(Approve)
+                {
+                    ApplicationArea = all;
+                    Caption = 'Approve';
+                    Image = Approve;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Approve the requested changes.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+                    trigger OnAction()
+                    var
+                        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+                        Text001: Label 'You are about to approve the document, Do you wish to continue';
+                        Text002: Label 'You have approved the document';
+                    begin
+                        if Confirm(Text001, false) = true then begin
+                            ApprovalsMgmt.ApproveRecordApprovalRequest(Rec.RecordId);
+                            Message(Text002);
+                            CurrPage.Close();
+                        end else
+                            exit;
+                    end;
+                }
+                action(Reject)
+                {
+                    ApplicationArea = all;
+                    Caption = 'Reject';
+                    Image = Reject;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Reject the requested changes.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+                    trigger OnAction()
+                    var
+                        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+                        ApprovalMgmt_Ext: Codeunit "Approvals Mgmt. Ext";
+                        Text001: Label 'You are about to Reject the document, Do you wish to continue';
+                        Text002: Label 'You have rejected the document';
+                    begin
+                        if Confirm(Text001, false) = true then begin
+                            ApprovalMgmt_Ext.CheckCommentBeforeRejecting(Rec.RecordId, Rec."No.");
+                            ApprovalsMgmt.RejectRecordApprovalRequest(Rec.RecordId);
+                            Message(Text002);
+                            CurrPage.Close();
+                        end else
+                            exit;
+                    end;
+                }
+                action(Delegate)
+                {
+                    ApplicationArea = all;
+                    Caption = 'Delegate';
+                    Image = Delegate;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedOnly = true;
+                    ToolTip = 'Delegate the requested changes to the substitute approver.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+                    trigger OnAction()
+                    var
+                        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+                        Text001: Label 'You are about to Delegate the document, Do you wish to continue';
+                        Text002: Label 'You have delegated the document';
+                    begin
+                        if Confirm(Text001, false) = true then begin
+                            ApprovalsMgmt.DelegateRecordApprovalRequest(Rec.RecordId);
+                            Message(Text002);
+                            CurrPage.Close();
+                        end else
+                            exit;
+                    end;
+                }
+                action(Comment)
+                {
+                    ApplicationArea = all;
+                    Caption = 'Comments';
+                    Image = ViewComments;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedOnly = true;
+                    ToolTip = 'View or add comments for the record.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+                    trigger OnAction()
+                    var
+                        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+                    begin
+                        ApprovalsMgmt.GetApprovalComment(Rec);
+                    end;
+                }
+              
+
+            }
+        }
+    }
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetNoFieldVisible;
+        ControlAppearance;
+        SetControlAppearance;
+        DateCalculation;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        SetNoFieldVisible;
+        ControlAppearance;
+        SetControlAppearance;
+        DateCalculation;
+    end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        EmployeeTypeOption := StrMenu(Text0002, 1, 'Which Type do you wish to create?');
+        if EmployeeTypeOption in [1] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Contract;
+        if EmployeeTypeOption in [2] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
+        if EmployeeTypeOption in [3] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Arch;
+        if EmployeeTypeOption in [4] then
+            Rec."Type of Employee" := Rec."Type of Employee"::"Part Time";
+        if EmployeeTypeOption in [5] then
+            Rec."Type of Employee" := Rec."Type of Employee"::"Expertriate-Non-Payable";
+        if EmployeeTypeOption in [6] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Casual;
+        if EmployeeTypeOption in [7] then
+            currPage.close;
+        Rec."Employee Status" := Rec."Employee Status"::New;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        SetNoFieldVisible;
+        ControlAppearance;
+        SetControlAppearance;
+    end;
+
+
+    local procedure SetNoFieldVisible()
+    var
+        DocumentNoVisibility: Codeunit DocumentNoVisibility;
+    begin
+        ActiveSession.Reset();
+        ActiveSession.SETRANGE("User ID", USERID);
+        ActiveSession.SETRANGE("Client Type", ActiveSession."Client Type"::"Web Service");
+        if not ActiveSession.FindFirst() then begin
+            if not (Rec."Employee Status" in [Rec."Employee Status"::New]) then
+                NoFieldVisible := true
+            else
+                NoFieldVisible := false;
+            NoFieldVisible := DocumentNoVisibility.EmployeeNoIsVisible;
+            if Rec."Birth Date" <> 0D then begin
+                Rec.Age := HRDates.DetermineAge(Rec."Birth Date", Today);
+                //Rec.Modify(true);
+            end;
+            if Rec."Employment Date" <> 0D then begin
+                HumanResSetup.Get();
+                HumanResSetup.TestField("Retirement Age");
+                if Rec."Birth Date" <> 0D then
+                    Rec."Period To Retirement" := HRDates.DetermineAge(Today, CalcDate(HumanResSetup."Retirement Age", Rec."Birth Date"));
+                if Rec."Employment Date" <> 0D then
+                    Rec."Service Period" := HRDates.DetermineAge(Rec."Employment Date", Today);
+                //Rec.Modify(true);
+            end;
+        end;
+    end;
+
+    local procedure ControlAppearance()
+    begin
+        if Rec.Status in [Rec.Status::Active] then begin
+            ApprovedEditable := false;
+            PostingDetailsVisible := true;
+        end else begin
+            PostingDetailsVisible := false;
+            ApprovedEditable := true;
+        end;
+        if Rec."No." = '' then
+            GroupEditable := false
+        else
+            GroupEditable := true;
+        if Rec."Employee Status" in [Rec."Employee Status"::New] then
+            SendApprovalVisible := true
+        else
+            SendApprovalVisible := false;
+        TerminationEditable := false;
+        if Rec."Employee Status" in [Rec."Employee Status"::"Pending Approval"] then begin
+            ApprovedEditable := false;
+            PostingDetailsVisible := false;
+            CancelApprovalVisible := true;
+        end else begin
+            CancelApprovalVisible := false;
+        end;
+        if UserSetup.Get(UserId) then begin
+            if UserSetup."Is HR Admin" then
+                OvertimeActionVisible := true
+            else
+                OvertimeActionVisible := false;
+        end else
+            OvertimeActionVisible := false;
+        if Rec.Disabled then
+            DisabledEditable := true
+        else
+            DisabledEditable := false;
+    end;
+
+    local procedure SetControlAppearance()
+    var
+        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+        WorkflowWebhookMgt: Codeunit "Workflow Webhook Management";
+    begin
+        OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+    end;
+
+    local procedure DateCalculation()
+    begin
+
+        ActiveSession.Reset();
+        ActiveSession.SETRANGE("User ID", USERID);
+        ActiveSession.SETRANGE("Client Type", ActiveSession."Client Type"::"Web Service");
+        if not ActiveSession.FindFirst() then begin
+            Rec.Age := '';
+            LengthOfService := '';
+            RetirementDate := '';
+            //Recalculate Important Dates
+            if (Rec."Termination Date" = 0D) then begin
+                if (Rec."Birth Date" <> 0D) then
+                    Rec.Age := Dates.DetermineAge(Rec."Birth Date", Today);
+                if (Rec."Employment Date" <> 0D) then
+                    if (Rec."Birth Date" <> 0D) then begin
+                        D := CalcDate('<+60Y>', Rec."Birth Date");
+                        RetirementDate := Format(D);
+                    end;
+            end;
+        end;
+    end;
+
+    var
+        ActiveSession: Record "Active Session";
+        Dates: Codeunit "HR Dates";
+        LengthOfService: Text[100];
+        RetirementDate: Text[100];
+        D: Date;
+        NoFieldVisible: Boolean;
+        UserSetup: Record "User Setup";
+        HRDates: Codeunit "HR Dates";
+        HumanResSetup: Record "Human Resources Setup";
+        ApprovalsMgmt: Codeunit "Approvals Mgmt. Ext";
+        PostingDetailsVisible: Boolean;
+        ApprovedEditable: Boolean;
+        OpenApprovalEntriesExist: Boolean;
+        OpenApprovalEntriesExistForCurrUser: Boolean;
+        SendApprovalVisible: Boolean;
+        CancelApprovalVisible: Boolean;
+        OvertimeActionVisible: Boolean;
+        TerminationEditable: Boolean;
+        DisabledEditable: Boolean;
+        GroupEditable: Boolean;
+        ApprovalEntry: Record "Approval Entry";
+        HouseDetailsVisible: Boolean;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        LeaveTypes: Record "Leave Types";
+        Text0001: Label 'Extend,Terminate,Confirm';
+        SelectedOption: Integer;
+        ProbationExtension: Page "Probation Extension";
+        EmployeeExit: Record "Employee Exit";
+        GeneratedExitNo: Code[10];
+        EmployeeTypeOption: Integer;
+        Text0002: Label 'Contract,Seconded,Arch,Part-Time,Expertriate,Casual,Cancel';
+
+        DisabledVisible: boolean;
+        NoSeriesManagement: Codeunit "No. Series";
+
+}

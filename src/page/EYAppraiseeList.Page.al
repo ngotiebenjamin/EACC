@@ -1,0 +1,74 @@
+page 52203573 "EY Appraisee List"
+{
+    CardPageID = "Appraisal Card";
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = list;
+    UsageCategory = Lists;
+    Applicationarea = all;
+    SourceTable = "Appraisal Header";
+    SourceTableView = WHERE("EY Appraisal Status" = CONST("Appraisee Level"),
+                            "New Employee" = CONST(false),
+                            "Is Short Term" = CONST(false),
+                            "Is Perfomance Improvement" = CONST(false));
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Appraisal No"; Rec."Appraisal No")
+                {
+                    Applicationarea = all;
+                }
+                field("Employee No"; Rec."Employee No")
+                {
+                    Applicationarea = all;
+                }
+                field("Employee Name"; Rec."Employee Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Level/Grade"; Rec."Level/Grade")
+                {
+                    Applicationarea = all;
+                }
+                field("Job Title"; Rec."Job Title")
+                {
+                    Applicationarea = all;
+                }
+                field("Appraisal Period"; Rec."Appraisal Period")
+                {
+                    Applicationarea = all;
+                }
+                field("Appraisal Start Date"; Rec."Appraisal Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Appraisal End Date"; Rec."Appraisal End Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Mid Year Overview Approval"; Rec."Mid Year Overview Approval")
+                {
+                    Applicationarea = all;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnOpenPage()
+    begin
+    end;
+
+    var
+        UserSetup: Record "User Setup";
+}
+

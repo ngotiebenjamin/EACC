@@ -1,0 +1,164 @@
+page 52203653 "Job Applicant Profile Card"
+{
+    PageType = Card;
+    UsageCategory = Documents;
+    Applicationarea = all;
+    SourceTable = "Job Applicant Profiles";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                field("No."; Rec."No.")
+                {
+                    Applicationarea = all;
+                }
+                field("First Name"; Rec."First Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Middle Name"; Rec."Middle Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Last Name"; Rec."Last Name")
+                {
+                    Applicationarea = all;
+                }
+                field(Initials; rec.Initials)
+                {
+                    Applicationarea = all;
+                }
+                field("Full Name"; Rec."Full Name")
+                {
+                    Applicationarea = all;
+                }
+                field(Gender; rec.Gender)
+                {
+                    Applicationarea = all;
+                }
+            }
+            group(Communication)
+            {
+                field(Address; rec.Address)
+                {
+                    Applicationarea = all;
+                }
+                field("Country/Region Code"; Rec."Country/Region Code")
+                {
+                    Applicationarea = all;
+                }
+                field(City; rec.City)
+                {
+                    Applicationarea = all;
+                }
+                field("Post Code"; Rec."Post Code")
+                {
+                    Applicationarea = all;
+                }
+                field(County; rec.County)
+                {
+                    Applicationarea = all;
+                }
+                field("Phone No."; Rec."Phone No.")
+                {
+                    Applicationarea = all;
+                }
+                field("Mobile Phone No."; Rec."Mobile Phone No.")
+                {
+                    Applicationarea = all;
+                }
+                field(Verified; rec.Verified)
+                {
+                    Applicationarea = all;
+                }
+                field("E-Mail"; Rec."E-Mail")
+                {
+                    Applicationarea = all;
+                }
+            }
+            group("Other Information")
+            {
+                field(Picture; rec.Image)
+                {
+                    Applicationarea = all;
+                }
+                field("Birth Date"; Rec."Birth Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Describe Disability"; Rec."Describe Disability")
+                {
+                    Applicationarea = all;
+                }
+                field(Disabled; rec.Disabled)
+                {
+                    Applicationarea = all;
+                }
+                field(Age; rec.Age)
+                {
+                    Applicationarea = all;
+                }
+                field("National ID"; Rec."National ID")
+                {
+                    Applicationarea = all;
+                }
+                field("NHIF Number"; Rec."NHIF Number")
+                {
+                    Applicationarea = all;
+                }
+                field("NSSF Number"; Rec."NSSF Number")
+                {
+                    Applicationarea = all;
+                }
+                field(EmployeeNo; rec.EmployeeNo)
+                {
+                    Applicationarea = all;
+                }
+                field("KRA Number"; Rec."KRA Number")
+                {
+                    Applicationarea = all;
+                }
+                field(PortalId; rec.PortalId)
+                {
+                    Applicationarea = all;
+                }
+                field("Accepted Data Protec Terms"; Rec."Accepted Data Protec Terms")
+                {
+                    Applicationarea = all;
+                }
+                field("Marital Status"; Rec."Marital Status")
+                {
+                    Applicationarea = all;
+                }
+            }
+            part(Control27; "Job Applicant Referees")
+            {
+                SubPageLink = "Application No" = FIELD("No.");
+            }
+            part(Control30; "Job Applicant Work Exp.")
+            {
+                SubPageLink = "Job Application No" = FIELD("No.");
+            }
+            part(Control33; "Job Applicant Qualifications")
+            {
+                SubPageLink = "Employee No." = FIELD("No.");
+            }
+            part(Control35; "Applicant Prof Qualifications")
+            {
+                SubPageLink = "Employee No." = FIELD("No.");
+            }
+            part(Control37; "Job Applicant Relatives")
+            {
+                SubPageLink = "Applicant No" = FIELD("No.");
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

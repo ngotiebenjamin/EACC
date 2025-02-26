@@ -1,0 +1,939 @@
+codeunit 52203471 "Hr Training Management"
+{
+
+    trigger OnRun()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnCloseTrainingCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeCloseTrainingCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterCLoseTrainingCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Hr Training Management", 'IanOnCloseTrainingCalendar', '', false, false)]
+    local procedure IanCloseCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+
+        IanOnBeforeCloseTrainingCalendar(TrainingCalendar);
+        TrainingCalendar.Validate(Closed, true);
+        TrainingCalendar."Current Period" := false;
+        TrainingCalendar."Closed On" := Today;
+        TrainingCalendar."Closed By" := UserId;
+        TrainingCalendar.Modify(true);
+
+        IanOnAfterCLoseTrainingCalendar(TrainingCalendar);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Hr Training Management", 'IanOnAfterCLoseTrainingCalendar', '', false, false)]
+    local procedure IanCreateNewPeriod(TrainingCalendar: Record "Training Calender")
+    var
+        TrainingCalenderVar: Record "Training Calender";
+    begin
+        TrainingCalenderVar.Init;
+        TrainingCalenderVar."Start Date" := CalcDate('1D', TrainingCalendar."End Date");
+        TrainingCalenderVar."End Date" := CalcDate('CY', TrainingCalenderVar."Start Date");
+        TrainingCalenderVar."Opened by" := UserId;
+        TrainingCalenderVar."Opened On" := Today;
+        TrainingCalenderVar."Calender Code" := Format(Date2DMY(TrainingCalenderVar."Start Date", 3));
+        TrainingCalenderVar."Current Period" := true;
+        if TrainingCalenderVar.Insert then
+            Message('%1 has been closed and %2 has been opened', TrainingCalendar."Calender Code", TrainingCalenderVar."Calender Code");
+    end;
+
+    local procedure IanInsertRejectionComments(TrainingApplication: Record "Training Application"; RejectionComment: Text; Source: Text)
+    var
+        TrainingRejectionComments: array[2] of Record "Training Rejection Comments";
+    begin
+        TrainingRejectionComments[1].Init;
+        TrainingRejectionComments[2].Reset();
+        if TrainingRejectionComments[2].FindLast then
+            TrainingRejectionComments[1]."Entry No" := TrainingRejectionComments[2].Count + 1
+        else
+            TrainingRejectionComments[1]."Entry No" := 1;
+        TrainingRejectionComments[1]."Application No" := TrainingApplication."Application No";
+        TrainingRejectionComments[1]."Rejection Comment" := RejectionComment;
+        TrainingRejectionComments[1].Source := Source;
+        TrainingRejectionComments[1].Insert;
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanRejectTrainingAttendanceHRO(ApplicationNo: Code[20]; RejectionComment: Text; UrLToSend: Text)
+    var
+        Trainingpplication: Record "Training Application";
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        Trainingpplication.Reset();
+        Trainingpplication.Get(ApplicationNo);
+
+        Trainingpplication.Status := Trainingpplication.Status::"Line Manager";
+        Trainingpplication."Approval rejection Comments" += RejectionComment;
+        Trainingpplication.Modify;
+
+        IanInsertRejectionComments(Trainingpplication, RejectionComment, 'HRO');
+
+
+        Employee.Get(Trainingpplication."Line Manager");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Recomendation Rejection';
+        Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(Trainingpplication."HRO Name") +
+              ' has rejected your recomendations on training application belonging to ' + Format(Trainingpplication."Employee Name") +
+              '.<br>Their rejction comments are as follows<br>'
+              + Format(RejectionComment) + ' <br>Kindly follow the Link below to rectify: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanApproveTrainingAttendanceHRO(ApplicationNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingApplication: Record "Training Application";
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+
+        UserSetup: Record "User Setup";
+    begin
+        TrainingApplication.Reset();
+        TrainingApplication.Get(ApplicationNo);
+
+        TrainingApplication.TestField("Recomended Action");
+        TrainingApplication.TestField("HRO Comments");
+
+        TrainingApplication.Status := TrainingApplication.Status::Closed;
+        TrainingApplication.Modify;
+
+
+
+        Employee.Get(TrainingApplication."Employee No");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Application Closure';
+        Body := 'Dear ' + Format(Employee."First Name") + ' <br><br>' + Format(TrainingApplication."HRO Name") +
+              ' has closed your training application. The final recommendation is : ' +
+              '<br><br>' + Format(TrainingApplication."Recomended Action") +
+              '<br>Congratulations on your training completion' +
+              '<br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+
+        Employee.Reset();
+        Employee.Get(TrainingApplication."Line Manager");
+        if Employee."Company E-Mail" <> '' then
+            Recepient.Add(Employee."Company E-Mail");
+        UserSetup.Reset();
+        UserSetup.SetRange("Perfomance Management", true);
+        if UserSetup.FindSet then begin
+            repeat
+                if UserSetup."E-Mail" <> '' then
+                    Recepient.Add(UserSetup."E-Mail");
+            until UserSetup.Next = 0;
+        end;
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanSendInductionForApprovalHRO(ApplicationNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingApplication: Record "Training Application";
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        TrainingApplication.Reset();
+        TrainingApplication.Get(ApplicationNo);
+        TrainingApplication.TestField("Recomended Action");
+        TrainingApplication.TestField("Line Manager Comments");
+
+        TrainingApplication.Status := TrainingApplication.Status::HRO;
+        TrainingApplication.Modify;
+
+
+
+        Employee.Get(TrainingApplication."HRO No");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Closure';
+        Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
+              ' has sent a training attendance belonging to ' +
+              Format(TrainingApplication."Employee Name") + ' for closure.' +
+              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+     procedure IanCloseTraining(ApplicationNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingApplication: Record "Training Application";
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        TrainingApplication.Reset();
+        TrainingApplication.Get(ApplicationNo);
+        TrainingApplication.TestField("Recomended Action");
+        TrainingApplication.TestField("Line Manager Comments");
+        TrainingApplication.TestField("HRO Comments");
+
+        TrainingApplication.Status := TrainingApplication.Status::Closed;
+        TrainingApplication.Modify;
+        Employee.Get(TrainingApplication."HRO No");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Closure';
+        Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
+              ' has sent a training attendance belonging to ' +
+              Format(TrainingApplication."Employee Name") + ' for closure.' +
+              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+    //[Scope('Personalization')]
+    procedure IanSendTrainingForApprovaLineManager(ApplicationNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingApplication: Record "Training Application";
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        ESSFiles: Record "ESS Files";
+        Attachements: Record Attachements;
+    begin
+        TrainingApplication.Reset();
+        TrainingApplication.Get(ApplicationNo);
+
+        TrainingApplication.Status := TrainingApplication.Status::"Line Manager";
+        TrainingApplication.Modify;
+
+        // Attachements.Reset();
+        // Attachements.SetRange("Document No", ApplicationNo);
+        // //Attachements.SetFilter("File path", '<>%1', '');
+        // if Attachements.IsEmpty then
+        //     Error('You need to attach supporting documents');
+
+
+        Employee.Get(TrainingApplication."Line Manager");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Attendance Approval';
+        Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(TrainingApplication."Employee Name") +
+              ' has sent their training attendance for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanRejectTrainingAttendanceLineManager(ApplicationNo: Code[20]; RejectionComment: Text; UrLToSend: Text)
+    var
+        Trainingpplication: Record "Training Application";
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        Trainingpplication.Reset();
+        Trainingpplication.Get(ApplicationNo);
+
+        Trainingpplication.Status := Trainingpplication.Status::Approved;
+        Trainingpplication."Line Manager Rejection Comment" := RejectionComment;
+        Trainingpplication.Modify;
+
+        IanInsertRejectionComments(Trainingpplication, RejectionComment, 'HRO');
+
+
+        Employee.Get(Trainingpplication."Employee No");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Attendance Rejection';
+        Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(Trainingpplication."Manager Name") +
+              ' has rejected your training attendance submission.<br>Their rejction comments are as follows<br>'
+              + Format(RejectionComment) + ' <br>Kindly follow the Link below to rectify: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanApproveTrainingAttendanceLineManager(ApplicationNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingApplication: Record "Training Application";
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        TrainingApplication.Reset();
+        TrainingApplication.Get(ApplicationNo);
+
+        TrainingApplication.Status := TrainingApplication.Status::HRO;
+        TrainingApplication.Modify;
+
+
+
+        Employee.Get(TrainingApplication."Employee No");
+        Recepient.Add(Employee."Company E-Mail");
+        Subject := 'Training Approval';
+        Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
+              ' has approved your induction. <br>Kindly follow the Link below to send to the next section: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanMakeTrainingApplicationFromNeed(TrainingNeedCode: Code[20]) ApplicationNo: Code[20]
+    var
+        TrainingNeed: Record "Training Need";
+        TrainingApplication: Record "Training Application";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit "No. Series";
+        Employee: Record Employee;
+    begin
+        TrainingNeed.Get(TrainingNeedCode);
+
+
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("Training Application Nos");
+        TrainingApplication.Init;
+        ApplicationNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Application Nos", Today, true);
+        TrainingApplication."Application No" := ApplicationNo;
+        TrainingApplication.Validate("Employee No", TrainingNeed."Employee No");
+        TrainingApplication."Date of Application" := Today;
+        TrainingApplication."Training Need" := TrainingNeedCode;
+        TrainingApplication."Training Need Description" := TrainingNeed.Description;
+        TrainingApplication."Training Calender" := TrainingNeed."Appraisal Calender";
+        TrainingApplication.Division := TrainingNeed."Global Dimension 1 Code";
+        TrainingApplication."Expected Cost" := TrainingNeed."Approved Cost";
+        Employee.Get(TrainingNeed."Employee No");
+        TrainingApplication."Line Manager" := Employee."Manager No.";
+        TrainingApplication."Manager Name" := Employee."Line Manager Name";
+        
+        HumanResourcesSetup.Get;
+        Employee.Get(HumanResourcesSetup.HRO);
+        TrainingApplication."HRO No" := Employee."No.";
+        TrainingApplication."HRO Name" := Employee."Full Name";
+        if TrainingApplication.Insert then begin
+            TrainingNeed.Status := TrainingNeed.Status::Approved;
+            TrainingNeed.Modify;
+        end;
+
+        exit(ApplicationNo);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanMakeTrainingApplicationFromGroup(GroupNoCode: Code[20]; EmpNo: Code[20]) ApplicationNo: Code[20]
+    var
+        TrainingNeed: Record "Training Need";
+        TrainingApplication: Record "Training Application";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit "No. Series";
+        GroupTrainingHeader: Record "Group Training Header";
+        TrainingGroupLines: Record "Training Group Lines";
+        CostStagingBreakdown: Record "Cost Staging Breakdown";
+        TrainingCostBreakdown: Record "Training Cost Breakdown";
+        TrainingStagingGrants: Record "Training Staging Grants";
+        TrainingGrants: Record "Training Grants";
+        TrainingDuration: Duration;
+        TrainingCategory: Record "Training Category";
+        TrainingTypes: Record "Training Types";
+        TrainingCalender: Record "Training Calender";
+    begin
+        GroupTrainingHeader.Get(GroupNoCode);
+        TrainingGroupLines.Get(GroupNoCode, EmpNo);
+
+        TrainingCalender.Get(GroupTrainingHeader."Training Calender");
+        if TrainingCalender.Closed then
+            Error('You are trying to apply a training application for a closed period');
+
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("Training Application Nos");
+        TrainingApplication.Init;
+        ApplicationNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Application Nos", Today, true);
+        TrainingApplication."Application No" := ApplicationNo;
+        TrainingApplication.Validate("Employee No", TrainingGroupLines."Employee No");
+        TrainingApplication."Date of Application" := Today;
+        TrainingApplication."Training Need" := GroupTrainingHeader."Training Need";
+        TrainingApplication."Training Need Description" := GroupTrainingHeader."Training Need Description";
+        TrainingApplication."Training Calender" := GroupTrainingHeader."Training Calender";
+        TrainingGroupLines.CalcFields("Approved Amount");
+        TrainingApplication."Expected Cost" := TrainingGroupLines."Approved Amount";
+        TrainingCategory.Get(GroupTrainingHeader."Training Category");
+        TrainingTypes.Get(GroupTrainingHeader."Training Type");
+        TrainingApplication."Training Calender" := GroupTrainingHeader."Training Calender";
+        TrainingApplication."Training Category" := GroupTrainingHeader."Training Category";
+        TrainingApplication."Training Type" := GroupTrainingHeader."Training Type";
+        TrainingApplication."Training Category Name" := TrainingCategory."Category Description";
+        TrainingApplication."Training Type Name" := TrainingTypes."Type Description";
+        TrainingApplication."Start Date" := GroupTrainingHeader."Expected Start Date";
+        TrainingApplication."End Date" := GroupTrainingHeader."Expected End Date";
+        TrainingApplication.Trainer := GroupTrainingHeader.Trainer;
+        TrainingApplication.Validate("HRO No", HumanResourcesSetup.HRO);
+        TrainingApplication.Status := TrainingApplication.Status::New;
+        TrainingApplication."Expected Cost" := TrainingGroupLines."Approved Amount";
+        TrainingApplication."Created By" := UserId;
+        TrainingApplication."Created On" := Today;
+        TrainingApplication.Venue := TrainingGroupLines.Venue;
+        TrainingDuration := CreateDateTime(TrainingGroupLines."Expected End Date", 0T) - CreateDateTime(TrainingGroupLines."Expected Start Date", 0T);
+        TrainingApplication.Period := Format(TrainingDuration);
+        if TrainingApplication.Insert then begin
+            TrainingGroupLines.Status := TrainingGroupLines.Status::Applied;
+            TrainingGroupLines.Modify;
+        end;
+
+        CostStagingBreakdown.Reset();
+        CostStagingBreakdown.SetRange("Application No", TrainingGroupLines."Group No");
+        if CostStagingBreakdown.FindSet then begin
+            repeat
+                TrainingCostBreakdown.Init;
+                TrainingCostBreakdown.TransferFields(CostStagingBreakdown);
+                TrainingCostBreakdown."Application No" := ApplicationNo;
+                TrainingCostBreakdown.Insert;
+            until CostStagingBreakdown.Next = 0;
+        end;
+
+        TrainingStagingGrants.Reset();
+        TrainingStagingGrants.SetRange("Application No", TrainingGroupLines."Group No");
+        if TrainingStagingGrants.FindSet then begin
+            repeat
+                TrainingGrants.Init;
+                TrainingGrants.TransferFields(TrainingStagingGrants);
+                TrainingGrants."Application No" := ApplicationNo;
+                TrainingGrants.Insert;
+            until TrainingStagingGrants.Next = 0;
+        end;
+
+        exit(ApplicationNo);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanMakeTrainingApplicationFromProgram(GroupNoCode: Code[20]; EmpNo: Code[20]) ApplicationNo: Code[20]
+    var
+        TrainingNeed: Record "Training Need";
+        TrainingApplication: Record "Training Application";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit "No. Series";
+        GroupTrainingHeader: Record "Program Training Header";
+        TrainingGroupLines: Record "Program Training Lines";
+        CostStagingBreakdown: Record "Cost Staging Breakdown";
+        TrainingCostBreakdown: Record "Training Cost Breakdown";
+        TrainingStagingGrants: Record "Training Staging Grants";
+        TrainingGrants: Record "Training Grants";
+        TrainingCategory: Record "Training Category";
+        TrainingTypes: Record "Training Types";
+        TrainingCalender: Record "Training Calender";
+    begin
+        GroupTrainingHeader.Get(GroupNoCode);
+
+        TrainingCalender.Get(GroupTrainingHeader."Training Calender");
+        if TrainingCalender.Closed then
+            Error('You are trying to apply a training application for a closed period');
+
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("Training Application Nos");
+        TrainingApplication.Init;
+        ApplicationNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Application Nos", Today, true);
+        TrainingApplication."Application No" := ApplicationNo;
+        TrainingApplication.Validate("Employee No", GroupTrainingHeader.Requester);
+        TrainingApplication."Date of Application" := Today;
+        TrainingApplication."Training Need" := GroupTrainingHeader."Training Need";
+        TrainingApplication."Training Need Description" := GroupTrainingHeader."Training Need Description";
+        TrainingApplication."Training Calender" := GroupTrainingHeader."Training Calender";
+        TrainingApplication."Expected Cost" := TrainingGroupLines."Approved Amount";
+        TrainingCategory.Get(GroupTrainingHeader."Training Category");
+        TrainingTypes.Get(GroupTrainingHeader."Training Type");
+        TrainingApplication."Training Calender" := GroupTrainingHeader."Training Calender";
+        TrainingApplication."Training Category" := GroupTrainingHeader."Training Category";
+        TrainingApplication."Training Type" := GroupTrainingHeader."Training Type";
+        TrainingApplication."Training Category Name" := TrainingCategory."Category Description";
+        TrainingApplication."Training Type Name" := TrainingTypes."Type Description";
+        TrainingApplication."Start Date" := GroupTrainingHeader."Expected Start Date";
+        TrainingApplication."End Date" := GroupTrainingHeader."Expected End Date";
+        TrainingApplication.Trainer := GroupTrainingHeader.Trainer;
+        TrainingApplication.Validate("HRO No", HumanResourcesSetup.HRO);
+        TrainingApplication.Status := TrainingApplication.Status::New;
+        TrainingApplication."Expected Cost" := TrainingGroupLines."Approved Cost";
+        TrainingApplication."CPD Approved Cost" := TrainingGroupLines."Approved Cost";
+        TrainingApplication."Created By" := UserId;
+        TrainingApplication."Created On" := Today;
+        if TrainingApplication.Insert then begin
+            GroupTrainingHeader.Status := GroupTrainingHeader.Status::Applied;
+            GroupTrainingHeader.Modify;
+        end;
+
+        CostStagingBreakdown.Reset();
+        CostStagingBreakdown.SetRange("Application No", GroupTrainingHeader."Group No");
+        if CostStagingBreakdown.FindSet then begin
+            repeat
+                TrainingCostBreakdown.Init;
+                TrainingCostBreakdown.TransferFields(CostStagingBreakdown);
+                TrainingCostBreakdown."Application No" := ApplicationNo;
+                TrainingCostBreakdown.Insert;
+            until CostStagingBreakdown.Next = 0;
+        end;
+
+        TrainingStagingGrants.Reset();
+        TrainingStagingGrants.SetRange("Application No", TrainingGroupLines."Group No");
+        if TrainingStagingGrants.FindSet then begin
+            repeat
+                TrainingGrants.Init;
+                TrainingGrants.TransferFields(TrainingStagingGrants);
+                TrainingGrants."Application No" := ApplicationNo;
+                TrainingGrants.Insert;
+            until TrainingStagingGrants.Next = 0;
+        end;
+
+        exit(ApplicationNo);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanMakeTrainingApplicationFromAcademic(GroupNoCode: Code[20]; EmpNo: Code[20]) ApplicationNo: Code[20]
+    var
+        TrainingNeed: Record "Training Need";
+        TrainingApplication: Record "Training Application";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit "No. Series";
+        AcademicTraining: Record "Academic Training";
+        TrainingGroupLines: Record "Program Training Lines";
+        CostStagingBreakdown: Record "Cost Staging Breakdown";
+        TrainingCostBreakdown: Record "Training Cost Breakdown";
+        TrainingStagingGrants: Record "Training Staging Grants";
+        TrainingGrants: Record "Training Grants";
+        TrainingDuration: Duration;
+        TrainingCategory: Record "Training Category";
+        TrainingTypes: Record "Training Types";
+        TrainingCalender: Record "Training Calender";
+    begin
+        AcademicTraining.Get(GroupNoCode);
+
+        TrainingCalender.Get(AcademicTraining."Training Calender");
+        if TrainingCalender.Closed then
+            Error('You are trying to apply a training application for a closed period');
+
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("Training Application Nos");
+        TrainingApplication.Init;
+        ApplicationNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Application Nos", Today, true);
+        TrainingApplication."Application No" := ApplicationNo;
+        TrainingApplication.Validate("Employee No", AcademicTraining."Employee No");
+        TrainingApplication."Date of Application" := Today;
+        TrainingApplication."Training Need" := AcademicTraining."Training Need";
+        TrainingApplication."Training Need Description" := AcademicTraining."Training Need Description";
+        TrainingCategory.Get(AcademicTraining."Training Category");
+        TrainingTypes.Get(AcademicTraining."Training Type");
+        TrainingApplication."Training Calender" := AcademicTraining."Training Calender";
+        TrainingApplication."Training Category" := AcademicTraining."Training Category";
+        TrainingApplication."Training Type" := AcademicTraining."Training Type";
+        TrainingApplication."Training Category Name" := TrainingCategory."Category Description";
+        TrainingApplication."Training Type Name" := TrainingTypes."Type Description";
+        TrainingApplication."Start Date" := AcademicTraining."Expected Start Date";
+        TrainingApplication."Training Title" := AcademicTraining."Training Title";
+        TrainingApplication."End Date" := AcademicTraining."Expected End Date";
+        TrainingApplication.Trainer := AcademicTraining.Trainer;
+        AcademicTraining.CalcFields("Approved Cost");
+        TrainingApplication.Validate("HRO No", HumanResourcesSetup.HRO);
+        TrainingApplication.Status := TrainingApplication.Status::New;
+        TrainingApplication."Expected Cost" := AcademicTraining."Approved Cost";
+        TrainingApplication."CPD Approved Cost" := AcademicTraining."Approved Cost";
+        TrainingApplication."Created By" := UserId;
+        TrainingApplication."Created On" := Today;
+        TrainingApplication.Venue := AcademicTraining.Venue;
+        TrainingDuration := CreateDateTime(AcademicTraining."Expected End Date", 0T) - CreateDateTime(AcademicTraining."Expected Start Date", 0T);
+        TrainingApplication.Period := Format(TrainingDuration);
+        if TrainingApplication.Insert then begin
+            AcademicTraining.Status := AcademicTraining.Status::Applied;
+            AcademicTraining.Modify;
+        end;
+
+        CostStagingBreakdown.Reset();
+        CostStagingBreakdown.SetRange("Application No", AcademicTraining."Group No");
+        if CostStagingBreakdown.FindSet then begin
+            repeat
+                TrainingCostBreakdown.Init;
+                TrainingCostBreakdown.TransferFields(CostStagingBreakdown);
+                TrainingCostBreakdown."Application No" := ApplicationNo;
+                TrainingCostBreakdown.Insert;
+            until CostStagingBreakdown.Next = 0;
+        end;
+
+        TrainingStagingGrants.Reset();
+        TrainingStagingGrants.SetRange("Application No", AcademicTraining."Group No");
+        if TrainingStagingGrants.FindSet then begin
+            repeat
+                TrainingGrants.Init;
+                TrainingGrants.TransferFields(TrainingStagingGrants);
+                TrainingGrants."Application No" := ApplicationNo;
+                TrainingGrants.Insert;
+            until TrainingStagingGrants.Next = 0;
+        end;
+
+        exit(ApplicationNo);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", 'IanOnAfterReleasTrainingApplication', '', false, false)]
+    local procedure IanSendEmailOnTrainingApproval(var TrainingApp: Record "Training Application")
+    var
+        PortalReports: Codeunit "Portal Reports";
+        FileName: Text;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recipient: list of [Text];
+        subject: Text;
+        Body: Text;
+        Employee: Record Employee;
+        AttachementFilePaths: Record "Attachement File Paths";
+        ReportHeaderTemplate: Report "Training Award Letter";
+        UserSetup: Record "User Setup";
+        IansoftFactory: Codeunit IanSoftFactory;
+        AttachmentType: Option PDF,Excel,Word;
+        RecRef: RecordRef;
+        TempBlob: Codeunit "Temp Blob";
+        outStreamReport: OutStream;
+        inStreamReport: InStream;
+        fref: FieldRef;
+        Mail: Codeunit "Email Message";
+        Email: Codeunit Email;
+        Outs: OutStream;
+        DocStream: InStream;
+        //TempBlob: Codeunit "Temp Blob";
+    begin
+        Employee.Get(TrainingApp."Employee No");
+
+       // RecRef.GetTable(TrainingApp);
+        // TempBlob.CreateOutStream(outStreamReport);
+        // TempBlob.CreateInStream(inStreamReport);
+
+        // Clear(ReportHeaderTemplate);
+        // ReportHeaderTemplate.SetTableView(Employee);
+        // Report.SaveAs(Report::"Employee Payslip2", TrainingApp."Application No", ReportFormat::Pdf, outStreamReport, RecRef);
+        Recipient.Add(Employee."Company E-Mail");
+        subject := 'Training Application Approval';
+        Body := 'Dear ' + Format(Employee."First Name") + ',<br><br>I hope this email finds you well.<br><br>' +
+        'This is to inform you that your training application of ' +
+         Format(TrainingApp."Training Need Description") + ' has been successfully approved<br><br>' +
+        'Attached please find the training application letter.<br><br>' +
+        'Please make all the possible arrangement to attend the said training.' +
+        '<br><br>We wish you the best in your training.<br><br>' +
+        'Regards,<br>Human Resource Department.';
+        UserSetup.Reset();
+        UserSetup.SetRange("Perfomance Management", true);
+        if UserSetup.FindSet then begin
+            repeat
+                Recipient.Add(UserSetup."E-Mail");
+            until UserSetup.Next = 0;
+        end;
+         Clear(RecRef);
+            Mail.Create(Recipient, Subject, Body, true);
+            TempBlob.CreateOutStream(Outs);
+            recRef.Open(Database::"Training Application");
+            fref := RecRef.field(1);
+            fref.setrange(TrainingApp."Application No");
+            Report.SaveAs(Report::"Training Award Letter", '', ReportFormat::Pdf, Outs, RecRef);
+            TempBlob.CreateInStream(DocStream);
+            Mail.AddAttachment(StrSubstNo('%1 Training Application.pdf', TrainingApp."Application No"), 'pdf', DocStream);
+            Email.Send(Mail);
+            RecRef.Close();
+            exit;  
+       // IansoftFactory.IanSendEmailWithSingleAttachement(Recipient, Subject, Body, Subject, AttachmentType::PDF, inStreamReport);
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnReopenTrainingCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenTrainingCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenTrainingCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Hr Training Management", 'IanOnReopenTrainingCalendar', '', false, false)]
+    local procedure IanReopneCalendar(TrainingCalendar: Record "Training Calender")
+    begin
+
+        IanOnBeforeReopenTrainingCalendar(TrainingCalendar);
+        TrainingCalendar.Validate(Closed, false);
+        TrainingCalendar."Current Period" := true;
+        TrainingCalendar."Reopened On" := CreateDateTime(Today, Time);
+        TrainingCalendar."Reopened By" := UserId;
+        TrainingCalendar.Modify(true);
+
+        IanOnAfterCLoseTrainingCalendar(TrainingCalendar);
+    end;
+
+
+    Procedure ExportTrainingTemplate()
+    var
+    AcademicTraining:  Record "Academic Training";
+    CostStagingBreakdown: Record "Cost Staging Breakdown";
+    begin
+        FileName := 'CPD Training';
+        AcademicTraining.Reset();
+        ExcelBuf.DeleteAll();
+        ExcelBuf.NewRow();
+        ExcelBuf.AddColumn('Trainings', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.NewRow();
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Group No"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        // ExcelBuf.AddColumn('Department Code', false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn('Staff No.', false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Training Type"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Training Category"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Training Need"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Training Need Description"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Expected Start Date"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Expected End Date"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Training Title"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption(Trainer), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption(Venue), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Training Calender"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.CreateNewBook('Academic Trainings');
+        ExcelBuf.WriteSheet('Academic Trainings', CompanyName, UserId);
+        CostStagingBreakdown.Reset();
+        ExcelBuf.SelectOrAddSheet('Cost BreakDown');
+        ExcelBuf.DeleteAll();
+        ExcelBuf.ClearNewRow();
+        ExcelBuf.NewRow();
+        ExcelBuf.AddColumn('Training Costs', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.NewRow();
+        ExcelBuf.AddColumn(AcademicTraining.FieldCaption("Group No"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(CostStagingBreakdown.FieldCaption("Employee No"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(CostStagingBreakdown.FieldCaption("Cost Description"), false, '', true, false, true, '', ExcelBuf."Cell Type"::Text);
+        ExcelBuf.AddColumn(CostStagingBreakdown.FieldCaption(Amount), false, '', true, false, true, '', ExcelBuf."Cell Type"::Number);
+        ExcelBuf.WriteSheet('Cost BreakDown', CompanyName, UserId);
+        ExcelBuf.CloseBook();
+        ExcelBuf.SetFriendlyFilename((FileName));
+        ExcelBuf.OpenExcel();
+    end;
+
+    Local Procedure ImportTrainings()
+    var
+        AcademicTraining: Record "Academic Training";
+        RowNo: Integer;
+        ColNo: Integer;
+        LineNo: Integer;
+        MaxRowNo: Integer;
+        RecRef: RecordRef;
+        FRef: FieldRef;
+    begin
+        RowNo := 0;
+        ColNo := 0;
+        MaxRowNo := 0;
+        LineNo := 0;
+        ExcelBuf.Reset();
+        if ExcelBuf.FindLast() then
+            MaxRowNo := ExcelBuf."Row No.";
+        RecRef.Open(Database::"Academic Training");
+        for RowNo := 3 to MaxRowNo do begin
+            RecRef.Init();
+            LineNo := LineNo + 10000;
+            fref := RecRef.Field(1);
+            fref.Value(AcademicTraining."Group No");
+            Evaluate(fref, GetValueAtCell(RowNo, 1));
+            fref := RecRef.Field(22);
+            fref.Value(AcademicTraining."Employee No");
+            Evaluate(fref, GetValueAtCell(RowNo, 2));
+            fref.Validate();
+            fref := RecRef.Field(12);
+            fref.Value(AcademicTraining."Training Type");
+            Evaluate(fref, GetValueAtCell(RowNo, 3));
+            fref.Validate();
+            fref := RecRef.Field(13);
+            fref.Value(AcademicTraining."Training Category");
+            Evaluate(fref, GetValueAtCell(RowNo, 4));
+            fref.Validate();
+            fref := RecRef.Field(14);
+            fref.Value(AcademicTraining."Training Need");
+            Evaluate(fref, GetValueAtCell(RowNo, 5));
+            fref.Validate();
+            fref := RecRef.Field(15);
+            fref.Value(AcademicTraining."Training Need Description");
+            Evaluate(fref, GetValueAtCell(RowNo, 6));
+            fref.Validate();
+            fref := RecRef.Field(16);
+            fref.Value(AcademicTraining."Expected Start Date");
+            Evaluate(fref, GetValueAtCell(RowNo, 7));
+            fref.Validate();
+            fref := RecRef.Field(17);
+            fref.Value(AcademicTraining."Expected End Date");
+            Evaluate(fref, GetValueAtCell(RowNo, 8));
+            fref.Validate();
+            fref := RecRef.Field(3);
+            fref.Value(AcademicTraining."Training Title");
+            Evaluate(fref, GetValueAtCell(RowNo, 9));
+            fref.Validate();
+            fref := RecRef.Field(10);
+            fref.Value(AcademicTraining.Trainer);
+            Evaluate(fref, GetValueAtCell(RowNo, 10));
+            fref.Validate();
+            fref := RecRef.Field(19);
+            fref.Value(AcademicTraining.Venue);
+            Evaluate(fref, GetValueAtCell(RowNo, 11));
+            fref.Validate();
+            fref := RecRef.Field(20);
+            fref.Value(AcademicTraining."Training Calender");
+            Evaluate(fref, GetValueAtCell(RowNo, 12));
+            fref.Validate();
+            RecRef.Insert(true);
+        end;
+        RecRef.Close();
+    end;
+
+    procedure ImportAcademicTraining(): Boolean
+    var
+        FileMgt: Codeunit "File Management";
+        IStream: InStream;
+        FromFile: Text[100];
+    begin
+        UploadIntoStream(UploadExcelMsg, '', '', FromFile, IStream);
+        if FromFile <> '' then begin
+            FileName := FileMgt.GetFileName(FromFile);
+            SheetName := 'Academic Trainings';
+        end else
+            Error(NoFileFoundMsg);
+        ExcelBuf.Reset();
+        ExcelBuf.DeleteAll();
+        ExcelBuf.OpenBookStream(IStream, SheetName);
+        ExcelBuf.ReadSheet();
+        ImportTrainings;
+        if FromFile <> '' then begin
+            FileName := FileMgt.GetFileName(FromFile);
+            SheetName := 'Cost BreakDown';
+        end else
+            Error(NoFileFoundMsg);
+        ExcelBuf.Reset();
+        ExcelBuf.DeleteAll();
+        ExcelBuf.OpenBookStream(IStream, SheetName);
+        ExcelBuf.ReadSheet();
+        ImportTrainingCost;
+        exit(true);
+    end;
+
+    Local procedure ImportTrainingCost()
+    var
+    CostStagingBreakdown: Record "Cost Staging Breakdown";
+        RowNo: Integer;
+        ColNo: Integer;
+        LineNo: Integer;
+        MaxRowNo: Integer;
+        RecRef: RecordRef;
+        FRef: FieldRef;
+    begin
+        RowNo := 0;
+        ColNo := 0;
+        MaxRowNo := 0;
+        LineNo := 0;
+        ExcelBuf.Reset();
+        if ExcelBuf.FindLast() then
+            MaxRowNo := ExcelBuf."Row No.";
+        RecRef.Open(Database::"Cost Staging Breakdown");
+        for RowNo := 3 to MaxRowNo do begin
+            RecRef.Init();
+            LineNo := LineNo + 10000;
+            fref := RecRef.Field(1);
+            fref.Value(CostStagingBreakdown."Application No");
+            Evaluate(fref, GetValueAtCell(RowNo, 1));
+            fref := RecRef.Field(6);
+            fref.Value(CostStagingBreakdown."Employee No");
+            Evaluate(fref, GetValueAtCell(RowNo, 2));
+            fref.Validate();
+            fref := RecRef.Field(2);
+            fref.Value(CostStagingBreakdown."Cost Description");
+            Evaluate(fref, GetValueAtCell(RowNo, 3));
+            fref.Validate();
+            fref := RecRef.Field(3);
+            fref.Value(CostStagingBreakdown.Amount);
+            Evaluate(fref, GetValueAtCell(RowNo, 4));
+            fref.Validate();
+            fref := RecRef.Field(4);
+            fref.Value(CostStagingBreakdown."Line No");
+            Evaluate(fref,Format(CostStagingBreakdown.GetLastEntryNo() +1));
+             RecRef.Insert(true);
+        end;
+        RecRef.Close();
+    end;
+
+    procedure ReadExcelSheet()
+    var
+        FileMgt: Codeunit "File Management";
+        IStream: InStream;
+        FromFile: Text[100];
+    begin
+        UploadIntoStream(UploadExcelMsg, '', '', FromFile, IStream);
+        if FromFile <> '' then begin
+            FileName := FileMgt.GetFileName(FromFile);
+            SheetName := ExcelBuf.SelectSheetsNameStream(IStream);
+        end else
+            Error(NoFileFoundMsg);
+        ExcelBuf.Reset();
+        ExcelBuf.DeleteAll();
+        ExcelBuf.OpenBookStream(IStream, SheetName);
+        ExcelBuf.ReadSheet();
+    end;
+
+    local procedure GetValueAtCell(RowNo: Integer; ColNo: Integer): Text
+    begin
+
+        ExcelBuf.Reset();
+        If ExcelBuf.Get(RowNo, ColNo) then
+            exit(ExcelBuf."Cell Value as Text")
+        else
+            exit('');
+    end;
+
+    var
+        Createexcelfile: Codeunit "Create Excell File";
+        ExcelBuf: Record "Excel Buffer" temporary;
+        ExcelBuf1: Record "Excel Buffer" temporary;
+        outStreamReport: OutStream;
+        inStreamReport: InStream;
+        Parameters: Text;
+        tempBlob: Codeunit "Temp Blob";
+        ExcelFileName: Label 'Academic_Training_%1';
+        WrkbookLbl: Label 'Academic Trainings';
+         MaxCol: Integer;
+        BatchName: Code[10];
+        FileName: Text[100];
+        SheetName: Text[100];
+        UploadExcelMsg: Label 'Please Choose the Excel file.';
+        NoFileFoundMsg: Label 'No Excel file found!';
+        BatchISBlankMsg: Label 'Batch name is blank';
+        ExcelImportSucess: Label 'Excel is successfully imported.';
+        Pack: Page "Config. Package Card";
+}
+

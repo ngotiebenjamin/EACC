@@ -1,0 +1,50 @@
+page 52203772 "Per Diem Scales"
+{
+    PageType = list;
+    UsageCategory = Lists;
+    Applicationarea = all;
+    SourceTable = "Per Diem Rates";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Transaction Code"; Rec."Transaction Code")
+                {
+                    Applicationarea = all;
+                }
+                field("Transaction Name"; Rec."Transaction Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Account No"; Rec."Account No")
+                {
+                    Applicationarea = all;
+                }
+                field(Taxable; rec.Taxable)
+                {
+                    Applicationarea = all;
+                }
+                field("Tax Relief"; Rec."Tax Relief")
+                {
+                    Applicationarea = all;
+                }
+                field("Daily Rate"; Rec."Daily Rate")
+                {
+                    Applicationarea = all;
+                }
+                field(Editable; Rec.Editable)
+                {
+                    Applicationarea = all;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

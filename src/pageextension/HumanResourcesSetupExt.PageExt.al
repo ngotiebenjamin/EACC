@@ -1,0 +1,184 @@
+pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setup"
+{
+    layout
+    {
+        // modify("Employee Nos.")
+        // {
+        //     Visible = false;
+        // }
+        // modify(Numbering)
+        // {
+        //     Caption = 'General';
+        // }
+        addafter("Automatically Create Resource")
+        {
+            field("Retirement Age"; Rec."Retirement Age")
+            {
+                ApplicationArea = All;
+            }
+            field("Working Hours in a Day"; Rec."Working Hours in a Day")
+            {
+                ApplicationArea = All;
+            }
+            
+            field("Contract Exp. Not. Period"; Rec."Contract Exp. Not. Period")
+            {
+                ApplicationArea = All;
+            }
+            
+            field("Appraisal Notification Period"; Rec."Appraisal Notification Period")
+            {
+                ApplicationArea = All;
+            }
+            field("Training Need"; Rec."Training Needs Nos.")
+            {
+                ApplicationArea = All;
+            }
+            field("Trainers Nos"; Rec."Trainers Nos")
+            {
+                ApplicationArea = All;
+            }
+            field("Maximum No. of Trainings"; Rec."Maximum No. of Trainings")
+            {
+                ApplicationArea = All;
+            }
+            field("Training Notification"; Rec."Training Notification")
+            {
+                ApplicationArea = All;
+            }
+            field("Work Start Time"; Rec."Work Start Time")
+            {
+                ApplicationArea = all;
+            }
+            field("Work End Time"; Rec."Work End Time")
+            {
+                ApplicationArea = all;
+            }
+            field("Maximum Overtime Hours"; Rec."Maximum Overtime Hours")
+            {
+                ApplicationArea = all;
+            }
+            field("KRA Percentage"; Rec."KRA Percentage")
+            {
+                ApplicationArea = all;
+            }
+            field("Competencies Percentage"; Rec."Competencies Percentage")
+            {
+                ApplicationArea = all;
+            }
+            field("One Point Eligibility"; Rec."One Point Eligibility")
+            {
+                ApplicationArea = all;
+            }
+            field("Dependant Age Limit"; Rec."Dependant Age Limit")
+            {
+                ApplicationArea = all;
+            }
+            field("Maximum S Advance Applications"; Rec."Maximum S Advance Applications") { ApplicationArea = all; }
+            field("Head of Facilities";Rec."Head of Facilities") { ApplicationArea = all; }
+            field(HRO; Rec.HRO) { ApplicationArea = all; }
+            field(HRM; Rec.HRM) { ApplicationArea = all; }
+            field(HOH; Rec.HOH) { ApplicationArea = all; }
+            field("Cut off Date S Advance"; Rec."Cut off Date S Advance") { ApplicationArea = all; }
+        }
+        addafter(Numbering)
+        {
+            group("&Numbering")
+            {
+                field("&Employee Nos."; Rec."Employee Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Change Request Nos."; Rec."Change Request Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Overtime Nos."; Rec."Overtime Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Appraisal Nos"; Rec."Appraisal Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Disciplinary Nos."; Rec."Disciplinary Cases Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Job Nos"; Rec."Job Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Job Requisition Nos"; Rec."Job Requisition Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Interview Nos"; Rec."Interview Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Interview Committee Nos";Rec."Interview Committee Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Exit Nos"; Rec."Exit Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Profile Nos"; Rec."Profile Nos") { }
+                field("Training Plan Nos"; Rec."Training Plan Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Probation Notifications"; Rec."Probation Notifications")
+                {
+                    ApplicationArea = All;
+                }
+                field("Document Upload Nos."; Rec."Document Upload Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Job ID Nos"; Rec."Job Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Employee Requisition Nos."; Rec."Job Requisition Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Job Application Nos"; Rec."Job Application Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Induction Nos"; Rec."Employee Induction Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Succession Planning Nos."; Rec."Succession Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Salary Advance Nos."; Rec."Salary Advance Nos.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Expertriate Nos."; Rec."Expertriate Nos.") { ApplicationArea = all; }
+                field("New Employee Nos."; Rec."New Employee Nos.") { ApplicationArea = all; }
+                field("Seconded Nos."; Rec."Seconded Nos.") { ApplicationArea = all; }
+                field("Part Time Employee Nos."; Rec."Part Time Employee Nos.") { ApplicationArea = all; }
+                field("Exit Form Nos."; Rec."Exit Form Nos.") { ApplicationArea = all; }
+                field("Grievances Nos"; Rec."Grievances Nos") { ApplicationArea = all; }
+                field("Group Training Nos."; Rec."Group Training Nos.") { ApplicationArea = all; }
+                field("Academic Training Nos."; Rec."Academic Training Nos.") { ApplicationArea = all; }
+                field("Program wide Training Nos."; Rec."Program wide Training Nos.") { ApplicationArea = all; }
+                field("Succession Nos."; Rec."Succession Nos.") { ApplicationArea = all; }
+                field("Shortlist  Nos."; Rec."Shortlist  Nos.") { ApplicationArea = all; }
+                field("Quiz Nos."; Rec."Quiz Nos.") { ApplicationArea = all; }
+                field("Mail Nos."; Rec."Mail Nos.") { ApplicationArea = all; }
+                field("Training Application Nos"; Rec."Training Application Nos") { ApplicationArea = all; }
+
+            }
+        }
+    }
+}
+

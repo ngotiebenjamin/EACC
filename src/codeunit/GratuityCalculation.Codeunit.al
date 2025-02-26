@@ -1,0 +1,855 @@
+codeunit 52203452 "Gratuity Calculation"
+{
+
+    trigger OnRun()
+    var
+        EmployeeContractDetails: Record "Employee Contract Details";
+    begin
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", '50011');
+        EmployeeContractDetails.FindFirst();
+        IanCheckContractStatus(EmployeeContractDetails, 0, Today);
+    end;
+
+    var
+        PayrollProcessing: Codeunit "Payroll Processing";
+
+    local procedure IanCheckIfEmployeeContractExpires(EmpNo: Code[50]; PayrollDate: Date): Decimal
+    var
+        Employee: Record Employee;
+        EmployeeContractDetails: Record "Employee Contract Details";
+        GetMonths: Boolean;
+    begin
+        if Employee.Get(EmpNo) then begin
+            if (not Employee."Long Term") or (Employee."Dont Pay Gratuity") then
+                exit(0);
+            EmployeeContractDetails.Reset();
+            EmployeeContractDetails.SetRange("Employee No", Employee."No.");
+            if EmployeeContractDetails.FindSet then begin
+                repeat
+                    if (EmployeeContractDetails."Contract End Date" <> 0D) then begin
+                        if (Date2DMY(PayrollDate, 2) = Date2DMY(EmployeeContractDetails."Contract End Date", 2)) and (Date2DMY(PayrollDate, 3) = Date2DMY(EmployeeContractDetails."Contract End Date", 3)) then begin
+                            exit((EmployeeContractDetails."Contract End Date" - EmployeeContractDetails."Contract Start Date") / 30.33)
+                        end else
+                            exit(0)
+                    end;
+                until EmployeeContractDetails.Next = 0;
+            end;
+        end;
+    end;
+
+    local procedure IanCalculateTotalBasicAmount(EmpNo: Code[50]; NoOfMonths: Decimal): Decimal
+    var
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        SubTotal: Decimal;
+    begin
+
+        if PayrollSalaryCard.Get(EmpNo) then
+            exit(Round(PayrollSalaryCard."Basic Pay" * NoOfMonths));
+    end;
+
+    procedure IanCalculateGratuityAmount(EmpNo: Code[50]; PayrollPeriod: Date; CurrentBasicPayAmount: Decimal): Decimal
+    var
+        PayrollPeriodTransaction: Record "Payroll Period Transaction";
+        TotalBasicPayAmount: Decimal;
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        EmployeeContractDetails: Record "Employee Contract Details";
+        PayrollPeriods: Record "Payroll Periods";
+        MonthsBefore2020: Decimal;
+        First3Months: Decimal;
+        Last9Months: Decimal;
+    begin
+        if not IanCheckIfEmployementContractExpires(EmpNo, PayrollPeriod) then
+            exit;
+
+
+        PayrollPeriods.Get(PayrollPeriod);
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", EmpNo);
+        EmployeeContractDetails.SetCurrentKey("Line No");
+        EmployeeContractDetails.SetAscending("Line No", true);
+        EmployeeContractDetails.SetFilter("Contract End Date", '%1..%2', CalcDate('-1M', PayrollPeriods."Start Date"), PayrollPeriods."End Date");
+        EmployeeContractDetails.FindLast;
+        MonthsBefore2020 := IanCountMonthsBefore2020(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
+        if MonthsBefore2020 > 0 then begin
+            Last9Months := 9;
+            First3Months := 3;
+        end;
+        if MonthsBefore2020 = 0 then begin
+            Last9Months := IanCountMonthsWithin2020Last9Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
+            First3Months := IanCountMonthsWithin2020Last3Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
+        end;
+        TotalBasicPayAmount := IanCalculateGratuity(
+                                CurrentBasicPayAmount, MonthsBefore2020,
+                                Last9Months, 0,
+                                IanCountMonthsForCurrentYear(PayrollPeriod, EmployeeContractDetails."Contract End Date"),
+                                First3Months,
+                                Last9Months);
+
+
+        PayrollVitalSetup.Get;
+        PayrollVitalSetup.TestField("Gratuity %");
+        exit((PayrollVitalSetup."Gratuity %" / 100) * TotalBasicPayAmount);
+    end;
+
+    procedure IanGratuityAmountOnExit(EmployeeExit: Record "Employee Exit"): Decimal
+    var
+        Employee: Record Employee;
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        BasicPayAmount: Decimal;
+        EmployeeContractDetails: Record "Employee Contract Details";
+        DaysToProrate: Integer;
+        AmountProrated: Decimal;
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        MonthsWorked: Decimal;
+        GratuityAmount: Decimal;
+    begin
+        if Employee.Get(EmployeeExit."Employee No") then
+            if not Employee."Long Term" then
+                exit;
+
+
+        PayrollSalaryCard.Get(EmployeeExit."Employee No");
+        BasicPayAmount := PayrollSalaryCard."Basic Pay";
+
+        EmployeeContractDetails.SetRange("Employee No", EmployeeExit."Employee No");
+        EmployeeContractDetails.SetRange("Contract Status", EmployeeContractDetails."Contract Status"::Active);
+        EmployeeContractDetails.findfirst();
+
+
+        PayrollVitalSetup.Get;
+        PayrollVitalSetup.TestField("Gratuity %");
+        EmployeeContractDetails."Contract End Date" := CalcDate(EmployeeContractDetails."Contract Period", EmployeeContractDetails."Contract Start Date");
+        EmployeeContractDetails.Modify(true);
+        DaysToProrate := Date2DMY(EmployeeContractDetails."Contract End Date", 2) - Date2DMY(CalcDate('-CM', EmployeeContractDetails."Contract End Date"), 2);
+        if DaysToProrate >= 22 then
+            DaysToProrate := 22
+        else
+            DaysToProrate := DaysToProrate;
+
+        AmountProrated := ((DaysToProrate / 22) * BasicPayAmount) * (PayrollVitalSetup."Gratuity %" / 100);
+
+        MonthsWorked := (CalcDate('-CM', EmployeeContractDetails."Contract End Date") - EmployeeContractDetails."Contract Start Date") / 12;
+
+        GratuityAmount := (MonthsWorked * BasicPayAmount) * (PayrollVitalSetup."Gratuity %" / 100);
+
+        exit(AmountProrated + GratuityAmount);
+    end;
+
+    procedure IanLeaveAllowanceOnExit(EmployeeExit: Record "Employee Exit"): Decimal
+    var
+        Employee: Record Employee;
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        BasicPayAmount: Decimal;
+        EmployeeContractDetails: Record "Employee Contract Details";
+        DaysToProrate: Integer;
+        LeaveBalance: Decimal;
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        MonthsWorked: Integer;
+        LeaveALlowance: Decimal;
+    begin
+        if Employee.Get(EmployeeExit."Employee No") then
+            if not Employee."Long Term" then
+                exit;
+
+
+        PayrollSalaryCard.Get(EmployeeExit."Employee No");
+        BasicPayAmount := PayrollSalaryCard."Basic Pay";
+
+
+        PayrollVitalSetup.Get;
+        PayrollVitalSetup.TestField("Gratuity %");
+
+        Employee.CalcFields("Annual Leave Balance");
+
+        LeaveBalance := Employee."Annual Leave Balance";
+
+        LeaveALlowance := (BasicPayAmount / 22) * LeaveBalance;
+
+        exit(LeaveALlowance);
+    end;
+
+    local procedure IanCheckContractStatus(var EmployeeContractDetails: Record "Employee Contract Details"; BasicPay: Decimal; PayPeriod: Date)
+    var
+        ContractStartMonth: Integer;
+        ContractStartYear: Integer;
+        FirstMonthProrated: Decimal;
+        LastMonthProrated: Decimal;
+        TheYearToday: Integer;
+        FirstMonthDays: Integer;
+        GratuityAmount: Decimal;
+        TheMonthToday: Integer;
+        CovidPeriodAmount: Decimal;
+        CovidPeriodTaxablePay: Decimal;
+        IsMonthOneFull: Boolean;
+        IsLastMonthFull: Boolean;
+        FirstMonth: Integer;
+        HalfMonth: Decimal;
+        NoofMonths: Integer;
+    begin
+        ContractStartMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 2);
+        ContractStartYear := Date2DMY(EmployeeContractDetails."Contract Start Date", 3);
+        FirstMonthDays := Date2DMY(CalcDate('CM', EmployeeContractDetails."Contract End Date"), 1);
+        TheMonthToday := ContractStartMonth + 1;
+        TheYearToday := ContractStartYear;
+        HalfMonth := Round((FirstMonthDays / 2), 1, '=');
+        FirstMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 1);
+        if FirstMonth < HalfMonth then
+            IsMonthOneFull := true;
+        while (TheMonthToday <= 12) and (TheYearToday < (Date2DMY(PayPeriod, 3))) do begin
+            NoofMonths += 1;
+            TheMonthToday += 1;
+            if TheMonthToday = 12 then begin
+                TheYearToday += 1;
+                TheMonthToday := 1;
+            end;
+            if (TheMonthToday = 4) and (TheYearToday = 2020) then begin
+                TheMonthToday := 1;
+                TheYearToday := 2021;
+            end;
+        end;
+        if IsMonthOneFull then
+            NoofMonths += 1;
+    end;
+
+    local procedure IanCheckIfEmployementContractExpires(EmpNo: Code[50]; PayrollDate: Date): Boolean
+    var
+        Employee: Record Employee;
+        EmployeeContractDetails: Record "Employee Contract Details";
+        GetMonths: Boolean;
+        PayrollPeriods: Record "Payroll Periods";
+    begin
+        if Employee.Get(EmpNo) then begin
+            PayrollPeriods.Get(PayrollDate);
+            PayrollDate := CalcDate('-1M', PayrollDate);
+            if (not Employee."Long Term") or (Employee."Dont Pay Gratuity") then
+                exit(false);
+            EmployeeContractDetails.Reset();
+            EmployeeContractDetails.SetRange("Employee No", Employee."No.");
+            EmployeeContractDetails.SetFilter("Contract End Date", '%1..%2', CalcDate('-1M', PayrollPeriods."Start Date"), PayrollPeriods."End Date");
+            if EmployeeContractDetails.FindFirst() then
+                exit(true)
+            else
+                exit(false);
+        end;
+        //      BEGIN
+        //        REPEAT
+        //          IF (EmployeeContractDetails."Contract End Date"<>0D) THEN
+        //            BEGIN
+        //              IF (DATE2DMY(PayrollDate,2)=DATE2DMY(EmployeeContractDetails."Contract End Date",2)) AND (DATE2DMY(PayrollDate,3)=DATE2DMY(EmployeeContractDetails."Contract End Date",3)) THEN
+        //                BEGIN
+        //                  EXIT(TRUE)
+        //              END ELSE
+        //                EXIT(FALSE)
+        //            END;
+        //          UNTIL EmployeeContractDetails.NEXT=0;
+        //       END;
+        //  END;
+    end;
+
+    procedure IanGetEmployeePaye(curTaxablePay: Decimal; IsSecondaryEmployee: Boolean; NoOfMonths: Decimal) PAYE: Decimal
+    var
+        prPAYE: Record "Historical PAYE Matrix";
+        curTempAmount: Decimal;
+        KeepCount: Integer;
+        TempPAYEMatrix: Record "Temp PAYE Matrix";
+    begin
+        KeepCount := 0;
+        TempPAYEMatrix.Reset();
+        TempPAYEMatrix.DeleteAll;
+
+        prPAYE.Reset();
+        if prPAYE.FindSet then begin
+            repeat
+                TempPAYEMatrix.Init;
+                TempPAYEMatrix.TransferFields(prPAYE);
+                TempPAYEMatrix."PAYE Tier" := prPAYE."PAYE Tier" * Round(NoOfMonths, 1, '<');
+                TempPAYEMatrix.Insert();
+            until prPAYE.Next = 0;
+        end;
+
+        TempPAYEMatrix.Reset();
+        if TempPAYEMatrix.FindFirst() then begin
+            if curTaxablePay < TempPAYEMatrix."PAYE Tier" then exit;
+            repeat
+                KeepCount += 1;
+                curTempAmount := curTaxablePay;
+                if curTaxablePay = 0 then exit;
+                if KeepCount = TempPAYEMatrix.Count then   //this is the last record or loop
+                    curTaxablePay := curTempAmount
+                else
+                    if curTempAmount >= TempPAYEMatrix."PAYE Tier" then
+                        curTempAmount := TempPAYEMatrix."PAYE Tier"
+                    else
+                        curTempAmount := curTempAmount;
+
+                PAYE := PAYE + (curTempAmount * (TempPAYEMatrix.Rate / 100));
+
+                curTaxablePay := curTaxablePay - curTempAmount;
+            until TempPAYEMatrix.Next = 0;
+        end;
+    end;
+
+    procedure IanGetEmployeePayeCovid(curTaxablePay: Decimal; IsSecondaryEmployee: Boolean; NoOfMonths: Decimal) PAYE: Decimal
+    var
+        prPAYE: Record "Covid PAYE Matrix";
+        curTempAmount: Decimal;
+        KeepCount: Integer;
+        TempPAYEMatrix: Record "Temp PAYE Matrix";
+    begin
+        KeepCount := 0;
+        TempPAYEMatrix.Reset();
+        TempPAYEMatrix.DeleteAll;
+
+        prPAYE.Reset();
+        if prPAYE.FindSet then begin
+            repeat
+                TempPAYEMatrix.Init;
+                TempPAYEMatrix.TransferFields(prPAYE);
+                TempPAYEMatrix."PAYE Tier" := prPAYE."PAYE Tier" * Round(NoOfMonths, 1, '<');
+                TempPAYEMatrix.Insert();
+            until prPAYE.Next = 0;
+        end;
+
+        TempPAYEMatrix.Reset();
+        if TempPAYEMatrix.FindFirst() then begin
+            if curTaxablePay < TempPAYEMatrix."PAYE Tier" then exit;
+            repeat
+                KeepCount += 1;
+                curTempAmount := curTaxablePay;
+                if curTaxablePay = 0 then exit;
+                if KeepCount = TempPAYEMatrix.Count then   //this is the last record or loop
+                    curTaxablePay := curTempAmount
+                else
+                    if curTempAmount >= TempPAYEMatrix."PAYE Tier" then
+                        curTempAmount := TempPAYEMatrix."PAYE Tier"
+                    else
+                        curTempAmount := curTempAmount;
+
+                PAYE := PAYE + (curTempAmount * (TempPAYEMatrix.Rate / 100));
+
+                curTaxablePay := curTaxablePay - curTempAmount;
+            until TempPAYEMatrix.Next = 0;
+        end;
+    end;
+
+    local procedure IanCountMonthsBefore2020(var EmployeeContractDetails: Record "Employee Contract Details"; BasicPay: Decimal; PayPeriod: Date): Decimal
+    var
+        ContractStartMonth: Integer;
+        ContractStartYear: Integer;
+        FirstMonthProrated: Decimal;
+        LastMonthProrated: Decimal;
+        TheYearToday: Integer;
+        FirstMonthDays: Integer;
+        GratuityAmount: Decimal;
+        TheMonthToday: Integer;
+        CovidPeriodAmount: Decimal;
+        CovidPeriodTaxablePay: Decimal;
+        IsMonthOneFull: Boolean;
+        IsLastMonthFull: Boolean;
+        FirstMonth: Integer;
+        HalfMonth: Decimal;
+        NoofMonths: Integer;
+        WorkingDaysCount: Integer;
+        Date: Record Date;
+    begin
+        if (Date2DMY(EmployeeContractDetails."Contract Start Date", 3) >= 2020) then// AND (DATE2DMY(EmployeeContractDetails."Contract Start Date",1)>1) THEN
+            exit;
+        ContractStartMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 2);
+        ContractStartYear := Date2DMY(EmployeeContractDetails."Contract Start Date", 3);
+        FirstMonthDays := Date2DMY(CalcDate('CM', EmployeeContractDetails."Contract Start Date"), 1);
+        if FirstMonthDays <> 1 then
+            TheMonthToday := ContractStartMonth + 1
+        else
+            TheMonthToday := ContractStartMonth;
+        WorkingDaysCount := 0;
+        Date.Reset();
+        Date.SetFilter("Period Start", '%1..%2', EmployeeContractDetails."Contract Start Date", CalcDate('CM', EmployeeContractDetails."Contract Start Date"));
+        Date.SetRange("Period Type", Date."Period Type"::Date);
+        if Date.FindSet then begin
+            repeat
+                if not (Date."Period Name" in ['Saturday', 'Sunday']) then
+                    WorkingDaysCount += 1;
+            until Date.Next = 0;
+        end;
+
+        TheYearToday := ContractStartYear;
+        HalfMonth := Round(WorkingDaysCount / 22);
+        FirstMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 2);
+        //TheMonthToday+=1;
+        while (TheMonthToday <= 12) and (TheYearToday < 2020) do begin
+
+            NoofMonths += 1;
+            TheMonthToday += 1;
+            if TheMonthToday = 13 then begin
+                TheYearToday += 1;
+                TheMonthToday := 1;
+            end;
+        end;
+        exit(NoofMonths + HalfMonth);
+    end;
+
+    local procedure IanCountMonthsForCurrentYear(PayPeriod: Date; ContractEndDate: Date): Decimal
+    var
+        ContractStartMonth: Integer;
+        ContractStartYear: Integer;
+        FirstMonthProrated: Decimal;
+        LastMonthProrated: Decimal;
+        TheYearToday: Integer;
+        FirstMonthDays: Integer;
+        GratuityAmount: Decimal;
+        TheMonthToday: Integer;
+        CovidPeriodAmount: Decimal;
+        CovidPeriodTaxablePay: Decimal;
+        IsMonthOneFull: Boolean;
+        IsLastMonthFull: Boolean;
+        FirstMonth: Integer;
+        HalfMonth: Decimal;
+        NoofMonths: Integer;
+    begin
+
+        if Date2DMY(ContractEndDate, 1) <> Date2DMY(CalcDate('CM', ContractEndDate), 1) then
+            exit(Round((Date2DMY(ContractEndDate, 2) - 1) + (Date2DMY(ContractEndDate, 1) / Date2DMY(CalcDate('CM', PayPeriod), 1))))
+        else
+            exit(Date2DMY(ContractEndDate, 2));
+    end;
+
+    local procedure IanCalculateGratuity(Bpay: Decimal; MonthsBefore2020: Decimal; MonthsOn2020: Decimal; MonthsAfter2020: Decimal; MonthsForCurrentPeriod: Decimal; First3Months: Decimal; Last9Months: Decimal): Decimal
+    var
+        IanTaxGratuity: Integer;
+    begin
+
+        exit((Bpay * MonthsBefore2020) + (Bpay * Last9Months) + (Bpay * First3Months) + (Bpay * MonthsAfter2020) + (Bpay * MonthsForCurrentPeriod));
+    end;
+
+    local procedure IanSubjectGratuityToTax(EmpNo: Code[20]; MonthsBefore2020: Decimal; BasiPay: Decimal; MonthsWithin3Months: Decimal; MonthsWithin9Months: Decimal): Decimal
+    var
+        PayeBefore2020: Decimal;
+        PayeFirst3Months: Decimal;
+        PayeonLast9Months: Decimal;
+        PayeAfter2020: Decimal;
+        TaxablePayBefore2020: Decimal;
+        TaxablePayFirs3Months: Decimal;
+        TaxablePayLast9Months: Decimal;
+        TaxPaidBefore2020: Decimal;
+        TaxPaidFirst3Months: Decimal;
+        TaxPaidLast9Months: Decimal;
+        GratuityBefore2020: Decimal;
+        GratuityFirst3Months: Decimal;
+        GratuityLast9Months: Decimal;
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        DataMonthsBefore2020: Integer;
+        DataMonths3Months: Integer;
+        DataMonths9Months: Integer;
+    begin
+        PayrollVitalSetup.Get;
+        TaxablePayBefore2020 := IanGetTaxableBefore2020(EmpNo);
+        TaxablePayFirs3Months := IanGetTaxableOnFirst3Months(EmpNo);
+        TaxablePayLast9Months := IanGetTaxableIn2020(EmpNo);
+        TaxPaidBefore2020 := IanGetPayeBefore2020(EmpNo);
+        TaxPaidFirst3Months := IanGetPayeIn2020First3Months(EmpNo);
+        TaxPaidLast9Months := IanGetPayeIn2020(EmpNo);
+        DataMonthsBefore2020 := IanGetDataBefore2020(EmpNo);
+        DataMonths3Months := IanGetDataOnFirst3Months(EmpNo);
+        DataMonths9Months := IanGetDataInLast92020(EmpNo);
+        GratuityBefore2020 := IanGetGratuityBefore2020(MonthsBefore2020, BasiPay) * (PayrollVitalSetup."Gratuity %" / 100);
+        GratuityFirst3Months := IanGetGratuityFirst3Months(BasiPay, MonthsWithin3Months) * (PayrollVitalSetup."Gratuity %" / 100);
+        GratuityLast9Months := IanGetGratuityLast9Months(BasiPay, MonthsWithin9Months) * (PayrollVitalSetup."Gratuity %" / 100);
+        PayeBefore2020 := IanGetEmployeePaye(TaxablePayBefore2020 + GratuityBefore2020, false, DataMonthsBefore2020);
+        PayeFirst3Months := IanGetEmployeePaye(TaxablePayFirs3Months + GratuityFirst3Months, false, DataMonths3Months);
+        PayeonLast9Months := IanGetEmployeePayeCovid(TaxablePayLast9Months + GratuityLast9Months, false, DataMonths9Months);
+        //ERROR(FORMAT(GratuityFirst3Months));
+        //ERROR(FORMAT(TaxPaidLast9Months));//-TaxPaidLast9Months-(2400*DataMonths9Months))));//-(2400*ROUND(MonthsWithin9Months,1,'<'))));
+        exit(((PayeBefore2020 - (1408 * DataMonthsBefore2020)) - TaxPaidBefore2020) + ((PayeFirst3Months - (1408 * DataMonths3Months)) - TaxPaidFirst3Months) +
+                ((PayeonLast9Months - (2400 * DataMonths9Months)) - TaxPaidLast9Months));
+    end;
+
+    local procedure IanGetTaxableBefore2020(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '<%1', 2020);
+        if PayrollHistoricalData.FindSet then begin
+            PayrollHistoricalData.CalcSums("Taxable Pay");
+            TaxablePayBefore2020 := PayrollHistoricalData."Taxable Pay";
+        end;
+
+        exit(TaxablePayBefore2020);
+    end;
+
+    local procedure IanGetTaxableIn2020(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '=%1', 2020);
+        PayrollHistoricalData.SetFilter("Period Month", '>%1', 3);
+        if PayrollHistoricalData.FindSet then begin
+            PayrollHistoricalData.CalcSums("Taxable Pay");
+            TaxablePayon2020 := PayrollHistoricalData."Taxable Pay";
+        end;
+
+        exit(TaxablePayon2020);
+    end;
+
+    local procedure IanGetPayeBefore2020(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '<%1', 2020);
+        if PayrollHistoricalData.FindSet then begin
+            PayrollHistoricalData.CalcSums(Paye);
+            TaxablePayBefore2020 := PayrollHistoricalData.Paye;
+        end;
+
+
+        exit(TaxablePayBefore2020);
+    end;
+
+    local procedure IanGetPayeIn2020(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '=%1', 2020);
+        PayrollHistoricalData.SetFilter("Period Month", '>%1', 3);
+        if PayrollHistoricalData.FindSet then begin
+            PayrollHistoricalData.CalcSums(Paye);
+            TaxablePayon2020 := PayrollHistoricalData.Paye;
+        end;
+
+        exit(TaxablePayon2020);
+    end;
+
+    procedure IanGetTaxedGratuity(EmpNo: Code[20])
+    begin
+        //IanSubjectGratuityToTax(IanGetTaxableBefore2020(EmpNo),IanGetTaxableIn2020(EmpNo),0,ianget
+    end;
+
+    local procedure IanGetGratuityBefore2020(Months: Decimal; BasicPay: Decimal): Decimal
+    begin
+        exit(Months * BasicPay);
+    end;
+
+    local procedure IanGetGratuityFirst3Months(BasicPay: Decimal; Months: Decimal): Decimal
+    begin
+        exit(BasicPay * Months);
+    end;
+
+    local procedure IanGetGratuityLast9Months(BasicPay: Decimal; Months: Decimal): Decimal
+    begin
+        exit(BasicPay * Months);
+    end;
+
+    local procedure IanGetTaxableOnFirst3Months(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '=%1', 2020);
+        PayrollHistoricalData.SetFilter("Period Month", '<=%1', 3);
+        if PayrollHistoricalData.FindSet then begin
+            PayrollHistoricalData.CalcSums("Taxable Pay");
+            TaxablePayon2020 := PayrollHistoricalData."Taxable Pay";
+        end;
+
+        exit(TaxablePayon2020);
+    end;
+
+    local procedure IanGetPayeIn2020First3Months(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '=%1', 2020);
+        PayrollHistoricalData.SetFilter("Period Month", '<=%1', 3);
+        if PayrollHistoricalData.FindSet then begin
+            PayrollHistoricalData.CalcSums(Paye);
+            TaxablePayon2020 := PayrollHistoricalData.Paye;
+        end;
+
+        exit(TaxablePayon2020);
+    end;
+
+    procedure IanReturnEvaluatedPayeOnGratuity(EmpNo: Code[50]; PayrollPeriod: Date; CurrentBasicPayAmount: Decimal): Decimal
+    var
+        PayrollPeriodTransaction: Record "Payroll Period Transaction";
+        TotalBasicPayAmount: Decimal;
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        EmployeeContractDetails: Record "Employee Contract Details";
+        MonthsBefore2020: Decimal;
+        MonthsWithin3Months: Decimal;
+        MonthsWithin9Months: Decimal;
+        PayrollPeriods: Record "Payroll Periods";
+    begin
+        if not IanCheckIfEmployementContractExpires(EmpNo, PayrollPeriod) then
+            exit;
+        PayrollPeriods.Get(PayrollPeriod);
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", EmpNo);
+        EmployeeContractDetails.SetCurrentKey("Line No");
+        EmployeeContractDetails.SetAscending("Line No", true);
+        EmployeeContractDetails.SetFilter("Contract End Date", '%1..%2', CalcDate('-1M', PayrollPeriods."Start Date"), PayrollPeriods."End Date");
+        EmployeeContractDetails.FindLast;
+        MonthsBefore2020 := IanCountMonthsBefore2020(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
+        if MonthsBefore2020 > 0 then begin
+            MonthsWithin3Months := 3;
+            MonthsWithin9Months := 9;
+        end;
+        if MonthsBefore2020 = 0 then begin
+            MonthsWithin3Months := IanCountMonthsWithin2020Last3Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
+            MonthsWithin9Months := IanCountMonthsWithin2020Last9Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
+        end;
+        TotalBasicPayAmount := IanSubjectGratuityToTax(EmpNo, MonthsBefore2020, CurrentBasicPayAmount, MonthsWithin3Months, MonthsWithin9Months);
+        exit(TotalBasicPayAmount);
+    end;
+
+    procedure IanGetGratuityForCurrentPeriod(BasicPay: Decimal; Months: Decimal; EmpNo: Code[20]; PayrollPeriod: Date): Decimal
+    var
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        EmployeeContractDetails: Record "Employee Contract Details";
+        PayrollPeriods: Record "Payroll Periods";
+    begin
+        if not IanCheckIfEmployementContractExpires(EmpNo, PayrollPeriod) then
+            exit;
+
+
+        PayrollPeriods.Get(PayrollPeriod);
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", EmpNo);
+        EmployeeContractDetails.SetCurrentKey("Line No");
+        EmployeeContractDetails.SetAscending("Line No", true);
+        EmployeeContractDetails.SetFilter("Contract End Date", '%1..%2', CalcDate('-1M', PayrollPeriods."Start Date"), PayrollPeriods."End Date");
+        EmployeeContractDetails.FindLast;
+
+        Months := IanCountMonthsForCurrentYear(PayrollPeriod, EmployeeContractDetails."Contract End Date");
+
+        PayrollVitalSetup.Get;
+
+        exit(Months * BasicPay * (PayrollVitalSetup."Gratuity %" / 100));
+    end;
+
+    local procedure IanCountMonthsWithin2020Last9Month(var EmployeeContractDetails: Record "Employee Contract Details"; BasicPay: Decimal; PayPeriod: Date): Decimal
+    var
+        ContractStartMonth: Integer;
+        ContractStartYear: Integer;
+        FirstMonthProrated: Decimal;
+        LastMonthProrated: Decimal;
+        TheYearToday: Integer;
+        FirstMonthDays: Integer;
+        GratuityAmount: Decimal;
+        TheMonthToday: Integer;
+        CovidPeriodAmount: Decimal;
+        CovidPeriodTaxablePay: Decimal;
+        IsMonthOneFull: Boolean;
+        IsLastMonthFull: Boolean;
+        FirstMonth: Integer;
+        HalfMonth: Decimal;
+        NoofMonths: Integer;
+        StartCount: Integer;
+        WorkingDaysCount: Integer;
+        Date: Record Date;
+    begin
+        if (Date2DMY(EmployeeContractDetails."Contract Start Date", 3) <> 2020) then
+            exit;
+
+        ContractStartMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 2);
+        ContractStartYear := Date2DMY(EmployeeContractDetails."Contract Start Date", 3);
+        FirstMonthDays := Date2DMY(CalcDate('CM', EmployeeContractDetails."Contract Start Date"), 1);
+        TheMonthToday := ContractStartMonth + 1;
+        TheYearToday := ContractStartYear;
+        WorkingDaysCount := 0;
+        Date.Reset();
+        Date.SetFilter("Period Start", '%1..%2', EmployeeContractDetails."Contract Start Date", CalcDate('CM', EmployeeContractDetails."Contract Start Date"));
+        Date.SetRange("Period Type", Date."Period Type"::Date);
+        if Date.FindSet then begin
+            repeat
+                if not (Date."Period Name" in ['Saturday', 'Sunday']) then
+                    WorkingDaysCount += 1;
+            until Date.Next = 0;
+        end;
+        HalfMonth := Round(WorkingDaysCount / 22);
+        if Date2DMY(EmployeeContractDetails."Contract Start Date", 2) in [1, 2, 3] then
+            exit(9);
+        FirstMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 1);
+        if FirstMonth = 1 then
+            HalfMonth := 1;
+        while (TheMonthToday <= 12) and (TheYearToday < 2021) do begin
+            NoofMonths += 1;
+            TheMonthToday += 1;
+        end;
+        exit(NoofMonths + HalfMonth);
+    end;
+
+    local procedure IanCountMonthsWithin2020Last3Month(var EmployeeContractDetails: Record "Employee Contract Details"; BasicPay: Decimal; PayPeriod: Date): Decimal
+    var
+        ContractStartMonth: Integer;
+        ContractStartYear: Integer;
+        FirstMonthProrated: Decimal;
+        LastMonthProrated: Decimal;
+        TheYearToday: Integer;
+        FirstMonthDays: Integer;
+        GratuityAmount: Decimal;
+        TheMonthToday: Integer;
+        CovidPeriodAmount: Decimal;
+        CovidPeriodTaxablePay: Decimal;
+        IsMonthOneFull: Boolean;
+        IsLastMonthFull: Boolean;
+        FirstMonth: Integer;
+        HalfMonth: Decimal;
+        NoofMonths: Decimal;
+        WorkingDaysCount: Decimal;
+        Date: Record Date;
+    begin
+        if (Date2DMY(EmployeeContractDetails."Contract Start Date", 3) <> 2020) then
+            exit;
+
+        if Date2DMY(EmployeeContractDetails."Contract Start Date", 2) in [4, 5, 6, 7, 8, 9, 10, 11, 12] then
+            exit;
+        ContractStartMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 2);
+        ContractStartYear := Date2DMY(EmployeeContractDetails."Contract Start Date", 3);
+        FirstMonthDays := Date2DMY(CalcDate('-CM', EmployeeContractDetails."Contract Start Date"), 1);
+
+        TheMonthToday := ContractStartMonth;
+        TheYearToday := ContractStartYear;
+        Date.Reset();
+        Date.SetFilter("Period Start", '%1..%2', EmployeeContractDetails."Contract Start Date", CalcDate('CM', EmployeeContractDetails."Contract Start Date"));
+        Date.SetRange("Period Type", Date."Period Type"::Date);
+        if Date.FindSet then begin
+            repeat
+                if not (Date."Period Name" in ['Saturday', 'Sunday']) then
+                    WorkingDaysCount += 1;
+            until Date.Next = 0;
+        end;
+        HalfMonth := Round(WorkingDaysCount / 22);
+        FirstMonth := Date2DMY(EmployeeContractDetails."Contract Start Date", 1);
+        if FirstMonth = 1 then
+            HalfMonth := 0;
+        if FirstMonth <> 1 then
+            TheMonthToday += 1
+        else
+            TheMonthToday := 1;
+        while (TheMonthToday <= 3) do begin
+            NoofMonths += 1;
+            TheMonthToday += 1;
+        end;
+        exit(NoofMonths + HalfMonth);
+    end;
+
+    local procedure IanGetDataOnFirst3Months(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '=%1', 2020);
+        PayrollHistoricalData.SetFilter("Period Month", '<=%1', 3);
+        PayrollHistoricalData.SetFilter("Taxable Pay", '>%1', 0);
+        if PayrollHistoricalData.FindSet then begin
+            TaxablePayon2020 := PayrollHistoricalData.Count;
+        end;
+
+        exit(TaxablePayon2020);
+    end;
+
+    local procedure IanGetDataInLast92020(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '=%1', 2020);
+        PayrollHistoricalData.SetFilter("Period Month", '>%1', 3);
+        PayrollHistoricalData.SetFilter("Taxable Pay", '>%1', 0);
+        if PayrollHistoricalData.FindSet then begin
+            TaxablePayon2020 := PayrollHistoricalData.Count;
+        end;
+
+        exit(TaxablePayon2020);
+    end;
+
+    local procedure IanGetDataBefore2020(EmpNo: Code[20]): Decimal
+    var
+        PayrollHistoricalData: Record "Payroll Historical Data";
+        TaxablePayBefore2020: Decimal;
+        TaxablePayon2020: Decimal;
+    begin
+        PayrollHistoricalData.Reset();
+        PayrollHistoricalData.SetRange("Employee No", EmpNo);
+        PayrollHistoricalData.SetFilter("Period Year", '<%1', 2020);
+        PayrollHistoricalData.SetFilter("Taxable Pay", '>%1', 0);
+        if PayrollHistoricalData.FindSet then begin
+            TaxablePayBefore2020 := PayrollHistoricalData.Count;
+        end;
+
+
+        exit(TaxablePayBefore2020);
+    end;
+
+    procedure IanIsContractExpiredAndNotRenewed(EmpNo: Code[20]; PayrollPeriod: Date): Boolean
+    var
+        EmployeeContractDetails: Record "Employee Contract Details";
+        PayrollPeriods: Record "Payroll Periods";
+        HasExpired: Boolean;
+        IsRenewed: Boolean;
+        ExpiredContractEndDate: Date;
+    begin
+        PayrollPeriods.Get(PayrollPeriod);
+
+        HasExpired := false;
+        IsRenewed := false;
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", EmpNo);
+        // EmployeeContractDetails.SETCURRENTKEY("Line No");
+        // EmployeeContractDetails.SETASCENDING("Line No",TRUE);
+        EmployeeContractDetails.SetFilter("Contract End Date", '%1..%2', PayrollPeriods."Start Date", PayrollPeriods."End Date");
+        if EmployeeContractDetails.FindFirst() then begin
+            HasExpired := true;
+            ExpiredContractEndDate := EmployeeContractDetails."Contract End Date";
+        end;
+
+        EmployeeContractDetails.Reset();
+        EmployeeContractDetails.SetRange("Employee No", EmpNo);
+        // EmployeeContractDetails.SETCURRENTKEY("Line No");
+        // EmployeeContractDetails.SETASCENDING("Line No",TRUE);
+        EmployeeContractDetails.SetFilter("Contract Start Date", '>=%1', ExpiredContractEndDate);
+        if EmployeeContractDetails.FindFirst() then
+            IsRenewed := true;
+
+
+
+        if HasExpired and IsRenewed then
+            exit(true)
+        else
+            exit(false)
+    end;
+}
+

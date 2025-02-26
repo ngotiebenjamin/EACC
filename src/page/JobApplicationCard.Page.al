@@ -1,0 +1,201 @@
+page 52203658 "Job Application Card"
+{
+    DeleteAllowed = false;
+    Editable = true;
+   // InsertAllowed = false;
+    ModifyAllowed = true;
+    PageType = Card;
+    UsageCategory = Documents;
+    Applicationarea = all;
+    SourceTable = "Job Applications";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+               // Editable = false;
+                field("No."; Rec."No.")
+                {
+                    Applicationarea = all;
+                }
+                field("First Name"; Rec."First Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Middle Name"; Rec."Middle Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Last Name"; Rec."Last Name")
+                {
+                    Applicationarea = all;
+                }
+                field(Initials; Rec.Initials)
+                {
+                    Applicationarea = all;
+                }
+                field("Full Name"; Rec."Full Name")
+                {
+                    Applicationarea = all;
+                }
+                field(Gender; Rec.Gender)
+                {
+                    Applicationarea = all;
+                }
+                field("Cover Letter"; Rec."Cover Letter")
+                {
+                    Applicationarea = all;
+                }
+                field("Curriculum Vitae"; Rec."Curriculum Vitae")
+                {
+                    Applicationarea = all;
+                }
+                field("Job Application status"; Rec."Job Application status")
+                {
+                    Applicationarea = all;
+                }
+                field("Requisition No"; Rec."Requisition No")
+                {
+                    Applicationarea = all;
+                }
+                field("Profile No"; Rec."Profile No")
+                {
+                    Applicationarea = all;
+                }
+                field("Application Feedback"; Rec."Application Feedback")
+                {
+                    MultiLine = true;
+                    RowSpan = 5;
+                }
+                field(Score; Rec.Score)
+                {
+                    Applicationarea = all;
+                }
+                field("Shortlist Entries"; Rec."Shortlist Entries")
+                {
+                    Applicationarea = all;
+                }
+                field("Unsuccessful Reason";Rec."Unsuccessful Reason")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Choice)
+            {
+                field(Preference; Rec.Preference)
+                {
+                    Applicationarea = all;
+                }
+                field("Referee Response"; Rec."Referee Response")
+                {
+                    Applicationarea = all;
+                }
+            }
+            group(Communication)
+            {
+                field(Address; Rec.Address)
+                {
+                    Applicationarea = all;
+                }
+                field("Country/Region Code"; Rec."Country/Region Code")
+                {
+                    Applicationarea = all;
+                }
+                field(City; Rec.City)
+                {
+                    Applicationarea = all;
+                }
+                field("Post Code"; Rec."Post Code")
+                {
+                    Applicationarea = all;
+                }
+                field(County; Rec.County)
+                {
+                    Applicationarea = all;
+                }
+                field("Phone No."; Rec."Phone No.")
+                {
+                    Applicationarea = all;
+                }
+                field("Mobile Phone No."; Rec."Mobile Phone No.")
+                {
+                    Applicationarea = all;
+                }
+                field("E-Mail"; Rec."E-Mail")
+                {
+                    Applicationarea = all;
+                }
+            }
+            group("Other Information")
+            {
+                field(Picture; Rec.Image)
+                {
+                    Applicationarea = all;
+                }
+                field("Birth Date"; Rec."Birth Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Describe Disability"; Rec."Describe Disability")
+                {
+                    Applicationarea = all;
+                }
+                field(Disabled; Rec.Disabled)
+                {
+                    Applicationarea = all;
+                }
+                field(Age; Rec.Age)
+                {
+                    Applicationarea = all;
+                }
+                field("National ID"; Rec."National ID")
+                {
+                    Applicationarea = all;
+                }
+                field("NHIF Number"; Rec."NHIF Number")
+                {
+                    Applicationarea = all;
+                }
+                field("NSSF Number"; Rec."NSSF Number")
+                {
+                    Applicationarea = all;
+                }
+                field("KRA Number"; Rec."KRA Number")
+                {
+                    Applicationarea = all;
+                }
+                field("Marital Status"; Rec."Marital Status")
+                {
+                    Applicationarea = all;
+                }
+            }
+            part(Control27; "Job Applicant Referees")
+            {
+               // Editable = false;
+                SubPageLink = "Application No" = FIELD("Profile No");
+            }
+            part(Control30; "Job Applicant Work Exp.")
+            {
+              //  Editable = false;
+                SubPageLink = "Job Application No" = FIELD("Profile No");
+            }
+            part(Control32; "Job Applicant Hobbies")
+            {
+              //  Editable = false;
+                SubPageLink = "Job Application No" = FIELD("Profile No");
+            }
+            part(Control33; "Job Applicant Qualifications")
+            {
+               // Editable = false;
+                SubPageLink = "Employee No." = FIELD("Profile No");
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

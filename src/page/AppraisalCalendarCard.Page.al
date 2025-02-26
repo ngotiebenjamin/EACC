@@ -1,0 +1,131 @@
+page 52203436 "Appraisal Calendar Card"
+{
+    PageType = Card;
+    UsageCategory = Documents;
+    Applicationarea = all;
+    SourceTable = "Appraisal Calender";
+
+    layout
+    {
+        area(content)
+        {
+            group("Calendar Details")
+            {
+                Editable = PageEditable;
+                field("Calendar Code"; Rec."Calendar Code")
+                {
+                    Applicationarea = all;
+                }
+                field("Calendar Description"; Rec."Calendar Description")
+                {
+                    Applicationarea = all;
+                }
+                field("Period Start Date"; Rec."Period Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Period End Date"; Rec."Period End Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Mid Year Appraisal Start Date"; Rec."Mid Year Appraisal Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Mid Year Appraisal End Date"; Rec."Mid Year Appraisal End Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Goal Setting Start Date"; Rec."Goal Setting Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Goal Setting End Date"; Rec."Goal Setting End Date")
+                {
+                    Applicationarea = all;
+                }
+                field("EY Appraisal Start Date"; Rec."EY Appraisal Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("EY Appraisal End Date"; Rec."EY Appraisal End Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Current Calender"; Rec."Current Calender")
+                {
+                    Applicationarea = all;
+                }
+                field("Long Term Objective End Date"; Rec."Long Term Objective End Date")
+                {
+                    Applicationarea = all;
+                }
+                field(Closed; Rec.Closed)
+                {
+                    Editable = false;
+                    Applicationarea = all;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Navigation)
+        {
+            action("Close Period")
+            {
+                Caption = 'Close Period & Open New';
+                Image = ClosePeriod;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Applicationarea = all;
+                trigger OnAction()
+                begin
+                    Rec.TestField(Closed, false);
+
+                    if not Confirm('Are you sure you want to close appraisal period?') then
+                        exit;
+
+                    HrAppraisalManagement.IanOnCloseAppraisalCalender(Rec);
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        IanControlPageAppearance();
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        IanControlPageAppearance();
+    end;
+
+    trigger OnOpenPage()
+    begin
+        IanControlPageAppearance();
+    end;
+
+    var
+        PageEditable: Boolean;
+        AppraisalPeriodEditable: Boolean;
+        HrAppraisalManagement: Codeunit "Hr Appraisal Management";
+
+    local procedure IanControlPageAppearance()
+    begin
+        if Rec.Closed then
+            PageEditable := false
+        else
+            PageEditable := true;
+
+
+        if Rec."Calendar Type" in [Rec."Calendar Type"::Predifined] then
+            AppraisalPeriodEditable := true
+        else
+            AppraisalPeriodEditable := false
+    end;
+}
+

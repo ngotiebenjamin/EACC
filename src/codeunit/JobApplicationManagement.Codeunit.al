@@ -1,0 +1,1495 @@
+codeunit 52203473 "Job Application Management"
+{
+
+    trigger OnRun()
+    begin
+    end;
+
+    local procedure "****************Qualification Functions***********************"()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnGetQualifiedApplicants(JobRequisition: Record "Job Requisition")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnBeforeGetQualifiedApplicants(JobRequisition: Record "Job Requisition")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnAfterGetQualifiedApplicants(JobRequisition: Record "Job Requisition")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnGetQualifiedApplicants', '', false, false)]
+    procedure IanGetQualifiedApplicants(JobRequisition: Record "Job Requisition")
+    var
+        HrJobApplication: Record "Job Applications";
+        DidNotPassHighPriorityReq: Boolean;
+        DidNotPassMediumPriorityReq: Boolean;
+        DidNotPassLowPriorityReq: Boolean;
+        HighPriorityReqExist: Boolean;
+        MediumPriorityReqExist: Boolean;
+        LowPriorityReqExist: Boolean;
+        ReqWithAttachementExist: Boolean;
+        DidNotProvedAttachements: Boolean;
+        UnqualifiedCount: Integer;
+        QualifiedCount: Integer;
+        HRJobs: Record "HR Jobs";
+        PassMark: Decimal;
+        TotalScore: Decimal;
+        HrJobAppReqAnalysis: Record "Hr Job App  Req Analysis";
+        JobReqSpecifications: Record "Job Req. Specifications";
+        QualificationCriteria: Record "Qualification Criteria";
+        CheckAge: Boolean;
+        CheckGender: Boolean;
+        CheckSector: Boolean;
+        CheckExperience: Boolean;
+    begin
+
+        IanOnBeforeGetQualifiedApplicants(JobRequisition);
+        QualifiedCount := 0;
+        UnqualifiedCount := 0;
+        CheckAge := false;
+        CheckGender := false;
+        CheckSector := false;
+        CheckExperience := false;
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", JobRequisition."Requisition No");
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Age);
+        if QualificationCriteria.FindFirst() then
+            CheckAge := true;
+
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", JobRequisition."Requisition No");
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Gender);
+        if QualificationCriteria.FindFirst() then
+            CheckGender := true;
+
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", JobRequisition."Requisition No");
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Sector);
+        if QualificationCriteria.FindFirst() then
+            CheckSector := true;
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", JobRequisition."Requisition No");
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Age);
+        if QualificationCriteria.FindFirst() then
+            CheckExperience := true;
+
+
+        if HRJobs.Get(JobRequisition."Job Id") then
+            PassMark := HRJobs."Pass Mark";
+        HrJobApplication.Reset();
+        HrJobApplication.SetRange("Requisition No", JobRequisition."Requisition No");
+        HrJobApplication.SetRange("Job Application status", HrJobApplication."Job Application status"::Application);
+        if HrJobApplication.FindSet then begin
+            repeat
+                if IanCheckIfApplicantMeetsRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") then begin
+                    IanMarkApplicantAsQualified(HrJobApplication);
+                    QualifiedCount += 1;
+                end;
+                if not (IanCheckIfApplicantMeetsRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No")) then begin
+                    IanMarkApplicantAsNotQualified(HrJobApplication, 'Qualification');
+                    UnqualifiedCount += 1;
+                end;
+            until HrJobApplication.Next = 0;
+        end;
+        if CheckExperience then begin
+            HrJobApplication.Reset();
+            HrJobApplication.SetRange("Requisition No", JobRequisition."Requisition No");
+            HrJobApplication.SetRange("Job Application status", HrJobApplication."Job Application status"::Application);
+            if HrJobApplication.FindSet then begin
+                repeat
+                    if IanCheckIfApplicantMeetsExperienceRequirement(JobRequisition."Requisition No", HrJobApplication."Profile No") then begin
+                        IanMarkApplicantAsQualified(HrJobApplication);
+                        QualifiedCount += 1;
+                    end else begin
+                        IanMarkApplicantAsNotQualified(HrJobApplication, 'Experience');
+                        UnqualifiedCount += 1;
+                    end;
+                until HrJobApplication.Next = 0;
+            end;
+        end;
+
+
+        if CheckSector then begin
+            HrJobApplication.Reset();
+            HrJobApplication.SetRange("Requisition No", JobRequisition."Requisition No");
+            HrJobApplication.SetFilter("Job Application status", '%1|%2', HrJobApplication."Job Application status"::"Long Listed", HrJobApplication."Job Application status"::Unsuccessful);
+            if HrJobApplication.FindSet then begin
+                repeat
+                    if IanCheckIfApplicantMeetsSectorRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") and IanCheckIfApplicantMeetsRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") then begin
+                        IanMarkApplicantAsQualified(HrJobApplication);
+                        QualifiedCount += 1;
+                    end else begin
+                        IanMarkApplicantAsNotQualified(HrJobApplication, 'Sector');
+                        UnqualifiedCount += 1;
+                    end;
+                until HrJobApplication.Next = 0;
+            end;
+        end;
+
+        if CheckAge then begin
+            HrJobApplication.Reset();
+            HrJobApplication.SetRange("Requisition No", JobRequisition."Requisition No");
+            HrJobApplication.SetFilter("Job Application status", '%1|%2', HrJobApplication."Job Application status"::"Long Listed", HrJobApplication."Job Application status"::Unsuccessful);
+            if HrJobApplication.FindSet then begin
+                repeat
+                    if IanCheckIfApplicantMeetsAgeRequirement(JobRequisition."Requisition No", HrJobApplication."No.") and IanCheckIfApplicantMeetsRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") and
+                      IanCheckIfApplicantMeetsSectorRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") then begin
+                        IanMarkApplicantAsQualified(HrJobApplication);
+                        QualifiedCount += 1;
+                    end else begin
+                        IanMarkApplicantAsNotQualified(HrJobApplication, 'Age');
+                        UnqualifiedCount += 1;
+                    end;
+                until HrJobApplication.Next = 0;
+            end;
+        end;
+
+        if CheckGender then begin
+            HrJobApplication.Reset();
+            HrJobApplication.SetRange("Requisition No", JobRequisition."Requisition No");
+            HrJobApplication.SetFilter("Job Application status", '%1|%2', HrJobApplication."Job Application status"::"Long Listed", HrJobApplication."Job Application status"::Unsuccessful);
+            if HrJobApplication.FindSet then begin
+                repeat
+                    if IanCheckIfApplicantMeetsGenderRequirement(JobRequisition."Requisition No", HrJobApplication."No.") and IanCheckIfApplicantMeetsAgeRequirement(JobRequisition."Requisition No", HrJobApplication."No.")
+                       and IanCheckIfApplicantMeetsRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") and IanCheckIfApplicantMeetsSectorRequirements(JobRequisition."Requisition No", HrJobApplication."Profile No") then begin
+                        IanMarkApplicantAsQualified(HrJobApplication);
+                        QualifiedCount += 1;
+                    end else begin
+                        IanMarkApplicantAsNotQualified(HrJobApplication, 'Gender');
+                        UnqualifiedCount += 1;
+                    end;
+                until HrJobApplication.Next = 0;
+            end;
+        end;
+
+
+        Message('Qualified Applicants are %1 \ Unqualified applicants are %2', QualifiedCount, UnqualifiedCount);
+
+        IanOnAfterGetQualifiedApplicants(JobRequisition);
+    end;
+
+    local procedure IanCheckIfApplicantMeetsRequirements(RequisitionNo: Code[20]; ApplicantNo: Code[20]): Boolean
+    var
+        JobReqSpecifications: Record "Job Req. Specifications";
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        JobApplications: Record "Job Applications";
+        JobRequisition: Record "Job Requisition";
+        QualificationCriteria: Record "Qualification Criteria";
+    begin
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Qualifications);
+        QualificationCriteria.SetRange("Requisition No", RequisitionNo);
+        if QualificationCriteria.FindFirst() then begin
+            JobRequisition.Get(RequisitionNo);
+            JobReqSpecifications.Reset();
+            JobReqSpecifications.SetRange("Job Id", JobRequisition."Job Id");
+            JobReqSpecifications.SetRange(Nature, JobReqSpecifications.Nature::Academic);
+            if JobReqSpecifications.FindSet then begin
+                repeat
+                    JobApplicantQualification.Reset();
+                    JobApplicantQualification.SetRange("Employee No.", ApplicantNo);
+                    if (QualificationCriteria.Level <> '') then
+                        JobApplicantQualification.SetRange(Level, JobReqSpecifications."Level/Examiner");
+                    JobApplicantQualification.SetRange(Nature, JobApplicantQualification.Nature::Academic);
+                    //   JobApplicantQualification.SetRange("Academic Qualification", JobReqSpecifications."Level/Examiner Description");
+                    if JobApplicantQualification.FindFirst() then begin
+                        if QualificationCriteria."Prefered Sector" <> '' then
+                            if GetAcademicSector(JobApplicantQualification."Academic Qualification") <> GetAcademicSector(JobReqSpecifications."Level/Examiner Description") then
+                                exit(false);
+                        exit(true);
+                    end;
+
+                until JobReqSpecifications.Next = 0;
+            end;
+        end;
+        exit(false);
+    end;
+
+    local procedure GetAcademicSector("Academic Qualification": Text[150]): Text
+    Var
+        AcademicQualification: Record "Academic Qualification";
+    begin
+        AcademicQualification.Reset();
+        AcademicQualification.SetRange(Qualification, "Academic Qualification");
+        if AcademicQualification.FindFirst() then
+            exit(AcademicQualification."Academic Sector");
+    end;
+
+    local procedure IanMarkApplicantAsQualified(HrJobApplication: Record "Job Applications")
+    var
+        JobApp: Record "Job Applications";
+    begin
+        IanOnBeforeMarkApplicantAsQualified(HrJobApplication);
+        JobApp.Reset();
+        JobApp.SetRange("No.", HrJobApplication."No.");
+        if JobApp.findfirst() then begin
+            JobApp.Validate("Job Application status", JobApp."Job Application status"::"Long Listed");
+            JobApp.Modify(true);
+        end;
+        IanOnAfterMarkApplicantAsQualified(HrJobApplication);
+    end;
+
+    procedure IanMarkApplicantAsNotQualified(HrJobApplication: Record "Job Applications"; Reason: Text)
+    var
+        JobApp: Record "Job Applications";
+    begin
+        IanOnBeforeMarkApplicantAsUnQualified(HrJobApplication);
+        JobApp.Reset();
+        JobApp.SetRange("No.", HrJobApplication."No.");
+        if JobApp.findfirst() then begin
+            JobApp."Unsuccessful Reason" := Reason;
+            JobApp.Validate("Job Application status", JobApp."Job Application status"::Unsuccessful);
+            JobApp.Modify(true);
+        end;
+        IanOnAfterMarkApplicantAsUnQualified(HrJobApplication);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeMarkApplicantAsQualified(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeMarkApplicantAsUnQualified(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterMarkApplicantAsQualified(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterMarkApplicantAsUnQualified(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnBeforeGetQualifiedApplicants', '', false, false)]
+    local procedure IanRecordServiceDeliveryTime(JobRequisition: Record "Job Requisition")
+    begin
+        JobRequisition."Date For Qualification" := Today;
+        JobRequisition.Modify(true);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanGenerateEmployeeRequirementEntries(ProfileNo: Code[20]; RequisitionNo: Code[20]): Code[20]
+    var
+        JobApplications: Record "Job Applications";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit "No. Series";
+        ApplicatinNo: Code[20];
+        JobApplicantProfiles: Record "Job Applicant Profiles";
+        HRJobs: Record "HR Jobs";
+        JobReqSpecifications: Record "Job Req. Specifications";
+        HrJobReqAnalysis: Record "Hr Job App  Req Analysis";
+        JobRequisition: Record "Job Requisition";
+        Employee: Record Employee;
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        EmployeeQualification: Record "Employee Qualification";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: List of [Text];
+        Subject: Text;
+        Body: Text;
+        JobApplicantWorkExperience: Record "Job Applicant Work Experience";
+        EmployeeWorkExperience: Record "Employee Work Experience";
+    begin
+
+        if Employee.Get(ProfileNo) then begin
+
+            JobApplicantProfiles.Init;
+            JobApplicantProfiles.TransferFields(Employee);
+            JobApplicantProfiles."No." := ProfileNo;
+            if not JobApplicantProfiles.Get(ProfileNo) then
+                JobApplicantProfiles.Insert;
+
+
+
+            EmployeeQualification.Reset();
+            EmployeeQualification.SetRange("Employee No.", ProfileNo);
+            if EmployeeQualification.FindSet then begin
+                repeat
+                    JobApplicantQualification.Init;
+                    JobApplicantQualification.TransferFields(EmployeeQualification);
+                    JobApplicantQualification.Insert;
+                until EmployeeQualification.Next = 0;
+            end;
+        end;
+
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("Job Application Nos");
+        ApplicatinNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Job Application Nos", 0D, true);
+        if JobApplicantProfiles.Get(ProfileNo) then begin
+
+            JobApplications.Init;
+            JobApplications.TransferFields(JobApplicantProfiles);
+            JobApplications."No." := ApplicatinNo;
+            JobApplications.Validate("Job Title");
+            JobApplications."Job Application status" := JobApplications."Job Application status"::Application;
+            JobApplications."Profile No" := ProfileNo;
+            JobApplications."Requisition No" := RequisitionNo;
+            if JobRequisition.Get(RequisitionNo) then
+                JobApplications.Validate("Job Title", JobRequisition."Job Id");
+            if JobApplications.Insert then begin
+                Recepients.Add(JobApplicantProfiles."E-Mail");
+                Subject := 'Job application';
+                Body := 'Dear ' + Format(JobApplicantProfiles."Last Name") +
+                      '<br><br>Thank you for your application for ' + Format(JobRequisition."Job Description") + ', reference number ' + Format(RequisitionNo) + '.' +
+                      '<br><br>We are in the process of reviewing with full attention all applications to this vacancy.' +
+                      '<br><br>Provided that your skills correspond with our requirements, a member of our team will contact you via e-mail or telephone.' +
+                      '<br><br>In addition, we invite you to regularly search and apply for additional opportunities on our career site.' +
+                      '<br><br>Thank you for your interest in KEMRI Wellcome Trust Research Programme.' +
+                      '<br><br>Best regards,' +
+                      '<br>KWTRP Recruitment Team.' +
+                      '<br><br>NOTE:  THIS MESSAGE IS SYSTEM GENERATED.  PLEASE DO NO REPLY TO THIS MESSAGE.';
+                IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+            end;
+        end;
+        exit(ApplicatinNo);
+    end;
+
+    procedure IanValidateEmployeeRequirementEntries(JobApplication: Record "Job Applications"): Code[20]
+    var
+
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit "No. Series";
+        ApplicatinNo: Code[20];
+        JobApplicantProfiles: Record "Job Applicant Profiles";
+        HRJobs: Record "HR Jobs";
+        JobReqSpecifications: Record "Job Req. Specifications";
+        HrJobReqAnalysis: Record "Hr Job App  Req Analysis";
+        JobRequisition: Record "Job Requisition";
+        Employee: Record Employee;
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        EmployeeQualification: Record "Employee Qualification";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: List of [Text];
+        Subject: Text;
+        Body: Text;
+        JobApplicantWorkExperience: Record "Job Applicant Work Experience";
+        EmployeeWorkExperience: Record "Employee Work Experience";
+        ProfileNo: Code[20];
+        RequisitionNo: Code[20];
+        JobApplications: Record "Job Applications";
+    begin
+        JobApplications.Copy(JobApplication);
+        ProfileNo := JobApplications."Profile No";
+        RequisitionNo := JobApplications."Requisition No";
+        if Employee.Get(ProfileNo) then begin
+
+            JobApplicantProfiles.Init;
+            JobApplicantProfiles.TransferFields(Employee);
+            JobApplicantProfiles."No." := ProfileNo;
+            if not JobApplicantProfiles.Get(ProfileNo) then
+                JobApplicantProfiles.Insert;
+
+
+
+            EmployeeQualification.Reset();
+            EmployeeQualification.SetRange("Employee No.", ProfileNo);
+            if EmployeeQualification.FindSet then begin
+                repeat
+                    JobApplicantQualification.Init;
+                    JobApplicantQualification.TransferFields(EmployeeQualification);
+                    JobApplicantQualification.Insert;
+                until EmployeeQualification.Next = 0;
+            end;
+        end;
+
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("Job Application Nos");
+        ApplicatinNo := JobApplications."No.";
+        if JobApplicantProfiles.Get(ProfileNo) then begin
+            JobApplications.TransferFields(JobApplicantProfiles);
+            JobApplications."No." := ApplicatinNo;
+            JobApplications.Validate("Job Title");
+            JobApplications."Job Application status" := JobApplications."Job Application status"::Application;
+            JobApplications."Profile No" := ProfileNo;
+            JobApplications."Requisition No" := RequisitionNo;
+            if JobRequisition.Get(RequisitionNo) then
+                JobApplications.Validate("Job Title", JobRequisition."Job Id");
+            if JobApplications.Modify() then begin
+                Recepients.Add(JobApplicantProfiles."E-Mail");
+                Subject := 'Job application';
+                Body := 'Dear ' + Format(JobApplicantProfiles."Last Name") +
+                      '<br><br>Thank you for your application for ' + Format(JobRequisition."Job Description") + ', reference number ' + Format(RequisitionNo) + '.' +
+                      '<br><br>We are in the process of reviewing with full attention all applications to this vacancy.' +
+                      '<br><br>Provided that your skills correspond with our requirements, a member of our team will contact you via e-mail or telephone.' +
+                      '<br><br>In addition, we invite you to regularly search and apply for additional opportunities on our career site.' +
+                      '<br><br>Thank you for your interest in KEMRI Wellcome Trust Research Programme.' +
+                      '<br><br>Best regards,' +
+                      '<br>KWTRP Recruitment Team.' +
+                      '<br><br>NOTE:  THIS MESSAGE IS SYSTEM GENERATED.  PLEASE DO NO REPLY TO THIS MESSAGE.';
+                IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+            end;
+        end;
+        exit(ApplicatinNo);
+    end;
+
+    local procedure IanCheckIfApplicantMeetsAgeRequirement(RequisitionNo: Code[20]; ApplicantNo: Code[20]): Boolean
+    var
+        JobReqSpecifications: Record "Job Req. Specifications";
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        JobApplications: Record "Job Applications";
+        JobRequisition: Record "Job Requisition";
+        QualificationCriteria: Record "Qualification Criteria";
+    begin
+        JobRequisition.Get(RequisitionNo);
+
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", RequisitionNo);
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Age);
+        if QualificationCriteria.FindFirst() then begin
+            JobApplications.Reset();
+            JobApplications.SetRange("No.", ApplicantNo);
+            JobApplications.SetFilter("Birth Date", '%1..%2', QualificationCriteria."Start Date", QualificationCriteria."End Date");
+            if JobApplications.FindFirst() then
+                exit(true)
+            else
+                exit(false);
+        end;
+    end;
+
+    local procedure IanCheckIfApplicantMeetsGenderRequirement(RequisitionNo: Code[20]; ApplicantNo: Code[20]): Boolean
+    var
+        JobReqSpecifications: Record "Job Req. Specifications";
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        JobApplications: Record "Job Applications";
+        JobRequisition: Record "Job Requisition";
+        QualificationCriteria: Record "Qualification Criteria";
+    begin
+        JobRequisition.Get(RequisitionNo);
+
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", RequisitionNo);
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Age);
+        if QualificationCriteria.FindFirst() then begin
+            JobApplications.Reset();
+            JobApplications.SetRange("No.", ApplicantNo);
+            JobApplications.SetFilter(Gender, '%1', QualificationCriteria.Gender);
+            if JobApplications.FindFirst() then
+                exit(true)
+            else
+                exit(false);
+        end;
+    end;
+
+    local procedure IanCheckIfApplicantMeetsExperienceRequirement(RequisitionNo: Code[20]; ApplicantNo: Code[20]): Boolean
+    var
+        JobReqSpecifications: Record "Job Req. Specifications";
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        JobApplications: Record "Job Applications";
+        JobRequisition: Record "Job Requisition";
+        QualificationCriteria: Record "Qualification Criteria";
+    begin
+        JobRequisition.Get(RequisitionNo);
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", RequisitionNo);
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Experience);
+        if QualificationCriteria.FindFirst() then begin
+            if IanGetTotalWorkExperience(ApplicantNo) >= QualificationCriteria."Period in years" then
+                exit(true)
+            else
+                exit(false);
+        end;
+    end;
+
+    local procedure IanGetTotalWorkExperience(ApplicationNo: Code[20]): Decimal
+    var
+        JobApplicantWorkExperience: Record "Job Applicant Work Experience";
+        StartDate: Date;
+        EndDate: Date;
+    begin
+        JobApplicantWorkExperience.Reset();
+        JobApplicantWorkExperience.SetRange("Job Application No", ApplicationNo);
+        JobApplicantWorkExperience.SetFilter("Start Date", '<>%1', 0D);
+        JobApplicantWorkExperience.SetCurrentKey("Start Date");
+        JobApplicantWorkExperience.SetAscending("Start Date", true);
+        if JobApplicantWorkExperience.FindFirst() then
+            StartDate := JobApplicantWorkExperience."Start Date";
+
+        JobApplicantWorkExperience.Reset();
+        JobApplicantWorkExperience.SetRange("Job Application No", ApplicationNo);
+        JobApplicantWorkExperience.SetFilter("End Date", '<>%1', 0D);
+        JobApplicantWorkExperience.SetCurrentKey("End Date");
+        JobApplicantWorkExperience.SetAscending("End Date", true);
+        if JobApplicantWorkExperience.FindLast then
+            EndDate := JobApplicantWorkExperience."End Date";
+
+        JobApplicantWorkExperience.Reset();
+        JobApplicantWorkExperience.SetRange("Job Application No", ApplicationNo);
+        JobApplicantWorkExperience.SetFilter("End Date", '=%1', 0D);
+        JobApplicantWorkExperience.SetRange("Currently Working Here", true);
+        if JobApplicantWorkExperience.FindFirst() then
+            EndDate := Today;
+
+        exit((EndDate - StartDate) / 365);
+    end;
+
+    local procedure IanCheckIfApplicantMeetsSectorRequirements(RequisitionNo: Code[20]; ApplicantNo: Code[20]): Boolean
+    var
+        JobReqSpecifications: Record "Job Req. Specifications";
+        JobApplicantQualification: Record "Job Applicant Work Experience";
+        JobApplications: Record "Job Applications";
+        JobRequisition: Record "Job Requisition";
+        QualificationCriteria: Record "Qualification Criteria";
+    begin
+
+        QualificationCriteria.Reset();
+        QualificationCriteria.SetRange("Requisition No", RequisitionNo);
+        QualificationCriteria.SetRange(Criteria, QualificationCriteria.Criteria::Sector);
+        if QualificationCriteria.FindFirst() then begin
+            JobRequisition.Get(RequisitionNo);
+            JobReqSpecifications.Reset();
+            JobReqSpecifications.SetRange("Job Id", JobRequisition."Job Id");
+            if JobReqSpecifications.FindSet then begin
+                repeat
+                    JobApplicantQualification.Reset();
+                    JobApplicantQualification.SetRange("Job Application No", ApplicantNo);
+                    JobApplicantQualification.SetRange(Sector, QualificationCriteria."Prefered Sector");
+                    if JobApplicantQualification.FindFirst() then
+                        exit(true);
+                until JobReqSpecifications.Next = 0;
+            end;
+        end;
+        exit(false);
+    end;
+
+    local procedure "*************************Employee Creation Functions********************"()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnCreateEmployee(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeCreateEmployee(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterCreateEmployee(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnCreateEmployee', '', true, true)]
+    local procedure IanCreateEmployee(HrJobApplication: Record "Job Applications")
+    var
+        AssignedEmployeeNo: Code[40];
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: list of [Text];
+        Subject: Text;
+        Body: Text;
+        UserSetup: Record "User Setup";
+        Employee: Record Employee;
+    begin
+        AssignedEmployeeNo := IanTransferEmployeeDetails(HrJobApplication);
+        IanTransaferHobbies(HrJobApplication, AssignedEmployeeNo);
+        IanTransferEducationQualification(HrJobApplication, AssignedEmployeeNo);
+        IanTransferLanguages(HrJobApplication, AssignedEmployeeNo);
+        IanTransferRefereeDetails(HrJobApplication, AssignedEmployeeNo);
+        IanTransferWorkExperienceDetails(HrJobApplication, AssignedEmployeeNo);
+        Subject := 'Recruitment';
+        UserSetup.Reset();
+        UserSetup.SetRange("Job Req Notification", true);
+        if UserSetup.FindSet then begin
+            repeat
+                Employee.Get(UserSetup."Employee No.");
+                Recepients.add(Employee."Company E-Mail");
+                Body := 'Dear ' + Employee."First Name" +
+                       '<br><br>This is to inform you that the candidate by the name ' + Format(HrJobApplication."Full Name") +
+                       'has been employed<br<br>Kindly log in to Business Central to complete their details' +
+                       '<br><br>Regards<br>Human Resources Mgt';
+                IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+            until UserSetup.Next = 0;
+        end;
+    end;
+
+    local procedure IanTransferEmployeeDetails(HrJobApplication: Record "Job Applications"): Code[40]
+    var
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Employee: Record Employee;
+        NoSeriesManagement: Codeunit "No. Series";
+        NewEmployeeNo: Code[40];
+        JobRequisition: Record "Job Requisition";
+    begin
+        IanOnBeforeCreateEmployee(HrJobApplication);
+        Employee.Init;
+        HumanResourcesSetup.Get;
+        HumanResourcesSetup.TestField("New Employee Nos.");
+        NewEmployeeNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."New Employee Nos.", Today, true);
+        Employee.TransferFields(HrJobApplication);
+        Employee."Employee Status" := Employee."Employee Status"::New;
+        Employee."No." := NewEmployeeNo;
+        if JobRequisition.Get(HrJobApplication."Requisition No") then begin
+            if JobRequisition."Employment Type" in [JobRequisition."Employment Type"::Contract] then begin
+                JobRequisition.TestField("Contract Period");
+                Employee."End of Contract Date" := CalcDate(JobRequisition."Contract Period", Today);
+            end;
+            Employee."End of Probation Period" := CalcDate(JobRequisition."Probation Period", Today);
+            Employee."Global Dimension 1 Code" := JobRequisition."Global Dimension 1 Code";
+            Employee."Global Dimension 2 Code" := JobRequisition."Global Dimension 2 Code";
+            Employee.Validate(Grade, JobRequisition.Grade);
+            Employee.Validate(Pointer, JobRequisition.Pointer);
+        end;
+        if Employee.Insert then begin
+            Employee.Validate("Global Dimension 1 Code");
+            Employee.Validate("Global Dimension 2 Code");
+        end;
+        IanOnAfterCreateEmployee(HrJobApplication);
+        exit(NewEmployeeNo);
+    end;
+
+    local procedure IanTransferRefereeDetails(HrJobApplication: Record "Job Applications"; NewEmployeeNo: Code[40])
+    var
+        JobApplicantReferees: Record "Job Applicant Referees";
+        EmployeeReferees: Record "Employee Referees";
+    begin
+
+        JobApplicantReferees.Reset();
+        JobApplicantReferees.SetRange("Application No", HrJobApplication."No.");
+        if JobApplicantReferees.FindSet(true) then begin
+            repeat
+                EmployeeReferees.TransferFields(JobApplicantReferees);
+                EmployeeReferees."Employee No" := NewEmployeeNo;
+                EmployeeReferees.Insert;
+            until JobApplicantReferees.Next = 0;
+        end;
+    end;
+
+    local procedure IanTransferWorkExperienceDetails(HrJobApplication: Record "Job Applications"; NewEmployeeNo: Code[40])
+    var
+        JobApplicantWorkExperience: Record "Job Applicant Work Experience";
+        EmployeeWorkExperience: Record "Employee Work Experience";
+    begin
+
+
+        JobApplicantWorkExperience.Reset();
+        JobApplicantWorkExperience.SetRange("Job Application No", HrJobApplication."Profile No");
+        if JobApplicantWorkExperience.FindSet(true) then begin
+            repeat
+                EmployeeWorkExperience.Init;
+                EmployeeWorkExperience.Position := JobApplicantWorkExperience.Position;
+                EmployeeWorkExperience."Employee No" := NewEmployeeNo;
+                EmployeeWorkExperience.Institution := JobApplicantWorkExperience.Institution;
+                EmployeeWorkExperience."Job Responsibility" := JobApplicantWorkExperience."Job Responsibility";
+                EmployeeWorkExperience."Start Date" := JobApplicantWorkExperience."Start Date";
+                EmployeeWorkExperience."End Date" := JobApplicantWorkExperience."End Date";
+                EmployeeWorkExperience."Current Job" := JobApplicantWorkExperience."Currently Working Here";
+                EmployeeWorkExperience.Position := JobApplicantWorkExperience.Position;
+                EmployeeWorkExperience.Insert;
+            until JobApplicantWorkExperience.Next = 0;
+        end;
+    end;
+
+    local procedure IanTransferLanguages(HrJobApplication: Record "Job Applications"; NewEmployeeNo: Code[40])
+    var
+        JobApplicantLanguages: Record "Job Applicant Languages";
+        EmployeeLanguages: Record "Employee Languages";
+    begin
+
+        JobApplicantLanguages.Reset();
+        JobApplicantLanguages.SetRange("Profile No", HrJobApplication."No.");
+        if JobApplicantLanguages.FindSet(true) then begin
+            repeat
+                EmployeeLanguages.TransferFields(JobApplicantLanguages);
+                EmployeeLanguages."Employee No" := NewEmployeeNo;
+                EmployeeLanguages.Insert;
+            until JobApplicantLanguages.Next = 0;
+        end;
+    end;
+
+    local procedure IanTransaferHobbies(HrJobApplication: Record "Job Applications"; NewEmployeeNo: Code[40])
+    var
+        EmployeeHobbies: Record "Employee Hobbies";
+        JobApplicantHobbies: Record "Job Applicant Hobbies";
+    begin
+
+        JobApplicantHobbies.Reset();
+        JobApplicantHobbies.SetRange("Job Application No", HrJobApplication."No.");
+        if JobApplicantHobbies.FindSet(true) then begin
+            repeat
+                EmployeeHobbies.TransferFields(JobApplicantHobbies);
+                EmployeeHobbies."Employee No" := NewEmployeeNo;
+                EmployeeHobbies.Insert;
+            until JobApplicantHobbies.Next = 0;
+        end;
+    end;
+
+    local procedure IanTransferEducationQualification(HrJobApplication: Record "Job Applications"; NewEmployeeNo: Code[40])
+    var
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        EmployeeQualification: Record "Employee Qualification";
+    begin
+
+
+        JobApplicantQualification.Reset();
+        JobApplicantQualification.SetRange("Employee No.", HrJobApplication."Profile No");
+        JobApplicantQualification.SetRange(Nature, JobApplicantQualification.Nature::Academic);
+        if JobApplicantQualification.FindSet(true) then begin
+            repeat
+                EmployeeQualification.Init;
+                EmployeeQualification."Qualification Code" := '';//'Q007');
+                EmployeeQualification."Employee No." := NewEmployeeNo;
+                EmployeeQualification."From Date" := JobApplicantQualification."From Date";
+                EmployeeQualification."To Date" := JobApplicantQualification."To Date";
+                EmployeeQualification."Level/Examiner" := JobApplicantQualification.Level;
+                EmployeeQualification."Level/Examiner Description" := JobApplicantQualification."Professional Examiner";
+                EmployeeQualification.Description := JobApplicantQualification."Academic Qualification";
+                EmployeeQualification."Institution/Company" := JobApplicantQualification."Institution/Company";
+                EmployeeQualification.Insert;
+            until JobApplicantQualification.Next = 0;
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnAfterCreateEmployee', '', false, false)]
+    local procedure IanChangeStatusOfApplicantToEmployed(HrJobApplication: Record "Job Applications")
+    begin
+        HrJobApplication."Job Application status" := HrJobApplication."Job Application status"::Employed;
+        HrJobApplication.Modify(true);
+    end;
+
+    local procedure "*********************Shortlisting Functions*******************"()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnShortlistCandidate(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeShortlistCandidate(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterShortlistCandidate(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnShortlistCandidate', '', false, false)]
+    local procedure IanShortListCandidate(HrJobApplication: Record "Job Applications")
+    begin
+
+        //IanOnBeforeShortlistCandidate(HrJobApplication);
+        HrJobApplication.CalcFields("No of Shortlist", "No Of Rejection");
+        if HrJobApplication."No Of Rejection" > HrJobApplication."No of Shortlist" then
+            Error('You cannot shortlist this candidate as more committee members did not prefer them');
+
+        HrJobApplication.Validate("Job Application status", HrJobApplication."Job Application status"::Shortlisted);
+        HrJobApplication.Modify(true);
+
+
+        //IanOnAfterShortlistCandidate(HrJobApplication);
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanShortListEntry(ApplicantNo: Code[20]; MemberNo: Code[20]; Preference: Code[300])
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+    begin
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Member No", MemberNo);
+        ShortlistMemberEntries.SetRange("Applicant No", ApplicantNo);
+        if ShortlistMemberEntries.FindFirst() then begin
+            ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::Shortlisted;
+            ShortlistMemberEntries.Preference := Preference;
+            ShortlistMemberEntries.Modify;
+        end;
+    end;
+
+    procedure IanGenerateShortListEntry(ShortListingCommittee: Record "ShortListing Committee")
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        ShortlistMembers: Record "Shortlisting Members";
+        JobApplications: Record "Job Applications";
+        ProgressWindow: Dialog;
+        Employee: Record Employee;
+        IansoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recipient: list of [Text];
+        Subject: Text;
+        Body: Text;
+    begin
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Shortlist No", ShortListingCommittee.No);
+        ShortlistMemberEntries.SetRange(Status, ShortlistMemberEntries.Status::New);
+        if ShortlistMemberEntries.FindSet then
+            ShortlistMemberEntries.DeleteAll;
+
+        ShortlistMembers.Reset();
+        ShortlistMembers.SetRange("ShortList No", ShortListingCommittee.No);
+        ShortlistMembers.SetFilter("Commitee No", '<>%1', '');
+        if ShortlistMembers.FindFirst() then begin
+            ProgressWindow.Open('Processing for #1########### : Applicant Name #2################');
+            repeat
+                ProgressWindow.Update(1, ShortlistMembers."Employee Name");
+                JobApplications.Reset();
+                JobApplications.SetRange("Requisition No", ShortListingCommittee."Requisition No");
+                JobApplications.SetRange("Job Application status", JobApplications."Job Application status"::"Long Listed");
+                if JobApplications.FindSet then begin
+                    repeat
+                        ProgressWindow.Update(2, JobApplications."Full Name");
+                        ShortlistMemberEntries.Init;
+                        ShortlistMemberEntries."Applicant No" := JobApplications."No.";
+                        ShortlistMemberEntries."Profile No" := JobApplications."Profile No";
+                        ShortlistMemberEntries."Member No" := ShortlistMembers."Commitee No";
+                        ShortlistMemberEntries."Member Name" := ShortlistMembers."Employee Name";
+                        ShortlistMemberEntries."Applicant Name" := JobApplications."Full Name";
+                        ShortlistMemberEntries."Position Description" := JobApplications."Job Description";
+                        ShortlistMemberEntries."Shortlist No" := ShortListingCommittee.No;
+                        ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::New;
+                        ShortlistMemberEntries.Insert;
+                    until JobApplications.Next = 0;
+                end;
+                ShortlistMembers."Invite Status" := ShortlistMembers."Invite Status"::"In Progress";
+                if ShortlistMembers.Modify then begin
+                    Employee.Get(ShortlistMembers."Commitee No");
+                    Recipient.Add(Employee."Company E-Mail");
+                    Subject := 'Interviewing Process';
+                    Body := 'Dear ' + Format(Employee."Last Name") +
+                          '<br><br>This is to notify you that you have been selected as a shortlisting committee member for employee requisition for postion ' +
+                          Format(ShortListingCommittee."Job Description") + ' <br>Kindly log in to your ESS and complete the process ' +
+                          '<br><br>Regards<br>Human Resources';
+                    IansoftFactory.IanSendEmailWithoutAttachement(Recipient, Subject, Body);
+                end;
+            until ShortlistMembers.Next = 0;
+            ProgressWindow.Close;
+        end;
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanRejectListEntry(ApplicantNo: Code[20]; MemberNo: Code[20]; rejectionComment: Text[600])
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+    begin
+
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Member No", MemberNo);
+        ShortlistMemberEntries.SetRange("Applicant No", ApplicantNo);
+        if ShortlistMemberEntries.FindFirst() then begin
+            //  ShortlistMemberEntries.TESTFIELD("Rejection Comments");
+            ShortlistMemberEntries."Rejection Comments" := rejectionComment;
+            ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::Rejected;
+            ShortlistMemberEntries.Modify;
+        end;
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanSubmitAssesment(ShortListNo: Code[20]; MemberNo: Code[20])
+    var
+        ShortlistMember: Record "Shortlisting Members";
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+    begin
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Shortlist No", ShortListNo);
+        ShortlistMemberEntries.SetRange("Member No", MemberNo);
+        if ShortlistMemberEntries.FindSet then begin
+            repeat
+                if ShortlistMemberEntries.Status in [ShortlistMemberEntries.Status::Shortlisted] then
+                    if ShortlistMemberEntries.Preference = '' then
+                        Error('You have to specify the preference for [%1]', ShortlistMemberEntries."Applicant Name");
+                if ShortlistMemberEntries.Status in [ShortlistMemberEntries.Status::New] then
+                    Error('You have not assesed applicant [%1]', ShortlistMemberEntries."Applicant Name");
+            until ShortlistMemberEntries.Next = 0;
+        end;
+
+        ShortlistMember.Reset();
+        ShortlistMember.SetRange("Commitee No", MemberNo);
+        ShortlistMember.SetRange("ShortList No", ShortListNo);
+        if ShortlistMember.FindFirst() then begin
+            ShortlistMember."Invite Status" := ShortlistMember."Invite Status"::Submitted;
+            ShortlistMember.Modify;
+        end;
+    end;
+
+    procedure IanCloseShortlistProcess(ShortListingCommittee: Record "ShortListing Committee")
+    var
+        ShortlistingMembers: Record "Shortlisting Members";
+    begin
+        IanCalculateShortlistEntries(ShortListingCommittee."Requisition No");
+        ShortListingCommittee.Status := ShortListingCommittee.Status::Closed;
+        if ShortListingCommittee.Modify then begin
+            Message('Process Successfuly closed');
+        end;
+    end;
+
+    procedure IanCalculateShortlistEntries(RequisitionNo: Code[20])
+    var
+        JobApplications: Record "Job Applications";
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        ShortListingCommittee: Record "ShortListing Committee";
+    begin
+        JobApplications.Reset();
+        JobApplications.SetRange("Requisition No", RequisitionNo);
+        if JobApplications.FindSet then begin
+            repeat
+                ShortListingCommittee.Reset();
+                ShortListingCommittee.SetRange("Requisition No", RequisitionNo);
+                if ShortListingCommittee.FindFirst() then begin
+                    JobApplications.CalcFields("No of Shortlist", "No Of Rejection");
+                    if JobApplications."No of Shortlist" >= ShortListingCommittee."Pass Mark" then
+                        JobApplications."Job Application status" := JobApplications."Job Application status"::Shortlisted
+                    ELSE begin
+                        JobApplications."Job Application status" := JobApplications."Job Application status"::Unsuccessful;
+                        JobApplications."Unsuccessful Reason" := 'Shortlisting';
+                    end;
+
+                end;
+                JobApplications.Modify(true);
+            until JobApplications.Next = 0;
+        end;
+    end;
+
+    local procedure "********************Interview Functions*************"()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnSendInterviewInvitation(JobInterview: Record "Job Interview"; HrJobApplication: Record "Job Applications"; ApplicantsToInviteForInt: Record "Applicants To Invite For Int.")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeSendInterviewInvitation(JobInterview: Record "Job Interview"; HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterSendInterviewInviation(JobInterview: Record "Job Interview"; HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnSendInterviewInvitation', '', false, false)]
+    local procedure IanSendInterviewInvitation(JobInterview: Record "Job Interview"; HrJobApplication: Record "Job Applications"; ApplicantsToInviteForInt: Record "Applicants To Invite For Int.")
+    var
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: list of [Text];
+        Subject: Text;
+        Body: Text;
+        VenueText: Text;
+    begin
+
+        IanOnBeforeSendInterviewInvitation(JobInterview, HrJobApplication);
+        VenueText := '';
+        if JobInterview."Interview Venue Type" = JobInterview."Interview Venue Type"::Physical then
+            VenueText := '<br><br>Venue: ' + JobInterview."Interview Venue" + ' '
+        else
+            VenueText := '<br><br>Link: ' + JobInterview."Interview Venue" + ' ';
+        Recepients.Add(HrJobApplication."E-Mail");
+        Subject := 'Interview Invitation';
+        Body := 'Dear ' + Format(HrJobApplication."First Name") + ' ,' +
+              '<br><br>Thank you for applying for the position of ' + Format(HrJobApplication."Job Description") + ' with KEMRI Wellcome' +
+              ' Trust Research Programme. We are pleased to inform you that you application was successful.' +
+              '<br><br>We hereby invite for an oral interview session which will take place as per the below schedule:' +
+              '<br><br>Type: ' + Format(JobInterview."Interview Venue Type") + ' ' + VenueText +
+              '<br><br>Time:' + Format(ApplicantsToInviteForInt."From Time") + '-' + Format(ApplicantsToInviteForInt."To Time") + '(EAT)' +
+              '<br><br> Day: ' + Format(JobInterview."Interview Date") +
+              '<br><br>The oral interview will be an opportunity to get to know you more and to add context to the skills and experience listed on your resume.' +
+              '<br><br>Please acknowledge receipt of this email and confirm on availability. Ensure you have great internet connection for the call.' +
+              '<br><br>We look forward to hearing from you.' +
+              '<br><br>Kind regards,' +
+              '<br>HR Recruitment Team.';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+
+        IanOnAfterSendInterviewInviation(JobInterview, HrJobApplication);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnAfterSendInterviewInviation', '', false, false)]
+    local procedure IanChangeStatusofAPplicantToInterview(JobInterview: Record "Job Interview"; HrJobApplication: Record "Job Applications")
+    begin
+        HrJobApplication."Job Application status" := HrJobApplication."Job Application status"::Interview;
+        HrJobApplication.Modify(true);
+    end;
+
+    procedure IanGenerateInterviewListEntry(ShortListingCommittee: Record "Interviewing Committee")
+    var
+        ShortlistMemberEntries: array[2] of Record "Interview Member Entries";
+        ShortlistMembers: Record "Interviewing Members";
+        JobApplications: Record "Job Applications";
+        ProgressWindow: Dialog;
+        RequistionQuestions: Record "Requisition Questions";
+        Employee: Record Employee;
+        IansoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recipient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        MemberApplicantEntries: Record "Member Applicant Entries";
+    begin
+        ShortlistMemberEntries[1].Reset();
+        ShortlistMemberEntries[1].SetRange("Interview No", ShortListingCommittee.No);
+        ShortlistMemberEntries[1].SetRange(Status, ShortlistMemberEntries[1].Status::New);
+        if ShortlistMemberEntries[1].FindSet then
+            ShortlistMemberEntries[1].DeleteAll;
+
+        ShortlistMembers.Reset();
+        ShortlistMembers.SetRange("Interview No", ShortListingCommittee.No);
+        ShortlistMembers.SetFilter("Commitee No", '<>%1', '');
+        if ShortlistMembers.FindFirst() then begin
+            repeat
+                JobApplications.Reset();
+                JobApplications.SetRange("Requisition No", ShortListingCommittee."Requisition No");
+                JobApplications.SetRange("Job Application status", JobApplications."Job Application status"::Interview);
+                if JobApplications.FindSet then begin
+                    repeat
+                        MemberApplicantEntries.Init;
+                        MemberApplicantEntries."Applicant No" := JobApplications."No.";
+                        MemberApplicantEntries."Applicant Name" := JobApplications."Full Name";
+                        MemberApplicantEntries."Member No" := ShortlistMembers."Commitee No";
+                        MemberApplicantEntries."Interview No" := ShortListingCommittee.No;
+                        MemberApplicantEntries."Profile No" := JobApplications."Profile No";
+                        MemberApplicantEntries.Insert;
+                    until JobApplications.Next = 0;
+                end;
+            until ShortlistMembers.Next = 0;
+        end;
+
+        ShortlistMembers.Reset();
+        ShortlistMembers.SetRange("Interview No", ShortListingCommittee.No);
+        ShortlistMembers.SetFilter("Commitee No", '<>%1', '');
+        if ShortlistMembers.FindFirst() then begin
+            ProgressWindow.Open('Processing for #1########### : Applicant Name #2################');
+            repeat
+                ProgressWindow.Update(1, ShortlistMembers."Employee Name");
+                RequistionQuestions.Reset();
+                RequistionQuestions.SetRange("Requisition No", ShortListingCommittee."Requisition No");
+                if RequistionQuestions.FindSet then begin
+                    repeat
+                        JobApplications.Reset();
+                        JobApplications.SetRange("Requisition No", ShortListingCommittee."Requisition No");
+                        JobApplications.SetRange("Job Application status", JobApplications."Job Application status"::Interview);
+                        if JobApplications.FindSet then begin
+                            repeat
+                                ProgressWindow.Update(2, JobApplications."Full Name");
+                                ShortlistMemberEntries[1].Init;
+                                ShortlistMemberEntries[2].Reset();
+                                if not ShortlistMemberEntries[2].FindLast then
+                                    ShortlistMemberEntries[1]."Line No" := 1
+                                else
+                                    ShortlistMemberEntries[1]."Line No" := ShortlistMemberEntries[2]."Line No" + 1;
+                                ShortlistMemberEntries[1]."Applicant No" := JobApplications."No.";
+                                ShortlistMemberEntries[1]."Profile No" := JobApplications."Profile No";
+                                ShortlistMemberEntries[1]."Member No" := ShortlistMembers."Commitee No";
+                                ShortlistMemberEntries[1]."Member Name" := ShortlistMembers."Employee Name";
+                                ShortlistMemberEntries[1]."Applicant Name" := JobApplications."Full Name";
+                                ShortlistMemberEntries[1]."Position Description" := JobApplications."Job Description";
+                                ShortlistMemberEntries[1]."Interview No" := ShortListingCommittee.No;
+                                ShortlistMemberEntries[1].Question := RequistionQuestions.Question;
+                                ShortlistMemberEntries[1]."Maximum Score" := RequistionQuestions.Score;
+                                ShortlistMemberEntries[1].Status := ShortlistMemberEntries[1].Status::New;
+                                ShortlistMemberEntries[1].Insert;
+                            until JobApplications.Next = 0;
+                        end;
+                    until RequistionQuestions.Next = 0;
+                end;
+                ShortlistMembers.Status := ShortlistMembers.Status::"In Progress";
+                if ShortlistMembers.Modify then begin
+                    Employee.Get(ShortlistMembers."Commitee No");
+                    Recipient.add(Employee."Company E-Mail");
+                    Subject := 'Shortlisting Process';
+                    Body := 'Dear ' + Format(Employee."Last Name") +
+                          '<br><br>This is to notify you that you have been selected as a interviewing committee member for employee requisition for postion ' +
+                          Format(ShortListingCommittee."Job Description") + ' <br>Kindly log in to your ESS and complete the process ' +
+                          '<br><br>Regards<br>Human Resources';
+                    IansoftFactory.IanSendEmailWithoutAttachement(Recipient, Subject, Body);
+                end;
+            until ShortlistMembers.Next = 0;
+            ProgressWindow.Close;
+        end;
+    end;
+
+    //[Scope('Personalization')]
+    procedure IanSubmitInterviewAssesment(ShortListNo: Code[20]; MemberNo: Code[20])
+    var
+        ShortlistMember: Record "Interviewing Members";
+        InterviewMemberEntries: Record "Interview Member Entries";
+    begin
+
+        InterviewMemberEntries.Reset();
+        InterviewMemberEntries.SetRange("Interview No", ShortListNo);
+        InterviewMemberEntries.SetRange("Member No", MemberNo);
+        if InterviewMemberEntries.FindSet then begin
+            repeat
+                if InterviewMemberEntries.Score = 0 then
+                    Error('You have not assesed applicant [%1] on quiz [%2]', InterviewMemberEntries."Applicant Name", InterviewMemberEntries.Question);
+                if InterviewMemberEntries."Overall Comments" = '' then
+                    Error('You have input any comment for applicant [%1] on quiz [%2]', InterviewMemberEntries."Applicant Name", InterviewMemberEntries.Question);
+            until InterviewMemberEntries.Next = 0;
+        end;
+
+
+
+        ShortlistMember.Reset();
+        ShortlistMember.SetRange("Commitee No", MemberNo);
+        ShortlistMember.SetRange("Interview No", ShortListNo);
+        if ShortlistMember.FindFirst() then begin
+            ShortlistMember.Status := ShortlistMember.Status::Submited;
+            ShortlistMember.Modify;
+        end;
+    end;
+
+    procedure IanCalculateScores(ShortListingCommittee: Record "Interviewing Committee")
+    var
+        ShortlistMemberEntries: Record "Interview Member Entries";
+        JobApplications: Record "Job Applications";
+        ShortListingMembers: Record "Interviewing Members";
+        NoofCommiteeMembers: Integer;
+        TotalScore: Decimal;
+        AverageScore: Decimal;
+        RequisitionQuestions: Record "Requisition Questions";
+        NoOfQuestions: Integer;
+        ProgressWindow: Dialog;
+    begin
+        ShortListingMembers.Reset();
+        ShortListingMembers.SetRange("Interview No", ShortListingCommittee.No);
+        ShortListingMembers.SetFilter("Commitee No", '<>%1', '');
+        if ShortListingMembers.FindSet then
+            NoofCommiteeMembers := ShortListingMembers.Count;
+
+        RequisitionQuestions.Reset();
+        RequisitionQuestions.SetRange("Requisition No", ShortListingCommittee."Requisition No");
+        if RequisitionQuestions.FindSet then
+            NoOfQuestions := RequisitionQuestions.Count;
+
+        JobApplications.Reset();
+        JobApplications.SetRange("Job Application status", JobApplications."Job Application status"::Interview);
+        JobApplications.SetRange("Requisition No", ShortListingCommittee."Requisition No");
+        if JobApplications.FindSet then begin
+            ProgressWindow.Open('Processing for : #1############### \ committee Name : #2################');
+            repeat
+                ProgressWindow.Update(1, JobApplications."Full Name");
+                TotalScore := 0;
+                ShortlistMemberEntries.Reset();
+                ShortlistMemberEntries.SetRange("Applicant No", JobApplications."No.");
+                if ShortlistMemberEntries.FindSet then begin
+                    repeat
+                        //ShortlistMemberEntries.Validate(Rating);
+                        ProgressWindow.Update(2, ShortlistMemberEntries."Member Name");
+                        TotalScore += ShortlistMemberEntries.Score;
+                    until ShortlistMemberEntries.Next = 0;
+                end;
+                JobApplications.Score := TotalScore / NoofCommiteeMembers;/// NoOfQuestions;
+                JobApplications.Modify;
+            until JobApplications.Next = 0;
+            ProgressWindow.Close();
+        end;
+        //Message(Format(TotalScore)+ Format(NoofCommiteeMembers));
+    end;
+
+    procedure IanCloseInterviewtProcess(InterviewingCommittee: Record "Interviewing Committee")
+    var
+        ShortlistingMembers: Record "Shortlisting Members";
+    begin
+        InterviewingCommittee.Status := InterviewingCommittee.Status::Closed;
+        if InterviewingCommittee.Modify then begin
+            Message('Process Successfuly closed');
+        end;
+    end;
+
+    procedure IanCopyCommittee(RequisitionNo: Code[20]; InterviewCommiteeNo: Code[20])
+    var
+        ShortlistMember: Record "Shortlisting Members";
+        ShortListingCommittee: Record "ShortListing Committee";
+        InterviewMember: Record "Interviewing Members";
+    begin
+        ShortListingCommittee.Reset();
+        ShortListingCommittee.SetRange("Requisition No", RequisitionNo);
+        if ShortListingCommittee.FindFirst() then begin
+            ShortlistMember.Reset();
+            ShortlistMember.SetRange("ShortList No", ShortListingCommittee.No);
+            if ShortlistMember.FindSet then begin
+                repeat
+                    InterviewMember.Init;
+                    InterviewMember.TransferFields(ShortlistMember);
+                    InterviewMember."Interview No" := InterviewCommiteeNo;
+                    InterviewMember.Status := InterviewMember.Status::New;
+                    InterviewMember.Insert;
+                until ShortlistMember.Next = 0;
+            end;
+        end;
+    end;
+
+    local procedure "********************Send Regret Letter*************"()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnSendRegretLetter(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeSendRegretLetter(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterSendRegretLetter(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnSendRegretLetter', '', false, false)]
+    local procedure IanSendRegretLetter(HrJobApplication: Record "Job Applications")
+    var
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: list of [Text];
+        Subject: Text;
+        Body: Text;
+        AttachhementPath: Text;
+    begin
+        IanOnBeforeSendRegretLetter(HrJobApplication);
+        Recepients.Add(HrJobApplication."E-Mail");
+        Subject := 'Regret Notice';
+        Body := 'Dear ' + Format(HrJobApplication."First Name") + ',' +
+              '<br><br>Following our recent interview with you on the ' +
+              Format(HrJobApplication."Job Description") + ', we take this opportunity to sincerely thank you for your time and attendance.' +
+              'We indeed enjoyed interacting with you and learning from you.' +
+              '<br><br>You came across very strongly and no doubt that the panel saw great potential in you. ' +
+              'However having fully considered your application, we regret to inform you that we have decided not to progress it any further.' +
+              '<br><br>We take this opportunity to sincerely thank you once again for your interest in working with KEMRI Wellcome Trust and wish you every success in your future endeavors.' +
+              '<br><br>Kind regards,' +
+              '<br>KWTRP Recruitment Team.';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+
+        IanOnAfterSendRegretLetter(HrJobApplication);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnAfterSendRegretLetter', '', false, false)]
+    local procedure IanChangeStatusOfApplicantToRegeretLetter(HrJobApplication: Record "Job Applications")
+    begin
+        HrJobApplication."Job Application status" := HrJobApplication."Job Application status"::"Regret Letter";
+        HrJobApplication.Modify(true);
+    end;
+
+    local procedure "********************Send offer Letter*************"()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure IanOnSendOfferLetter(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeSendOfferLetter(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterSendOfferLetter(HrJobApplication: Record "Job Applications")
+    begin
+    end;
+
+    procedure IanSendOfferLetter(HrJobApplication: Record "Job Applications")
+    var
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: list of [Text];
+        Subject: Text;
+        Body: Text;
+        AttachhementPath: Text;
+        AttachementFilePaths: Record "Attachement File Paths";
+        OfferLetter: Report "Offer Letter";
+        FileName: Text;
+        PortalReports: Codeunit "Portal Reports";
+        OfferLetterShortTerm: Report "Offer Letter- Short Term";
+        JobRequisition: Record "Job Requisition";
+        EmploymentContract: Record "Employment Contract";
+        JobApplications: Record "Job Applications";
+        AttachmentType: Option PDF,Excel,Word;
+        Inst: InStream;
+        DocStream: InStream;
+        TempBlob: Codeunit "Temp Blob";
+        Mail: Codeunit "Email Message";
+        Email: Codeunit Email;
+        Outs: OutStream;
+        RecRef: RecordRef;
+        fref: FieldRef;
+    begin
+
+        IanOnBeforeSendOfferLetter(HrJobApplication);
+        //AttachementFilePaths.Get;
+        JobRequisition.Get(HrJobApplication."Requisition No");
+        EmploymentContract.Get(JobRequisition."Contract Type");
+        if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Long Term"] then begin
+            //FileName := PortalReports.IanCreatePathWithVariable(AttachementFilePaths."Appraisal Print Outs") + HrJobApplication."No." + '' + 'OfferLetter' + '.pdf';
+            JobApplications.Reset();
+            JobApplications.SetRange("No.", HrJobApplication."No.");
+            if JobApplications.FindFirst() then begin
+                Clear(OfferLetter);
+                OfferLetter.SetTableView(JobApplications);
+                //OfferLetter.SaveAsPdf(FileName);
+            end;
+            Recepients.Add(HrJobApplication."E-Mail");
+            Subject := 'OFFER LETTER';
+            Body := 'Dear ' + Format(HrJobApplication."First Name" + ' ' + HrJobApplication."Middle Name" + ' ' + HrJobApplication."Last Name") + ' <br>We are delighted to inform you that you have been selected for the position of ' +
+                  Format(HrJobApplication."Job Title") + ' that you were interviewed on.<br>The letter of offer will follow shortly.' +
+                  '<br>Yours faithfully<br>Human Resource';
+            Mail.Create(Recepients, Subject, Body, true);
+            TempBlob.CreateOutStream(Outs);
+            RecRef.Open(Database::"Job Applications");
+            fref := RecRef.field(1);
+            fref.setrange(HrJobApplication."No.");
+            Report.SaveAs(Report::"Offer Letter", '', ReportFormat::Pdf, Outs, RecRef);
+            TempBlob.CreateInStream(DocStream);
+            Mail.AddAttachment(StrSubstNo('%1 Offer Letter.pdf', HrJobApplication."Job Description"), 'pdf', DocStream);
+            Email.Send(Mail);
+            RecRef.Close();
+        end;
+        if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Short Term"] then begin
+            //FileName := PortalReports.IanCreatePathWithVariable(AttachementFilePaths."Appraisal Print Outs") + HrJobApplication."No." + '' + 'OfferLetter' + '.pdf';
+            Clear(OfferLetterShortTerm);
+            OfferLetterShortTerm.SetTableView(HrJobApplication);
+            //OfferLetterShortTerm.SaveAsPdf(FileName);
+            Recepients.Add(HrJobApplication."E-Mail");
+            Subject := 'OFFER LETTER';
+            Body := 'Dear ' + Format(HrJobApplication."First Name" + ' ' + HrJobApplication."Middle Name" + ' ' + HrJobApplication."Last Name") + ' <br>We are delighted to inform you that you have been selected for the position of ' +
+                  Format(HrJobApplication."Job Title") + ' that you were interviewed on.<br>The letter of offer will follow shortly.' +
+                  '<br>Yours faithfully<br>Human Resource';
+            Mail.Create(Recepients, Subject, Body, true);
+            TempBlob.CreateOutStream(Outs);
+            RecRef.Open(Database::"Job Applications");
+            fref := RecRef.field(1);
+            fref.setrange(HrJobApplication."No.");
+            Report.SaveAs(Report::"Offer Letter- Short Term", '', ReportFormat::Pdf, Outs, RecRef);
+            TempBlob.CreateInStream(DocStream);
+            Mail.AddAttachment(StrSubstNo('%1 Offer Letter.pdf', HrJobApplication."Job Description"), 'pdf', DocStream);
+            Email.Send(Mail);
+            RecRef.Close();
+        end;
+        //IanSoftFactory.IanSendEmailWithSingleAttachement(Recepients, Subject, Body, 'Offer Letter.pdf', AttachmentType::PDF, Inst);
+        IanOnAfterSendOfferLetter(HrJobApplication);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnAfterSendOfferLetter', '', false, false)]
+    local procedure IanChangeStatusOfApplicantToOfferLetter(HrJobApplication: Record "Job Applications")
+    begin
+        HrJobApplication."Job Application status" := HrJobApplication."Job Application status"::"Offer Letter";
+        HrJobApplication.Modify(true);
+    end;
+
+    local procedure "*************Automated Checks*************"()
+    begin
+    end;
+
+    local procedure IanCheckIfJobRequsitionDeadlineIsReached(var JobRequisition: Record "Job Requisition"): Boolean
+    begin
+        if JobRequisition."End Date" = Today then
+            exit(true)
+        else
+            exit(false);
+    end;
+
+    local procedure "****************Send mail notifications********************"()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnAfterMarkApplicantAsQualified', '', false, false)]
+    local procedure IanSendMailNotificationsToSuccessfullApplicant(HrJobApplication: Record "Job Applications")
+    var
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: list of [Text];
+        Subject: Text;
+        Body: Text;
+    begin
+        Recepients.add(HrJobApplication."E-Mail");
+        Subject := 'Successfull Application';
+        Body := 'Dear ' + Format(HrJobApplication."First Name" + ' ' + HrJobApplication."Middle Name" + ' ' + HrJobApplication."Last Name") + ' <br>We acknowledge receipt of your application for the advertised position of' +
+              Format(HrJobApplication."Job Title") + ' and thank you for your interest.<br>We are delighted to inform you that your application has been successful.' +
+              '<br>You will receive an interview invitation by email in due course.' +
+              '<br>Yours faithfully<br>Human Resource';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+    end;
+
+    procedure IanSendPoliteRejectionToUnsuccessfulApplicant(HrJobApplication: Record "Job Applications")
+    var
+        IanSoftFactory: Codeunit IanSoftFactory;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepients: list of [Text];
+        Subject: Text;
+        Body: Text;
+    begin
+        Recepients.Add(HrJobApplication."E-Mail");
+        Subject := 'Successfull Application';
+        Body := 'Dear ' + Format(HrJobApplication."First Name") + ',' +
+              '<br>Thank you for your interest in the ' + Format(HrJobApplication."Job Description") + ' with KEMRI Wellcome Trust Research Programme.' +
+              '<br><br>While your skills and background are impressive, we have decided to proceed with other applicants who more closely fit our needs at this time.' +
+              '<br><br>We appreciate your time and effort in submitting an application. We encourage you to visit our career portal for additional openings.' +
+              '<br><br>Thank you again for your interest in working with KEMRI Wellcome Trust Research Programme and we wish you success in your job search and future career.' +
+              '<br>Kind regards,' +
+              '<br>KWTRP Recruitment Team.';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
+    end;
+
+    Procedure AcceptOfferLetter(JobApp: Record "Job Applications")
+    begin
+        JobApp."Accept Offer Letter" := true;
+        JobApp.Modify();
+    end;
+
+    Procedure GetJobCompetencies(Hrjobs: Record "HR Jobs")
+    var
+        JobComptencies: Record "Hr Job Competencies";
+        HRJobComptencies: Record "Hr Job Competencies";
+        EvaluatedGrade: Integer;
+        GrantApprovers: Record "Grant Approvers";
+        ok: Boolean;
+        IsGrade8: Boolean;
+        CompetenceCategories: Record "Competence Categories";
+    begin
+        JobComptencies.Reset();
+        JobComptencies.SetRange("Job ID", HRJobs."Job ID");
+        if JobComptencies.FindSet() then
+            JobComptencies.DeleteAll();
+
+        IsGrade8 := false;
+        if Evaluate(EvaluatedGrade, Hrjobs.Grade) then begin
+            if EvaluatedGrade >= 8 then
+                IsGrade8 := true;
+            CompetenceCategories.Reset();
+            if IsGrade8 then
+                CompetenceCategories.Setfilter("Staff Category",'%1|%2', CompetenceCategories."Staff Category"::Managers,CompetenceCategories."Staff Category"::Both)
+            else
+                CompetenceCategories.Setfilter("Staff Category",'%1|%2', CompetenceCategories."Staff Category"::Staff,CompetenceCategories."Staff Category"::Both);
+            if CompetenceCategories.FindSet() then begin
+                repeat
+                    HRJobComptencies.init();
+                    HRJobComptencies."Job ID" := HRjobs."Job ID";
+                    HRJobComptencies."Competence Description" := CompetenceCategories.Category;
+                    HRJobComptencies."Line No" := HRJobComptencies.GetLastEntryNo() +1;
+                    HRJobComptencies.Insert(true);
+                until CompetenceCategories.Next = 0;
+            end;
+        end;
+    end;
+}
+
