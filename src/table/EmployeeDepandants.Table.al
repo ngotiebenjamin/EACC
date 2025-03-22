@@ -1,7 +1,8 @@
 table 52203494 "Employee Depandants"
 {
     Caption = 'Employee Dependants';
-
+    LookupPageId = "Employee Depandants";
+    DrillDownPageId = "Employee Depandants";
     fields
     {
         field(1; "Line No."; Integer)
@@ -13,8 +14,18 @@ table 52203494 "Employee Depandants"
         {
             DataClassification = CustomerContent;
             TableRelation = Employee;
-            //This property is currently not supported
-            //TestTableRelation = false;
+            trigger OnValidate()
+            var
+                Emp: Record Employee;
+            begin
+                if Emp.Get("Employee No.") then begin
+                    if Staff then begin
+                        "Full Name" := Emp.FullName();
+                        "ID/Birth Certificate No." := Emp."National ID";
+                        "Date of Birth" := Emp."Birth Date";
+                    end;
+                end;
+            end;
         }
         field(3; "Full Name"; Text[70])
         {
@@ -105,7 +116,10 @@ table 52203494 "Employee Depandants"
         }
         field(7002; Staff; Boolean)
         {
-            
+            trigger OnValidate()
+            begin
+                Validate("Employee No.");
+            end;
         }
         field(7003; Ward; Code[20])
         {

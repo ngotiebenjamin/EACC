@@ -40,7 +40,7 @@ report 52203431 "Bonus Report"
             column(NationalID_Employee; Employee."National ID")
             {
             }
-            column(NHIFNumber_Employee; Employee."NHIF Number")
+            column(SHIFNumber_Employee; Employee."SHIF Number")
             {
             }
             column(EmpName; EmpName)
@@ -76,7 +76,7 @@ report 52203431 "Bonus Report"
             column(NetPay; NetPay)
             {
             }
-            column(NHIFAmount; NHIFAmount)
+            column(SHIFAmount; SHIFAmount)
             {
             }
             column(ServicePeriod; ServicePeriod)
@@ -96,21 +96,21 @@ report 52203431 "Bonus Report"
                 Pension := 0;
                 TaxablePay := 0;
                 NetPay := 0;
-                NHIFAmount := 0;
+                SHIFAmount := 0;
 
                 PrPeriodTrans.Reset();
                 PrPeriodTrans.SetRange("Employee Code", Employee."No.");
                 PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
                 if PrPeriodTrans.FindSet then
                     repeat
-                        if PrPeriodTrans."Transaction Code" = 'BN' then NHIFAmount := PrPeriodTrans.Amount;
+                        if PrPeriodTrans."Transaction Code" = 'BN' then SHIFAmount := PrPeriodTrans.Amount;
                     until PrPeriodTrans.Next = 0;
 
 
                 ServicePeriod := HRDates.DetermineAge(Employee."Employment Date", PayrollPeriod);
 
 
-                if NHIFAmount = 0 then
+                if SHIFAmount = 0 then
                     CurrReport.Skip;
             end;
 
@@ -173,7 +173,7 @@ report 52203431 "Bonus Report"
         PeriodName: Text;
         PayrollPeriods: Record "Payroll Periods";
         NetPay: Decimal;
-        NHIFAmount: Decimal;
+        SHIFAmount: Decimal;
         IncludeInactiveEmployees: Boolean;
         PayrollTransactionCode: Record "Payroll Transaction Code";
         ServicePeriod: Text;

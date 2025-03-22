@@ -25,7 +25,7 @@ table 52203472 "Disciplinary Case Header"
             begin
 
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                 end;

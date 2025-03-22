@@ -20,7 +20,7 @@ table 52203428 "Applicant Relatives"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
             end;
         }
         field(4; "Employee Name"; Text[100])

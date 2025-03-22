@@ -12,6 +12,10 @@ tableextension 52203425 "Company Information Ext" extends "Company Information"
         {
 
         }
+        field(70003; Motto; Text[200])
+        {
+            DataClassification = ToBeClassified;
+        }
 
     }
 }

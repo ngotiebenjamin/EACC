@@ -31,13 +31,13 @@ codeunit 52203442 "Create NetPay File"
     var
         BlankFiller: Text[250];
     begin
-        FnEnterCell(1, 1, 'P/F No', '', true);
-        FnEnterCell(1, 2, 'Employee Name', '', true);
-        FnEnterCell(1, 3, 'Bank Name', '', true);
-        FnEnterCell(1, 4, 'Bank Account No', '', true);
+        FnEnterCell(1, 1, 'Employee Name', '', true);
+        FnEnterCell(1, 2, 'Employee Account No', '', true);
+        FnEnterCell(1, 3, 'Net Amount', '', true);
+        FnEnterCell(1, 4, 'Bank Name', '', true);
         FnEnterCell(1, 5, 'Bank Code', '', true);
-        FnEnterCell(1, 6, 'Net Amount', '', true);
-        FnEnterCell(1, 7, 'Period', '', true);
+        FnEnterCell(1, 6, 'Period', '', true);
+        FnEnterCell(1, 7, 'Bank Account No', '', true);
     end;
 
     local procedure FnEnterCell(RowNo: Integer; ColumnNo: Integer; CellValue: Text[250]; NumberFormat: Text[30]; Bold: Boolean)
@@ -83,6 +83,18 @@ codeunit 52203442 "Create NetPay File"
         FnEnterCell(RowNo, 5, BranchCode, '', false);
         FnEnterCell(RowNo, 6, AccNo, '', false);
         FnEnterCell(RowNo, 7, Format(NetPay), '0.00', false);
+    end;
+
+
+    procedure FnCreateBookExcelFile(SheetName: Text; FileName: Text)
+    var
+        Text001: Label 'GIFI';
+    begin
+        TempExcelBuffer.CreateNewBook(FileName);
+        TempExcelBuffer.WriteSheet(SheetName, CompanyName, UserId);
+        TempExcelBuffer.CloseBook();
+        TempExcelBuffer.SetFriendlyFilename((FileName));
+        TempExcelBuffer.OpenExcel();
     end;
 }
 

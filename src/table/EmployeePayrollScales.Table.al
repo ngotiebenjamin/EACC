@@ -66,7 +66,7 @@ table 52203511 "Employee Payroll Scales"
 
     fieldgroups
     {
-        fieldgroup(DropDown; Scale, Sequence, "Inpatient Ward Entitlement") { }
+        fieldgroup(DropDown; Scale, Sequence) { }
     }
 
     var

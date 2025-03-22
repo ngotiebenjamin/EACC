@@ -21,7 +21,7 @@ table 52203534 "Grant Approvers"
             trigger OnValidate()
             begin
                 if Employee.Get(Admin) then
-                    "Admin Name" := Employee."Full Name";
+                    "Admin Name" := Employee.FullName();
             end;
         }
         field(4; "Admin Name"; Text[70])

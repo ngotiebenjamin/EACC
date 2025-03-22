@@ -23,7 +23,7 @@ table 52203501 "Employee Exit"
                 end;
 
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     Grade := Employee.Grade;
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";

@@ -11,7 +11,7 @@ table 52203677 "Report Receivers"
             trigger OnValidate()
             begin
                 Employee.Get("Employee No");
-                "Employee Name" := Employee."Full Name";
+                "Employee Name" := Employee.FullName();
                 "E-mail" := Employee."Company E-Mail";
             end;
         }

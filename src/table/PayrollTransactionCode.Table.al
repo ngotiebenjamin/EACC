@@ -18,10 +18,10 @@ table 52203664 "Payroll Transaction Code"
             Description = 'None,Increasing,Reducing';
             OptionMembers = "None",Increasing,Reducing;
         }
-        field(5; "Transaction Type"; Option)
+        field(5; "Transaction Type"; Enum "Payroll Transaction Type")
         {
-            Description = 'Income,Deduction';
-            OptionMembers = Income,Deduction,"Company Deduction";
+            //Description = 'Income,Deduction';
+            // OptionMembers = Income,Deduction,"Company Deduction";
         }
         field(6; Frequency; Option)
         {
@@ -307,6 +307,67 @@ table 52203664 "Payroll Transaction Code"
         {
             DataClassification = CustomerContent;
         }
+         field(39003961; "Basic Pay"; Boolean)
+        {
+            trigger OnValidate()
+            var
+            Earnings: Record "Payroll Transaction Code";
+            begin
+                Rec.TestField("Transaction Type", "Transaction Type"::Income);
+                Earnings.Reset();
+                Earnings.SetFilter("Transaction Code",'<>%1',"Transaction Code");
+                Earnings.SetRange("Basic Pay",true);
+                if Earnings.FindFirst() then
+                Error(StrSubstNo('%1 is already set as Basic Pay. There can only be one Basic Pay',Earnings."Transaction Name"));
+            end;
+        }
+        field(39003962;PAYE;Boolean)
+        {
+            trigger OnValidate()
+            var
+            Deductions: Record "Payroll Transaction Code";
+            begin
+                Rec.TestField("Transaction Type", "Transaction Type"::Deduction);
+                Deductions.Reset();
+                Deductions.SetFilter("Transaction Code",'<>%1',"Transaction Code");
+                Deductions.SetRange(PAYE,true);
+                if Deductions.FindFirst() then
+                Error(StrSubstNo('%1 is already set as PAYE. There can only be one PAYE',Deductions."Transaction Name"));
+            end;
+        }
+        field(39003963;Statutory; Boolean)
+        {
+        }
+        field(39003964; "Relief Code"; Code[20])
+        {
+            TableRelation = "Payroll Transaction Code"."Transaction Code" where("Transaction Type" =Const(Income));
+        }
+        field(39003965; "Show on Payroll Summary"; Boolean)
+        {
+        }
+        field(39003966; "Non-Regular Pay"; Boolean)
+        {
+        }
+        field(39003967; "Calculation Method"; Enum "Payroll Calculation Method")
+        {
+            trigger OnValidate()
+            begin
+                if "Calculation Method" = "Calculation Method"::Formula then
+                begin
+                 Validate("Is Formula",true);
+                end;
+            end;
+        }
+        
+        field(39003968; "Bracket Table"; Code[10])
+        {
+            TableRelation = "Bracket Table"."Table Code";
+        }
+         field(39003969; "Non-Cash Benefit"; Boolean)
+        {
+            Description = 'Does staff not receive cash for this transaction';
+        }
+        
     }
 
     keys

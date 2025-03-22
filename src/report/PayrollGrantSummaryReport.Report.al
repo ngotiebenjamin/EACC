@@ -76,7 +76,7 @@ report 52203548 "Payroll Grant Summary Report"
             column(TotBasicPay; TotBasicPay)
             {
             }
-            column(NHIF; NHIF)
+            column(SHIF; SHIF)
             {
             }
             column(PAYE; PAYE)
@@ -142,7 +142,7 @@ report 52203548 "Payroll Grant Summary Report"
                 GrossPay := 0;
                 NetPay := 0;
                 Pension := 0;
-                NHIF := 0;
+                SHIF := 0;
                 NSSF := 0;
                 PAYE := 0;
                 OtherDeduction := 0;
@@ -253,10 +253,10 @@ report 52203548 "Payroll Grant Summary Report"
                 PeriodTrans.Reset();
                 PeriodTrans.SetRange(PeriodTrans."Employee Code", "Payroll Charged Grants"."Emp Code");
                 PeriodTrans.SetRange(PeriodTrans."Payroll Period", "Payroll Charged Grants"."Payroll Period");
-                PeriodTrans.SetFilter("Transaction Code", 'NHIF');
+                PeriodTrans.SetFilter("Transaction Code", 'SHIF');
                 if PeriodTrans.Find('-') then begin
                     repeat
-                        NHIF += (PeriodTrans.Amount * ("Payroll Charged Grants".Percentage / 100));
+                        SHIF += (PeriodTrans.Amount * ("Payroll Charged Grants".Percentage / 100));
                     until PeriodTrans.Next = 0;
                 end;
 
@@ -444,7 +444,7 @@ report 52203548 "Payroll Grant Summary Report"
         Approved_by______________________________________Date_________________CaptionLbl: Label 'Approved by……………………………………………………..                Date……………………………………………';
         Totals_CaptionLbl: Label 'Totals:';
         Percentage: Decimal;
-        NHIF: Decimal;
+        SHIF: Decimal;
         PAYE: Decimal;
         NSSF: Decimal;
         Pension: Decimal;

@@ -249,7 +249,7 @@ report 52203503 "Job Applications Employees"
             column(GlobalDimension1Name_JobApplications; "Job Applications"."Global Dimension 1 Name")
             {
             }
-            column(NHIFNumber_JobApplications; "Job Applications"."NHIF Number")
+            column(SHIFNumber_JobApplications; "Job Applications"."SHIF Number")
             {
             }
             column(NSSFNumber_JobApplications; "Job Applications"."NSSF Number")

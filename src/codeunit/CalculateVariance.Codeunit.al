@@ -147,7 +147,7 @@ codeunit 52203432 "Calculate Variance"
                     DetailedPayrollVariance."Transaction Code" := 'GPAY';
                     DetailedPayrollVariance."Transaction Name" := 'Gross Pay';
                     DetailedPayrollVariance."Employee No." := Employee."No.";
-                    DetailedPayrollVariance."Employee Name" := Employee."Full Name";
+                    DetailedPayrollVariance."Employee Name" := Employee.FullName();
                     DetailedPayrollVariance."Current Period" := CurrentPeriod;
                     DetailedPayrollVariance."Previous Period" := PreviousPeriod;
                     DetailedPayrollVariance."Previous Amount" := PreviousAmount;
@@ -164,7 +164,7 @@ codeunit 52203432 "Calculate Variance"
                     DetailedPayrollVariance."Transaction Code" := 'GPAY';
                     DetailedPayrollVariance."Transaction Name" := 'Gross Pay';
                     DetailedPayrollVariance."Employee No." := Employee."No.";
-                    DetailedPayrollVariance."Employee Name" := Employee."Full Name";
+                    DetailedPayrollVariance."Employee Name" := Employee.FullName();
                     DetailedPayrollVariance."Current Period" := CurrentPeriod;
                     DetailedPayrollVariance."Previous Period" := PreviousPeriod;
                     DetailedPayrollVariance."Previous Amount" := PreviousAmount;

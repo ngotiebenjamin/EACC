@@ -26,7 +26,7 @@ table 52203738 "Workflow User Group Member ESS"
                     exit;
                 Employee.Get("Approver No.");
 
-                "Approver Name" := Employee."Full Name";
+                "Approver Name" := Employee.FullName();
 
                 if "Sequence No." = 0 then begin
                     SequenceNo := 1;
@@ -55,7 +55,7 @@ table 52203738 "Workflow User Group Member ESS"
                     exit;
                 Employee.Get("Sender No.");
 
-                "Sender Name" := Employee."Full Name";
+                "Sender Name" := Employee.FullName();
             end;
         }
         field(5; "Sender Name"; Text[100])

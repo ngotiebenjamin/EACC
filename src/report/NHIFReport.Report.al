@@ -1,9 +1,9 @@
-report 52203527 "NHIF Report"
+report 52203527 "SHIF Report"
 {
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/NHIF Report.rdlc';
+    RDLCLayout = './ssrs/SHIF Report.rdlc';
 
     dataset
     {
@@ -40,7 +40,7 @@ report 52203527 "NHIF Report"
             column(NationalID_Employee; Employee."National ID")
             {
             }
-            column(NHIFNumber_Employee; Employee."NHIF Number")
+            column(SHIFNumber_Employee; Employee."SHIF Number")
             {
             }
             column(EmpName; EmpName)
@@ -76,7 +76,7 @@ report 52203527 "NHIF Report"
             column(NetPay; NetPay)
             {
             }
-            column(NHIFAmount; NHIFAmount)
+            column(SHIFAmount; SHIFAmount)
             {
             }
             column(EmployerPin; EmployerPin)
@@ -95,18 +95,18 @@ report 52203527 "NHIF Report"
                 Pension := 0;
                 TaxablePay := 0;
                 NetPay := 0;
-                NHIFAmount := 0;
+                SHIFAmount := 0;
 
                 PrPeriodTrans.Reset();
                 PrPeriodTrans.SetRange("Employee Code", Employee."No.");
                 PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
                 if PrPeriodTrans.FindSet then
                     repeat
-                        if PrPeriodTrans."Transaction Code" = 'NHIF' then NHIFAmount := PrPeriodTrans.Amount;
+                        if PrPeriodTrans."Transaction Code" = 'SHIF' then SHIFAmount := PrPeriodTrans.Amount;
                     until PrPeriodTrans.Next = 0;
 
 
-                if NHIFAmount = 0 then
+                if SHIFAmount = 0 then
                     CurrReport.Skip;
             end;
 
@@ -172,7 +172,7 @@ report 52203527 "NHIF Report"
         PeriodName: Text;
         PayrollPeriods: Record "Payroll Periods";
         NetPay: Decimal;
-        NHIFAmount: Decimal;
+        SHIFAmount: Decimal;
         IncludeInactiveEmployees: Boolean;
         EmployerPin: Code[50];
 }

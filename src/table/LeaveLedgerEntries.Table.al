@@ -1,13 +1,6 @@
 table 52203609 "Leave Ledger Entries"
 {
-    // =====================================================================
-    // TechnoBrain Pvt Ltd.
-    // =====================================================================
-    // Component   Version  Date       User
-    // =====================================================================
-    // LM            1.0      04/08/2016 VKP
-    //                      - Initial Version
-    // =====================================================================
+
 
     DrillDownPageID = "HR Leave Ledger Entries";
     LookupPageID = "HR Leave Ledger Entries";

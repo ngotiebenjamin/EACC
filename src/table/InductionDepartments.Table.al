@@ -19,7 +19,7 @@ table 52203561 "Induction Departments"
             trigger OnValidate()
             begin
                 if Employee.Get(HOD) then
-                    "HOD Name" := Employee."Full Name";
+                    "HOD Name" := Employee.FullName();
             end;
         }
         field(4; "HOD Name"; Text[70])
@@ -38,7 +38,7 @@ table 52203561 "Induction Departments"
             trigger OnValidate()
             begin
                 if Employee.Get(Substitute) then
-                    "Substitute Name" := Employee."Full Name";
+                    "Substitute Name" := Employee.FullName();
             end;
         }
         field(7; "Substitute Name"; Text[70])

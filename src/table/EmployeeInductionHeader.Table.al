@@ -23,7 +23,7 @@ table 52203504 "Employee Induction Header"
                     InductionDepartments.findfirst();
 
                     "Employee No" := Employee."No.";
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     "Global Dimension 3 Code" := Employee."Global Dimension 3 Code";

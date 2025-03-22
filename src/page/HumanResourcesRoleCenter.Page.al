@@ -36,11 +36,13 @@ page 52203621 "HR Role Center"
             part(Control1907692008; "Active Employees")
             {
                 ApplicationArea = all;
+
             }
             part(Control1905989608; "Active Grants")
             {
                 //AccessByPermission = TableData "Donor List" = R;
                 ApplicationArea = all;
+                Visible = false;
             }
             part(Control1; "Trailing Sales Orders Chart")
             {
@@ -51,23 +53,13 @@ page 52203621 "HR Role Center"
             part(Control4; "My Job Queue")
             {
                 ApplicationArea = all;
-                Visible = true;
+                Visible = false;
             }
 
             part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
             {
                 ApplicationArea = all;
             }
-#if not CLEAN21
-            part(Control13; "Power BI Report Spinner Part")
-            {
-                ApplicationArea = all;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                Visible = false;
-                ObsoleteTag = '21.0';
-            }
-#endif
             systempart(Control1901377608; MyNotes)
             {
                 ApplicationArea = all;
@@ -175,7 +167,7 @@ page 52203621 "HR Role Center"
                 {
                     ApplicationArea = all;
                     Caption = 'Expetriates';
-
+                    Visible = false;
 
                     RunObject = Page "Expetriate List";
                     RunPageLink = "Employee Status" = const(active);
@@ -185,7 +177,7 @@ page 52203621 "HR Role Center"
                 {
                     ApplicationArea = all;
                     Caption = 'Arch Employees';
-
+                    Visible = false;
 
                     RunObject = Page "Arch Employee List";
                     RunPageLink = "Employee Status" = const(active);
@@ -1275,16 +1267,7 @@ page 52203621 "HR Role Center"
 
                         RunObject = page "Payroll Transaction Codes";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
-                    }
-                    action("NHIF Matrix")
-                    {
-                        ApplicationArea = all;
-                        Caption = 'NHIF Matrix';
-
-
-                        RunObject = page "NHIF Matrix";
-                        ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
-                    }
+                    }                    
                     action("Paye Matrix")
                     {
                         ApplicationArea = all;
@@ -1294,6 +1277,12 @@ page 52203621 "HR Role Center"
                         RunObject = page "PAYE Matrix";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
                     }
+                    action("Bracket Tables")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Bracket Tables';
+                        RunObject = page "Bracket Tables";
+                    }
                     action("Rates & Ceillings")
                     {
                         ApplicationArea = all;
@@ -1301,15 +1290,6 @@ page 52203621 "HR Role Center"
 
 
                         RunObject = page "Payroll Rates & Ceillings";
-                        ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
-                    }
-                    action("NSSF Setup")
-                    {
-                        ApplicationArea = all;
-                        Caption = 'NSSF Setup';
-
-
-                        RunObject = page "Payroll NSSF";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
                     }
                     action("Payroll Scales")
@@ -1325,38 +1305,19 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Employee Posting Groups';
-
-
                         RunObject = page "Employee Posting Groups";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
                     }
-                    action("Historical Paye Matrix")
-                    {
-                        ApplicationArea = all;
-                        Caption = 'Historical Paye Matrix';
 
-
-                        RunObject = page "Historcal Paye Matrix";
-                        ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
-                    }
                     action("Payroll Historical Data")
                     {
                         ApplicationArea = all;
                         Caption = 'Payroll Historical Data';
-
-
+                        Visible  = false;
                         RunObject = page "Payroll Historical Data";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
                     }
-                    action("Covid Paye Matrix")
-                    {
-                        ApplicationArea = all;
-                        Caption = 'Covid Paye Matrix';
 
-
-                        RunObject = page "Covid PAYE Matrix";
-                        ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
-                    }
                 }
                 group("Periodic Activies")
                 {
@@ -1391,14 +1352,25 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'EFT File';
-
-
                         RunObject = report "Create EFT File";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
+                    }
+                      action("Generate Payroll Journal")
+                    {
+                        Image = InsertCurrency;
+                        RunObject = Report "Post Payroll";
+                        ApplicationArea = All;
+                    }
+                    action("Generate EFT")
+                    {
+                        Image =Payment;
+                        RunObject = Report "Create Payroll EFT";
+                        ApplicationArea = All;
                     }
                     action("Historical Data")
                     {
                         ApplicationArea = all;
+                        Visible = false;
                         Caption = 'Historical Data';
                         RunObject = page "Payroll period trans list";
                         ToolTip = 'View or edit the codes for item charges that yo ';
@@ -1466,13 +1438,13 @@ page 52203621 "HR Role Center"
                         RunObject = report "NSSF Report";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
                     }
-                    action("NHIF Report")
+                    action("SHIF Report")
                     {
                         ApplicationArea = all;
-                        Caption = 'NHIF Report';
+                        Caption = 'SHIF Report';
 
 
-                        RunObject = report "NHIF Report";
+                        RunObject = report "SHIF Report";
                         ToolTip = 'View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor''s purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.';
                     }
                     action("PAYE Report")
@@ -1721,7 +1693,7 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Overtime Matrix';
-                        RunObject = Page Overtime;
+                        RunObject = Page "Overtime Matrix";
                     }
                 }
                 group("Overtime Reports")
@@ -1948,12 +1920,27 @@ page 52203621 "HR Role Center"
                         Image = PostedOrder;
                         RunObject = Page "Hr Trainers";
                     }
+                    action("Nature of Trainings")
+                    {
+                        ApplicationArea = All;
+                        Image = Translation;
+                        RunObject = Page "Nature of Trainings";
+                    }
                 }
                 group("Action435")
                 {
                     Caption = 'Process';
+                    action("Training Plans")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Plans';
+                        Image = Planning;
+                        RunObject = Page "Training Plans";
+                      
+                    }
                     action("Academic Training")
                     {
+                        Visible =false;
                         ApplicationArea = all;
                         Caption = 'Academic Training';
                         Image = PostedOrder;
@@ -1962,6 +1949,7 @@ page 52203621 "HR Role Center"
                     }
                     action("Group Trainings")
                     {
+                        Visible =false;
                         ApplicationArea = all;
                         Caption = 'Group Trainings';
                         Image = PostedOrder;
@@ -1970,6 +1958,7 @@ page 52203621 "HR Role Center"
                     }
                     action(Action465)
                     {
+                        Visible =false;
                         ApplicationArea = all;
                         Caption = 'Programm Trainings';
                         Image = PostedOrder;

@@ -68,7 +68,7 @@ codeunit 52203456 "Hr Induction Management"
 
                 EmployeeInductionHeader.No := EmpInductionNo;
                 EmployeeInductionHeader."Employee No" := Employee."No.";
-                EmployeeInductionHeader."Employee Name" := Employee."Full Name";
+                EmployeeInductionHeader."Employee Name" := Employee.FullName();
                 EmployeeInductionHeader."Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                 EmployeeInductionHeader."Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                 EmployeeInductionHeader."Global Dimension 3 Code" := Employee."Global Dimension 3 Code";
@@ -187,7 +187,7 @@ codeunit 52203456 "Hr Induction Management"
 
         Employee.Reset();
         Employee.Get(EmployeeInductionHeader."Action ID");
-        SenderNameRec := Employee."Full Name";
+        SenderNameRec := Employee.FullName();
 
         EmployeeInductionHeader."Action Section" := InductionClearanceSection.Department;
         EmployeeInductionHeader.Status := EmployeeInductionHeader.Status::Inductee;

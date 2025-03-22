@@ -31,11 +31,19 @@ table 52203463 "Cost Staging Breakdown"
         {
             DataClassification = CustomerContent;
         }
+        field(7; "Training Calendar"; Code[50])
+        {
+            TableRelation = "Training Calender"."Calender Code";
+        }
     }
+  
 
     keys
     {
-        key(Key1; "Application No", "Line No", "Employee No")
+        key(Key1; "Application No", "Employee No", "Line No")
+        {
+        }
+        Key(Key2; "Training Calendar")
         {
         }
     }
@@ -43,6 +51,25 @@ table 52203463 "Cost Staging Breakdown"
     fieldgroups
     {
     }
+      trigger OnInsert()
+    var
+    AcademicTraining: Record "Academic Training";
+    NoSeries: Codeunit "No. Series";
+    HumanResourceSetup: Record "Human Resources Setup";
+    begin
+        HumanResourceSetup.Get();
+        
+        Rec.Validate("Training Calendar",AcademicTraining."Training Calender");
+        if Rec."Training Calendar"=''then begin
+             TrainingCalender.Reset();
+        TrainingCalender.SetRange(Closed, false);
+        TrainingCalender.SetRange("Current Period", true);
+        if TrainingCalender.FindFirst() then
+            Validate("Training Calendar", TrainingCalender."Calender Code");
+        end;
+    end;
+    var
+    TrainingCalender: Record "Training Calender";
 
      procedure GetLastEntryNo(): Integer;
     var

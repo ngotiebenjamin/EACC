@@ -46,7 +46,7 @@ table 52203651 "Payroll Employee P9 Tax Info"
         field(14; NSSF; Decimal)
         {
         }
-        field(15; NHIF; Decimal)
+        field(15; SHIF; Decimal)
         {
         }
         field(16; Deductions; Decimal)
@@ -98,7 +98,7 @@ table 52203651 "Payroll Employee P9 Tax Info"
     {
         key(Key1; "Employee Code", "Payroll Period", "Line No.")
         {
-            SumIndexFields = "Basic Pay", "Gross Pay", "Net Pay", Allowances, Deductions, PAYE, NSSF, NHIF;
+            SumIndexFields = "Basic Pay", "Gross Pay", "Net Pay", Allowances, Deductions, PAYE, NSSF, SHIF;
         }
     }
 

@@ -7,7 +7,7 @@ pageextension 52203427 "Employee Posting Groups Ext" extends "Employee Posting G
         // Add changes to page layout here
         addafter("Payables Account")
         {
-            field("Salary Account"; Rec."Salary Account")
+             field("Salary Account"; Rec."Salary Account")
             {
                 ApplicationArea = All;
             }
@@ -39,7 +39,7 @@ pageextension 52203427 "Employee Posting Groups Ext" extends "Employee Posting G
             {
                 ApplicationArea = All;
             }
-            field("NHIF Account"; Rec."NHIF Account")
+            field("SHIF Account"; Rec."SHIF Account")
             {
                 ApplicationArea = All;
             }

@@ -84,7 +84,7 @@ codeunit 52203429 "Approval Event Handlers"
                 PayrollApprovalLineEntries.Init;
                 PayrollApprovalLineEntries."Payroll Period" := PayrollPeriod."Start Date";
                 PayrollApprovalLineEntries."Employee No." := Employee."No.";
-                PayrollApprovalLineEntries."Employee Name" := Employee."Full Name";
+                PayrollApprovalLineEntries."Employee Name" := Employee.FullName();
                 PayrollApprovalLineEntries.Insert;
             until Employee.Next = 0;
         end;

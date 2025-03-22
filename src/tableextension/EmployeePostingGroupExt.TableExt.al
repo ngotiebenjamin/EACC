@@ -42,7 +42,7 @@ tableextension 52203428 "Employee Posting Group Ext" extends "Employee Posting G
             DataClassification = CustomerContent;
             TableRelation = "G/L Account"."No.";
         }
-        field(50008; "NHIF Account"; Code[20])
+        field(50008; "SHIF Account"; Code[20])
         {
             DataClassification = CustomerContent;
             TableRelation = "G/L Account"."No.";

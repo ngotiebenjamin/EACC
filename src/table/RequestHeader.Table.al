@@ -377,14 +377,23 @@ table 52203678 "Request Header"
             TableRelation = "Imprest Purpose"."Purpose Code";
 
             trigger OnValidate()
+            var
+            PayrollVitalSetup: Record "Payroll Vital Setup";
+            NSSFICode: Code[20];
+            NSSFIICode: Code[20];
             begin
+                PayrollVitalSetup.Get;
+                NSSFICode := PayrollVitalSetup."NSSF Tier I Code";
+                NSSFIICode := PayrollVitalSetup."NSSF Tier II Code";
                 if ImprestPurpose.Get("Purpose Code") then begin
                     Purpose :=ImprestPurpose."Purpose Desscription";
                     if ImprestPurpose."New Employee" then begin
                         PayrollSalaryCard.Get("Employee No.");
                         "Basic Pay" := PayrollSalaryCard."Basic Pay";
                         "1/3 of Basic" := "Basic Pay" / 3;
-                        "Take Home" := "Basic Pay" - (PayrollProcessing.fnGetEmployeePaye("Basic Pay", false) + PayrollProcessing.fnGetEmployeeNHIF("Basic Pay") + PayrollProcessing.fnGetEmployeeNSSF("Basic Pay"));
+                        
+
+                        "Take Home" := "Basic Pay" - (PayrollProcessing.fnGetEmployeePaye("Basic Pay", false) + PayrollProcessing.fnGetEmployeeSHIF("Basic Pay") + PayrollProcessing.GetBracketNSSFI(NSSFICode,"Basic Pay")+ PayrollProcessing.GetBracketNSSFI(NSSFIICode,"Basic Pay"));
                         "Current Net Pay" := "Take Home";
                     end;
                     if not ImprestPurpose."New Employee" then begin
@@ -500,13 +509,20 @@ table 52203678 "Request Header"
             DataClassification = CustomerContent;
 
             trigger OnValidate()
+            var
+                PayrollVitalSetup: Record "Payroll Vital Setup";
+                NSSFICode: Code[20];
+                NSSFIICode: Code[20];
             begin
+                PayrollVitalSetup.Get;
+                NSSFICode := PayrollVitalSetup."NSSF Tier I Code";
+                NSSFIICode := PayrollVitalSetup."NSSF Tier II Code";
                 if "Amount Requested" = 0 then
                     exit;
                 "Take Home" := "Current Net Pay" - "Amount Requested";
                 Paye := PayrollProcessing.fnGetEmployeePaye("Basic Pay", false);
-                NSSF := PayrollProcessing.fnGetEmployeeNSSF("Basic Pay");
-                NHIF := PayrollProcessing.fnGetEmployeeNHIF("Basic Pay");
+                NSSF :=PayrollProcessing.GetBracketNSSFI(NSSFICode,"Basic Pay")+ PayrollProcessing.GetBracketNSSFI(NSSFIICode,"Basic Pay");
+                SHIF := PayrollProcessing.fnGetEmployeeSHIF("Basic Pay");
                 if "Amount Requested" > "Basic Pay" then
                     Error('Cannot exceed %1', "Basic Pay");
                 if ImprestPurpose.Get("Purpose Code") then begin
@@ -517,11 +533,11 @@ table 52203678 "Request Header"
                             Instalments := "Amount Requested";
                     end;
                     if ImprestPurpose."New Employee" then begin
-                        if ("Basic Pay" - (Paye + NSSF + NHIF)) < "Amount Requested" then
-                            Error('Exceeds %1', ("Basic Pay" - (Paye + NSSF + NHIF)))
+                        if ("Basic Pay" - (Paye + NSSF + SHIF)) < "Amount Requested" then
+                            Error('Exceeds %1', ("Basic Pay" - (Paye + NSSF + SHIF)))
                         else begin
                             Instalments := "Amount Requested";
-                            "Take Home" := ("Basic Pay" - (Paye + NSSF + NHIF)) - "Amount Requested";
+                            "Take Home" := ("Basic Pay" - (Paye + NSSF + SHIF)) - "Amount Requested";
                         end;
                     end;
                 end;
@@ -680,7 +696,7 @@ table 52203678 "Request Header"
         HumanResourcesSetup: Record "Human Resources Setup";
         AppliedRequisitions: Integer;
         Paye: Decimal;
-        NHIF: Decimal;
+        SHIF: Decimal;
         NSSF: Decimal;
         PayrollProcessing: Codeunit "Payroll Processing";
 

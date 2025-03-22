@@ -225,7 +225,7 @@ codeunit 52203470 "Hr Succession Planning"
                     JobSuccessionLines.Init;
                     JobSuccessionLines."Succession No" := JobSuccessionHeader."Succession No";
                     JobSuccessionLines."Employee No" := Employee."No.";
-                    JobSuccessionLines."Employee Name" := Employee."Full Name";
+                    JobSuccessionLines."Employee Name" := Employee.FullName();
                     JobSuccessionLines."Has Grade" := JobSuccessionLines."Has Grade"::Yes;
                     JobSuccessionLines."Has Qualifications" := JobSuccessionLines."Has Qualifications"::Yes;
                     JobSuccessionLines."Reporting To Position" := JobSuccessionLines."Reporting To Position"::Yes;
@@ -240,7 +240,7 @@ codeunit 52203470 "Hr Succession Planning"
                         NextEmployeesinLine."Succession No" := JobSuccessionHeader."Succession No";
                         NextEmployeesinLine."Reporting To Position" := NextEmployeesinLine."Reporting To Position"::Yes;
                         NextEmployeesinLine."Employee No" := Employee."No.";
-                        NextEmployeesinLine."Employee Name" := Employee."Full Name";
+                        NextEmployeesinLine."Employee Name" := Employee.FullName();
                         NextEmployeesinLine."Reporting To Position" := NextEmployeesinLine."Reporting To Position"::Yes;
                         NextEmployeesinLine."Job Code" := Employee."Job Title";
                         NextEmployeesinLine."Job Title" := Employee."Job Description";

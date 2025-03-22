@@ -217,7 +217,7 @@ table 52203490 "Employee Change Request"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     if "Nature of Change" in ["Nature of Change"::"salary Increment"] then begin
                         "Current Grade" := Employee.Grade;
                         "Current Pointer" := Employee.Pointer;
@@ -429,7 +429,7 @@ table 52203490 "Employee Change Request"
                         Error('There is a COC underway for this employee: COC No %1', EmployeeChangeRequest."No.");
 
                     if Employee.Get("Employee No") then begin
-                        "Employee Name" := Employee."Full Name";
+                        "Employee Name" := Employee.FullName();
                     end;
 
 
@@ -474,7 +474,7 @@ table 52203490 "Employee Change Request"
 
                 if "Nature of Change" in ["Nature of Change"::"Contract Change Condition"] then begin
                     if Employee.Get("Employee No") then begin
-                        "Employee Name" := Employee."Full Name";
+                        "Employee Name" := Employee.FullName();
                     end;
 
 

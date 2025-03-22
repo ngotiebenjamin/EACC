@@ -317,7 +317,7 @@ page 52203821 "Seconded Employee Card"
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Number"; Rec."NHIF Number")
+                field("SHIF Number"; Rec."SHIF Number")
                 {
                     Applicationarea = all;
                 }

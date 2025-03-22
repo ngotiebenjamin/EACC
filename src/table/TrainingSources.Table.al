@@ -5,13 +5,13 @@ table 52203729 "Training Sources"
 
     fields
     {
-        field(1; Source; Text[30])
+        field(1; Source; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "From PMS"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 

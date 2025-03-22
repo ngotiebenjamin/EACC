@@ -38,7 +38,7 @@ table 52203724 "Training Need"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     "Employee Specific" := true;
                 end;
             end;
@@ -79,7 +79,7 @@ table 52203724 "Training Need"
         }
         field(15; "Training Category"; Text[50])
         {
-           
+           TableRelation = "Training Category";
         }
         field(16; "Proposed Trainer"; Text[250])
         {
@@ -97,17 +97,25 @@ table 52203724 "Training Need"
         {
            
         }
-        field(19; Group; Boolean)
+        field(19; Group; Code[20])
         {
-           
+           TableRelation = Dimension.Code where(Blocked=const(false));
         }
         field(20; "Target Group"; Text[100])
         {
-           
+           TableRelation = "Dimension Value".Code where("Dimension Code"=field(Group));
         }
         field(21; "No. Series"; Code[20])
         {
            
+        }
+        field(22; "Training Mode"; Code[30])
+        {
+            TableRelation = "Nature of Trainings";
+        }
+        field(23;"Training Calender";Code[30])
+        {
+            
         }
     }
 
@@ -129,6 +137,12 @@ table 52203724 "Training Need"
         "Document No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Need Nos", Today, true);
         "Created By" := UserId;
         "Created On" := Today;
+
+        TrainingCalender.Reset();
+        TrainingCalender.SetRange(Closed, false);
+        TrainingCalender.SetRange("Current Period", true);
+        if TrainingCalender.FindFirst() then
+            Validate("Training Calender", TrainingCalender."Calender Code");
     end;
 
     var
@@ -136,5 +150,6 @@ table 52203724 "Training Need"
         HumanResourceCommentLine: Record "Human Resource Comment Line";
         HumanResourcesSetup: Record "Human Resources Setup";
         NoSeriesManagement: Codeunit "No. Series";
+        TrainingCalender: Record "Training Calender";
 }
 

@@ -5,7 +5,10 @@ table 52203425 "Academic Training"
     {
         field(1; "Group No"; Code[20])
         {
-           
+            trigger OnValidate()
+            begin
+
+            end;
         }
         field(2; "Target Group"; Text[100])
         {
@@ -135,7 +138,7 @@ table 52203425 "Academic Training"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
             end;
         }
         field(23; "Employee Name"; Text[70])
@@ -185,6 +188,7 @@ table 52203425 "Academic Training"
         {
             TableRelation = "Training Sources";
         }
+      
     }
 
     keys
@@ -206,6 +210,13 @@ table 52203425 "Academic Training"
         "Group No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Academic Training Nos.", Today, true);
         "Created By" := UserId;
         "Created On" := CurrentDateTime;
+
+        TrainingCalender.Reset();
+        TrainingCalender.SetRange(Closed, false);
+        TrainingCalender.SetRange("Current Period", true);
+        if TrainingCalender.FindFirst() then
+            Validate("Training Calender", TrainingCalender."Calender Code");
+        // else
     end;
 
     var
@@ -215,5 +226,6 @@ table 52203425 "Academic Training"
         Employee: Record Employee;
         TrainingTypes: Record "Training Types";
         TrainingCategory: Record "Training Category";
+        TrainingCalender: Record "Training Calender";
 }
 

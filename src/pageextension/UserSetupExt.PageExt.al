@@ -11,6 +11,10 @@ pageextension 52203434 "User Setup Ext" extends "User Setup"
         }
         addafter(Email)
         {
+            field("Is Payroll Admin";Rec."Is Payroll Admin")
+            {
+                ApplicationArea = All;
+            }
             field("Is HR Admin"; Rec."Is HR Admin")
             {
                 Applicationarea = all;

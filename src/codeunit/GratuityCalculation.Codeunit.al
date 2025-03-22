@@ -292,48 +292,7 @@ codeunit 52203452 "Gratuity Calculation"
         end;
     end;
 
-    procedure IanGetEmployeePayeCovid(curTaxablePay: Decimal; IsSecondaryEmployee: Boolean; NoOfMonths: Decimal) PAYE: Decimal
-    var
-        prPAYE: Record "Covid PAYE Matrix";
-        curTempAmount: Decimal;
-        KeepCount: Integer;
-        TempPAYEMatrix: Record "Temp PAYE Matrix";
-    begin
-        KeepCount := 0;
-        TempPAYEMatrix.Reset();
-        TempPAYEMatrix.DeleteAll;
-
-        prPAYE.Reset();
-        if prPAYE.FindSet then begin
-            repeat
-                TempPAYEMatrix.Init;
-                TempPAYEMatrix.TransferFields(prPAYE);
-                TempPAYEMatrix."PAYE Tier" := prPAYE."PAYE Tier" * Round(NoOfMonths, 1, '<');
-                TempPAYEMatrix.Insert();
-            until prPAYE.Next = 0;
-        end;
-
-        TempPAYEMatrix.Reset();
-        if TempPAYEMatrix.FindFirst() then begin
-            if curTaxablePay < TempPAYEMatrix."PAYE Tier" then exit;
-            repeat
-                KeepCount += 1;
-                curTempAmount := curTaxablePay;
-                if curTaxablePay = 0 then exit;
-                if KeepCount = TempPAYEMatrix.Count then   //this is the last record or loop
-                    curTaxablePay := curTempAmount
-                else
-                    if curTempAmount >= TempPAYEMatrix."PAYE Tier" then
-                        curTempAmount := TempPAYEMatrix."PAYE Tier"
-                    else
-                        curTempAmount := curTempAmount;
-
-                PAYE := PAYE + (curTempAmount * (TempPAYEMatrix.Rate / 100));
-
-                curTaxablePay := curTaxablePay - curTempAmount;
-            until TempPAYEMatrix.Next = 0;
-        end;
-    end;
+   
 
     local procedure IanCountMonthsBefore2020(var EmployeeContractDetails: Record "Employee Contract Details"; BasicPay: Decimal; PayPeriod: Date): Decimal
     var
@@ -459,7 +418,6 @@ codeunit 52203452 "Gratuity Calculation"
         GratuityLast9Months := IanGetGratuityLast9Months(BasiPay, MonthsWithin9Months) * (PayrollVitalSetup."Gratuity %" / 100);
         PayeBefore2020 := IanGetEmployeePaye(TaxablePayBefore2020 + GratuityBefore2020, false, DataMonthsBefore2020);
         PayeFirst3Months := IanGetEmployeePaye(TaxablePayFirs3Months + GratuityFirst3Months, false, DataMonths3Months);
-        PayeonLast9Months := IanGetEmployeePayeCovid(TaxablePayLast9Months + GratuityLast9Months, false, DataMonths9Months);
         //ERROR(FORMAT(GratuityFirst3Months));
         //ERROR(FORMAT(TaxPaidLast9Months));//-TaxPaidLast9Months-(2400*DataMonths9Months))));//-(2400*ROUND(MonthsWithin9Months,1,'<'))));
         exit(((PayeBefore2020 - (1408 * DataMonthsBefore2020)) - TaxPaidBefore2020) + ((PayeFirst3Months - (1408 * DataMonths3Months)) - TaxPaidFirst3Months) +

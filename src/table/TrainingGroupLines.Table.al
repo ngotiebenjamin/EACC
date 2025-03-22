@@ -15,7 +15,7 @@ table 52203723 "Training Group Lines"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
             end;
         }
         field(3; "Employee Name"; Text[70])

@@ -533,7 +533,7 @@ table 52203576 "Job Applicant Profiles"
                 if (Rec.Grade = '') and (xRec.Grade <> '') then begin
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := 0;
-                        PayrollSalaryCard."Pays NHIF" := false;
+                        PayrollSalaryCard."Pays SHIF" := false;
                         PayrollSalaryCard."Pays NSSF" := false;
                         PayrollSalaryCard."Pays PAYE" := false;
                         PayrollSalaryCard.Modify(true);
@@ -548,7 +548,7 @@ table 52203576 "Job Applicant Profiles"
                 if (Rec.Grade <> xRec.Grade) then begin
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := 0;
-                        PayrollSalaryCard."Pays NHIF" := false;
+                        PayrollSalaryCard."Pays SHIF" := false;
                         PayrollSalaryCard."Pays NSSF" := false;
                         PayrollSalaryCard."Pays PAYE" := false;
                         PayrollSalaryCard.Modify(true);
@@ -574,7 +574,7 @@ table 52203576 "Job Applicant Profiles"
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := EmployeePayrollScales."Leave Allowance Amount";
                         if not Disabled then begin
-                            PayrollSalaryCard."Pays NHIF" := true;
+                            PayrollSalaryCard."Pays SHIF" := true;
                             PayrollSalaryCard."Pays NSSF" := true;
                             PayrollSalaryCard."Pays PAYE" := true;
                         end;
@@ -584,7 +584,7 @@ table 52203576 "Job Applicant Profiles"
                         PayrollSalaryCard.Init;
                         PayrollSalaryCard.Validate("Employee Code", "No.");
                         if not Disabled then begin
-                            PayrollSalaryCard."Pays NHIF" := true;
+                            PayrollSalaryCard."Pays SHIF" := true;
                             PayrollSalaryCard."Pays NSSF" := true;
                             PayrollSalaryCard."Pays PAYE" := true;
                         end;
@@ -617,28 +617,28 @@ table 52203576 "Job Applicant Profiles"
         {
             DataClassification = CustomerContent;
         }
-        field(70007; "NHIF Number"; Code[15])
+        field(70007; "SHIF Number"; Code[15])
         {
             DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
-                if "NHIF Number" = '' then
+                if "SHIF Number" = '' then
                     exit;
 
-                if "NHIF Number" = Format(0) then
-                    Error('NHIF No. cannot be 0');
+                if "SHIF Number" = Format(0) then
+                    Error('SHIF No. cannot be 0');
 
-                "NHIF Number" := UpperCase("NHIF Number");
+                "SHIF Number" := UpperCase("SHIF Number");
 
                 HasLower := false;
                 HasUpper := false;
                 HasNumeric := false;
 
-                KeyLen := StrLen("NHIF Number");
+                KeyLen := StrLen("SHIF Number");
 
-                for i := 1 to StrLen("NHIF Number") do begin
-                    case "NHIF Number"[i] of
+                for i := 1 to StrLen("SHIF Number") do begin
+                    case "SHIF Number"[i] of
                         'A' .. 'Z':
                             HasUpper := true;
                         'a' .. 'z':
@@ -649,7 +649,7 @@ table 52203576 "Job Applicant Profiles"
                 end;
 
                 if (not HasUpper) and (not HasNumeric) and (not HasNumeric) then
-                    Error('NHIF No. Must be alphanumeric');
+                    Error('SHIF No. Must be alphanumeric');
             end;
         }
         field(70008; "NSSF Number"; Code[15])

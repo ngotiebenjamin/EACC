@@ -124,6 +124,20 @@ table 52203617 "Leave Types"
         {
             DataClassification = CustomerContent;
         }
+         field(32;"Requires Notice"; Boolean)
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(33; "Notice Days"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            DecimalPlaces = 0;
+        }
+        field(34;"Days to Require Notice"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            DecimalPlaces = 0;
+        }
     }
 
     keys

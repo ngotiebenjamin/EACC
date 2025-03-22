@@ -143,10 +143,10 @@ codeunit 52203441 "Create Excell File"
     begin
         FnCreateHeaderMedical();
         Employee.Reset();
-        Employee.SetFilter("Employee Status", '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
-        Employee.SetFilter("Type of Employee", '%1|%2', Employee."Type of Employee"::Contract, Employee."Type of Employee"::Seconded);
+       // Employee.SetFilter("Employee Status", '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
+        //Employee.SetFilter("Type of Employee", '%1|%2', Employee."Type of Employee"::Contract, Employee."Type of Employee"::Seconded);
         Employee.SetRange(Status, Employee.Status::Active);
-        Employee.SetRange("Covered Medically", Employee."Covered Medically"::Yes);
+      //  Employee.SetRange("Covered Medically", Employee."Covered Medically"::Yes);
         if LocationCode <> '' then
             Employee.SetRange("Global Dimension 5 Code", LocationCode);
         Employee.SetFilter("Birth Date", '<>%1', 0D);

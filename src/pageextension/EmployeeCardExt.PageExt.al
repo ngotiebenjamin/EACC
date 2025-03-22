@@ -386,7 +386,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 Applicationarea = all;
 
             }
-            field("NHIF Number"; Rec."NHIF Number")
+            field("SHIF Number"; Rec."SHIF Number")
             {
                 Applicationarea = all;
 
@@ -747,6 +747,17 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     REPORT.Run(Report::"Confirmation Letter", true, false, Rec);
                 end;
             }
+            action("Employee Depandants")
+            {
+                ApplicationArea = All;
+                Image = "Report";
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                RunObject = Page "Employee Depandants";
+                RunPageLink = "Employee No." =field("No.");
+
+            }
         }
         addafter(Attachments)
         {
@@ -907,21 +918,21 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        EmployeeTypeOption := StrMenu(Text0002, 1, 'Which Type do you wish to create?');
-        if EmployeeTypeOption in [1] then
-            Rec."Type of Employee" := Rec."Type of Employee"::Contract;
-        if EmployeeTypeOption in [2] then
-            Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
-        if EmployeeTypeOption in [3] then
-            Rec."Type of Employee" := Rec."Type of Employee"::Arch;
-        if EmployeeTypeOption in [4] then
-            Rec."Type of Employee" := Rec."Type of Employee"::"Part Time";
-        if EmployeeTypeOption in [5] then
-            Rec."Type of Employee" := Rec."Type of Employee"::"Expertriate-Non-Payable";
-        if EmployeeTypeOption in [6] then
-            Rec."Type of Employee" := Rec."Type of Employee"::Casual;
-        if EmployeeTypeOption in [7] then
-            currPage.close;
+      //  EmployeeTypeOption := StrMenu(Text0002, 1, 'Which Type do you wish to create?');
+        // if EmployeeTypeOption in [1] then
+        //     Rec."Type of Employee" := Rec."Type of Employee"::Contract;
+        // if EmployeeTypeOption in [2] then
+        //     Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
+        // if EmployeeTypeOption in [3] then
+        //     Rec."Type of Employee" := Rec."Type of Employee"::Arch;
+        // if EmployeeTypeOption in [4] then
+        //     Rec."Type of Employee" := Rec."Type of Employee"::"Part Time";
+        // if EmployeeTypeOption in [5] then
+        //     Rec."Type of Employee" := Rec."Type of Employee"::"Expertriate-Non-Payable";
+        // if EmployeeTypeOption in [6] then
+        //     Rec."Type of Employee" := Rec."Type of Employee"::Casual;
+        // if EmployeeTypeOption in [7] then
+        //     currPage.close;
         Rec."Employee Status" := Rec."Employee Status"::New;
     end;
 

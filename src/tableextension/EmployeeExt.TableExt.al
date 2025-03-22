@@ -7,14 +7,6 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             TableRelation = Title;
         }
-        // modify("Company E-Mail")
-        // {
-        //     trigger OnAfterValidate()
-        //     begin
-        //         if "Company E-Mail" = '' then
-        //             exit;
-        //     end;
-        // }
         modify("Birth Date")
         {
             trigger OnAfterValidate()
@@ -92,7 +84,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                 Employee1, Employee : Record Employee;
             begin
                 if Employee.Get("Manager No.") then begin
-                    "Line Manager Name" := Employee."Full Name";
+                    "Line Manager Name" := Employee.FullName();
                     AppraisalHeader.Reset();
                     AppraisalHeader.SetRange("Employee No", Rec."No.");
                     if AppraisalHeader.FindSet() then begin
@@ -111,12 +103,12 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70000; "Full Name"; Text[150])
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
         }
         field(70001; "National ID"; Code[10])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             var
@@ -165,15 +157,15 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70002; Age; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70003; "Physical Address"; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70004; Grade; Code[10])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Employee Payroll Scales".Scale;
 
             trigger OnValidate()
@@ -206,17 +198,17 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70005; "Nature Of Employment"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,Contract,Permanent,Board,Secondary';
             OptionMembers = " ",Contract,Permanent,Board,Secondary;
         }
         field(70006; "Global Dimension 1 Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
-        field(70007; "NHIF Number"; Code[15])
+        field(70007; "SHIF Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             var
@@ -227,27 +219,27 @@ tableextension 52203427 "Employee Ext" extends Employee
                 KeyLen: Integer;
                 i: Integer;
             begin
-                if "NHIF Number" = '' then
+                if "SHIF Number" = '' then
                     exit;
 
                 Employee.Reset();
-                Employee.SetRange("NHIF Number", Rec."NHIF Number");
+                Employee.SetRange("SHIF Number", Rec."SHIF Number");
                 if Employee.FindFirst() then
-                    Error('%1 has this nhif number', Employee."Full Name");
+                    Error('%1 has this SHIF number', Employee."Full Name");
 
-                if "NHIF Number" = Format(0) then
-                    Error('NHIF No. cannot be 0');
+                if "SHIF Number" = Format(0) then
+                    Error('SHIF No. cannot be 0');
 
-                "NHIF Number" := UpperCase("NHIF Number");
+                "SHIF Number" := UpperCase("SHIF Number");
 
                 HasLower := false;
                 HasUpper := false;
                 HasNumeric := false;
 
-                KeyLen := StrLen("NHIF Number");
+                KeyLen := StrLen("SHIF Number");
 
-                for i := 1 to StrLen("NHIF Number") do begin
-                    case "NHIF Number"[i] of
+                for i := 1 to StrLen("SHIF Number") do begin
+                    case "SHIF Number"[i] of
                         'A' .. 'Z':
                             HasUpper := true;
                         'a' .. 'z':
@@ -258,12 +250,12 @@ tableextension 52203427 "Employee Ext" extends Employee
                 end;
 
                 if (not HasUpper) and (not HasNumeric) and (not HasNumeric) then
-                    Error('NHIF No. Must be alphanumeric');
+                    Error('SHIF No. Must be alphanumeric');
             end;
         }
         field(70008; "NSSF Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             var
@@ -309,7 +301,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70009; "KRA Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             var
@@ -356,25 +348,25 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70010; "Marital Status"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,Single,Married,Separated,Divorced,Widow(er),Other';
             OptionMembers = " ",Single,Married,Separated,Divorced,"Widow(er)",Other;
         }
         field(70011; "Suspend Leave Application"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70012; "Suspend Pay"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70013; "Date of Leaving"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70014; Disabled; Boolean)
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             begin
@@ -384,7 +376,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70015; "Describe Disability"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70017; "Surrendered Imprest"; Integer)
         {
@@ -414,11 +406,11 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70020; "End of Probation Period"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70021; "End of Contract Date"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70022; "Annual Leave Balance"; Decimal)
         {
@@ -487,12 +479,12 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70030; "Max Imprest Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70031; "Global Dimension 3 Code"; Code[50])
         {
             CaptionClass = '1,2,3';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(3),
                                                           "Dimension Value Type" = CONST(Standard),
                                                           Blocked = CONST(false),
@@ -511,32 +503,32 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70032; "Period To Retirement"; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70033; "Job Description"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70034; "Service Period"; Text[40])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70035; "Payroll Scale"; Code[10])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Employee Payroll Scales".Scale;
         }
         field(70036; "Notice Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70037; "Maximum Applicable Trainings"; Integer)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70038; "Passport Number"; Code[50])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             var
@@ -552,33 +544,33 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70039; "Reason For Pay Suspension"; Text[200])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70040; "Percentage To Hold"; Decimal)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70041; "Probabtion Extended By"; DateFormula)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70042; "New Probation Period End Date"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70043; "Reasons For Extension"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70044; "County of Origin"; Text[50])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Counties.County;
         }
         field(70045; "User ID"; Code[50])
         {
             Caption = 'User ID';
-            DataClassification = CustomerContent;
+
             TableRelation = "User Setup"."User ID";
 
             trigger OnLookup()
@@ -589,7 +581,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70046; "Probation Status"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,On Probation,Terminated,Confirmed,Extended';
             OptionMembers = " ","On Probation",Terminated,Confirmed,Extended;
 
@@ -610,19 +602,19 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70047; "Probation Period Extended"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70048; "Payroll Number"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70049; "Board Member"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70050; "Sub-County"; Text[50])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Sub-Counties"."Sub-County" WHERE(County = FIELD("County of Origin"));
         }
         field(70051; "Approval Entries"; Integer)
@@ -632,7 +624,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70052; Location; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70053; "Sub-Location"; Text[50])
         {
@@ -649,17 +641,17 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70056; "Payment Methods"; Code[30])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Payment Method".Code;
         }
         field(70070; "Location Code"; Code[30])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Location.Code;
         }
         field(70071; "Grant Approver"; Code[20])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Employee;
 
             trigger OnValidate()
@@ -696,20 +688,20 @@ tableextension 52203427 "Employee Ext" extends Employee
                 end;
 
                 if Employee.Get("Grant Approver") then
-                    "Grant Approver Name" := Employee."Full Name";
+                    "Grant Approver Name" := Employee.FullName();
             end;
         }
         field(70072; ProfileID; Code[20])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70073; "Employee Category"; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70074; Pointer; Code[20])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD(Grade));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -741,7 +733,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                 if (Rec.Pointer = '') and (xRec.Pointer <> '') then begin
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := 0;
-                        PayrollSalaryCard."Pays NHIF" := false;
+                        PayrollSalaryCard."Pays SHIF" := false;
                         PayrollSalaryCard."Pays NSSF" := false;
                         PayrollSalaryCard."Pays PAYE" := false;
                         PayrollSalaryCard.Modify(true);
@@ -756,7 +748,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                 if (Rec.Pointer <> xRec.Pointer) then begin
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := 0;
-                        PayrollSalaryCard."Pays NHIF" := false;
+                        PayrollSalaryCard."Pays SHIF" := false;
                         PayrollSalaryCard."Pays NSSF" := false;
                         PayrollSalaryCard."Pays PAYE" := false;
                         PayrollSalaryCard.Modify(true);
@@ -783,7 +775,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := SalaryScalePointers."Basic Pay";
                         if not Disabled then begin
-                            PayrollSalaryCard."Pays NHIF" := true;
+                            PayrollSalaryCard."Pays SHIF" := true;
                             PayrollSalaryCard."Pays NSSF" := true;
                             PayrollSalaryCard."Pays PAYE" := true;
                         end;
@@ -793,7 +785,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                         PayrollSalaryCard.Init;
                         PayrollSalaryCard.Validate("Employee Code", "No.");
                         if not Disabled then begin
-                            PayrollSalaryCard."Pays NHIF" := true;
+                            PayrollSalaryCard."Pays SHIF" := true;
                             PayrollSalaryCard."Pays NSSF" := true;
                             PayrollSalaryCard."Pays PAYE" := true;
                         end;
@@ -822,16 +814,16 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71000; "Ethnic Origin"; Text[50])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Tribes;
         }
         field(71001; "Driving License"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71002; "Personal E-mail"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71003; "Reimbursed Leave Days"; Decimal)
         {
@@ -862,31 +854,31 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71006; "Type of Employee"; Option)
         {
-            DataClassification = CustomerContent;
-            OptionCaption = 'Contract,Expertriate(Payable),Expertriate(Non-Payable),Casual,Part Time,Seconded,Arch';
-            OptionMembers = Contract,"Expertriate-Payable","Expertriate-Non-Payable",Casual,"Part Time",Seconded,Arch;
+
+            OptionCaption = ',Contract,Expertriate(Payable),Expertriate(Non-Payable),Casual,Part Time,Seconded,Arch';
+            OptionMembers = ,Contract,"Expertriate-Payable","Expertriate-Non-Payable",Casual,"Part Time",Seconded,Arch;
         }
         field(71007; Religion; Code[50])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Religions.Religion;
         }
         field(71008; "Health Conditions"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71009; "Date of joining Medical Scheme"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71010; Currency; Code[20])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Currency;
         }
         field(71011; "Bank Code"; Code[10])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Kenya Bank Codes";
 
             trigger OnValidate()
@@ -899,11 +891,11 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71012; "Bank Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71013; "Branch Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
         }
         field(71014; "Active Contract Code"; Code[50])
@@ -927,12 +919,12 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71017; "Disability Id"; Code[30])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71019; "Global Dimension 4 Code"; Code[50])
         {
             //CaptionClass = '1,2,4';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(4),
                                                           "Dimension Value Type" = CONST(Standard),
                                                           Blocked = CONST(false),
@@ -951,15 +943,15 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71020; "Payroll Grade"; Code[10])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71021; "Long Term"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71022; "Overview Manager"; Code[20])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Employee;
 
             trigger OnValidate()
@@ -998,7 +990,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                 end;
 
                 if Employee.Get("Overview Manager") then
-                    "Overview Manager Name" := Employee."Full Name";
+                    "Overview Manager Name" := Employee.FullName();
 
                 if Rec."Overview Manager" <> '' then begin
                     AppraisalHeader.Reset();
@@ -1016,7 +1008,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71023; "Alternative Phone No."; Code[13])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             var
@@ -1056,14 +1048,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71024; "Global Dimension 5 Code"; Code[50])
         {
             CaptionClass = '1,2,5';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(5),
                                                           "Dimension Value Type" = CONST(Standard),
                                                           Blocked = CONST(false));
         }
         field(71025; "Covered Medically"; Option)
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
             OptionCaption = ' ,Yes,No';
             OptionMembers = " ",Yes,No;
@@ -1071,14 +1063,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71026; "Global Dimension 6 Code"; Code[50])
         {
             Caption = 'Payroll Type';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(6),
                                                           "Dimension Value Type" = CONST(Standard),
                                                           Blocked = CONST(false));
         }
         field(71027; "Probation Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             begin
@@ -1091,11 +1083,11 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71028; "Flout 1/3 Rule"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71029; "Inpatient Word Entitlment"; Option)
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
             OptionCaption = ' ,General,Semi Private,Private';
             OptionMembers = " ",General,"Semi Private",Private;
@@ -1110,48 +1102,48 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71031; "Inpatient Ward Entitlement"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,General,Semi Private,Private';
             OptionMembers = " ",General,"Semi Private",Private;
         }
         field(71032; "Line Manager Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
         }
         field(71033; "Overview Manager Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
         }
         field(71034; "Grant Approver Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
         }
         field(71035; "Division Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71036; "Department Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71037; "Section Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71038; "Unit Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71039; "Dont Pay Gratuity"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71040; "Created By"; Code[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(71041; "Is HOD"; Boolean)
         {
@@ -1161,19 +1153,19 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71042; "Serving Notice"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71043; "Start of Notice"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71044; "End of Notice"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71045; Budy; Code[20])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Employee."No." WHERE("Global Dimension 2 Code" = FIELD("Global Dimension 2 Code"));
         }
         field(71046; "Earned Leave Days"; Decimal)
@@ -1187,7 +1179,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71047; "Under Disciplinary"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(71048; "Employee Status"; option)
         {
@@ -1213,6 +1205,34 @@ tableextension 52203427 "Employee Ext" extends Employee
            TableRelation = "Payroll Periods"."Start Date";
            FieldClass = FlowFilter;
         }
+        field(71051; "Basic Pay"; Decimal)
+        {
+            CalcFormula = lookup("Payroll Salary Card"."Basic Pay" where("Employee Code" = field("No.")));
+            FieldClass = FlowField;
+        }
+        field(71052; "Gross Pay"; Decimal)
+        {
+            CalcFormula = sum("Payroll Period Transaction".Amount WHERE("Employee Code" = field("No.")
+                                                                      , "Transaction Code" = filter('GPAY')
+                                                                      , "Payroll Period" = field("Pay Period Filter")
+                                                                      ));
+            FieldClass = FlowField;
+        }
+        field(71053; "Regular Pay"; Decimal)
+        {
+            CalcFormula = sum("Payroll Period Transaction".Amount WHERE("Employee Code" = field("No."),
+                                                                      "Transaction Code" = Const('REGPAY'),
+                                                                      "Payroll Period" = field("Pay Period Filter")));
+            FieldClass = FlowField;
+        }
+        field(71054; "Taxable Pay"; Decimal)
+        {
+            CalcFormula = sum("Payroll Period Transaction".Amount WHERE("Employee Code" = field("No."),
+                                                                      "Transaction Code" = Const('TXBP'),
+                                                                      "Payroll Period" = field("Pay Period Filter")));
+            FieldClass = FlowField;
+        }
+
     }
 
     trigger OnDelete()

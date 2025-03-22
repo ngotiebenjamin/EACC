@@ -154,7 +154,7 @@ page 52203658 "Job Application Card"
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Number"; Rec."NHIF Number")
+                field("SHIF Number"; Rec."SHIF Number")
                 {
                     Applicationarea = all;
                 }

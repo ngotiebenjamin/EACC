@@ -20,7 +20,7 @@ table 52203610 "Leave Plan"
                     HumanResourcesSetup.Get;
                     if CalcDate(HumanResourcesSetup."Retirement Age", Employee."Birth Date") < Today then
                         Error('You are beyond %1', HumanResourcesSetup."Retirement Age");
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     "Global Dimension 1 Name" := Employee."Global Dimension 1 Name";

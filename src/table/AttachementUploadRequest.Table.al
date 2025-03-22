@@ -82,7 +82,7 @@ table 52203446 "Attachement Upload Request"
         UserSetup.TestField("Employee No.");
         "Employee No" := UserSetup."Employee No.";
         if Employee.Get(UserSetup."Employee No.") then begin
-            "Employee Name" := Employee."Full Name";
+            "Employee Name" := Employee.FullName();
             "Job Grade" := Employee.Grade;
             "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
             "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";

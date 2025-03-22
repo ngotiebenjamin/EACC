@@ -31,7 +31,7 @@ table 52203663 "Payroll Salary Card"
         {
             DataClassification = CustomerContent;
         }
-        field(6; "Pays NHIF"; Boolean)
+        field(6; "Pays SHIF"; Boolean)
         {
             DataClassification = CustomerContent;
         }

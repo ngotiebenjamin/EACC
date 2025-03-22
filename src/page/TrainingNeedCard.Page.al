@@ -67,6 +67,10 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
+                field("Training Mode";Rec."Training Mode")
+                {
+                    ApplicationArea = Basic;
+                }
                 field("Status"; rec.Status)
                 {
                     Applicationarea = all;

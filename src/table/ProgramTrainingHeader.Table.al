@@ -120,7 +120,7 @@ table 52203673 "Program Training Header"
             trigger OnValidate()
             begin
                 if Employee.Get(Requester) then
-                    "Requester Name" := Employee."Full Name";
+                    "Requester Name" := Employee.FullName();
             end;
         }
         field(23; "Requester Name"; Text[100])

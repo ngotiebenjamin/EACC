@@ -117,7 +117,7 @@ page 52203758 "Payroll Approval Card"
                         REPORT.Run(Report::"NSSF Report", true, false, Employee);
                     end;
                 }
-                action("NHIF Report")
+                action("SHIF Report")
                 {
                     Image = "Report";
                     Promoted = false;
@@ -128,7 +128,7 @@ page 52203758 "Payroll Approval Card"
 
                     trigger OnAction()
                     begin
-                        REPORT.Run(Report::"NHIF Report", true, false, Employee);
+                        REPORT.Run(Report::"SHIF Report", true, false, Employee);
                     end;
                 }
                 action("PAYE Report")

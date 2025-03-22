@@ -89,6 +89,7 @@ page 52203809 "Salary Advance Card"
             }
             part(Attachments; "Leave Attachements")
             {
+                Caption = 'Attachments';
                 SubPageLink = "Document No" = FIELD("No.");
             }
         }

@@ -102,61 +102,41 @@ page 52203767 "Payroll Periods"
 
                 trigger OnAction()
                 var
-                    Text0002: Label 'This is a system Generated Message. Please Do NOT Reply';
-                    RecRef: RecordRef;
-                    TempBlob: Codeunit "Temp Blob";
-                    outStreamReport: OutStream;
-                    inStreamReport: InStream;
+                  PayrollProcesing: Codeunit "Payroll Processing";
                 begin
-                    Clear(ReceipientEmail);
-                    if CONFIRM('Do you Want to look up employees to Mail Payslips?') then begin
-                        Employee.Reset();
-                        Employee.SETRANGE(Status, Employee."Employee Status"::Active);
-                        if Employee.FindFirst() then begin
-                            Window.OPEN('Creating #1## \#2##');
-                            repeat
 
-                                EmployeeFullName := '';
-                                EmployeeFullName := Employee."Last Name" + ' ' + Employee."First Name" + ' ' + Employee."Middle Name";
-                                if PayrollSalaryCard.GET(Employee."No.") then begin
-                                    Employee1.Reset();
-                                    Employee1.SETRANGE("No.", Employee."No.");
-                                    if Employee1.FindFirst() then begin
+                    PayrollProcesing.EmailPayslips(Rec);
+                end;
+            }
+                action("View Details")
+        {
+            ApplicationArea = All;
+            Image = View;
+            Promoted = true;
+            PromotedCategory = Category7;
+            trigger OnAction()
+            var
+            PayrollHeader: Record "Payroll Periods";
+            begin
+                PayrollHeader.Reset();
+                PayrollHeader.SetRange("Start Date",Rec."Start Date");
+                Page.Run(Page::"Payroll Approval Card",PayrollHeader);
+            end;
+        }
+       
+            action("Payroll Summary")
+            {
+                ApplicationArea = All;
+                Image = Report;
+                Promoted = true;
+                PromotedCategory= Report;
 
-                                        RecRef.GetTable(Employee1);
-                                        TempBlob.CreateOutStream(outStreamReport);
-                                        TempBlob.CreateInStream(inStreamReport);
-
-                                        Window.UPDATE(1, Employee.FullName);
-                                        ReceipientEmail.Add(Employee1."E-Mail");
-                                        if ReceipientEmail.Count = 0 then begin
-                                            UserSetup.Reset();
-                                            UserSetup.SETRANGE("Employee No.", Employee1."No.");
-                                            if UserSetup.FindFirst() then
-                                                ReceipientEmail.Add(UserSetup."E-Mail");
-                                        end;
-                                        CLEAR(EmployeePayslip);
-                                        EmployeePayslip.SETTABLEVIEW(Employee1);
-                                        EmployeePayslip.InitPeriod(Rec."Start Date");
-
-                                        Report.SaveAs(Report::"Employee Payslip2", Employee1."No.", ReportFormat::Pdf, outStreamReport, RecRef);
-
-                                        Window.UPDATE(2, Filepath);
-                                        SLEEP(100);
-
-                                        SenderName := COMPANYNAME;
-                                        Subject := Rec."Period Name" + ' Payslip';
-                                        Body := 'Dear ' + EmployeeFullName +
-                                        '<BR>Please Find attached ' + Rec."Period Name" + ' payslip';
-                                        if ReceipientEmail.Count <> 0 then begin
-                                            IansoftFactory.IanSendEmailWithSingleAttachement(ReceipientEmail, Subject, Body, Subject, AttachmentType::PDF, inStreamReport);
-                                        end;
-                                    end;
-                                end;
-                            until Employee.NEXT = 0;
-                            Window.CLOSE;
-                        end;
-                    end;
+                 trigger OnAction()
+                var
+                PayrollSummary: Report "Payroll Summary Custom";
+                begin
+                    PayrollSummary.InitSummary(Rec."Start Date");
+                    PayrollSummary.Run();
                 end;
             }
             action("Send Approval Request")

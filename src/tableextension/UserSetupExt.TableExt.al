@@ -136,7 +136,7 @@ tableextension 52203435 "User Setup Ext" extends "User Setup"
         }
         field(70021; "Is Payroll Admin"; Boolean)
         {
-            DataClassification = CustomerContent;
+            Editable = TRUE;
         }
         field(70022; "View Power PI"; Boolean)
         {

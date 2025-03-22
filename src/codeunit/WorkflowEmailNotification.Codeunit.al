@@ -140,17 +140,17 @@ codeunit 52203487 "Workflow Email Notification"
                 end;
                 UserSetup.Get(ApprovalEntryArgument."Sender ID");
                 if Employee.Get(UserSetup."Employee No.") then
-                    UserIdSenderName := Employee."Full Name";
+                    UserIdSenderName := Employee.FullName();
             end else begin
                 if UserSetup.Get(ApprovalEntryArgument."Approver ID") then begin
                     if Employee.Get(UserSetup."Employee No.") then begin
                         Recipients.Add(Employee."Company E-Mail");
-                        ReceiverName := Employee."Full Name";
+                        ReceiverName := Employee.FullName();
                     end;
                 end;
                 UserSetup.Get(ApprovalEntryArgument."Sender ID");
                 if Employee.Get(UserSetup."Employee No.") then
-                    UserIdSenderName := Employee."Full Name";
+                    UserIdSenderName := Employee.FullName();
             end;
 
 
@@ -499,7 +499,7 @@ codeunit 52203487 "Workflow Email Notification"
 
         if EmployeesHR.Get(LeaveApp."Employee No") then begin
             Employee.Get(EmployeesHR."Manager No.");
-            ReceiverName := Employee."Full Name";
+            ReceiverName := Employee.FullName();
             Recipients.Add(Employee."Company E-Mail");
             Subject := 'Sick Leave';
             Body := 'Dear ' + Employee.FullName + ' <BR> ' + Format(LeaveApp."Employee Name") +

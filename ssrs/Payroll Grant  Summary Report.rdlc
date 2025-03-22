@@ -130,11 +130,11 @@ End Function
         <Field Name="No_EmployeesHR">
           <DataField>No_EmployeesHR</DataField>
         </Field>
-        <Field Name="NHIF">
-          <DataField>NHIF</DataField>
+        <Field Name="SHIF">
+          <DataField>SHIF</DataField>
         </Field>
-        <Field Name="NHIFFormat">
-          <DataField>NHIFFormat</DataField>
+        <Field Name="SHIFFormat">
+          <DataField>SHIFFormat</DataField>
         </Field>
         <Field Name="PAYE">
           <DataField>PAYE</DataField>

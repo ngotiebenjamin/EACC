@@ -105,7 +105,7 @@ page 52203653 "Job Applicant Profile Card"
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Number"; Rec."NHIF Number")
+                field("SHIF Number"; Rec."SHIF Number")
                 {
                     Applicationarea = all;
                 }

@@ -19,7 +19,7 @@ table 52203510 "Employee Overtime Application"
                 HumanResourcesSetup.Get;
                 if Employee.Get("Employee No") then begin
                     "Employee No" := Employee."No.";
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     Employee.TestField(Grade);
                     EmployeePayrollScales.Get(Employee.Grade);
                     if EmployeePayrollScales.Sequence >= 6 then
@@ -102,6 +102,12 @@ table 52203510 "Employee Overtime Application"
         {
             DataClassification = CustomerContent;
         }
+
+        field(17; "Pending Payment"; Boolean)
+        {
+            CalcFormula = exist("Overtime Lines" WHERE("Application No" = field("No."), Paid = const(false)));
+            FieldClass = FlowField;
+        }
         field(54; "Approval Entries"; Integer)
         {
             CalcFormula = Count("Approval Entry" WHERE("Document No." = FIELD("No.")));
@@ -139,7 +145,7 @@ table 52203510 "Employee Overtime Application"
                     if CalcDate(HumanResourcesSetup."Retirement Age", Employee."Birth Date") < Today then
                         Error('You are beyond %1', HumanResourcesSetup."Retirement Age");
                     "Employee No" := Employee."No.";
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                 end;

@@ -490698,7 +490698,7 @@
           <source>Payroll Period</source>
           <target>Payroll Period</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report NHIF Report - Control PayrollPeriod - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report SHIF Report - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3041012164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Less Than a third Rule</source>

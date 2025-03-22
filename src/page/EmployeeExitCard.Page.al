@@ -89,7 +89,7 @@ page 52203534 "Employee Exit Card"
                 }
                 field("Notice Fully Served"; Rec."Notice Fully Served")
                 {
-                    Editable = false;
+                   // Editable = false;
                     ApplicationArea = all;
                 }
                 field("Reasons For Not Serving Notice"; Rec."Reasons For Not Serving Notice")

@@ -349,14 +349,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="NHIFAmount">
+                        <Textbox Name="SHIFAmount">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!NHIFAmount.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!SHIFAmount.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -369,7 +369,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>NHIFAmount</rd:DefaultName>
+                          <rd:DefaultName>SHIFAmount</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -435,7 +435,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!NHIFAmount.Value)</Value>
+                                  <Value EvaluationMode="Auto">=Sum(Fields!SHIFAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1514,8 +1514,8 @@ End Function
         <Field Name="NationalID_Employee">
           <DataField>NationalID_Employee</DataField>
         </Field>
-        <Field Name="NHIFNumber_Employee">
-          <DataField>NHIFNumber_Employee</DataField>
+        <Field Name="SHIFNumber_Employee">
+          <DataField>SHIFNumber_Employee</DataField>
         </Field>
         <Field Name="EmpName">
           <DataField>EmpName</DataField>
@@ -1568,11 +1568,11 @@ End Function
         <Field Name="NetPayFormat">
           <DataField>NetPayFormat</DataField>
         </Field>
-        <Field Name="NHIFAmount">
-          <DataField>NHIFAmount</DataField>
+        <Field Name="SHIFAmount">
+          <DataField>SHIFAmount</DataField>
         </Field>
-        <Field Name="NHIFAmountFormat">
-          <DataField>NHIFAmountFormat</DataField>
+        <Field Name="SHIFAmountFormat">
+          <DataField>SHIFAmountFormat</DataField>
         </Field>
         <Field Name="ServicePeriod">
           <DataField>ServicePeriod</DataField>

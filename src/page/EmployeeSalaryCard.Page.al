@@ -27,7 +27,7 @@ page 52203558 "Employee Salary Card"
                 {
                     Applicationarea = all;
                 }
-                field("Pays NHIF"; Rec."Pays NHIF")
+                field("Pays SHIF"; Rec."Pays SHIF")
                 {
                     Applicationarea = all;
                 }

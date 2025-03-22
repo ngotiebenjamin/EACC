@@ -57,11 +57,21 @@ table 52203725 "Training Plan"
         {
             DataClassification = CustomerContent;
         }
+        field(10; "Training Objective"; Text[200])
+        {
+            
+        }
+        field(11; "Total Cost"; Decimal)
+        {
+            fieldclass = FlowField;
+             CalcFormula = Sum("Cost Staging Breakdown".Amount WHERE("Training Calendar" = FIELD("Calender Code")));
+        }
+     
     }
 
     keys
     {
-        key(Key1; "Plan No.")
+        key(Key1; "Calender Code")
         {
         }
     }
@@ -73,11 +83,11 @@ table 52203725 "Training Plan"
     trigger OnInsert()
     begin
 
-        if "Plan No." = '' then begin
-            HumanResourcesSetup.Get;
-            HumanResourcesSetup.TestField("Training Plan Nos");
-            "Plan No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Plan Nos", Today, true);
-        end;
+        // if "Plan No." = '' then begin
+        //     HumanResourcesSetup.Get;
+        //     HumanResourcesSetup.TestField("Training Plan Nos");
+        //     "Plan No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Plan Nos", Today, true);
+        // end;
 
         TrainingCalender.Reset();
         TrainingCalender.SetRange(Closed, false);

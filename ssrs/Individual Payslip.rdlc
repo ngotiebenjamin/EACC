@@ -410,7 +410,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>PIN NO, NSSF NO, NHIF NO</Value>
+                                  <Value>PIN NO, NSSF NO, SHIF NO</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>7pt</FontSize>
@@ -442,7 +442,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>= Fields!PINNo_HREmployees.Value &amp;  Fields!Spacer.Value &amp; Fields!NHIFNo_HREmployees.Value &amp; Fields!Spacer.Value &amp; Fields!NSSFNo_HREmployees.Value</Value>
+                                  <Value>= Fields!PINNo_HREmployees.Value &amp;  Fields!Spacer.Value &amp; Fields!SHIFNo_HREmployees.Value &amp; Fields!Spacer.Value &amp; Fields!NSSFNo_HREmployees.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>7pt</FontSize>
@@ -5712,8 +5712,8 @@ End Function
         <Field Name="NSSFNo_HREmployees">
           <DataField>NSSFNo_HREmployees</DataField>
         </Field>
-        <Field Name="NHIFNo_HREmployees">
-          <DataField>NHIFNo_HREmployees</DataField>
+        <Field Name="SHIFNo_HREmployees">
+          <DataField>SHIFNo_HREmployees</DataField>
         </Field>
         <Field Name="GlobalDimension2Code_HREmployees">
           <DataField>GlobalDimension2Code_HREmployees</DataField>

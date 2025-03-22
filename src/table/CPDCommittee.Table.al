@@ -11,7 +11,7 @@ table 52203467 "CPD Committee"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then
-                    "Employee Name" := Employee."Full Name"
+                    "Employee Name" := Employee.FullName()
                 else
                     "Employee Name" := '';
             end;

@@ -41,7 +41,7 @@ page 52203760 "Payroll Card"
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Number"; Rec."NHIF Number")
+                field("SHIF Number"; Rec."SHIF Number")
                 {
                     Applicationarea = all;
                 }

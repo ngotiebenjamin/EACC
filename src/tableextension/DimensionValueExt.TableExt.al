@@ -25,12 +25,12 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         field(70002; "Dimension 1 Link Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            //TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
         }
         field(70003; "Dimension 2 Link Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            //TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+         TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
         }
         field(70004; "Dimension 3 Link Code"; Code[50])
         {

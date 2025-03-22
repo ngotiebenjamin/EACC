@@ -82,7 +82,7 @@ report 52203489 "Grant Payroll Report"
                 EmployeeName := '';
                 PayrollType := '';
                 if Employee.Get("Employee Donors"."Employee No") then begin
-                    EmployeeName := Employee."Full Name";
+                    EmployeeName := Employee.FullName();
                     Grade := Employee."Payroll Scale";
                     PayrollType := Employee."Global Dimension 6 Code";
                 end;

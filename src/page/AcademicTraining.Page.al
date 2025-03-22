@@ -185,17 +185,7 @@ page 52203425 "Academic Training"
                 RunPageLink = "Application No" = FIELD("Group No"),
                               "Employee No" = FIELD("Employee No");
             }
-            action(Grants)
-            {
-                Image = CompareCost;
-                ApplicationArea = all;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
-                RunObject = Page "Training Staging Grants";
-                RunPageLink = "Application No" = FIELD("Group No"),
-                              "Employee No" = FIELD("Employee No");
-            }
+
             action("Send Notification")
             {
                 Image = SendMail;

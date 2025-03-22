@@ -83,7 +83,7 @@ report 52203451 "Employee Donors"
                 begin
                     EmployeeName := '';
                     if Employee.Get("Employee Donors"."Employee No") then
-                        EmployeeName := Employee."Full Name";
+                        EmployeeName := Employee.FullName();
                 end;
 
                 trigger OnPreDataItem()

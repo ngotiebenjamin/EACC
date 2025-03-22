@@ -104,63 +104,7 @@ table 52203643 "Overtime Lines"
                         Error('Start time cannot be between %1 and %2 on a working day', HumanResourceSetUp."Work Start Time", HumanResourceSetUp."Work End Time");
                     end;
                 
-                /*
-                IF "End Time" = 0T THEN
-                    EXIT;
-
-
-                IF "End Time" <> 0T THEN
-                    TESTFIELD("Start Time");
-
-                IF EVALUATE(EndTimeEvaluated, FORMAT("End Time", 0, '<Hours12>:<Minutes,2>:<Seconds,2><Second dec.> <AM/PM>')) THEN
-                    "End Time" := EndTimeEvaluated;
-
-
-                HumanResourceSetUp.GET;
-                IF "Start Time" < HumanResourceSetUp."Work Start Time" THEN
-                    MorningHours := (HumanResourceSetUp."Work Start Time" - "Start Time") / 60 / 60 / 1000;
-
-                IF ("End Time" > HumanResourceSetUp."Work End Time") AND ("Start Time" < HumanResourceSetUp."Work Start Time") THEN
-                    EveningHours := ("End Time" - HumanResourceSetUp."Work End Time") / 60 / 60 / 1000;
-
-
-                IF (MorningHours > 0) OR (EveningHours > 0) THEN
-                    "Hours Worked" := ROUND(MorningHours + EveningHours)
-                ELSE
-                    "Hours Worked" := ROUND(("End Time" - "Start Time") / 60 / 60 / 1000);
-
-
-
-                IsWeekend := FALSE;
-
-                DateVar.Reset();
-                DateVar.SETRANGE("Period Start", Rec.Date);
-                DateVar.SETRANGE("Period Type", DateVar."Period Type"::Date);
-                IF DateVar.FindFirst() then
-                    IF (DateVar."Period Name" = 'Sunday') OR (DateVar."Period Name" = 'Saturday') THEN
-                        IsWeekend := TRUE;
-
-
-                NonWorkingDaysDates.Reset();
-                NonWorkingDaysDates.SETRANGE(Date, Rec.Date);
-                IF NonWorkingDaysDates.FindFirst() then
-                    IF DateVar.GET(DateVar."Period Type"::Date, Rec.Date) THEN BEGIN
-                        IF ((NOT (DateVar."Period Name" = 'Sunday') OR (NOT (DateVar."Period Name" = 'Saturday')))) THEN
-                            IsWeekend := TRUE;
-                    END;
-
-                IF IsWeekend THEN
-                    "Hours Worked" := ROUND(("End Time" - "Start Time") / 60 / 60 / 1000);
-
-                IF IsWeekend THEN
-                    EXIT;
-
-                HumanResourceSetUp.GET;
-                IF ("End Time" < HumanResourceSetUp."Work End Time") AND ("End Time" > HumanResourceSetUp."Work Start Time") THEN
-                    ERROR('End Time cannot be less than %1', HumanResourceSetUp."Work End Time");
-
-                if "Hours Worked" = 0 then
-                    "Hours Worked" := ROUND(("End Time" - "Start Time") / 60 / 60 / 1000);*/
+   
             end;
         }
         field(6; "Hours Worked"; Decimal)
@@ -174,6 +118,18 @@ table 52203643 "Overtime Lines"
         field(8; "Line No"; Integer)
         {
             AutoIncrement = true;
+            DataClassification = CustomerContent;
+        }
+        field(9;Paid; Boolean)
+        {
+           
+        }
+        field(10; Worth; Decimal)
+        {
+            
+        }
+        field(11;"Non-Working Day"; Boolean)
+        {
             DataClassification = CustomerContent;
         }
     }

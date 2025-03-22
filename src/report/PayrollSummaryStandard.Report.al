@@ -59,7 +59,7 @@ report 52203560 "Payroll Summary Standard"
             column(No_EmployeesHR; Employee."No.")
             {
             }
-            column(NHIF; NHIF)
+            column(SHIF; SHIF)
             {
             }
             column(PAYE; PAYE)
@@ -96,7 +96,7 @@ report 52203560 "Payroll Summary Standard"
                 GrossPay := 0;
                 NetPay := 0;
                 Pension := 0;
-                NHIF := 0;
+                SHIF := 0;
                 NSSF := 0;
                 PAYE := 0;
                 OtherDeduction := 0;
@@ -174,10 +174,10 @@ report 52203560 "Payroll Summary Standard"
                 PeriodTrans.Reset();
                 PeriodTrans.SetRange(PeriodTrans."Employee Code", Employee."No.");
                 PeriodTrans.SetRange(PeriodTrans."Payroll Period", SelectedPeriod);
-                PeriodTrans.SetFilter("Transaction Code", 'NHIF');
+                PeriodTrans.SetFilter("Transaction Code", 'SHIF');
                 if PeriodTrans.Find('-') then begin
                     repeat
-                        NHIF += PeriodTrans.Amount;
+                        SHIF += PeriodTrans.Amount;
                     until PeriodTrans.Next = 0;
                 end;
 
@@ -291,7 +291,7 @@ report 52203560 "Payroll Summary Standard"
         Approved_by______________________________________Date_________________CaptionLbl: Label 'Approved by……………………………………………………..                Date……………………………………………';
         Totals_CaptionLbl: Label 'Totals:';
         Percentage: Decimal;
-        NHIF: Decimal;
+        SHIF: Decimal;
         PAYE: Decimal;
         NSSF: Decimal;
         Pension: Decimal;

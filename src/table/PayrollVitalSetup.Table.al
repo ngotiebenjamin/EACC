@@ -47,9 +47,9 @@ table 52203666 "Payroll Vital Setup"
         {
             Description = '[Housing]';
         }
-        field(12; "NHIF Based on"; Option)
+        field(12; "SHIF Based on"; Option)
         {
-            Description = '[NHIF] - Gross,Basic,Taxable Pay';
+            Description = '[SHIF] - Gross,Basic,Taxable Pay';
             OptionMembers = Gross,Basic,"Taxable Pay";
         }
         field(13; "NSSF Employee"; Decimal)
@@ -233,14 +233,31 @@ table 52203666 "Payroll Vital Setup"
         {
             DataClassification = CustomerContent;
         }
-        field(39003956; "Enable NHIF Relief"; Boolean)
+        field(39003956; "Enable SHIF Relief"; Boolean)
         {
             DataClassification = CustomerContent;
         }
-        field(39003957; "NHIF Relief %"; Decimal)
+        field(39003957; "SHIF Relief %"; Decimal)
         {
             DataClassification = CustomerContent;
         }
+        field(39003958; "Overtime Payroll Code"; Code[20])
+        {
+            TableRelation = "Payroll Transaction Code"."Transaction Code";
+        }
+         field(50129; "NSSF Tier I Code"; Code[50])
+        {
+            TableRelation = "Bracket Table"."Table Code";
+        }
+        field(50130; "NSSF Tier II Code"; Code[50])
+        {
+            TableRelation = "Bracket Table"."Table Code";
+        }
+        field(50135; "SHIF %"; Decimal)
+        {
+            
+        }
+
     }
 
     keys

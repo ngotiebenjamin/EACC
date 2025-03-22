@@ -55,18 +55,11 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Based on"; Rec."NHIF Based on")
+                field("SHIF Based on"; Rec."SHIF Based on")
                 {
                     Applicationarea = all;
                 }
-                field("NSSF Employee"; Rec."NSSF Employee")
-                {
-                    Applicationarea = all;
-                }
-                field("NSSF Employer Factor"; Rec."NSSF Employer Factor")
-                {
-                    Applicationarea = all;
-                }
+               
                 field("Benefit Threshold"; Rec."Benefit Threshold")
                 {
                     Applicationarea = all;
@@ -135,11 +128,21 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = all;
                 }
-                field("Enable NHIF Relief"; Rec."Enable NHIF Relief")
+                
+                
+                field("Overtime Payroll Code"; Rec."Overtime Payroll Code")
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Relief %"; Rec."NHIF Relief %")
+                field("NSSF Tier I Code";Rec."NSSF Tier I Code")
+                {
+                    Applicationarea = all;
+                }
+                field("NSSF Tier II Code";Rec."NSSF Tier II Code")
+                {
+                    Applicationarea = all;
+                }
+                field("SHIF %";Rec."SHIF %" )
                 {
                     Applicationarea = all;
                 }

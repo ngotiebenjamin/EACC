@@ -185,7 +185,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">NHIF Number </Value>
+                                  <Value EvaluationMode="Auto">SHIF Number </Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Bold</FontWeight>
@@ -415,14 +415,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="NHIFNumber_Employee">
+                        <Textbox Name="SHIFNumber_Employee">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!NHIFNumber_Employee.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!SHIFNumber_Employee.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -432,7 +432,7 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>NHIFNumber_Employee</rd:DefaultName>
+                          <rd:DefaultName>SHIFNumber_Employee</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -955,8 +955,8 @@ End Function
         <Field Name="NationalID_Employee">
           <DataField>NationalID_Employee</DataField>
         </Field>
-        <Field Name="NHIFNumber_Employee">
-          <DataField>NHIFNumber_Employee</DataField>
+        <Field Name="SHIFNumber_Employee">
+          <DataField>SHIFNumber_Employee</DataField>
         </Field>
         <Field Name="NSSFNumber_Employee">
           <DataField>NSSFNumber_Employee</DataField>

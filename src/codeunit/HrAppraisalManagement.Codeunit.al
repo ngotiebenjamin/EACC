@@ -93,7 +93,7 @@ codeunit 52203454 "Hr Appraisal Management"
                 NextAppraisalNo := "No. Series".GetNextNo(HrSetUp."Appraisal Nos", 0D, true);
                 AppraisalHeader."Appraisal No" := NextAppraisalNo;
                 AppraisalHeader.Validate("Employee No", EmployeeNo);
-                AppraisalHeader."Employee Name" := Employee."Full Name";
+                AppraisalHeader."Employee Name" := Employee.FullName();
                 AppraisalHeader."Employee User Id" := Employee."User ID";
                 //AppraisalHeader."Supervisor Name":=Employee."Manager No.";
                 //AppraisalHeader."Supervisor User Id":=Employee."Supervisor Code";

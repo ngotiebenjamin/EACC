@@ -902,49 +902,29 @@ codeunit 52203477 "Portal Factory"
     end;
 
     //[Scope('Personalization')]
-    procedure IanGetEmployeeImage(EmpNo: Code[20]; responseCode: Text; var responseMessage: BigText; errorMessage: Text)
+    procedure GetEmployeeImage(EmpNo: Code[20]) responseMessage: Text
     var
         Employee: Record Employee;
-        FilePath: BigText;
-        fileName: Text;
-        exportFile: File;
-        dataOutStream: OutStream;
-        FileManagement: Codeunit "File Management";
-        //IOFile: DotNet File;
-        imageArray: Text;
-        MediaResourcesMgt: Codeunit "Media Resources Mgt.";
-        iStream: InStream;
-    //MemoryStream: DotNet MemoryStream;
-    //Bytes: DotNet Array;
-    //Convert: DotNet Convert;
+        Base64Convert: Codeunit "Base64 Convert";
+        imageInstream: InStream;
+        Obj: JsonObject;
+        Arr: JsonArray;
+        InStr: InStream;
+        Outs: OutStream;
+        ItemTenantMedia: Record "Tenant Media";
+        TempBlob: Codeunit "Temp Blob";
     begin
-        Clear(responseCode);
-        Clear(responseMessage);
-        Clear(errorMessage);
-        if Employee.Get(EmpNo) then begin
-            responseCode := '00';
-            //responseMessage.ADDTEXT('{"Image":"');
-            if Employee.Image.HasValue then begin
-                fileName := Text0001 + Format(Employee."No.") + '.jpg';
-                // if Employee.Image.ExportFile(fileName) then begin
-                //     if exportFile.Open(fileName) then begin
-                //         exportFile.CreateInStream(iStream);
-                //         //MemoryStream := MemoryStream.MemoryStream();
-                //         //CopyStream(MemoryStream, iStream);
-                //         //Bytes := MemoryStream.GetBuffer();
-                //         //responseMessage.AddText(Convert.ToBase64String(Bytes));
-                //         //exportFile.Close;
-                //     end;
-                // end;
-            end;
-            //responseMessage.ADDTEXT('"}"');
-            // if FILE.Exists(fileName) then
-            //     FILE.Erase(fileName);
-        end else begin
-            responseCode := '01';
-            responseMessage.AddText('{"Response":"The employee Does Not Exist"}');
-        end;
+        Employee.Get(EmpNo);
+        if Employee.Image.HasValue then begin
+            TempBlob.CreateOutStream(Outs);
+            Employee.Image.ExportStream(Outs);
+            TempBlob.CreateInStream(imageInstream);
+            ResponseMessage := Base64Convert.ToBase64(imageInstream);
+            exit(ResponseMessage);
+        end else
+            exit('Employee has no image');
     end;
+
 
     //[Scope('Personalization')]
     procedure GetEmployeeProfile(EmpNo: Code[20]; var ResponseCode: Code[10]; var ResponseMessage: BigText)
@@ -1038,7 +1018,7 @@ codeunit 52203477 "Portal Factory"
             ResponseMessage.AddText('"Payment_Methods":"' + Employee."Payment Methods" + '",');
             ResponseMessage.AddText('"Currency":"' + Employee.Currency + '",');
             ResponseMessage.AddText('"KRA_Number":"' + Employee."KRA Number" + '",');
-            ResponseMessage.AddText('"NHIF_Number":"' + Employee."NHIF Number" + '",');
+            ResponseMessage.AddText('"SHIF_Number":"' + Employee."SHIF Number" + '",');
             ResponseMessage.AddText('"NSSF_Number":"' + Employee."NSSF Number" + '",');
             ResponseMessage.AddText('"Employee_Posting_Group":"' + Employee."Employee Posting Group" + '",');
             ResponseMessage.AddText('"Bank_Code":"' + Employee."Bank Code" + '",');

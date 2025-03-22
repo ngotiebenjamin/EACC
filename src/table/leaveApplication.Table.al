@@ -262,149 +262,34 @@ table 52203602 "leave Application"
                 IsHoliday: Boolean;
                 IntCount: Integer;
             begin
-                Rec.Holidays := 0;
-                Rec."Weekend Days" := 0;
-                LeaveTypes.Get("Leave Code");
-                if LeaveTypes."Check Leave Balance" then begin
-                    if "Days Applied" > "Leave balance" then
-                        Error('You Cannot Apply for more than %1 Days', "Leave balance");
-                end;
-
-                if "Days Applied" = 0 then begin
-                    Holidays := 0;
-                    Weekends := 0;
-                    "End Date" := 0D;
-                    "Reporting Date" := 0D;
-                    "Return Date" := 0D;
-                    Days := 0;
-                    "Balance After" := 0;
-                    "Total No Of Days" := 0;
-                    exit;
-                end;
-
-                Holidays := 0;
-                LeaveTypes.Get("Leave Code");
-                Weekends := 0;
-                TheDayToday := "Start Date";
-                DaysCounted := 1;
-                //EndDate:=CALCDATE(FORMAT("Days Applied")+'D',CALCDATE('-1D',"Start Date"));
-
-                if LeaveTypes.Get("Leave Code") then begin
-                    InclusiveOfWeekends := LeaveTypes."Inclusive of Non Working Days";
-                    inclusiveOfHolidays := LeaveTypes."Inclusive of Holidays";
-                end;
-
-
-                while (DaysCounted <= "Days Applied") do begin
-                    if Date.Get(Date."Period Type"::Date, TheDayToday) then begin
-                        if (((Date."Period Name" = 'Sunday') or ((Date."Period Name" = 'Saturday')))) and (not InclusiveOfWeekends) then
-                            Weekends += 1
-                        else
-                            DaysCounted += 1;
-                    end;
-                    TheDayToday := CalcDate('1D', TheDayToday);
-                end;
-
-
-
-                TheDayToday := "Start Date";
-                while (TheDayToday <= CalcDate(Format("Days Applied" + Weekends) + 'D', "Start Date")) do begin
-                    NonWorkingDaysDates.Reset();
-                    NonWorkingDaysDates.SetRange(Date, TheDayToday);
-                    if NonWorkingDaysDates.FindFirst() then
-                        if Date.Get(Date."Period Type"::Date, TheDayToday) then begin
-                            if ((not (Date."Period Name" = 'Sunday') or (not (Date."Period Name" = 'Saturday')))) and (not inclusiveOfHolidays) then
-                                Holidays += 1;
-                        end;
-                    TheDayToday := CalcDate('1D', TheDayToday);
-                end;
-
-
-                EndDate := CalcDate(Format((Weekends + "Days Applied" + Holidays) - 1) + 'D', "Start Date");
-
-                TheCurrentDate := EndDate;
-                NewHolidays := 0;
-                NewWeekends := 0;
-                if IsReturnDateHoliday(TheCurrentDate) or IsDateWeekend(TheCurrentDate) then begin
-                    while IsReturnDateHoliday(TheCurrentDate) or IsDateWeekend(TheCurrentDate) do begin
-                        if IsDateWeekend(TheCurrentDate) then
-                            NewWeekends += 1;
-                        if IsReturnDateHoliday(TheCurrentDate) then
-                            NewHolidays += 1;
-                        TheCurrentDate := CalcDate('1D', TheCurrentDate);
-                    end;
-                    EndDate := CalcDate(Format((NewWeekends - 1) + NewHolidays) + 'D', EndDate);
-                end;
-
-
-
-                "End Date" := EndDate;
-                "Weekend Days" := Weekends + NewWeekends;
-                if Holidays >= 1 then
-                    Rec.Holidays := Holidays + NewHolidays
-                else
-                    Rec.Holidays := Holidays;
-                "Total No Of Days" := ("Days Applied") + "Weekend Days" + Rec.Holidays;
-                Days := "Days Applied";
-
-                "Reporting Date" := "End Date";
-                if Date.Get(Date."Period Type"::Date, "Reporting Date") then begin
-                    if (Date."Period Name" = 'Sunday') then
-                        "Reporting Date" := CalcDate('+1D', "Reporting Date");
-                    if (Date."Period Name" = 'Saturday') then
-                        "Reporting Date" := CalcDate('+2D', "Reporting Date");
-                    if (Date."Period Name" = 'Friday') then
-                        "Reporting Date" := CalcDate('+3D', "Reporting Date");
-                end;
-
-
-                if IsReturnDateHoliday("Reporting Date") then begin
-                    "Reporting Date" := CalcDate('+1D', "Reporting Date");
-                end;
-
-                "Return Date" := "Reporting Date";
-                LeaveTypes.Get("Leave Code");
-                if not (LeaveTypes."Special Categorization" in [LeaveTypes."Special Categorization"::Unpaid,
-                                                                LeaveTypes."Special Categorization"::Study,
-                                                                LeaveTypes."Special Categorization"::CPD,
-                                                                LeaveTypes."Special Categorization"::Compensatory,
-                                                                LeaveTypes."Special Categorization"::Partenity,
-                                                                LeaveTypes."Special Categorization"::Martenity]) then begin
-                    LeaveTypes.Get("Leave Code");
-                    if "Days Applied" > "Leave balance" then
-                        if LeaveTypes."Check Leave Balance" then
-                            Error('Days cannot exceed your leave balance of %1', "Leave balance");
-                end else
-                    if "Days Applied" > LeaveTypes.Days then
-                        Error('Maximum applicable days are %1', LeaveTypes.Days);
-
-
-                if LeaveTypes.Get("Leave Code") then
-                    if LeaveTypes."Minimum Applicable Days" > 0 then
-                        if "Days Applied" < LeaveTypes."Minimum Applicable Days" then
-                            Error('You cannot apply for less than %1 days', LeaveTypes."Minimum Applicable Days");
-
-                if "Days Applied" < 0 then
+               LeaveTypes.GET("Leave Code");
+                IF "Days Applied" > "Leave balance" THEN
+                    ERROR('You Cannot Apply for more than %1 Days', "Leave balance");
+                IF "Days Applied" < 0 THEN
                     "Days Applied" := 0;
-                Validate("Balance After");
-
-
-
-                ContractFound := false;
-
-                EmployeeContractDetails.Reset();
-                EmployeeContractDetails.SetRange("Employee No", Rec."Employee No");
-                EmployeeContractDetails.SetFilter("Contract Status", '=%1|=%2', EmployeeContractDetails."Contract Status"::Inactive, EmployeeContractDetails."Contract Status"::Active);
-                if EmployeeContractDetails.FindFirst() then begin
-                    repeat
-                        if EmployeeContractDetails."Contract End Date" > Rec."End Date" then begin
-                            ContractFound := true;
-                            exit;
-                        end;
-                    until EmployeeContractDetails.Next = 0;
+                if Rec."Start Date" <> 0D then begin
+                    Rec.Validate("Start Date");
                 end;
-                if not ContractFound then
-                    Error('you cannot apply for days that exceeds your contract duration [%1]', Rec."Employee No");
+                LeaveTypes.GET("Leave Code");
+                IF NOT (LeaveTypes."Special Categorization" IN [LeaveTypes."Special Categorization"::Partenity,
+                                                                LeaveTypes."Special Categorization"::Martenity,
+                                                                LeaveTypes."Special Categorization"::Sick]) THEN BEGIN
+                    IF Days > "Leave balance" THEN
+                        ERROR('Days cannot exceed your leave balance of %1', "Leave balance");
+                    "Balance After" := "Leave balance" - Days;
+                END ELSE
+                    IF "Days Applied" > LeaveTypes.Days THEN
+                        ERROR('Maximum applicable days are %1', LeaveTypes.Days);
+
+
+                IF NOT (LeaveTypes."Special Categorization" IN [LeaveTypes."Special Categorization"::Partenity,
+                                                                LeaveTypes."Special Categorization"::Martenity,
+                                                                LeaveTypes."Special Categorization"::Sick]) THEN BEGIN
+                    "Balance After" := 0;
+                END;
+
+
+                VALIDATE("Balance After");                
             end;
         }
         field(59; "Start Date"; Date)
@@ -415,127 +300,25 @@ table 52203602 "leave Application"
             var
                 TempDate: Date;
             begin
-                if "Start Date" = 0D then
-                    exit;
-
-                if xRec."Start Date" <> 0D then begin
-                    leaveApplication.Reset();
-                    leaveApplication.SetRange(Status, leaveApplication.Status::Approved);
-                    leaveApplication.SetRange("Employee No", Rec."Employee No");
-                    leaveApplication.SetRange("Leave Calender Code", Rec."Leave Calender Code");
-                    if leaveApplication.FindSet then begin
-                        repeat
-                            if (Rec."Start Date" >= leaveApplication."Start Date") and (Rec."Start Date" <= leaveApplication."End Date") then
-                                Error('You have already applied for leave on the selected period');
-                        until leaveApplication.Next = 0;
+               LeaveTypes.Get("Leave Code");
+                IF Rec."Days Applied" > 0 then
+                Rec.Validate("End Date", LeaveCalendarcu.BaseCalendarRemoveNonWorkingDays(Rec."Start Date", Rec."Days Applied", leaveTypes."Inclusive of Holidays", leaveTypes."Inclusive of Saturday", leaveTypes."Inclusive of Sunday"));
+                if LeaveTypes."Requires Notice" then begin
+                    if LeaveTypes."Notice Days" > 0 then begin
+                        if Rec."Days Applied" >= LeaveTypes."Days to Require Notice" then
+                            if Rec."Start Date" < CalcDate('-' + Format(LeaveTypes."Notice Days") + 'D', Today) then
+                                Error('You cannot apply for this leave type before %1 days', LeaveTypes."Notice Days");
                     end;
                 end;
-
-                if xRec."Start Date" <> Rec."Start Date" then begin
-                    if Rec."Start Date" <> 0D then
-                        Validate("Days Applied");
-                    //    Days:=0;
-                    //    "Days Applied":=0;
-                    //    "End Date":=0D;
-                    //    "Reporting Date":=0D;
-                    //    Rec.MODIFY(TRUE);
-                end;
-
-                if LeaveTypes.Get("Leave Code") then begin
-                    if not LeaveTypes."Back Date" then begin
-                        if "Start Date" < Today then
-                            Error('Please Use a future Date for Applications');
-                    end else begin
-                        if "Start Date" < CalcDate(Format('-' + Format(LeaveTypes."Days to back date")) + 'D', Today) then
-                            Error('Please Use a future Date for Applications');
-                    end;
-                end;
-
-                if (("Start Date" > "End Date") and ("End Date" <> 0D)) then begin
-                    Error('Start Date Cannot be After End Date');
-                end;
-
-
-
-                if LeaveTypes.Get("Leave Code") then begin
-                    if LeaveTypes."Special Categorization" in [LeaveTypes."Special Categorization"::Partenity] then begin
-                        LeaveTypes.TestField(Days);
-                        NoDaysString := Format(Format(LeaveTypes.Days) + 'D');
-                        if Evaluate(NoDays, NoDaysString) then
-                            "End Date" := CalcDate(NoDays, "Start Date");
-                        "Days Applied" := LeaveTypes.Days;
-                        Days := LeaveTypes.Days;
-                        "Total No Of Days" := LeaveTypes.Days;
-                        //          IF Days>"Leave balance" THEN
-                        //            ERROR('You have no suficient leave balance');
-                        "Weekend Days" := 0;
-                        Rec.Holidays := 0;
-                        "Balance After" := 0;
-                        exit;
-                    end;
-                    if LeaveTypes."Special Categorization" in [LeaveTypes."Special Categorization"::Martenity] then begin
-                        LeaveTypes.TestField(Days);
-                        NoDaysString := Format(Format(LeaveTypes.Days) + 'D');
-                        if Evaluate(NoDays, NoDaysString) then
-                            "End Date" := CalcDate(NoDays, "Start Date");
-                        "Days Applied" := LeaveTypes.Days;
-                        Days := LeaveTypes.Days;
-                        "Total No Of Days" := LeaveTypes.Days;
-                        "Weekend Days" := 0;
-                        Rec.Holidays := 0;
-                        "Balance After" := 0;
-                        exit;
-                    end;
-                end;
-
-                if (("Start Date" <> 0D) and ("End Date" <> 0D)) then
-                    "Total No Of Days" := "End Date" - "Start Date";
-                Holidays := 0;
-                LeaveTypes.Get("Leave Code");
-
-                leaveApplication.Reset();
+                leaveApplication.Reset;
                 leaveApplication.SetRange("Employee No", Rec."Employee No");
-                leaveApplication.SetRange("Leave Calender Code", Rec."Leave Calender Code");
                 leaveApplication.SetRange(Status, leaveApplication.Status::Approved);
                 leaveApplication.SetFilter("End Date", '%1..%2', Rec."Start Date", Rec."End Date");
-                if leaveApplication.FindFirst() then begin
+                leaveApplication.SetFilter("Application No", '<>%1', Rec."Application No");
+                if leaveApplication.FindFirst then begin
                     Error('You have already applied for %1 Leave between %2 and %3', leaveApplication."Leave Code", leaveApplication."Start Date"
                           , leaveApplication."End Date");
                 end;
-
-
-                if xRec."Start Date" <> Rec."Start Date" then
-                    Validate("Days Applied");
-
-                /*
-                Weekends:=0;
-                TempDate:="Start Date";
-                IF "End Date"<>0D THEN BEGIN
-                  REPEAT
-                    IF Date.GET(Date."Period Type"::Date,TempDate) THEN BEGIN
-                      IF ((Date."Period Name" = 'Sunday') AND (LeaveTypes."Inclusive of Sunday"=FALSE)) THEN
-                        Weekends+=1;
-                      IF ((Date."Period Name" = 'Saturday') AND (LeaveTypes."Inclusive of Saturday"=FALSE)) THEN
-                        Weekends+=1;
-                    END;
-                    TempDate:=CALCDATE('+1D',TempDate);
-                  UNTIL TempDate ="End Date";
-                END;
-                GeneralSetup.GET;
-                GeneralSetup.TESTFIELD("Leave Base Calendar");
-                BaseCalendarChange.Reset();
-                BaseCalendarChange.SETRANGE(Code,GeneralSetup."Leave Base Calendar");
-                IF BaseCalendarChange.FindFirst() then BEGIN
-                  REPEAT
-                    IF ((BaseCalendarChange.Date_ >="Start Date") AND (BaseCalendarChange.Date_<="End Date")) THEN
-                      Holidays+=1;
-                  UNTIL BaseCalendarChange.NEXT = 0;
-                END;
-                "Weekend Days":=Weekends;
-                "Days Applied":="Total No Of Days"-Holidays-Weekends;
-                VALIDATE("Days Applied");
-                */
-
             end;
         }
         field(60; "End Date"; Date)
@@ -546,76 +329,32 @@ table 52203602 "leave Application"
             var
                 TempDate: Date;
             begin
-                if "End Date" = 0D then
+                  if "End Date" = 0D then
                     exit;
-                leaveApplication.Reset();
+                leaveApplication.Reset;
                 leaveApplication.SetFilter(Status, '=%1|=%2', leaveApplication.Status::"Pending Approval", leaveApplication.Status::Approved);
                 leaveApplication.SetRange("Employee No", Rec."Employee No");
                 leaveApplication.SetRange("Start Date", Rec."Start Date", Rec."End Date");
-                if leaveApplication.FindFirst() then
+                leaveApplication.SetFilter("Application No", '<>%1', Rec."Application No");
+                if leaveApplication.FindFirst then
                     Error('You have applied leave No. %1 of type %2 at the same date', leaveApplication."Application No", leaveApplication."Leave Type Decription");
 
                 if LeaveTypes.Get("Leave Code") then begin
-                    if LeaveTypes."Special Categorization" in [LeaveTypes."Special Categorization"::Partenity, LeaveTypes."Special Categorization"::Martenity] then
-                        Error('You cannot modify end date for this type of leave');
+                    "Return Date" := "End Date" + 1;
+                    Validate("Return Date", LeaveCalendarcu.CheckIfEndDateIsNonWorking(Rec."Return Date"));
+                    // if LeaveTypes."Special Categorization" in [LeaveTypes."Special Categorization"::Partenity, LeaveTypes."Special Categorization"::Martenity] then
+                    //     Error('You cannot modify end date for this type of leave');
                 end;
 
                 if "End Date" = 0D then
                     exit;
 
-                if (("Start Date" > "End Date") and ("End Date" <> 0D)) then begin
-                    Error('Start Date Cannot be After End Date');
-                end;
-                if (("Start Date" <> 0D) and ("End Date" <> 0D)) then begin
-                    "Total No Of Days" := ("End Date" - "Start Date") + 1;
-                end;
+                "Return Date" := "Reporting Date";
 
                 Holidays := 0;
                 LeaveTypes.Get("Leave Code");
                 Weekends := 0;
                 TempDate := Rec."Start Date";
-                if Date.Get(Date."Period Type"::Date, TempDate) then begin
-                    if ((Date."Period Name" = 'Sunday') and (LeaveTypes."Inclusive of Sunday" = false)) then
-                        TempDate := CalcDate('+1D', TempDate)
-                    else
-                        if ((Date."Period Name" = 'Saturday') and (LeaveTypes."Inclusive of Saturday" = false)) then begin
-                            if LeaveTypes."Inclusive of Sunday" = false then
-                                TempDate := CalcDate('+2D', TempDate)
-                            else
-                                TempDate := CalcDate('+1D', TempDate);
-                        end;
-                end;
-
-                if TempDate <> 0D then begin
-                    repeat
-                        if Date.Get(Date."Period Type"::Date, TempDate) then begin
-                            if ((Date."Period Name" = 'Sunday') and (LeaveTypes."Inclusive of Sunday" = false)) then
-                                Weekends += 1;
-                            if ((Date."Period Name" = 'Saturday') and (LeaveTypes."Inclusive of Saturday" = false)) then
-                                Weekends += 1;
-                        end;
-                        TempDate := CalcDate('+1D', TempDate);
-                    until TempDate = "End Date";
-                end;
-                LeaveSetup.Get;
-                LeaveSetup.TestField("Base Calender");
-                BaseCalendarChange.Reset();
-                BaseCalendarChange.SetRange("Base Calendar Code", LeaveSetup."Base Calender");
-                if BaseCalendarChange.FindFirst() then begin
-                    repeat
-                        if ((BaseCalendarChange.Date >= "Start Date") and (BaseCalendarChange.Date <= "End Date")) then begin
-                            Holidays += 1;
-                        end;
-                    until BaseCalendarChange.Next = 0;
-                end;
-                "Weekend Days" := Weekends;
-                LeaveTypes.Get("Leave Code");
-                if LeaveTypes."Inclusive of Holidays" and LeaveTypes."Inclusive of Saturday" and LeaveTypes."Inclusive of Sunday" then begin
-                    Weekends := 0;
-                    Holidays := 0;
-                end;
-                "Days Applied" := "Total No Of Days" - Holidays - Weekends;
-
                 if IanSoftFactory.IanCheckIfItsSickLeave("Leave Code") then
                     exit;
 
@@ -625,7 +364,7 @@ table 52203602 "leave Application"
                             Error('You cannot apply more than %1 Days', LeaveTypes."Max Applicable Days");
                 end;
 
-                Validate("Days Applied");
+
             end;
         }
         field(70; "Application Date"; Date)
@@ -1134,6 +873,7 @@ table 52203602 "leave Application"
         EmployeeContractDetails: Record "Employee Contract Details";
         NewWeekends: Integer;
         NewHolidays: Integer;
+        LeaveCalendarcu: Codeunit "Leave Calendar";
 
     local procedure IsReturnDateHoliday(ReturnDate: Date): Boolean
     var

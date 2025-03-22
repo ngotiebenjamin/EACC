@@ -68,7 +68,7 @@ page 52203630 "Induction Clearance Section"
                     ClearingStaff.TestField(Substitute);
                     Employee.Get(ClearingStaff.Substitute);
                     Rec."HOD No" := Employee."No.";
-                    Rec."HOD Name" := Employee."Full Name";
+                    Rec."HOD Name" := Employee.FullName();
                     Rec.Modify;
                     ExitClearanceForm.Reset();
                     ExitClearanceForm.SetRange("Employee No", Rec."Employee No");

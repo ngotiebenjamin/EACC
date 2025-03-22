@@ -332,7 +332,7 @@ page 52203452 "Arch Employee Card"
                 {
                     Applicationarea = all;
                 }
-                field("NHIF Number"; Rec."NHIF Number")
+                field("SHIF Number"; Rec."SHIF Number")
                 {
                     Applicationarea = all;
                 }

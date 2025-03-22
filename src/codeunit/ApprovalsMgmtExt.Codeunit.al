@@ -998,8 +998,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
     begin
       //  ApprovalEntry.Validate("Approver ID");
       ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
-        if ApprovalEntry."Approver ID" = UserId then
-            IsHandled := true;
+        // if ApprovalEntry."Approver ID" = UserId then
+        //     IsHandled := true;
     end;
       local Procedure GetEmployeeNo("User Id": Code[50]):code[20]
     var

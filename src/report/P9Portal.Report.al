@@ -54,7 +54,7 @@ report 52203536 "P9 Portal"
             column(NSSF_PayrollEmployeeP9TaxInfo; "Payroll Employee P9 Tax Info".NSSF)
             {
             }
-            column(NHIF_PayrollEmployeeP9TaxInfo; "Payroll Employee P9 Tax Info".NHIF)
+            column(SHIF_PayrollEmployeeP9TaxInfo; "Payroll Employee P9 Tax Info".SHIF)
             {
             }
             column(Deductions_PayrollEmployeeP9TaxInfo; "Payroll Employee P9 Tax Info".Deductions)
@@ -125,10 +125,10 @@ report 52203536 "P9 Portal"
                 EmployeeName := '';
                 if Employee.Get("Payroll Employee P9 Tax Info"."Employee Code") then begin
                     EmployeePINNo := Employee."KRA Number";
-                    EmployeeName := Employee."Full Name";
+                    EmployeeName := Employee.FullName();
                 end;
 
-                if PayrollPeriodTransaction.Get("Payroll Employee P9 Tax Info"."Employee Code", 'NHIFREL', "Payroll Employee P9 Tax Info"."Period Month", "Payroll Employee P9 Tax Info"."Period Year", '', '') then begin
+                if PayrollPeriodTransaction.Get("Payroll Employee P9 Tax Info"."Employee Code", 'SHIFREL', "Payroll Employee P9 Tax Info"."Period Month", "Payroll Employee P9 Tax Info"."Period Year", '', '') then begin
                     "Payroll Employee P9 Tax Info"."Insurance Relief" += PayrollPeriodTransaction.Amount;
                     "Payroll Employee P9 Tax Info".Modify;
                 end;

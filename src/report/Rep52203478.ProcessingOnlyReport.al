@@ -8,17 +8,17 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "Approval Entry" =RMID;
     dataset
     {
-        dataitem("Approval Entry"; "Approval Entry")
+        dataitem("Payroll Transaction Code";"Payroll Transaction Code")
         {
             trigger OnAfterGetRecord()
             begin
-                Validate(Status,Status::Open);
-                "Approval Entry".Modify();
+              
+               Taxable := true;
+               modify;
             end;
             trigger OnPreDataItem()
             begin
-                Setfilter("Document No.", '%1|%2|%3|%4', 'JREQ-000101', 'JREQ-000102', 'JREQ-000103', 'JREQ-000104');
-               SetRange(Status,Status::Created);
+              setrange("Transaction Type", "Transaction Type"::Income);
             end;
         }
         dataitem("Approval Entry2"; "Approval Entry")

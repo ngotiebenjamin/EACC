@@ -15,7 +15,7 @@ table 52203569 "Interviewing Members"
             trigger OnValidate()
             begin
                 if Employee.Get("Commitee No") then
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
             end;
         }
         field(3; "Employee Name"; Text[70])

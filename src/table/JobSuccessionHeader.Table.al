@@ -24,7 +24,7 @@ table 52203587 "Job Succession Header"
         field(5; "Job Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            TableRelation = "HR Jobs"."Job ID" WHERE("Marked For succession" = CONST(true));
+            TableRelation = "HR Jobs"."Job ID";
 
             trigger OnValidate()
             begin

@@ -75,7 +75,7 @@ page 52203703 "Mail Lookup"
                     OnePointLines.Init;
                     OnePointLines."Header No" := AdjNo;
                     OnePointLines."Employee No" := Employee."No.";
-                    OnePointLines."Full Name" := Employee."Full Name";
+                    OnePointLines."Full Name" := Employee.FullName();
                     OnePointLines."First Name" := Employee."First Name";
                     OnePointLines."Company E-Mail" := Employee."Company E-Mail";
                     OnePointLines.Insert;

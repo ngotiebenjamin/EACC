@@ -1049,7 +1049,7 @@ codeunit 52203472 IanSoftFactory
         Employee.TestField("First Name");
         Employee.TestField("Last Name");
         Employee.TestField("KRA Number");
-        Employee.TestField("NHIF Number");
+        Employee.TestField("SHIF Number");
         Employee.TestField("E-Mail");
         Employee.TestField("Bank Account No.");
         Employee.TestField("Employment Date");
@@ -1775,103 +1775,6 @@ codeunit 52203472 IanSoftFactory
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnAfterCreateApprReqForApprTypeWorkflowUserGroup', '', false, false)]
-
-    local procedure OnAfterCreateApprReqForApprTypeWorkflowUserGroup(WorkflowStepArgument: Record "Workflow Step Argument"; ApprovalEntryArgument: Record "Approval Entry")
-    var
-        UserSetup: Record "User Setup";
-        WorkflowUserGroupMember: Record "Workflow User Group Member";
-        ApproverId: Code[50];
-        SequenceNo: Integer;
-        IsHandled: Boolean;
-        RecRef: RecordRef;
-        JobRequisition: Record "Job Requisition";
-        EmpChangeRequest: Record "Employee Change Request";
-        EmpChangeRequestCopy: Record "Employee Change Request";
-        RequisitionDonors: Record "Requisition Donors";
-        NewEmployeeDonors: Record "New Employee Donors";
-        HRJobs: Record "HR Jobs";
-        EmployeeDonors: Record "Employee Donors";
-        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
-        TrainingApplication: Record "Training Application";
-        TrainingApplicationb: Record "Training Application";
-        HumanResourcesSetup: Record "Human Resources Setup";
-        Emp: Record Employee;
-    begin
-        Clear(RecRef);
-        RecRef := ApprovalEntryArgument."Record ID to Approve".GetRecord();
-        case Recref.Number of
-            Database::"Job Requisition":
-                begin
-                    RecRef.SetTable(JobRequisition);
-                    RequisitionDonors.Reset();
-                    RequisitionDonors.SetRange("Requisition No", JobRequisition."Requisition No");
-                    if RequisitionDonors.FindSet() then begin
-                        repeat
-                        if GetGrantPrincipalInvestigator(RequisitionDonors."Donor Code") <> '' then
-                                ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 1, GetGrantPrincipalInvestigator(RequisitionDonors."Donor Code"), WorkflowStepArgument);
-                            if GetGrantAccountant(RequisitionDonors."Donor Code") <> '' then
-                                ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetGrantAccountant(RequisitionDonors."Donor Code"), WorkflowStepArgument);
-                        until RequisitionDonors.Next() = 0;
-                    end;
-                    HumanResourcesSetup.Get();
-                    HumanResourcesSetup.TestField("Head of Facilities");
-                    HumanResourcesSetup.TestField("HOH");
-                    ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 3, GetUserId(HumanResourcesSetup."Head of Facilities"), WorkflowStepArgument);
-                    ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 4, GetUserId(HumanResourcesSetup.HOH), WorkflowStepArgument);
-                end;
-            Database::"Employee Change Request":
-                begin
-                    RecRef.SetTable(EmpChangeRequest);
-                    EmpChangeRequestCopy.Reset();
-                    EmpChangeRequestCopy.SetRange("No.", EmpChangeRequest."No.");
-                    if EmpChangeRequestCopy.FindFirst() then begin
-                        case EmpChangeRequestCopy."Nature of Change" of
-                            EmpChangeRequestCopy."Nature of Change"::"New Contract":
-                                begin
-                                    NewEmployeeDonors.Reset();
-                                    NewEmployeeDonors.SetRange("Change No", EmpChangeRequestCopy."No.");
-                                    NewEmployeeDonors.SetRange("Employee No", EmpChangeRequestCopy."Employee No");
-                                    if NewEmployeeDonors.FindSet() then begin
-                                        repeat
-                                            if GetGrantAccountant(NewEmployeeDonors."Donor Code") <> '' then
-                                                ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetGrantAccountant(NewEmployeeDonors."Donor Code"), WorkflowStepArgument);
-                                        until NewEmployeeDonors.Next() = 0;
-                                    end;
-                                end;
-                            EmpChangeRequestCopy."Nature of Change"::"Contract Renewal":
-                                begin
-                                    NewEmployeeDonors.Reset();
-                                    NewEmployeeDonors.SetRange("Change No", EmpChangeRequestCopy."No.");
-                                    NewEmployeeDonors.SetRange("Employee No", EmpChangeRequestCopy."Employee No");
-                                    if NewEmployeeDonors.FindSet() then begin
-                                        repeat
-                                            if IanGetGrantApproverUserId(NewEmployeeDonors."Donor Code") <> '' then
-                                                if IanGetGrantApproverUserId(NewEmployeeDonors."Donor Code") <> '' then
-                                                ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 1, IanGetGrantApproverUserId(NewEmployeeDonors."Donor Code"), WorkflowStepArgument);
-                                            if GetGrantAccountant(NewEmployeeDonors."Donor Code") <> '' then
-                                                if GetGrantAccountant(NewEmployeeDonors."Donor Code") <> '' then
-                                                ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetGrantAccountant(NewEmployeeDonors."Donor Code"), WorkflowStepArgument);
-                                        until NewEmployeeDonors.Next() = 0;
-                                    end;
-                                end;
-                        end;
-                    end;
-                end;
-                Database::"Training Application":
-                begin
-                    RecRef.SetTable(TrainingApplication);
-                    TrainingApplicationb.Reset();
-                    TrainingApplicationb.SetRange("Application No", TrainingApplication."Application No");
-                    if TrainingApplicationb.FindFirst() then
-                    Emp.Get(TrainingApplicationb."Employee No");
-                    Emp.TestField("Manager No.");
-                    ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 1, GetUserId(Emp."Manager No."), WorkflowStepArgument);
-                    HumanResourcesSetup.Get();
-                    ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetUserId(HumanResourcesSetup.HOH), WorkflowStepArgument);
-                end;
-        end;
-    end;
 
     local procedure GetGrantAccountant(GrantNo: Code[50]): Code[50]
     var
@@ -2066,6 +1969,73 @@ codeunit 52203472 IanSoftFactory
             DateTable.SetRange("Period Start", DateToCheck);
             if DateTable.FindFirst() then
                 Day := DateTable."Period No.";
+    end;
+     Procedure BaseCalendarRemoveNonWorkingDays("Start Date": Date; "End Date": Date; "Includes Holidays": Boolean; "Includes Saturday": Boolean; "Includes Sunday": Boolean) "No. of Days": Decimal
+    var
+        HumanResSetup: Record "Human Resources Setup";
+        Weekend: Decimal;
+        Holidays: Decimal;
+        Saturdays: Decimal;
+        Sundays: Decimal;
+        FromDate: Date;
+        ToDate: Date;
+        TotalDays: Decimal;
+        DaysCount: Decimal;
+        CompanyInformation: Record "Company Information";
+        DateToCheck: Date;
+    begin
+        DaysCount := 0;
+        DateToCheck := "Start Date";
+        while DateToCheck < "End Date" do begin
+            if IsNonWorkingDay(DateToCheck, "Includes Holidays", "Includes Saturday", "Includes Sunday") then
+                "No. of Days" := "No. of Days" + 1;
+            DateToCheck := DateToCheck + 1;
+        end;
+        exit("No. of Days");
+    end;
+    
+
+    Procedure GetEmployeeManager(EmpNo: Code[20]): Code[20]
+    var
+        Emp: Record Employee;
+    begin
+        Emp.Get(EmpNo);
+        exit(Emp."Manager No.");
+    end;
+
+    procedure FnCreateGnlJournalLineBalanced(TemplateName: Text; BatchName: Text; DocumentNo: Code[30]; LineNo: Integer; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[50]; TransactionDate: Date; TransactionDescription: Text; BalancingAccountType: Enum "Gen. Journal Account Type"; BalancingAccountNo: Code[50]; TransactionAmount: Decimal; Dimension1: Code[40]; Dimension2: Code[40]; ExtDocNo: Code[20]; AppliesToDocType: Enum "Gen. Journal Document Type"; AppliesToDocNo: Code[50]; CurrencyFactor: Decimal; SourceNo: Code[100])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+        Employee: Record Employee;
+    begin
+        GenJournalLine.INIT;
+        GenJournalLine."Journal Template Name" := TemplateName;
+        GenJournalLine."Journal Batch Name" := BatchName;
+        GenJournalLine."Document No." := DocumentNo;
+        GenJournalLine."Line No." := LineNo;
+        GenJournalLine."Account Type" := AccountType;
+        GenJournalLine."Account No." := AccountNo;
+        GenJournalLine.VALIDATE(GenJournalLine."Account No.");
+        GenJournalLine."Posting Date" := TransactionDate;
+        GenJournalLine.Description := TransactionDescription;
+        GenJournalLine."Currency Factor" := CurrencyFactor;
+        GenJournalLine.Amount := TransactionAmount;
+        GenJournalLine.VALIDATE(GenJournalLine.Amount);
+        GenJournalLine."Bal. Account Type" := BalancingAccountType;
+        GenJournalLine."Bal. Account No." := BalancingAccountNo;
+        GenJournalLine."External Document No." := ExtDocNo;
+        GenJournalLine.VALIDATE(GenJournalLine."Bal. Account No.");
+        GenJournalLine."Shortcut Dimension 1 Code" := Dimension1;
+        GenJournalLine."Shortcut Dimension 2 Code" := Dimension2;
+        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 1 Code");
+        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 2 Code");
+        GenJournalLine."Applies-to Doc. Type" := AppliesToDocType;
+        GenJournalLine."Applies-to Doc. No." := AppliesToDocNo;
+        GenJournalLine."Source No." := SourceNo;
+        if Employee.GET(SourceNo) then
+            GenJournalLine."Source Type" := GenJournalLine."Source Type"::Employee;
+        if GenJournalLine.Amount <> 0 then
+            GenJournalLine.INSERT;
     end;
 
 }

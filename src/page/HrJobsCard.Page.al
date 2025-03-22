@@ -23,7 +23,7 @@ page 52203598 "Hr Jobs Card"
                 }
                 field(Status; Rec.Status)
                 {
-                    Editable = false;
+                  //  Editable = false;
                     Applicationarea = all;
                 }
                 field(Sequence;Rec.Sequence)

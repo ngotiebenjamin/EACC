@@ -1079,8 +1079,8 @@ End Function
         <Field Name="GlobalDimension1Name_JobApplications">
           <DataField>GlobalDimension1Name_JobApplications</DataField>
         </Field>
-        <Field Name="NHIFNumber_JobApplications">
-          <DataField>NHIFNumber_JobApplications</DataField>
+        <Field Name="SHIFNumber_JobApplications">
+          <DataField>SHIFNumber_JobApplications</DataField>
         </Field>
         <Field Name="NSSFNumber_JobApplications">
           <DataField>NSSFNumber_JobApplications</DataField>

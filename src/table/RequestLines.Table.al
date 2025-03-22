@@ -241,7 +241,7 @@ table 52203679 "Request Lines"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
                     //Employee.TESTFIELD(Grade);
                     "Payroll Scale" := Employee.Grade;
                     "Board Member" := Employee."Nature Of Employment";

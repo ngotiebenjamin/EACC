@@ -79,7 +79,7 @@ report 52203424 "Annual Leave Balances"
                 if Employee.Get("Leave Ledger Entries"."Employee No.") then begin
                     JobGroup := Employee.Grade;
                     JobTitle := Employee."Job Description";
-                    EmployeeName := Employee."Full Name";
+                    EmployeeName := Employee.FullName();
                 end;
 
 

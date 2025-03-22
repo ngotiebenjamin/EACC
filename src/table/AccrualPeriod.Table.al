@@ -58,14 +58,14 @@ table 52203426 "Accrual Period"
             Caption = 'Average Cost Calc. Type';
             Editable = false;
         }
-        field(5805; "Average Cost Period"; Enum "Average Cost Period Type")
+        field(5805; "Average Cost Period"; Option)//Enum "Average Cost Period Type")
         {
             //AccessByPermission = TableData Item = R;
             DataClassification = CustomerContent;
             Caption = 'Average Cost Period';
-            Editable = false;
-            // OptionCaption = ' ,Day,Week,Month,Quarter,Year,Accounting Period';
-            // OptionMembers = " ",Day,Week,Month,Quarter,Year,"Accounting Period";
+          //  Editable = false;
+            OptionCaption = ' ,Day,Week,Month,Quarter,Year,Accounting Period';
+            OptionMembers = " ",Day,Week,Month,Quarter,Year,"Accounting Period";
         }
         field(5806; "Calender Code"; Code[20])
         {

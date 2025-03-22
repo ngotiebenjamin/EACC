@@ -75,12 +75,26 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 ApplicationArea = all;
             }
             field("Maximum S Advance Applications"; Rec."Maximum S Advance Applications") { ApplicationArea = all; }
-            field("Head of Facilities";Rec."Head of Facilities") { ApplicationArea = all; }
             field(HRO; Rec.HRO) { ApplicationArea = all; }
             field(HRM; Rec.HRM) { ApplicationArea = all; }
             field(HOH; Rec.HOH) { ApplicationArea = all; }
             field("Cut off Date S Advance"; Rec."Cut off Date S Advance") { ApplicationArea = all; }
+            field("HR E-Mail"; Rec."HR E-Mail") { ApplicationArea = all; }
         }
+         addbefore("Numbering")
+         {
+            group(Payroll)
+            {
+                field("Payroll Rounding Type";Rec."Payroll Rounding Type")
+                {
+                    ApplicationArea = All;
+                }
+                field("Payroll Rounding Precision";Rec."Payroll Rounding Precision")
+                {
+                    ApplicationArea = All;
+                }
+            }
+         }
         addafter(Numbering)
         {
             group("&Numbering")
@@ -162,7 +176,7 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 {
                     ApplicationArea = All;
                 }
-                field("Expertriate Nos."; Rec."Expertriate Nos.") { ApplicationArea = all; }
+                //field("Expertriate Nos."; Rec."Expertriate Nos.") { ApplicationArea = all; }
                 field("New Employee Nos."; Rec."New Employee Nos.") { ApplicationArea = all; }
                 field("Seconded Nos."; Rec."Seconded Nos.") { ApplicationArea = all; }
                 field("Part Time Employee Nos."; Rec."Part Time Employee Nos.") { ApplicationArea = all; }
@@ -176,7 +190,8 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 field("Quiz Nos."; Rec."Quiz Nos.") { ApplicationArea = all; }
                 field("Mail Nos."; Rec."Mail Nos.") { ApplicationArea = all; }
                 field("Training Application Nos"; Rec."Training Application Nos") { ApplicationArea = all; }
-
+                field("Training Evaluation Nos"; Rec."Training Evaluation Nos") { ApplicationArea = all; }
+                field("Training Need Nos";Rec."Training Need Nos") { ApplicationArea = all; }
             }
         }
     }

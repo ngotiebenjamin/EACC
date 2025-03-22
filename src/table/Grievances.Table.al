@@ -15,7 +15,7 @@ table 52203537 Grievances
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
             end;
         }
         field(3; "Employee Name"; Text[70])
@@ -30,7 +30,7 @@ table 52203537 Grievances
             trigger OnValidate()
             begin
                 if Employee.Get("Grievance  Against") then
-                    Name := Employee."Full Name";
+                    Name := Employee.FullName();
             end;
         }
         field(5; Name; Text[70])
@@ -58,7 +58,7 @@ table 52203537 Grievances
             trigger OnValidate()
             begin
                 if Employee.Get(Witness) then
-                    "Witness Name" := Employee."Full Name";
+                    "Witness Name" := Employee.FullName();
             end;
         }
         field(10; "Witness Name"; Text[70])
@@ -103,7 +103,7 @@ table 52203537 Grievances
             trigger OnValidate()
             begin
                 if Employee.Get("HRO Emp No") then
-                    "HRO Name" := Employee."Full Name";
+                    "HRO Name" := Employee.FullName();
             end;
         }
         field(19; "HRO Name"; Text[70])
@@ -145,7 +145,7 @@ table 52203537 Grievances
             trigger OnValidate()
             begin
                 if Employee.Get("HRM Emp No") then begin
-                    "HRM Emp Name" := Employee."Full Name";
+                    "HRM Emp Name" := Employee.FullName();
                     UserSetup.Reset();
                     UserSetup.SetRange("Employee No.", "HRM Emp No");
                     if UserSetup.FindFirst() then
@@ -176,7 +176,7 @@ table 52203537 Grievances
             trigger OnValidate()
             begin
                 if Employee.Get("HOH Emp No") then
-                    "HOH Employee Name" := Employee."Full Name";
+                    "HOH Employee Name" := Employee.FullName();
             end;
         }
         field(32; "HOH Employee Name"; Text[70])

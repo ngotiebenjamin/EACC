@@ -42,7 +42,7 @@ report 52203467 "Employee Payslip2"
             column(NSSFNo_HREmployees; "NSSF Number")
             {
             }
-            column(NHIFNo_HREmployees; "NHIF Number")
+            column(SHIFNo_HREmployees; "SHIF Number")
             {
             }
             column(GlobalDimension2Code_HREmployees; "Global Dimension 2 Code")
@@ -565,7 +565,7 @@ report 52203467 "Employee Payslip2"
                 trigger OnAfterGetRecord()
                 begin
                     strNssfNo := '. ';
-                    strNhifNo := '. ';
+                    strSHIFNo := '. ';
                     strBank := '. ';
                     strBranch := '. ';
                     strAccountNo := '. ';
@@ -590,7 +590,7 @@ report 52203467 "Employee Payslip2"
                             dtOfLeaving := HREmployeePR."Date of Leaving";
 
                         strNssfNo := HREmployeePR."NSSF Number";
-                        strNhifNo := HREmployeePR."NHIF Number";
+                        strSHIFNo := HREmployeePR."SHIF Number";
                         strPin := HREmployeePR."KRA Number";
 
                         //*************************************************************************************************
@@ -603,7 +603,7 @@ report 52203467 "Employee Payslip2"
                     if ("Suspend Pay" = false) then begin
                         //CLEAR(PRPayrollProcessing);
                         strEmpCode := "Employee Code";
-                        //PRPayrollProcessing.fnProcesspayroll(strEmpCode,dtDOE,"Basic Pay","Pays PAYE","Pays NSSF","Pays NHIF",SelectedPeriod,STATUS,
+                        //PRPayrollProcessing.fnProcesspayroll(strEmpCode,dtDOE,"Basic Pay","Pays PAYE","Pays NSSF","Pays SHIF",SelectedPeriod,STATUS,
                         //dtOfLeaving,"Served Notice Period", dept);
                     end;
                     /******************************************************************************************************/
@@ -754,7 +754,7 @@ report 52203467 "Employee Payslip2"
 
 
                     strNssfNo := '.';
-                    strNhifNo := '.';
+                    strSHIFNo := '.';
                     strBank := '.';
                     strBranch := '.';
                     strAccountNo := '.';
@@ -827,7 +827,7 @@ report 52203467 "Employee Payslip2"
         TransBal: array[2, 60] of Text;
         strGrpText: Text[100];
         strNssfNo: Text[30];
-        strNhifNo: Text[30];
+        strSHIFNo: Text[30];
         strBank: Text[100];
         strBranch: Text[100];
         strAccountNo: Text[100];

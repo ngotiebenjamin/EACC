@@ -14,7 +14,7 @@ table 52203662 "Payroll Period Transaction"
                 if Employee.Get("Employee Code") then begin
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
-                    "Staff Name" := Employee."Full Name";
+                    "Staff Name" := Employee.FullName();
                     "Payment Held" := Employee."Suspend Pay";
                 end;
             end;
@@ -196,10 +196,10 @@ table 52203662 "Payroll Period Transaction"
         field(39003902; "Contract Type"; Code[20])
         {
         }
-        field(39003903; "Transaction Type"; Option)
+        field(39003903; "Transaction Type"; Enum "Payroll Transaction Type")
         {
-            OptionCaption = 'Income,Deduction,Company Deduction';
-            OptionMembers = Income,Deduction,"Company Deduction";
+            //  OptionCaption = 'Income,Deduction,Company Deduction';
+            // OptionMembers = Income,Deduction,"Company Deduction";
         }
         field(39003904; "Posting Group"; Code[30])
         {
@@ -219,29 +219,33 @@ table 52203662 "Payroll Period Transaction"
         }
         field(39003908; "Payment Held"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(39003909; "Amount Held"; Decimal)
         {
-            DataClassification = CustomerContent;
+
         }
         field(39003910; "Reason For Hold"; Text[200])
         {
-            DataClassification = CustomerContent;
+
         }
         field(39003911; "Post In"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,ERP,CBS';
             OptionMembers = " ",ERP,CBS;
         }
         field(39003912; Subledger; Enum "Gen. Journal Account Type")
         {
-            DataClassification = CustomerContent;
+
         }
         field(39003913; "Imprest No"; Code[50])
         {
-            DataClassification = CustomerContent;
+
+        }
+        field(39003914; "Show in Summary"; Boolean)
+        {
+
         }
     }
 

@@ -383,7 +383,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">NHIF</Value>
+                                  <Value EvaluationMode="Auto">SHIF</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -885,14 +885,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="NHIF">
+                        <Textbox Name="SHIF">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!NHIF.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!SHIF.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -903,7 +903,7 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>NHIF</rd:DefaultName>
+                          <rd:DefaultName>SHIF</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -1410,7 +1410,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!NHIF.Value)</Value>
+                                  <Value EvaluationMode="Auto">=Sum(Fields!SHIF.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -2257,11 +2257,11 @@ End Function
         <Field Name="No_EmployeesHR">
           <DataField>No_EmployeesHR</DataField>
         </Field>
-        <Field Name="NHIF">
-          <DataField>NHIF</DataField>
+        <Field Name="SHIF">
+          <DataField>SHIF</DataField>
         </Field>
-        <Field Name="NHIFFormat">
-          <DataField>NHIFFormat</DataField>
+        <Field Name="SHIFFormat">
+          <DataField>SHIFFormat</DataField>
         </Field>
         <Field Name="PAYE">
           <DataField>PAYE</DataField>

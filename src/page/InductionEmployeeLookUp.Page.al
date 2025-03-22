@@ -59,7 +59,7 @@ page 52203632 "Induction Employee LookUp"
                     EmployeeInductionLines.Init;
                     EmployeeInductionLines."Schedule No" := AdjNo;
                     EmployeeInductionLines."Employee No" := Employee."No.";
-                    EmployeeInductionLines."Employee Name" := Employee."Full Name";
+                    EmployeeInductionLines."Employee Name" := Employee.FullName();
                     EmployeeInductionLines."Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     EmployeeInductionLines."Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     EmployeeInductionLines."Global Dimension 3 Code" := Employee."Global Dimension 3 Code";

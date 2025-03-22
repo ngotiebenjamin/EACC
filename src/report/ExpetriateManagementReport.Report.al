@@ -71,7 +71,7 @@ report 52203483 "Expetriate Management Report"
             column(NationalID_Employee; Employee."National ID")
             {
             }
-            column(NHIFNumber_Employee; Employee."NHIF Number")
+            column(SHIFNumber_Employee; Employee."SHIF Number")
             {
             }
             column(NSSFNumber_Employee; Employee."NSSF Number")

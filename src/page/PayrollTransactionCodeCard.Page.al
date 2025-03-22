@@ -11,155 +11,227 @@ page 52203770 "Payroll Transaction Code Card"
         {
             group(General)
             {
+                
                 field("Transaction Code"; Rec."Transaction Code")
                 {
                     Editable = true;
-                    ApplicationArea = all;
+                    ApplicationArea = All;
                 }
                 field("Transaction Type"; Rec."Transaction Type")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update(true);
+                    end;
                 }
                 field("Transaction Name"; Rec."Transaction Name")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
                 }
                 field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
                 }
                 field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
                 }
                 field(Frequency; Rec.Frequency)
                 {
+                    ApplicationArea = All;
                     ValuesAllowed = Fixed, Varied;
-                    ApplicationArea = all;
                 }
                 field("Balance Type"; Rec."Balance Type")
                 {
+                    ApplicationArea = All;
                     ValuesAllowed = None, Increasing, Reducing;
                 }
-                field("Is Cash"; Rec."Is Cash")
+                field(Statutory;Rec.Statutory)
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                   // Visible = (Rec."Transaction Type" <> Rec."Transaction Type"::Deduction);
+                }
+                field("Non-Cash Benefit"; Rec."Non-Cash Benefit")
+                {
+                    ApplicationArea = All;
+                    // Visible = (Rec."Transaction Type" = Rec."Transaction Type"::Income);
+                }
+                field("Non-Regular Pay";Rec."Non-Regular Pay")
+                {
+                    ApplicationArea = All;
                 }
                 field(Taxable; Rec.Taxable)
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                    Visible = Rec."Transaction Type" = Rec."Transaction Type"::Income;
                 }
-                field("Do not prorate"; Rec."Do not prorate")
+                field("Calculation Method"; Rec."Calculation Method")
                 {
-                    ApplicationArea = all;
-                }
-                field("Is Formula"; Rec."Is Formula")
-                {
-                    Applicationarea = all;
-                }
-                field(Formula; Rec.Formula)
-                {
-                    Applicationarea = all;
-                }
-                field("Has Upper Limit"; Rec."Has Upper Limit")
-                {
-                    Applicationarea = all;
-                }
-                field("Upper Limit"; Rec."Upper Limit")
-                {
-                    Applicationarea = all;
-                }
-                field("Include Employer Deduction"; Rec."Include Employer Deduction")
-                {
-                    Applicationarea = all;
-                }
-                field("Employer Deduction"; Rec."Employer Deduction")
-                {
-                    Applicationarea = all;
-                }
-                field("Is Formula for employer"; Rec."Is Formula for employer")
-                {
-                    Applicationarea = all;
-                }
-                field("Is Pension"; Rec."Is Pension")
-                {
-                    Applicationarea = all;
-                }
-                field("GL Account"; Rec."GL Account")
-                {
-                    Applicationarea = all;
-                }
-                field("GL Employee Account"; Rec."GL Employee Account")
-                {
-                    Caption = 'GL Employer Account';
-                    ApplicationArea = all;
-                }
-                field(Subledger; Rec.Subledger)
-                {
-                    Caption = 'Posting to Subledger';
-                    Applicationarea = all;
-                }
-                field("P10 Allowance Type"; Rec."P10 Allowance Type")
-                {
-                    Applicationarea = all;
-                }
-                field("For Every Employee"; Rec."For Every Employee")
-                {
-                    Applicationarea = all;
-                }
-                field("Employee Category"; Rec."Employee Category")
-                {
-                    Applicationarea = all;
-                }
-                field("Specific Month"; Rec."Specific Month")
-                {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                    trigger OnValidate()
+                    BEGIN
+                        CurrPage.Update(true);
+                    END;
                 }
                 field(Amount; Rec.Amount)
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                }
+                field("Is Formula"; Rec."Is Formula")
+                {
+                    ApplicationArea = All;
+                    //Visible = Rec."Calculation Method" = Rec."Calculation Method"::Formula;
+                }
+                field(Formula; Rec.Formula)
+                {
+                    ApplicationArea = All;
+                    //Visible = Rec."Calculation Method" = Rec."Calculation Method"::Formula;
+                }
+                field("Bracket Table"; Rec."Bracket Table")
+                {
+                    ApplicationArea = All;
+                  //  Visible = Rec."Calculation Method" = Rec."Calculation Method"::"Bracket Table";
+                }
+                field("Basic Pay";Rec."Basic Pay")
+                {
+                    ApplicationArea = All;
+                    Visible = (Rec."Transaction Type" =Rec."Transaction Type"::Income);
+                }
+                field(PAYE;Rec.PAYE)
+                {
+                    ApplicationArea = All;
+                    Visible = (Rec."Transaction Type" = Rec."Transaction Type"::Deduction);
+                }
+                field("Relief Code";Rec."Relief Code")
+                {
+                    ApplicationArea = All;
+                    Visible = (Rec."Transaction Type" = Rec."Transaction Type"::Deduction);
+                }
+                field("Interest Rate"; Rec."Interest Rate")
+                {
+                    ApplicationArea = All;
+                }
+                field("Include Employer Deduction"; Rec."Include Employer Deduction")
+                {
+                    ApplicationArea = All;
+                }
+                field("Employer Deduction"; Rec."Employer Deduction")
+                {
+                    ApplicationArea = All;
+                }
+                field("Is Formula for employer"; Rec."Is Formula for employer")
+                {
+                    ApplicationArea = All;
+                }
+                field("Is Pension"; Rec."Is Pension")
+                {
+                    ApplicationArea = All;
+                }
+                field("Salary Recovery"; Rec."Salary Recovery")
+                {
+                    ApplicationArea = All;
+                }
+                field("GL Account"; Rec."GL Account")
+                {
+                    ApplicationArea = All;
+                }
+                field("GL Employee Account"; Rec."GL Employee Account")
+                {
+                    ApplicationArea = All;
+                    Caption = 'GL Employer Account';
+                }
+                field(Subledger; Rec.Subledger)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posting to Subledger';
+                }
+                field(CustomerPostingGroup; Rec.CustomerPostingGroup)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Debtor Posting Group';
+                }
+                field("P10 Allowance Type"; Rec."P10 Allowance Type")
+                {
+                    ApplicationArea = All;
                 }
             }
             group("Other Set-Ups")
             {
                 Caption = 'Other Set-Ups';
+                field("Subject To Suspension"; Rec."Subject To Suspension")
+                {
+                    ApplicationArea = All;
+                }
+                field("Percentage To Hold"; Rec."Percentage To Hold")
+                {
+                    ApplicationArea = All;
+                }
+                field("Amount Preference"; Rec."Amount Preference")
+                {
+                    ApplicationArea = All;
+                }
                 field("Special Transactions3"; Rec."Special Transactions")
                 {
+                    ApplicationArea = All;
                     Caption = 'Special Transactions';
-                    ApplicationArea = all;
+                }
+                field("Repayment Method"; Rec."Repayment Method")
+                {
+                    ApplicationArea = All;
+                }
+                field("Fringe Benefit"; Rec."Fringe Benefit")
+                {
+                    ApplicationArea = All;
                 }
                 field("Deduct Premium"; Rec."Deduct Premium")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
                 }
                 field("IsCoop/LnRep2"; Rec."IsCoop/LnRep")
                 {
+                    ApplicationArea = All;
                     Caption = 'Coop Parameter';
-                    ApplicationArea = all;
                 }
                 field("coop parameters"; Rec."coop parameters")
                 {
+                    ApplicationArea = All;
                     DrillDown = false;
-                    ApplicationArea = all;
-                }
-                field("Principal Loan"; Rec."Principal Loan")
-                {
-                    Applicationarea = all;
-                }
-                field("Interest Rate"; Rec."Interest Rate")
-                {
-                    Applicationarea = all;
                 }
                 field(Suspended; Rec.Suspended)
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                }
+                field("IsLeave Allowance"; Rec."IsLeave Allowance")
+                {
+                    ApplicationArea = All;
+                }
+                field("Loan Product Type"; Rec."Loan Product Type")
+                {
+                    ApplicationArea = All;
+                }
+                field("Based on Loans"; Rec."Based on Loans")
+                {
+                    ApplicationArea = All;
+                }
+                field("Interest Code"; Rec."Interest Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("Interest Percentage"; Rec."Interest Percentage")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Reporting)
+            {
+                field("Show on Payroll Summary";Rec."Show on Payroll Summary")
+                {
+                    ApplicationArea = All;
                 }
             }
         }
     }
 
-    actions
-    {
-    }
 }
 

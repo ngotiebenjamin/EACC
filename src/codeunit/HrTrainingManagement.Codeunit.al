@@ -343,7 +343,7 @@ codeunit 52203471 "Hr Training Management"
         HumanResourcesSetup.Get;
         Employee.Get(HumanResourcesSetup.HRO);
         TrainingApplication."HRO No" := Employee."No.";
-        TrainingApplication."HRO Name" := Employee."Full Name";
+        TrainingApplication."HRO Name" := Employee.FullName();
         if TrainingApplication.Insert then begin
             TrainingNeed.Status := TrainingNeed.Status::Approved;
             TrainingNeed.Modify;

@@ -82,7 +82,7 @@ table 52203547 "HR Jobs"
             begin
 
                 if Employee.Get("Supervisor/Manager") then
-                    "Supervisor Name" := Employee."Full Name";
+                    "Supervisor Name" := Employee.FullName();
             end;
         }
         field(12; "Supervisor Name"; Text[60])

@@ -3433,11 +3433,11 @@ End Function
         <Field Name="NSSF_PayrollEmployeeP9TaxInfoFormat">
           <DataField>NSSF_PayrollEmployeeP9TaxInfoFormat</DataField>
         </Field>
-        <Field Name="NHIF_PayrollEmployeeP9TaxInfo">
-          <DataField>NHIF_PayrollEmployeeP9TaxInfo</DataField>
+        <Field Name="SHIF_PayrollEmployeeP9TaxInfo">
+          <DataField>SHIF_PayrollEmployeeP9TaxInfo</DataField>
         </Field>
-        <Field Name="NHIF_PayrollEmployeeP9TaxInfoFormat">
-          <DataField>NHIF_PayrollEmployeeP9TaxInfoFormat</DataField>
+        <Field Name="SHIF_PayrollEmployeeP9TaxInfoFormat">
+          <DataField>SHIF_PayrollEmployeeP9TaxInfoFormat</DataField>
         </Field>
         <Field Name="Deductions_PayrollEmployeeP9TaxInfo">
           <DataField>Deductions_PayrollEmployeeP9TaxInfo</DataField>

@@ -243,7 +243,7 @@ table 52203584 "Job Requisition"
             trigger OnValidate()
             begin
                 if Employee.Get("Replaced Employee") then
-                    "Employee Name" := Employee."Full Name";
+                    "Employee Name" := Employee.FullName();
             end;
         }
         field(33; "Employee Name"; Text[70])

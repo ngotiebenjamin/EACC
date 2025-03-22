@@ -42,7 +42,7 @@ report 52203555 "Payroll Payslip"
             column(NSSFNo; HrEmployee."NSSF Number")
             {
             }
-            column(NHIFNo; HrEmployee."NHIF Number")
+            column(SHIFNo; HrEmployee."SHIF Number")
             {
             }
             column(BankName; HrEmployee."Bank Branch No.")

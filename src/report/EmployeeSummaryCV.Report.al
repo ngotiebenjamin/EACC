@@ -27,7 +27,7 @@ report 52203477 "Employee Summary CV"
             column(CountryRegionCode_Employee; Employee."Country/Region Code")
             {
             }
-            column(NHIFNumber_Employee; Employee."NHIF Number")
+            column(SHIFNumber_Employee; Employee."SHIF Number")
             {
             }
             column(NSSFNumber_Employee; Employee."NSSF Number")

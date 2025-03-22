@@ -14,7 +14,7 @@ codeunit 52203437 "Contract Expiry Notification"
                 GeneratedEmployeeNoString := '';
                 GeneratedEmployeeNameString := '';
                 GeneratedEmployeeNoString := Employee."No.";
-                GeneratedEmployeeNameString := Employee."Full Name";
+                GeneratedEmployeeNameString := Employee.FullName();
                 CountNoEmployees += 1;
                 CombinedGeneratedString += Format(CountNoEmployees) + '. ' +
                                            '<b>Employee No. :</b>' + GeneratedEmployeeNoString + '. <b>Name: </b>' + GeneratedEmployeeNameString + '<br>';
@@ -28,7 +28,7 @@ codeunit 52203437 "Contract Expiry Notification"
                 Employee.Reset();
                 Employee.SetRange("No.", UserSetup."Employee No.");
                 if Employee.FindFirst() then begin
-                    ReceiverName := Employee."Full Name";
+                    ReceiverName := Employee.FullName();
                     Recipients.add(UserSetup."E-Mail");
                 end;
                 Subject := 'End of Employee contracts';

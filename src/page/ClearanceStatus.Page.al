@@ -76,7 +76,7 @@ page 52203471 "Clearance Status"
                     ClearingStaff.TestField(Substitute);
                     Employee.Get(ClearingStaff.Substitute);
                     if Rec.Rename(Rec."Exit No", Rec."Employee No", ClearingStaff.Substitute, Rec.Sequence) then begin
-                        Rec."Clearing Employee Name" := Employee."Full Name";
+                        Rec."Clearing Employee Name" := Employee.FullName();
                         Rec.Modify;
                         ExitClearanceForm.Reset();
                         ExitClearanceForm.SetRange("Employee No", Rec."Employee No");

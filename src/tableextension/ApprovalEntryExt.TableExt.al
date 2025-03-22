@@ -34,7 +34,7 @@ tableextension 52203424 "Approval Entry Ext" extends "Approval Entry"
                 Employee: Record Employee;
             begin
                 if Employee.Get("Sender No") then
-                    "Sender Name" := Employee."Full Name";
+                    "Sender Name" := Employee.FullName();
             end;
         }
         field(70003; "Approver No"; Code[20])
@@ -46,7 +46,7 @@ tableextension 52203424 "Approval Entry Ext" extends "Approval Entry"
                 Employee: Record Employee;
             begin
                 if Employee.Get("Approver No") then
-                    "Approver Name" := Employee."Full Name";
+                    "Approver Name" := Employee.FullName();
             end;
         }
         field(70004; "Approver Name"; Text[70])

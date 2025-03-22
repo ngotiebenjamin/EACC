@@ -60,7 +60,7 @@ report 52203591 "Transfer to CBS"
                 Employee.TestField("Passport Number");
                 PayrollCBS."Fosa Account" := Employee."Passport Number";
                 PayrollCBS."Bosa Number" := Employee."County of Origin";
-                PayrollCBS."Employee Name" := Employee."Full Name";
+                PayrollCBS."Employee Name" := Employee.FullName();
                 PayrollCBS."Transaction Code" := PayrollPeriodTransaction."Transaction Code";
                 PayrollCBS."Payroll Period" := PayrollPeriodTransaction."Payroll Period";
                 if PayrollPeriodTransaction."coop parameters" in [PayrollPeriodTransaction."coop parameters"::loan] then
@@ -94,7 +94,7 @@ report 52203591 "Transfer to CBS"
                 Employee.Get(PayrollPeriodTransaction."Employee Code");
                 Employee.TestField("Passport Number");
                 PayrollCBS."Fosa Account" := Employee."Passport Number";
-                PayrollCBS."Employee Name" := Employee."Full Name";
+                PayrollCBS."Employee Name" := Employee.FullName();
                 PayrollCBS."Bosa Number" := Employee."County of Origin";
                 PayrollCBS."Transaction Type" := PayrollCBS."Transaction Type"::"Net Pay";
                 PayrollCBS."Transaction Code" := PayrollPeriodTransaction."Transaction Code";

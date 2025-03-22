@@ -48,6 +48,10 @@ table 52203653 "Payroll Employer Transaction"
         {
             DataClassification = CustomerContent;
         }
+         field(10;"Show on Payroll Summary";Boolean)
+        {
+            
+        }
     }
 
     keys
