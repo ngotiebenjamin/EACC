@@ -702,7 +702,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(70074; Pointer; Code[20])
         {
 
-            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD(Grade));
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -757,7 +757,7 @@ tableextension 52203427 "Employee Ext" extends Employee
 
                     IncomeDeductionConfiguration.Reset();
                     IncomeDeductionConfiguration.SetRange(Scale, Grade);
-                    IncomeDeductionConfiguration.SetRange(Pointer, Rec.Pointer);
+                    IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
                     if IncomeDeductionConfiguration.FindSet then begin
                         repeat
                             PayrollEmployeeTransaction.Reset();
@@ -794,7 +794,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                     end;
                     IncomeDeductionConfiguration.Reset();
                     IncomeDeductionConfiguration.SetRange(Scale, Grade);
-                    IncomeDeductionConfiguration.SetRange(Pointer, Rec.Pointer);
+                    IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
                     if IncomeDeductionConfiguration.FindSet then begin
                         repeat
                             PayrollEmployeeTransaction.Init;

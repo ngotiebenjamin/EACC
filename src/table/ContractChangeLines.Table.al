@@ -5,7 +5,7 @@ table 52203459 "Contract Change Lines"
     {
         field(1; "Employee No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -35,11 +35,11 @@ table 52203459 "Contract Change Lines"
         }
         field(2; "Employee Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(3; "Contract Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Employment Contract".Code;
 
             trigger OnValidate()
@@ -71,11 +71,11 @@ table 52203459 "Contract Change Lines"
         }
         field(4; "Contract Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(5; "Contract Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -107,7 +107,7 @@ table 52203459 "Contract Change Lines"
         }
         field(6; "Contract Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -142,37 +142,37 @@ table 52203459 "Contract Change Lines"
         }
         field(7; "Contract End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; "Job Title"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; Grade; Text[30])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Employee Payroll Scales".Scale;
         }
         field(10; "Line No"; Integer)
         {
             AutoIncrement = true;
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Current Contract"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "Notice Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; Salary; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; "Line Manager"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = Employee."No.";
 
             trigger OnValidate()
@@ -184,7 +184,7 @@ table 52203459 "Contract Change Lines"
         }
         field(15; "Manager Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(16; Department; Code[50])
         {
@@ -194,14 +194,14 @@ table 52203459 "Contract Change Lines"
         }
         field(17; "Contract Status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Active,Inactive';
             OptionMembers = Active,Inactive;
         }
         field(18; Pointer; Code[20])
         {
-            DataClassification = CustomerContent;
-            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD(Grade));
+            
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));
 
             trigger OnValidate()
             begin
@@ -214,37 +214,37 @@ table 52203459 "Contract Change Lines"
         }
         field(19; "Employee Title"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70000; "Change No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70001; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Current,New';
             OptionMembers = Current,New;
         }
         field(70003; "New Salary"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70004; "Probation Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70005; "Probation Notice Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70006; "Payroll Scale"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70007; "Job Code"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "HR Jobs"."Job ID" WHERE(Status = CONST(Approved));
 
             trigger OnValidate()

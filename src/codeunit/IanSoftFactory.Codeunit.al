@@ -1101,7 +1101,7 @@ codeunit 52203472 IanSoftFactory
             SalaryScalePointers[3].SetRange(Scale, CurrentGrade);
             SalaryScalePointers[3].SetRange(Sequence, (CurrentPointerSequence + 1));
             SalaryScalePointers[3].findfirst();
-            exit(SalaryScalePointers[3].Pointer);
+            exit(SalaryScalePointers[3].Step);
         end;
     end;
 
@@ -2036,6 +2036,108 @@ codeunit 52203472 IanSoftFactory
             GenJournalLine."Source Type" := GenJournalLine."Source Type"::Employee;
         if GenJournalLine.Amount <> 0 then
             GenJournalLine.INSERT;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::GenJnlManagement, 'OnBeforeRunTemplateJournalPage', '', false, false)]
+    local procedure OnBeforeRunTemplateJournalPage(var GenJnlTemplate: Record "Gen. Journal Template"; var GenJnlLine: Record "Gen. Journal Line"; OpenFromBatch: Boolean; var IsHandled: Boolean)
+    var
+
+    begin
+        OpenFromBatch := true;
+        GenJnlLine.FilterGroup := 2;
+        GenJnlLine.SetRange("Journal Template Name", GenJnlTemplate.Name);
+        GenJnlLine.FilterGroup := 0;
+        if OpenFromBatch then begin
+            GenJnlLine."Journal Template Name" := '';
+            PAGE.Run(GenJnlTemplate."Page ID", GenJnlLine);
+        end;
+        IsHandled := true;
+    end;
+
+    procedure DateFormulaToDays(DateFormula: DateFormula): Decimal
+    var
+        Days: Decimal;
+        TextFormula: Text;
+        StartPos: Integer;
+        EndPos: Integer;
+        FormulaValue: Text;
+        FormulaVal: Decimal;
+        UnitCode: Text;
+    begin
+        TextFormula := Format(DateFormula);
+        StartPos := 1;
+        Days := 0;
+
+        // Parse the formula
+        while StartPos <= StrLen(TextFormula) do begin
+            EndPos := StartPos;
+            while EndPos <= StrLen(TextFormula) do begin
+                if TextFormula[EndPos] in ['0' .. '9', '+', '-'] then
+                    EndPos += 1
+                else
+                    break;
+            end;
+            FormulaValue := CopyStr(TextFormula, StartPos, EndPos - StartPos);
+            StartPos := EndPos;
+            if StartPos <= StrLen(TextFormula) then
+                UnitCode := CopyStr(TextFormula, StartPos);
+            case UnitCode of
+                'D':
+                    begin
+                        Evaluate(FormulaVal, FormulaValue); // Days
+                        Days += FormulaVal;
+                    end;
+                'W':
+                    begin
+                        Evaluate(FormulaVal, FormulaValue); // Weeks
+                        Days += FormulaVal * 7;
+                    end;
+                'M':
+                    begin
+                        Evaluate(FormulaVal, FormulaValue); // Months (approximation)
+                        Days += FormulaVal * 30;
+                    end;
+                'Y':
+                    begin
+                        Evaluate(FormulaVal, FormulaValue); // Years (approximation)
+                        Days += FormulaVal * 365;
+                    end;
+            end;
+            StartPos += 1;
+        end;
+
+        exit(Days);
+    end;
+
+    Procedure DaysToDateFormula(Days: Decimal): DateFormula
+    var
+        TextFormula: Text;
+        MyDateformula: Dateformula;
+    begin
+        if Days = 0 then
+            Evaluate(MyDateformula, '0D')
+        else if Days <> 0 then
+            Evaluate(MyDateformula, Format(Days) + 'D');
+        exit(MyDateformula);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Format Address", 'OnBeforeCompany', '', false, false)]
+    local procedure OnBeforeCompany(var AddrArray: array[8] of Text[100]; var CompanyInfo: Record "Company Information"; var IsHandled: Boolean)
+   var
+   FormatAddress: Codeunit "Format Address";
+    begin
+            AddrArray[1] := CompanyInfo.Name;
+            AddrArray[2] := CompanyInfo.Address;
+            AddrArray[3] := CompanyInfo."Address 2";
+            AddrArray[4] := CompanyInfo.City + ''+CompanyInfo."Country/Region Code";
+            AddrArray[5] := CompanyInfo."Post Code";
+            if CompanyInfo."Phone No. 2" <> '' then
+                AddrArray[6] :='Tel: '+ CompanyInfo."Phone No." + ' | Mobile: '+CompanyInfo."Phone No. 2"
+            else
+            AddrArray[6] := CompanyInfo."Phone No.";
+            AddrArray[7] := CompanyInfo."E-Mail";
+            AddrArray[8] := CompanyInfo."Home Page";
+        IsHandled := true;
     end;
 
 }

@@ -73,8 +73,14 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Applicationarea = all;
                 }
+                field("Requisition Days";Rec."Requisition Days")
+                {
+                    Applicationarea = all;
+                    
+                }
                 field("Requisition Period"; Rec."Requisition Period")
                 {
+                    Visible =false;
                     Applicationarea = all;
                 }
                 field("End Date"; Rec."End Date")

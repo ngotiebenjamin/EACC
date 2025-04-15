@@ -7,11 +7,11 @@ table 52203584 "Job Requisition"
     {
         field(1; "Requisition No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Job Id"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "HR Jobs"."Job ID" WHERE(Status = CONST(Approved));
 
             trigger OnValidate()
@@ -35,21 +35,21 @@ table 52203584 "Job Requisition"
         }
         field(3; "Job Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Occupied Position"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(5; "No Posts"; Integer)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
                 if HRJobs.Get("Job Id") then begin
                     HRJobs.CalcFields("Occupied Positions");
-                    HRJobs."Vacant Positions" := HRJobs."No. of Positions" - HRJobs."Occupied Positions";
+                    HRJobs."Vacant Positions" := HRJobs.Establishment - HRJobs."Occupied Positions";
 
                     if "No Posts" > HRJobs."Vacant Positions" then begin
                         Error('You cannot requisition more than %1 posts', HRJobs."Vacant Positions");
@@ -62,45 +62,45 @@ table 52203584 "Job Requisition"
         }
         field(6; "Requisition Type"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Internal,External,Both';
             OptionMembers = " ",Internal,External,Both;
         }
         field(7; "Employment Type"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Permanent,Contract,Consultant,Intern,Board';
             OptionMembers = " ",Permanent,Contract,Consultant,Intern,Board;
         }
         field(8; "Reasons For Requisition"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'New,Pending Approval,Approved,Rejected,Advertised,Non Responsive';
             OptionMembers = New,"Pending Approval",Approved,Rejected,Advertised,"Non Responsive";
         }
         field(10; Type; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,New,Re-Advert,Replacement';
             OptionMembers = " ",New,"Re-Advert",Replacement;
         }
         field(11; "Previous Requisition"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Job Requisition"."Requisition No";
         }
         field(12; Closed; Boolean)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(13; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -110,7 +110,7 @@ table 52203584 "Job Requisition"
         }
         field(14; "Requisition Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -123,40 +123,40 @@ table 52203584 "Job Requisition"
         }
         field(15; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(16; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; "Created By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(18; "Created on"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(19; "Date Approved"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(20; "Date Shortlisted"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(21; "Date For Qualification"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(22; "Probation Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(23; "Contract Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -177,14 +177,14 @@ table 52203584 "Job Requisition"
         }
         field(24; Criticality; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'High,Low';
             OptionMembers = High,Low;
         }
         field(25; "Global Dimension 1 Code"; Code[50])
         {
             CaptionClass = '1,1,1';
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
             trigger OnValidate()
             var
@@ -200,7 +200,7 @@ table 52203584 "Job Requisition"
         field(26; "Global Dimension 2 Code"; Code[50])
         {
             CaptionClass = '1,1,2';
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
             trigger OnValidate()
             var
@@ -215,29 +215,29 @@ table 52203584 "Job Requisition"
         }
         field(27; Location; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(5));
         }
         field(28; "Contract Type"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Employment Contract";
         }
         field(29; "Rejection Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(30; "Total Score"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(31; "Is Replacement"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(32; "Replaced Employee"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = Employee."No.";
 
             trigger OnValidate()
@@ -248,60 +248,60 @@ table 52203584 "Job Requisition"
         }
         field(33; "Employee Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(34; "Employee No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(35; "Division Name"; Text[150])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(36; "Location Name"; Text[150])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(37; "Department Name"; Text[150])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(38; "Requisition Details"; Text[1000])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(39; "Qualification Description"; Text[1000])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(40; "Sitting Location"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Sitting Location".Location;
         }
         field(41; "Role Description"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(42; Grade; Code[10])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(43; Pointer; Code[10])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(44; Vacancies; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(45; "Date Advertised"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(46; "Non Responsive"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(89; "Approval Entries"; Integer)
         {
@@ -310,7 +310,14 @@ table 52203584 "Job Requisition"
         }
         field(90; "Reporting Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(91;"Requisition Days";Integer)
+        {
+            trigger OnValidate()
+            begin
+                Validate("Requisition Period",Factory.DaysToDateFormula(Rec."Requisition Days"));
+            end;
         }
     }
 
@@ -353,5 +360,6 @@ table 52203584 "Job Requisition"
         EmploymentContract: Record "Employment Contract";
         EndDate: Date;
         UserSetup: Record "User Setup";
+        Factory: Codeunit IanSoftFactory;
 }
 

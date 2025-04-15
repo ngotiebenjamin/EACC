@@ -5,11 +5,11 @@ table 52203557 "Income/Deduction Configuration"
     {
         field(1; Scale; Code[10])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Transaction Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Payroll Transaction Code"."Transaction Code" WHERE("Transaction Type" = FILTER(Income | Deduction));
 
             trigger OnValidate()
@@ -42,12 +42,12 @@ table 52203557 "Income/Deduction Configuration"
         }
         field(3; "Transaction Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(4; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -76,19 +76,19 @@ table 52203557 "Income/Deduction Configuration"
         }
         field(5; Type; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Income,Deduction';
             OptionMembers = Income,Deduction;
         }
-        field(6; Pointer; Code[20])
+        field(6; Step; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 
     keys
     {
-        key(Key1; Scale, "Transaction Code", Pointer)
+        key(Key1; Scale, "Transaction Code", Step)
         {
         }
     }

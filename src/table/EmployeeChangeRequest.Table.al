@@ -11,7 +11,7 @@ table 52203490 "Employee Change Request"
         }
         field(2; "Nature of Change"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,salary Increment,Contract Change Condition';
             OptionMembers = " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","salary Increment","Contract Change Condition";
 
@@ -209,7 +209,7 @@ table 52203490 "Employee Change Request"
         }
         field(3; "Employee No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = IF ("Nature of Change" = CONST("New Contract")) Employee."No." WHERE("Employee Status" = CONST(New))
             ELSE
             IF ("Nature of Change" = FILTER(<> "New Contract")) Employee."No." WHERE("Employee Status" = CONST(Active));
@@ -534,102 +534,102 @@ table 52203490 "Employee Change Request"
         }
         field(4; "Employee Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(5; "Current Grade"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "Employee Payroll Scales".Scale;
         }
         field(6; "New Grade"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Employee Payroll Scales".Scale;
         }
         field(7; "Current Contract"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(8; "New Contract"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; "Current Location"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = Location.Code;
         }
         field(10; "New Location"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = Location.Code;
         }
         field(11; "Current Department"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
         }
         field(12; "Current Basic Pay"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(13; "New Basic Pay"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'New,Executed';
             OptionMembers = New,Executed;
         }
         field(15; "Craeted By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(16; "Created On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(18; "New Department"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
         }
         field(19; "Current Project"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
         }
         field(20; "New Project"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
         }
         field(21; "Current Job"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "HR Jobs"."Job ID";
         }
         field(22; "New Job"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "HR Jobs"."Job ID";
         }
         field(23; "Approval Status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'New,Pending Approval,Approved,Rejected';
             OptionMembers = New,"Pending Approval",Approved,Rejected;
         }
@@ -641,14 +641,14 @@ table 52203490 "Employee Change Request"
         }
         field(25; "Current Pointer"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
-            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD("New Grade"));
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD("New Grade"));
         }
         field(26; "New Pointer"; Code[10])
         {
-            DataClassification = CustomerContent;
-            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD("New Grade"));
+            
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD("New Grade"));
 
             trigger OnValidate()
             begin
@@ -665,25 +665,25 @@ table 52203490 "Employee Change Request"
         }
         field(27; "New Salary Grade"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(28; "Current Salary Grade"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(29; "Last Modified By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(30; "Last Date Modified"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(31; "Approval Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(32; "Current Approver"; Text[100])
         {

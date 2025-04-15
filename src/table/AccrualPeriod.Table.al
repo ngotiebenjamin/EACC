@@ -31,11 +31,6 @@ table 52203426 "Accrual Period"
                 if "New Fiscal Year" then begin
                     if not InvtSetup.Get then
                         exit;
-                    "Average Cost Calc. Type" := InvtSetup."Average Cost Calc. Type";
-                    "Average Cost Period" := InvtSetup."Average Cost Period";
-                end else begin
-                    "Average Cost Calc. Type" := "Average Cost Calc. Type"::" ";
-                    "Average Cost Period" := "Average Cost Period"::" ";
                 end;
             end;
         }
@@ -50,22 +45,6 @@ table 52203426 "Accrual Period"
             Caption = 'Date Locked';
             DataClassification = CustomerContent;
             Editable = false;
-        }
-        field(5804; "Average Cost Calc. Type"; Enum "Average Cost Calculation Type")
-        {
-            //AccessByPermission = TableData Item = R;
-            DataClassification = CustomerContent;
-            Caption = 'Average Cost Calc. Type';
-            Editable = false;
-        }
-        field(5805; "Average Cost Period"; Option)//Enum "Average Cost Period Type")
-        {
-            //AccessByPermission = TableData Item = R;
-            DataClassification = CustomerContent;
-            Caption = 'Average Cost Period';
-          //  Editable = false;
-            OptionCaption = ' ,Day,Week,Month,Quarter,Year,Accounting Period';
-            OptionMembers = " ",Day,Week,Month,Quarter,Year,"Accounting Period";
         }
         field(5806; "Calender Code"; Code[20])
         {

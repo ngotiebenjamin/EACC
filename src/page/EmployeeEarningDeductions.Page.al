@@ -55,7 +55,7 @@ page 52203530 "Employee Earning & Deductions"
                 {
                     Applicationarea = all;
                 }
-                field(Pointer; rec.Pointer)
+                field(Pointer; rec.Step)
                 {
                     Applicationarea = all;
                 }

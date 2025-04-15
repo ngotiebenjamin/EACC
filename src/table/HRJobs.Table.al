@@ -7,17 +7,17 @@ table 52203547 "HR Jobs"
     {
         field(1; "Job ID"; Code[20])
         {
-            DataClassification = CustomerContent;
+
         }
         field(2; Status; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = 'New,Pending Approval,Approved,Rejected';
             OptionMembers = New,"Pending Approval",Approved,Rejected;
         }
         field(3; "Position Reporting to"; Code[20])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "HR Jobs"."Job ID";
 
             trigger OnValidate()
@@ -35,12 +35,12 @@ table 52203547 "HR Jobs"
         }
         field(5; "Job Description"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(6; "Global Dimension 1 Code"; Code[20])
         {
             CaptionClass = '1,1,1';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1), Blocked = const(false));
 
             trigger OnValidate()
@@ -56,7 +56,7 @@ table 52203547 "HR Jobs"
         field(8; "Global Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,1,2';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2), "Dimension 1 Link Code" = field("Global Dimension 1 Code"), Blocked = const(false));
 
             trigger OnValidate()
@@ -71,11 +71,11 @@ table 52203547 "HR Jobs"
         }
         field(10; "Created By"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(11; "Supervisor/Manager"; Code[50])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = Employee."No." where("Employee Status" = const(Active));
 
             trigger OnValidate()
@@ -87,61 +87,61 @@ table 52203547 "HR Jobs"
         }
         field(12; "Supervisor Name"; Text[60])
         {
-            DataClassification = CustomerContent;
+
             Editable = false;
         }
         field(14; "Date Created"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(15; "Is Supervisor"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(16; "Global Dimension 1 Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+
             CaptionClass = '1,1,1';
             Editable = false;
         }
         field(17; "Global Dimension 2 Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+
             CaptionClass = '1,1,2';
             Editable = false;
         }
         field(18; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+
         }
-        field(19; "No. of Positions"; Integer)
+        field(19; Establishment; Integer)
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             begin
-                if "No. of Positions" = 0 then
+                if Establishment = 0 then
                     exit;
                 CalcFields("Occupied Positions");
-                "Vacant Positions" := "No. of Positions" - "Occupied Positions";
+                "Vacant Positions" := Establishment - "Occupied Positions";
             end;
         }
         field(20; "Vacant Positions"; Integer)
         {
-            DataClassification = CustomerContent;
+
         }
         field(21; "Notice Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+
             Description = '+';
         }
         field(22; "Pass Mark"; Decimal)
         {
-            DataClassification = CustomerContent;
+
         }
         field(23; Grade; Code[5])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Employee Payroll Scales".Scale;
             trigger OnValidate()
             Var
@@ -152,45 +152,49 @@ table 52203547 "HR Jobs"
         }
         field(24; Pointer; Code[5])
         {
-            DataClassification = CustomerContent;
-            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD(Grade));
+
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));
         }
         field(25; "Reporting to Description"; Code[100])
         {
-            DataClassification = CustomerContent;
+
         }
         field(26; "Job Purpose"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(27; "Professional Body Member"; Code[50])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Professional Bodies".Code;
         }
         field(28; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
+
         }
         field(29; "Key Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(30; "Job Level"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,Entry level, Management level, Officer level';
             OptionMembers = " ","Entry level"," Management level"," Officer level";
         }
         field(31; "Critically Status"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,High,Medium,Low';
             OptionMembers = " ",High,Medium,Low;
         }
         field(32; "Marked For succession"; Boolean)
         {
-            DataClassification = CustomerContent;
+
+        }
+        field(33; Level; Code[5])
+        {
+            TableRelation = Dimension.Code WHERE(Blocked = CONST(false));
         }
     }
 

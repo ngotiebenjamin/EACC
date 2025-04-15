@@ -5,25 +5,25 @@ table 52203684 "Salary Scale Pointers"
     {
         field(1; Scale; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
-        field(2; Pointer; Code[20])
+        field(2; Step; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(3; "Basic Pay"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 
     keys
     {
-        key(Key1; Scale, Pointer)
+        key(Key1; Scale, Step)
         {
         }
         key(Key2; Sequence)

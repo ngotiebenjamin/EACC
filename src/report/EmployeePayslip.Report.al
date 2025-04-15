@@ -3,7 +3,7 @@ report 52203466 "Employee Payslip"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Employee Payslip.rdlc';
+    RDLCLayout = './ssrs/Employee Payslip.rdl';
 
     dataset
     {
@@ -12,6 +12,34 @@ report 52203466 "Employee Payslip"
             DataItemTableView = SORTING("No.");
             PrintOnlyIfDetail = true;
             RequestFilterFields = "No.";
+              column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
+            {
+            }
+            column(CompanyAddress2; CompanyAddr[2])
+            {
+            }
+            column(CompanyAddress3; CompanyAddr[3])
+            {
+            }
+            column(CompanyAddress4; CompanyAddr[4])
+            {
+            }
+            column(CompanyAddress5; CompanyAddr[5])
+            {
+            }
+            column(CompanyAddress6; CompanyAddr[6])
+            {
+            }
+            column(CompanyAddress7; CompanyAddr[7])
+            {
+            }
+            column(CompanyAddress8; CompanyAddr[8])
+            {
+            }
             column(COMPANYNAME; CompanyName)
             {
             }
@@ -32,6 +60,13 @@ report 52203466 "Employee Payslip"
             }
             column(HR_Employee_No_; "No.")
             {
+            }
+            column(Grade;Grade)
+            {
+            }
+            column(Pointer;Pointer)
+            {
+                
             }
             column(GlobalDimension1Code_HREmployees; "Global Dimension 1 Code")
             {
@@ -814,9 +849,11 @@ report 52203466 "Employee Payslip"
         if PRPayrollPeriods.Get(SelectedPeriod) then PeriodName := PRPayrollPeriods."Period Name";
 
 
-        if CompanyInfo.Get() then
-            CompanyInfo.CalcFields(CompanyInfo.Picture);
-        //CompanyInfo.CALCFIELDS(CompanyInfo."Company Watermark");
+        if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
     end;
 
     var
@@ -856,7 +893,6 @@ report 52203466 "Employee Payslip"
         dept: Text[30];
         strBankno: Text[30];
         strBranchno: Text[30];
-        CompanyInfo: Record "Company Information";
         STRGRATUITY: Decimal;
         Gratuitty: array[2, 10] of Decimal;
         Gratuittities: Decimal;
@@ -875,6 +911,12 @@ report 52203466 "Employee Payslip"
         DimensionValue: Record "Dimension Value";
         Currencycode: Code[10];
         PayrollPeriod: Date;
+        ResponsibilityCenter: Record "Responsibility Center";
+        CompanyInfo: Record "Company Information";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
 
     procedure InitPeriod(PayrollPeriod: Date)
     begin

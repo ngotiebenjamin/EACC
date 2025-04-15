@@ -15,6 +15,18 @@ page 52203882 "Training Costs"
                 {
                     Applicationarea = all;
                 }
+                field("G/L Account No."; Rec."G/L Account No.")
+                {
+                    Applicationarea = all;
+                
+                }
+                field("Cost Type"; Rec."Cost Type")
+                {
+                    Applicationarea = all;
+                    Caption = 'Cost Type';
+                    ToolTip = 'Type of cost incurred for training.';
+                
+                }
             }
         }
     }

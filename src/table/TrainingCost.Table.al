@@ -7,8 +7,17 @@ table 52203719 "Training Cost"
     {
         field(1; Description; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
+        field(2;"G/L Account No."; Code[20])
+        {
+            
+            TableRelation = "G/L Account"."No.";
+        }
+        field(3;"Cost Type"; Enum "Training Cost Type")
+        {
+            
+        }   
     }
 
     keys
@@ -20,6 +29,10 @@ table 52203719 "Training Cost"
 
     fieldgroups
     {
+        fieldgroup(DropDown;Description)
+        {}
+        fieldgroup(Brick;Description)
+        {}
     }
 }
 

@@ -202,28 +202,28 @@ table 52203652 "Payroll Employee Transaction"
         }
         field(54; "Temporary Transaction"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(55; "Imprest No"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Request Header"."No." WHERE("Employee No." = FIELD("Employee Code"),
                                                           Posted = CONST(true),
                                                           Surrendered = CONST(false),
                                                           "To Recover From Payroll" = CONST(true));
         }
-        field(57; Pointer; Code[5])
+        field(57; Step; Code[5])
         {
-            DataClassification = CustomerContent;
-            TableRelation = "Salary Scale Pointers".Pointer WHERE(Scale = FIELD(Grade));
+            
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));
         }
         field(58; "No Of Periods"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(59; "Executed periods"; Integer)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
     }

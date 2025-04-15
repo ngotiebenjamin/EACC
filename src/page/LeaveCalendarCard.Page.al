@@ -86,8 +86,9 @@ page 52203679 "Leave Calendar Card"
                     Rec.TestField("Calendar Code");
                     Rec.TestField("Start Date");
 
-                    Evaluate(DateFormulaVariable, '1M');
-                    CreateAccrualCalender.IanCreateCalender(Rec."Calendar Code", CalcDate('CM', Rec."Start Date"), DateFormulaVariable, 11);
+                    Evaluate(DateFormulaVariable, '<1M>');
+                    //CreateAccrualCalender.IanCreateCalender(Rec."Calendar Code", CalcDate('CM', Rec."Start Date"), DateFormulaVariable, 11);
+                    CreateAccrualCalender.CreateAccrualCalender(Rec."Calendar Code", Rec."Start Date",Rec."End Date", DateFormulaVariable, 11);
                 end;
             }
         }

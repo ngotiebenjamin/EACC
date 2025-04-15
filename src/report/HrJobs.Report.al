@@ -78,7 +78,7 @@ report 52203492 "Hr Jobs"
             column(NoSeries_HRJobs; "HR Jobs"."No. Series")
             {
             }
-            column(NoofPositions_HRJobs; "HR Jobs"."No. of Positions")
+            column(NoofPositions_HRJobs; "HR Jobs".Establishment)
             {
             }
             column(VacantPositions_HRJobs; "HR Jobs"."Vacant Positions")
@@ -89,8 +89,8 @@ report 52203492 "Hr Jobs"
             begin
 
                 "HR Jobs".CalcFields("HR Jobs"."Occupied Positions");
-                if "HR Jobs"."No. of Positions" <> 0 then begin
-                    "HR Jobs"."Vacant Positions" := ("HR Jobs"."No. of Positions" - "HR Jobs"."Occupied Positions");
+                if "HR Jobs".Establishment <> 0 then begin
+                    "HR Jobs"."Vacant Positions" := ("HR Jobs".Establishment- "HR Jobs"."Occupied Positions");
                     "HR Jobs".Modify(true);
                 end;
             end;

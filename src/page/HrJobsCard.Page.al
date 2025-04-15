@@ -4,6 +4,7 @@ page 52203598 "Hr Jobs Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "HR Jobs";
+    PromotedActionCategories ='Home,Process,Report,Approval,Position';
 
 
     layout
@@ -78,7 +79,7 @@ page 52203598 "Hr Jobs Card"
                 {
                     Applicationarea = all;
                 }
-                field("No. of Positions"; Rec."No. of Positions")
+                field("No. of Positions"; Rec.Establishment)
                 {
                     Applicationarea = all;
                 }
@@ -114,6 +115,11 @@ page 52203598 "Hr Jobs Card"
                     Applicationarea = all;
                 }
             }
+            part(Control1; "Position Dimensions")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Job ID" = FIELD("Job ID");
+            }
             part(Control30; "Hr job requirements")
             {
                 ApplicationArea = all;
@@ -129,6 +135,7 @@ page 52203598 "Hr Jobs Card"
                 ApplicationArea = all;
                 SubPageLink = "Job ID" = FIELD("Job ID");
             }
+            
         }
     }
 
@@ -304,7 +311,7 @@ page 52203598 "Hr Jobs Card"
                 Caption = 'Attachments';
                 Image = Attach;
                 Promoted = true;
-                PromotedCategory = Category9;
+                PromotedCategory = Category5;
                 ToolTip = 'Add a file as an attachment. You can attach images as well as documents.';
 
                 trigger OnAction()

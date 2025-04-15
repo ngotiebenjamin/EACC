@@ -6,6 +6,7 @@ pageextension 52203424 "Dimension Values Ext" extends "Dimension Values"
         addafter(Name)
         {
             field("Global Dimension No."; Rec."Global Dimension No.") { ApplicationArea = all; }
+            field(Establishment;Rec.Establishment) { ApplicationArea = all; }
             field("Max No. of Employees"; Rec."Max No. of Employees")
             {
                 ApplicationArea = all;

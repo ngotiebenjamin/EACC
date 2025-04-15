@@ -16,7 +16,7 @@ page 52203813 "Salary Scale Pointers"
                 {
                     Applicationarea = all;
                 }
-                field(Pointer; Rec.Pointer)
+                field(Step; Rec.Step)
                 {
                     Applicationarea = all;
                 }
@@ -42,7 +42,7 @@ page 52203813 "Salary Scale Pointers"
                 ApplicationArea = all;
                 RunObject = Page "Income/Deduction Configuarion";
                 RunPageLink = Scale = FIELD(Scale),
-                              Pointer = FIELD(Pointer);
+                              Step = FIELD(Step);
             }
         }
     }
