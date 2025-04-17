@@ -10,7 +10,8 @@ codeunit 52203439 "Create Accrual Calender"
 
     Procedure CreateAccrualCalender(CalendarCode: Code[50]; FiscalYearStartDate: Date;FiscalYearEndDate: Date; PeriodLength: DateFormula; NoofPeriods: Integer)
     var
-        AccountingPeriod: Record "Accrual Period";
+        AccrualPeriod: Record "Accrual Period";
+        AccrualPeriodb: Record "Accrual Period";
         InvtSetup: Record "Inventory Setup";
         FiscalYearStartDate2: Date;
         FirstPeriodStartDate: Date;
@@ -23,16 +24,16 @@ codeunit 52203439 "Create Accrual Calender"
         CurrentPeriod: Date;
         
     begin
-         AccountingPeriod.Reset();
-        AccountingPeriod.SetRange("Calender Code", CalendarCode);
-        if AccountingPeriod.FindSet then
-            AccountingPeriod.DeleteAll;
-        AccountingPeriod."Starting Date" := FiscalYearStartDate;
-        AccountingPeriod.TestField("Starting Date");
-        AccountingPeriod.SetRange(Closed, false);
-        if AccountingPeriod.Find('-') then begin
-            FirstPeriodStartDate := AccountingPeriod."Starting Date";
-            FirstPeriodLocked := AccountingPeriod."Date Locked";
+         AccrualPeriod.Reset();
+        AccrualPeriod.SetRange("Calender Code", CalendarCode);
+        if AccrualPeriod.FindSet then
+            AccrualPeriod.DeleteAll;
+        AccrualPeriod."Starting Date" := FiscalYearStartDate;
+        AccrualPeriod.TestField("Starting Date");
+        AccrualPeriod.SetRange(Closed, false);
+        if AccrualPeriod.Find('-') then begin
+            FirstPeriodStartDate := AccrualPeriod."Starting Date";
+            FirstPeriodLocked := AccrualPeriod."Date Locked";
             if (not HideDialog) and (FiscalYearStartDate < FirstPeriodStartDate) and FirstPeriodLocked then
                 if not Confirm(CreateAndCloseQst, false) then
                     exit;
@@ -40,23 +41,25 @@ codeunit 52203439 "Create Accrual Calender"
             if not HideDialog then
                 if not Confirm(CreateQst, false) then
                     exit;
+                    AccrualPeriod.Reset();
+        AccrualPeriod.SetRange("Calender Code", CalendarCode);
+        if AccrualPeriod.FindSet then
+            AccrualPeriod.DeleteAll;
 
         CurrentPeriod :=CalcDate('<CM>',FiscalYearStartDate);
         while CurrentPeriod < FiscalYearEndDate do begin
-            AccountingPeriod.Init;
-            AccountingPeriod."Calender Code" := CalendarCode;
-            AccountingPeriod."Starting Date" := FiscalYearStartDate;
-            AccountingPeriod.Validate("Starting Date");
-            
-            if not AccountingPeriod.Find('=') then
-                AccountingPeriod.Insert;
+            AccrualPeriod.Init;
+            AccrualPeriod."Calender Code" := CalendarCode;  
+            AccrualPeriod."Starting Date" :=CalcDate('<CM>',CurrentPeriod);
+            AccrualPeriod.Validate("Starting Date");
+            AccrualPeriod.Insert;
             CurrentPeriod := CalcDate(PeriodLength, CurrentPeriod);
         end;
     end;
 
     procedure IanCreateCalender(CalendarCode: Code[50]; FiscalYearStartDate: Date; PeriodLength: DateFormula; NoofPeriods: Integer)
     var
-        AccountingPeriod: Record "Accrual Period";
+        AccrualPeriod: Record "Accrual Period";
         InvtSetup: Record "Inventory Setup";
         FiscalYearStartDate2: Date;
         FirstPeriodStartDate: Date;
@@ -67,16 +70,16 @@ codeunit 52203439 "Create Accrual Calender"
         CreateAndCloseQst: Label 'The new fiscal year begins before an existing fiscal year, so the new year will be closed automatically.\\Do you want to create and close the fiscal year?';
         CreateQst: Label 'After you create the new fiscal year, you cannot change its starting date.\\Do you want to create the fiscal year?';
     begin
-        AccountingPeriod.Reset();
-        AccountingPeriod.SetRange("Calender Code", CalendarCode);
-        if AccountingPeriod.FindSet then
-            AccountingPeriod.DeleteAll;
-        AccountingPeriod."Starting Date" := FiscalYearStartDate;
-        AccountingPeriod.TestField("Starting Date");
-        AccountingPeriod.SetRange(Closed, false);
-        if AccountingPeriod.Find('-') then begin
-            FirstPeriodStartDate := AccountingPeriod."Starting Date";
-            FirstPeriodLocked := AccountingPeriod."Date Locked";
+        AccrualPeriod.Reset();
+        AccrualPeriod.SetRange("Calender Code", CalendarCode);
+        if AccrualPeriod.FindSet then
+            AccrualPeriod.DeleteAll;
+        AccrualPeriod."Starting Date" := FiscalYearStartDate;
+        AccrualPeriod.TestField("Starting Date");
+        AccrualPeriod.SetRange(Closed, false);
+        if AccrualPeriod.Find('-') then begin
+            FirstPeriodStartDate := AccrualPeriod."Starting Date";
+            FirstPeriodLocked := AccrualPeriod."Date Locked";
             if (not HideDialog) and (FiscalYearStartDate < FirstPeriodStartDate) and FirstPeriodLocked then
                 if not Confirm(CreateAndCloseQst, false) then
                     exit;
@@ -85,29 +88,29 @@ codeunit 52203439 "Create Accrual Calender"
                 if not Confirm(CreateQst, false) then
                     exit;
 
-        AccountingPeriod.SetRange(Closed);
+        AccrualPeriod.SetRange(Closed);
         FiscalYearStartDate2 := FiscalYearStartDate;
 
         for i := 1 to NoofPeriods + 1 do begin
             if (FiscalYearStartDate <= FirstPeriodStartDate) and (i = NoofPeriods + 1) then
                 exit;
 
-            AccountingPeriod.Init;
-            AccountingPeriod."Calender Code" := CalendarCode;
-            AccountingPeriod."Starting Date" := FiscalYearStartDate;
-            AccountingPeriod.Validate("Starting Date");
+            AccrualPeriod.Init;
+            AccrualPeriod."Calender Code" := CalendarCode;
+            AccrualPeriod."Starting Date" := FiscalYearStartDate;
+            AccrualPeriod.Validate("Starting Date");
             if (i = 1) or (i = NoofPeriods + 1) then begin
-                AccountingPeriod."New Fiscal Year" := true;
+                AccrualPeriod."New Fiscal Year" := true;
                 InvtSetup.Get;
             end;
             if (FirstPeriodStartDate = 0D) and (i = 1) then
-                AccountingPeriod."Date Locked" := true;
-            if (AccountingPeriod."Starting Date" < FirstPeriodStartDate) and FirstPeriodLocked then begin
-                AccountingPeriod.Closed := true;
-                AccountingPeriod."Date Locked" := true;
+                AccrualPeriod."Date Locked" := true;
+            if (AccrualPeriod."Starting Date" < FirstPeriodStartDate) and FirstPeriodLocked then begin
+                AccrualPeriod.Closed := true;
+                AccrualPeriod."Date Locked" := true;
             end;
-            if not AccountingPeriod.Find('=') then
-                AccountingPeriod.Insert;
+            if not AccrualPeriod.Find('=') then
+                AccrualPeriod.Insert;
             FiscalYearStartDate := CalcDate(PeriodLength, FiscalYearStartDate);
         end;
     end;

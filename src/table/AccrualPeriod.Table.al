@@ -1,7 +1,8 @@
 table 52203426 "Accrual Period"
 {
-    Caption = 'Accounting Period';
+    Caption = 'Accrual Period';
     LookupPageID = "Accrual Periods";
+    DrillDownPageId = "Accrual Periods";
 
     fields
     {
@@ -9,7 +10,7 @@ table 52203426 "Accrual Period"
         {
             Caption = 'Starting Date';
             NotBlank = true;
-            DataClassification = CustomerContent;
+            
             trigger OnValidate()
             begin
                 Name := Format("Starting Date", 0, Text000);
@@ -18,12 +19,12 @@ table 52203426 "Accrual Period"
         field(2; Name; Text[10])
         {
             Caption = 'Name';
-            DataClassification = CustomerContent;
+            
         }
         field(3; "New Fiscal Year"; Boolean)
         {
             Caption = 'New Fiscal Year';
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -38,17 +39,17 @@ table 52203426 "Accrual Period"
         {
             Caption = 'Closed';
             Editable = false;
-            DataClassification = CustomerContent;
+            
         }
         field(5; "Date Locked"; Boolean)
         {
             Caption = 'Date Locked';
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(5806; "Calender Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 
@@ -67,7 +68,10 @@ table 52203426 "Accrual Period"
 
     fieldgroups
     {
-        fieldgroup(Brick; "Starting Date", Name, "New Fiscal Year", Closed)
+        fieldgroup(Brick; "Starting Date", Name, "Calender Code","New Fiscal Year", Closed)
+        {
+        }
+        fieldgroup(Dropdown; "Starting Date", Name, "Calender Code","New Fiscal Year", Closed)
         {
         }
     }

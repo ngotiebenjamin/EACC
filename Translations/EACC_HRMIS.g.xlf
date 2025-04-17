@@ -184,7 +184,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Academic Training - Field Venue - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 956068762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Accounting Period</source>
+          <source>Accrual Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Accrual Period - Property Caption</note>
         </trans-unit>
@@ -22077,66 +22077,6 @@
           <source>Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Control Starting Date - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 3961913871 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open a new fiscal year and define its accounting periods so you can start posting documents.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action &amp;Create Year - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 3961913871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Create Year</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action &amp;Create Year - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 932642091 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create an inventory period. An inventory period defines a period of time in which you can post changes to the inventory value.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action &amp;Inventory Period - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 932642091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Inventory Period</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action &amp;Inventory Period - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 1384563673 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Close the current fiscal year. A confirmation message will display that tells you which year will be closed. You cannot reopen the year after it has been closed.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action C&amp;lose Year - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 1384563673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>C&amp;lose Year</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action C&amp;lose Year - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 2013155605 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View balance sheet movements for a selected period. The report is useful at the close of an accounting period or fiscal year.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action Fiscal Year Balance - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 2013155605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fiscal Year Balance</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action Fiscal Year Balance - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 4034378184 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show the chart of accounts with balances and net changes. You can use the report at the close of an accounting period or fiscal year.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action Trial Balance - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 4034378184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Trial Balance</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action Trial Balance - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 3318686230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show the opening balance by general ledger account, the movements in the selected period of month, quarter, or year, and the resulting closing balance.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action Trial Balance by Period - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 110631463 - Action 3318686230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Trial Balance by Period</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Action Trial Balance by Period - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1027735151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Employees</source>
