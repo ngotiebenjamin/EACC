@@ -43,7 +43,7 @@ table 52203504 "Employee Induction Header"
         {
             DataClassification = CustomerContent;
         }
-        field(4; "Global Dimension 1 Code"; Code[70])
+        field(4; "Global Dimension 1 Code"; Code[100])
         {
             CalcFormula = Lookup(Employee."Division Name" WHERE("No." = FIELD("Employee No")));
             CaptionClass = '1,1,1';

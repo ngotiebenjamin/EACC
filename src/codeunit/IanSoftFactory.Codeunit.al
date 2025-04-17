@@ -12,7 +12,7 @@ codeunit 52203472 IanSoftFactory
         GenPostingSetup: Record "General Posting Setup";
         GenProdGroup: Record "Gen. Product Posting Group";
 
-    procedure IanBuildLeaveJournal(JournalTemplate: Code[50]; JournalBatch: Code[50]; LineNo: Integer; LeaveCalenderCode: Code[20]; EmployeeCode: Code[20]; PostingDate: Date; LeaveEntryType: Option Positive,Negative,Reimbursement; DocNo: Code[20]; NoDays: Decimal; DescriptionPar: Text; Dim1: Code[70]; Dim2: Code[70]; LeaveType: Code[20]; StartDate: Date; EndDate: Date; ApplicationNo: Code[20])
+    procedure IanBuildLeaveJournal(JournalTemplate: Code[50]; JournalBatch: Code[50]; LineNo: Integer; LeaveCalenderCode: Code[20]; EmployeeCode: Code[20]; PostingDate: Date; LeaveAction: Enum "Leave Action"; DocNo: Code[20]; NoDays: Decimal; DescriptionPar: Text; Dim1: Code[70]; Dim2: Code[70]; LeaveType: Code[20]; StartDate: Date; EndDate: Date; ApplicationNo: Code[20])
     var
         LeaveJournal: Record "Leave Journal Line";
     begin
@@ -23,7 +23,7 @@ codeunit 52203472 IanSoftFactory
         LeaveJournal.Validate("Staff No.", EmployeeCode);
         LeaveJournal."Posting Date" := PostingDate;
         LeaveJournal."Leave Type" := LeaveType;
-        LeaveJournal."Leave Entry Type" := LeaveEntryType;
+        LeaveJournal.Validate("Leave Action",LeaveAction);
         LeaveJournal."Document No." := DocNo;
         LeaveJournal."No. of Days" := NoDays;
         LeaveJournal.Description := DescriptionPar;
@@ -95,7 +95,7 @@ codeunit 52203472 IanSoftFactory
             LeaveApp."Nature of Application"::"Leave Appliction":
                 begin
                     IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveApp."Leave Calender Code", LeaveApp."Employee No", Today,
-                                         LeaveJournalLine."Leave Entry Type"::Negative,
+                                         LeaveJournalLine."Leave Action"::Application,
                                          LeaveApp."Application No", LeaveApp."Days Applied", 'Leave application',
                                          LeaveApp."Global Dimension 1 Code", '', LeaveApp."Leave Code", LeaveApp."Start Date",
                                          LeaveApp."End Date", LeaveApp."Application No");
@@ -103,7 +103,7 @@ codeunit 52203472 IanSoftFactory
             LeaveApp."Nature of Application"::"Leave Reinstatement":
                 begin
                     IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveApp."Leave Calender Code", LeaveApp."Employee No", Today,
-                                     LeaveJournalLine."Leave Entry Type"::Reimbursement,
+                                     LeaveJournalLine."Leave Action"::Reimbursement,
                                      LeaveApp."Application No", LeaveApp."Days to Reinstatement", LeaveApp."Justify Reinstatement",
                                      LeaveApp."Global Dimension 1 Code", '', LeaveApp."Leave Code", LeaveApp."Application Date",
                                      LeaveApp."Application Date", LeaveApp."Application No");
@@ -111,7 +111,7 @@ codeunit 52203472 IanSoftFactory
             LeaveApp."Nature of Application"::"Leave Reimbursement":
                 begin
                     IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveApp."Leave Calender Code", LeaveApp."Employee No", Today,
-                                                             LeaveJournalLine."Leave Entry Type"::Reimbursement,
+                                                             LeaveJournalLine."Leave Action"::Reimbursement,
                                                              LeaveApp."Application No", LeaveApp."Days To Reimburse", LeaveApp.Comments,
                                                              LeaveApp."Global Dimension 1 Code", '', LeaveApp."Leave Code", 0D,
                                                              0D, LeaveApp."Application No");
@@ -140,19 +140,19 @@ codeunit 52203472 IanSoftFactory
         IanDeleteLeaveJournalLines(LeaveJournal, LeaveBatch);
         if LeaveApp."Nature of Application" in [LeaveApp."Nature of Application"::"Leave Appliction"] then
             IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveApp."Leave Calender Code", LeaveApp."Employee No", Today,
-                                 LeaveJournalLine."Leave Entry Type"::Negative,
+                                 LeaveJournalLine."Leave Action"::Application,
                                  LeaveApp."Application No", LeaveApp."Days Applied", 'Leave application',
                                  LeaveApp."Global Dimension 1 Code", '', LeaveApp."Leave Code", LeaveApp."Start Date",
                                  LeaveApp."End Date", LeaveApp."Application No");
         if LeaveApp."Nature of Application" in [LeaveApp."Nature of Application"::"Leave Reinstatement"] then
             IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveApp."Leave Calender Code", LeaveApp."Employee No", Today,
-                                 LeaveJournalLine."Leave Entry Type"::Reimbursement,
+                                 LeaveJournalLine."Leave Action"::Reimbursement,
                                  LeaveApp."Application No", LeaveApp."Days to Reinstatement", LeaveApp."Justify Reinstatement",
                                  LeaveApp."Global Dimension 1 Code", '', LeaveApp."Leave Code", LeaveApp."Application Date",
                                  LeaveApp."Application Date", LeaveApp."Application No");
         if LeaveApp."Nature of Application" in [LeaveApp."Nature of Application"::"Leave Reimbursement"] then
             IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveApp."Leave Calender Code", LeaveApp."Employee No", Today,
-                                 LeaveJournalLine."Leave Entry Type"::Reimbursement,
+                                 LeaveJournalLine."Leave Action"::Reimbursement,
                                  LeaveApp."Application No", LeaveApp."Days To Reimburse", LeaveApp.Comments,
                                  LeaveApp."Global Dimension 1 Code", '', LeaveApp."Leave Code", 0D,
                                  0D, LeaveApp."Application No");
@@ -469,7 +469,7 @@ codeunit 52203472 IanSoftFactory
                     IanDeleteLeaveJournalLines(LeaveJournal, LeaveBatch);
 
                     IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveCalendar."Calendar Code", EmployeeCode, Today,
-                                         LeaveJournalLine."Leave Entry Type"::Reimbursement,
+                                         LeaveJournalLine."Leave Action"::Reimbursement,
                                          'OVERTIME', LeaveDays, 'Overtime converted to Leave',
                                          Employee."Global Dimension 1 Code", '', LeaveTypes.Code, 0D,
                                          0D, 'OVERTIME');
@@ -703,7 +703,7 @@ codeunit 52203472 IanSoftFactory
         IanCreateLeaveJournalBatch(LeaveJournal, LeaveBatch);
         IanDeleteLeaveJournalLines(LeaveJournal, LeaveBatch);
         IanBuildLeaveJournal(LeaveJournal, LeaveBatch, 1, LeaveRecall."Leave Calender Code", LeaveRecall."Employee No", Today,
-                             LeaveJournalLine."Leave Entry Type"::Reimbursement,
+                             LeaveJournalLine."Leave Action"::Reimbursement,
                              LeaveRecall."Recall No", LeaveRecall."Days To Recall", 'Leave recall',
                              LeaveRecall."Global Dimension 1 Code", '', LeaveRecall."Leave Code", LeaveRecall."Start Date",
                              LeaveRecall."End Date", LeaveRecall."Recall No");

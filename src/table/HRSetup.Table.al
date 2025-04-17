@@ -83,7 +83,7 @@ table 52203551 "HR Setup"
         {
             TableRelation = "No. Series";
         }
-        field(29; "Leave Reimbursment Nos."; Code[10])
+        field(29; "Leave Reimbursment Nos."; Code[20])
         {
             TableRelation = "No. Series".Code;
         }
@@ -91,7 +91,7 @@ table 52203551 "HR Setup"
         {
             Caption = 'Minimum Leave Application Months';
         }
-        field(31; "Negative Leave Posting Batch"; Code[10])
+        field(31; "Negative Leave Posting Batch"; Code[20])
         {
             TableRelation = "Leave Journal Batch".Name;
         }
@@ -100,10 +100,10 @@ table 52203551 "HR Setup"
             OptionCaption = ' ,Normal Appraisal,360 Appraisal,BSC Appraisal';
             OptionMembers = " ","Normal Appraisal","360 Appraisal","BSC Appraisal";
         }
-        field(33; "Appraisal Template"; Code[10])
+        field(33; "Appraisal Template"; Code[20])
         {
         }
-        field(34; "Appraisal Batch"; Code[10])
+        field(34; "Appraisal Batch"; Code[20])
         {
         }
         field(35; "Appraisal Posting Period[FROM]"; Date)

@@ -3,7 +3,7 @@ table 52203602 "leave Application"
 {
     DrillDownPageID = "Leave Application List";
     LookupPageID = "Leave Application List";
-    DataClassification = CustomerContent;
+    
     fields
     {
         field(1; "Employee No"; Code[20])
@@ -24,10 +24,9 @@ table 52203602 "leave Application"
                     "Employee Name" := Format(Employee.Title) + ' ' + Employee.FullName;
                     "Contact Address" := Employee.Address;
                     "Employee Phone No." := Employee."Mobile Phone No.";
-                    "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
-                    Validate("Global Dimension 1 Code");
+                    Validate("Global Dimension 1 Code",Employee."Global Dimension 1 Code");
                     Validate("Supervisor Code", Employee."Manager No.");
-                    "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
+                    Validate("Global Dimension 2 Code",Employee."Global Dimension 2 Code");
                     "Phone No." := Employee."Phone No.";
                     Grade := Employee.Grade;
                     "E-Mail Address" := Employee."E-Mail";
@@ -45,6 +44,7 @@ table 52203602 "leave Application"
                 EmployeeLeaveApplication.SetFilter(Status, '%1|%2', EmployeeLeaveApplication.Status::New, EmployeeLeaveApplication.Status::"Pending Approval");
                 EmployeeLeaveApplication.SetRange("Leave Calender Code", Rec."Leave Calender Code");
                 EmployeeLeaveApplication.SetRange("Nature of Application", EmployeeLeaveApplication."Nature of Application"::"Leave Appliction");
+                EmployeeLeaveApplication.SetFilter("Application No",'<>%1', Rec."Application No");
                 if EmployeeLeaveApplication.FindFirst() then
                     Error('You cannot create another leave application until leave No. %1 has been approved', EmployeeLeaveApplication."Application No");
             end;
@@ -66,10 +66,10 @@ table 52203602 "leave Application"
         field(23; "No. series"; Code[10])
         {
         }
-        field(26; "Employee Name"; Text[70])
+        field(26; "Employee Name"; Text[100])
         {
-            Editable = false;
-            TableRelation = Employee;
+            //Editable = false;
+            //TableRelation = Employee;
         }
         field(42; "Global Dimension 1 Code"; Code[20])
         {
@@ -104,12 +104,10 @@ table 52203602 "leave Application"
 
             trigger OnValidate()
             begin
-                //TBL LM 1.0 VKP 26/08/2016 START
                 if UserSetup.Get("Supervisor Code") then begin
 
                     if Employee.Get(UserSetup."Employee No.") then
-                        "Supervisor Name" := Employee."First Name" + ' ' + Employee."Middle Name" + ' ' + Employee."Last Name";
-                    //TBL LM 1.0 VKP 26/08/2016 END
+                        "Supervisor Name" := Employee.FullName();
                 end;
             end;
         }
@@ -128,46 +126,22 @@ table 52203602 "leave Application"
         }
         field(51; Reliever; Code[100])
         {
-            TableRelation = Employee;
+            TableRelation = Employee where("Global Dimension 2 Code" =field("Global Dimension 2 Code"));
 
             trigger OnValidate()
+            var
+            HrLeaveJournalManagement: Codeunit "HR Leave Jnl Management";
             begin
                 if Employee.Get(Reliever) then begin
                     if Employee."No." = Rec."Employee No" then
                         Error('You cannot relieve yourself');
+                        "Reliever Name" := Employee.FullName();
                 end;
+                HrLeaveJournalManagement.CheckRelieverIsOnLeave(Rec);
 
-                leaveApplication.Reset();
-                leaveApplication.SetFilter(Status, '%1|%2', leaveApplication.Status::Approved, leaveApplication.Status::"Pending Approval");
-                //leaveApplication.SETFILTER("Start Date",'%1..%2',Rec."Start Date",Rec."End Date");
-                leaveApplication.SetRange("Employee No", Rec.Reliever);
-                if leaveApplication.FindSet then begin
-                    repeat
-                        if ((leaveApplication."Start Date" <= Rec."Start Date") and (leaveApplication."End Date" >= Rec."End Date")) or
-                          ((leaveApplication."End Date" >= Rec."Start Date") and (leaveApplication."End Date" <= Rec."End Date")) then
-                            Error('%1 is on leave between %2 and %3 which is within the period you are applying for', leaveApplication."Employee Name",
-                                    leaveApplication."Start Date", leaveApplication."End Date");
-                    until leaveApplication.Next = 0;
-                end;
+               
 
-                LeavePlan.Reset();
-                LeavePlan.SetRange("Employee No.", Reliever);
-                LeavePlan.SetRange(Status, LeavePlan.Status::Approved);
-                LeavePlan.SetRange("Leave Calender Code", Rec."Leave Calender Code");
-                if LeavePlan.FindFirst() then begin
-                    LeavePlanLines.Reset();
-                    LeavePlanLines.SetRange("Plan No.", LeavePlan."Plan No.");
-                    LeavePlanLines.SetRange("Employee Code.", LeavePlan."Employee No.");
-                    LeavePlanLines.SetFilter("End Date", '>%1', Rec."Start Date");
-                    if LeavePlanLines.FindFirst() then
-                        Error('%1 has a leave planned between %2 and %3 ', LeavePlanLines."Start Date", LeavePlanLines."End Date");
-                end;
-
-                Employee.Reset();
-                Employee.SetRange("No.", Reliever);
-                if Employee.FindFirst() then begin
-                    "Reliever Name" := Employee."First Name" + ' ' + Employee."Last Name";
-                end;
+               
             end;
         }
         field(52; "Reliever Name"; Text[100])
@@ -195,7 +169,7 @@ table 52203602 "leave Application"
         }
         field(57; "Leave Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             InitValue = 'ANNUAL';
             TableRelation = "Leave Types".Code;
 
@@ -251,7 +225,7 @@ table 52203602 "leave Application"
         }
         field(58; "Days Applied"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = true;
 
             trigger OnValidate()
@@ -294,12 +268,17 @@ table 52203602 "leave Application"
         }
         field(59; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
                 TempDate: Date;
+                HrLeaveJournalManagement: Codeunit "HR Leave Jnl Management";
             begin
+                if Rec."Start Date" = 0D then
+                    exit;
+                    if Rec."Start Date" < Today then
+                    Error('You cannot apply for leave in the past');
                LeaveTypes.Get("Leave Code");
                 IF Rec."Days Applied" > 0 then
                 Rec.Validate("End Date", LeaveCalendarcu.BaseCalendarRemoveNonWorkingDays(Rec."Start Date", Rec."Days Applied", leaveTypes."Inclusive of Holidays", leaveTypes."Inclusive of Saturday", leaveTypes."Inclusive of Sunday"));
@@ -310,35 +289,24 @@ table 52203602 "leave Application"
                                 Error('You cannot apply for this leave type before %1 days', LeaveTypes."Notice Days");
                     end;
                 end;
-                leaveApplication.Reset;
-                leaveApplication.SetRange("Employee No", Rec."Employee No");
-                leaveApplication.SetRange(Status, leaveApplication.Status::Approved);
-                leaveApplication.SetFilter("End Date", '%1..%2', Rec."Start Date", Rec."End Date");
-                leaveApplication.SetFilter("Application No", '<>%1', Rec."Application No");
-                if leaveApplication.FindFirst then begin
-                    Error('You have already applied for %1 Leave between %2 and %3', leaveApplication."Leave Code", leaveApplication."Start Date"
-                          , leaveApplication."End Date");
-                end;
+                if Rec."End Date" <> 0D then
+                HrLeaveJournalManagement.ValidateLeaveDoesNotOverlap(Rec);
+
             end;
         }
         field(60; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
                 TempDate: Date;
+                HrLeaveJournalManagement: Codeunit "HR Leave Jnl Management";
             begin
                   if "End Date" = 0D then
                     exit;
-                leaveApplication.Reset;
-                leaveApplication.SetFilter(Status, '=%1|=%2', leaveApplication.Status::"Pending Approval", leaveApplication.Status::Approved);
-                leaveApplication.SetRange("Employee No", Rec."Employee No");
-                leaveApplication.SetRange("Start Date", Rec."Start Date", Rec."End Date");
-                leaveApplication.SetFilter("Application No", '<>%1', Rec."Application No");
-                if leaveApplication.FindFirst then
-                    Error('You have applied leave No. %1 of type %2 at the same date', leaveApplication."Application No", leaveApplication."Leave Type Decription");
-
+               if Rec."Start Date" <> 0D then
+                HrLeaveJournalManagement.ValidateLeaveDoesNotOverlap(Rec);
                 if LeaveTypes.Get("Leave Code") then begin
                     "Return Date" := "End Date" + 1;
                     Validate("Return Date", LeaveCalendarcu.CheckIfEndDateIsNonWorking(Rec."Return Date"));
@@ -369,28 +337,28 @@ table 52203602 "leave Application"
         }
         field(70; "Application Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(71; "Leave balance"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(73; "User ID"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(74; "Half Day on Start Date"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(75; "Half Day on End Date"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(76; "Total No Of Days"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = true;
 
             trigger OnValidate()
@@ -460,17 +428,17 @@ table 52203602 "leave Application"
         }
         field(77; Holidays; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(78; "Weekend Days"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(79; Days; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
@@ -542,7 +510,7 @@ table 52203602 "leave Application"
         }
         field(80; "Balance After"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
 
             trigger OnValidate()
@@ -603,50 +571,50 @@ table 52203602 "leave Application"
         field(90; "Global Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,1,2';
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
         }
         field(91; "System Entry"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(92; "Leave Type Decription"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(93; "Appointment Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(94; "Phone No."; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(95; "E-Mail Address"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(96; Grade; Code[10])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(97; "Exceeds Complement"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(98; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70000; "Nature of Application"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Leave Appliction,Leave Reinstatement,Leave Reimbursement';
             OptionMembers = "Leave Appliction","Leave Reinstatement","Leave Reimbursement";
         }
         field(70001; "Calender of Interest"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "Leave Calendar"."Calendar Code" WHERE(Closed = CONST(true));
 
@@ -667,17 +635,17 @@ table 52203602 "leave Application"
         }
         field(70002; "Days Droped"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(70003; "Leave Balance Then"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(70004; "Days to Reinstatement"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -687,16 +655,16 @@ table 52203602 "leave Application"
         }
         field(70005; "Justify Reinstatement"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70006; "Leave Allowance"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(70007; "Days To Reimburse"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -705,11 +673,11 @@ table 52203602 "leave Application"
         }
         field(70008; "Rejection Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70009; "Global Dimension 4 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 

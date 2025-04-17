@@ -51,7 +51,7 @@ codeunit 52203475 "Modify Leave Applications"
                 if DayWithinLeaveApp then begin
                     LineNo := LineNo + 1;
                     IanSoftFactory.IanBuildLeaveJournal(LeaveJournalTemplate, LeaveJournalBatch, LineNo, leaveApplication."Leave Calender Code", leaveApplication."Employee No",
-                                                        Today, LeaveJournalLine."Leave Entry Type"::Reimbursement, leaveApplication."Application No", 1,
+                                                        Today, LeaveJournalLine."Leave Action"::Reimbursement, leaveApplication."Application No", 1,
                                                         'Leave Days reimbursed for holiday of ' + Format(Day),
                                                         leaveApplication."Global Dimension 1 Code", leaveApplication."Global Dimension 2 Code",
                                                         leaveApplication."Leave Code", 0D, 0D, leaveApplication."Application No");

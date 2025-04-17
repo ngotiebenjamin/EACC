@@ -31,7 +31,7 @@ table 52203524 "Exit Clearance Form"
         }
         field(7; "Global Dimension 3 Code"; Code[100])
         {
-            CalcFormula = Lookup(Employee."Section Name" WHERE("No." = FIELD("Employee No")));
+            CalcFormula = Lookup(Employee."Division Name" WHERE("No." = FIELD("Employee No")));
             FieldClass = FlowField;
         }
         field(8; "Global Dimension 4 Code"; Code[100])

@@ -34,6 +34,11 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         {
 
         }
+        // field(70007; "No. of Employees"; Integer)
+        // {
+        //     FieldClass = FlowField;
+        //     // CalcFormula = Count(Employee where())
+        // }
        
     }
 }

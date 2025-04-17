@@ -26,7 +26,7 @@ codeunit 52203424 "Accrue Past Leave Days"
                             if DaysToPost > 0 then begin
                                 LineNo := LineNo + 1;
                                 IanSoftFactory.IanBuildLeaveJournal(JournalTemplate, JournalBatch, LineNo, LeaveCalendar."Calendar Code", Employee."No.",
-                                                                        Today, LeaveJournalLine."Leave Entry Type"::Accrued, 'ACCRUED', DaysToPost,
+                                                                        Today, LeaveJournalLine."Leave Action"::Accrual, 'ACCRUED', DaysToPost,
                                                                         'Days accrued upto ' + Format(Today, 0, '<Month Text>/<Year4>') + ' From ' +
                                                                         Format(Employee."Employment Date", 0, '<Month Text>/<Year4>'),
                                                                         Employee."Global Dimension 1 Code",
@@ -69,7 +69,7 @@ codeunit 52203424 "Accrue Past Leave Days"
         LeaveEntries.SetCurrentKey("Posting Date");
         LeaveEntries.SetRange("Employee No.", EmployeeCode);
         LeaveEntries.SetRange("Leave Type", LeaveType);
-        LeaveEntries.SetRange("Leave Entry Type", LeaveEntries."Leave Entry Type"::Accrued);
+        LeaveEntries.SetRange("Leave Action", LeaveEntries."Leave Action"::Accrual);
         if LeaveEntries.FindLast then
             exit(LeaveEntries."Posting Date");
     end;

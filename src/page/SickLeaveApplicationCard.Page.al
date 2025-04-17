@@ -324,9 +324,9 @@ page 52203844 "Sick Leave Application Card"
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
+
     begin
-        Rec."Leave Code" := 'SCK';
-        //Status:=Status::Approved;
+        Rec."Leave Code" := HRLeaveJnlManagement.GetSickLeave();
     end;
 
     trigger OnOpenPage()
@@ -335,6 +335,7 @@ page 52203844 "Sick Leave Application Card"
     end;
 
     var
+    HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
         Employee: Record Employee;
         DocumentType: Option " ","Purchase Requisition","Transfer Order",Imprest,Surrender,"Fleet Request","Payment Voucher","Bank Transfer",SAF,"Service Order",GRV,GIV,Appraisal,Leave,Safari,"Store Requisition",Claim,GRN;
         LeaveTypes: Record "Leave Types";

@@ -377,8 +377,6 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     Field1Value := FormatAmount(EmpLeaveApp."Days Applied");
                     Field2Label := 'Employee';
                     Field2Value := EmpLeaveApp."Employee Name" + ' (#' + Format(EmpLeaveApp."Employee No") + ')' + '   Start Date: ' + format(EmpLeaveApp."Start Date", 0, 0) + '   End Date: ' + format(EmpLeaveApp."End Date", 0, 0);
-                    // Field3Label := 'Start Date: ';
-                    //  Field3Value := format(EmpLeaveApp."Start Date", 0, 0)
                 end;
             Database::"Bank Acc. Reconciliation":
                 begin

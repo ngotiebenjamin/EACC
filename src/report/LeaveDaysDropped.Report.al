@@ -77,7 +77,7 @@ report 52203511 "Leave Days Dropped"
                 if LeaveTypes.FindFirst() then begin
                     LeaveLedgerEntries.Reset();
                     LeaveLedgerEntries.SetRange("Leave Type", LeaveTypes.Code);
-                    LeaveLedgerEntries.SetRange("Leave Entry Type", LeaveLedgerEntries."Leave Entry Type"::OpeinigBalance);
+                    LeaveLedgerEntries.SetRange("Leave Action", LeaveLedgerEntries."Leave Action"::"Opening Balance");
                     LeaveLedgerEntries.SetRange("Employee No.", Employee."No.");
                     LeaveLedgerEntries.SetRange("Leave Year Code", LeaveYearCode);
                     if LeaveLedgerEntries.FindSet then begin

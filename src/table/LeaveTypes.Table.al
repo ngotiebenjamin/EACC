@@ -45,6 +45,18 @@ table 52203617 "Leave Types"
         }
         field(13; "Inclusive of Non Working Days"; Boolean)
         {
+            trigger OnValidate()
+            begin
+                if "Inclusive of Non Working Days" then begin
+                    "Inclusive of Saturday" := true;
+                    "Inclusive of Sunday" := true;
+                    "Inclusive of Holidays" := true;
+                end else begin
+                    "Inclusive of Saturday" := false;
+                    "Inclusive of Sunday" := false;
+                    "Inclusive of Holidays" := false;
+                end;
+            end;
         }
         field(14; "Date Filter"; Date)
         {

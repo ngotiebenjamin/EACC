@@ -69,12 +69,12 @@ table 52203607 "Leave Journal Line"
         {
             Caption = 'Posting Date';
         }
-        field(9; "Leave Entry Type"; Option)
+        field(9; "Leave Entry Type"; Enum "Leave Entry Type")
         {
             Caption = 'Leave Entry Type';
             Editable = true;
-            OptionCaption = 'Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned';
-            OptionMembers = Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned;
+            // OptionCaption = 'Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned';
+            // OptionMembers = Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned;
         }
         field(10; "Leave Approval Date"; Date)
         {
@@ -229,6 +229,18 @@ table 52203607 "Leave Journal Line"
         }
         field(32; "End Date"; Date)
         {
+        }
+        field(33; "Leave Action"; Enum "Leave Action")
+        {
+            Caption = 'Leave Action Type';
+            trigger OnValidate()
+            var
+                HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
+            begin
+                Rec."Leave Entry Type":= HRLeaveJnlManagement.GetLeaveEntryType(Rec."Leave Action");
+            end;
+
+
         }
     }
 

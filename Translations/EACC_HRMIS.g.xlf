@@ -11953,6 +11953,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Days To Accrue Matrix - Field Leave Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1828086711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Leave Handover Notes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Handover Notes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828086711 - Field 1964419135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Handover Notes - Field Employee No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828086711 - Field 257616034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Leave Application No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Handover Notes - Field Leave Application No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828086711 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Handover Notes - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828086711 - Field 2898143332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Note</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Handover Notes - Field Note - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2240710306 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>must not be %1</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12053,6 +12078,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Journal Line - Field Journal Template Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2545273736 - Field 1178840727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Leave Action Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Journal Line - Field Leave Action - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2545273736 - Field 257616034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Application No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12072,11 +12102,6 @@
           <source>Leave Entry Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Journal Line - Field Leave Entry Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2545273736 - Field 2646255241 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Journal Line - Field Leave Entry Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2545273736 - Field 1761278719 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Period End Date</source>
@@ -12298,6 +12323,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Ledger Entries - Field Journal Batch Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2195580240 - Field 1178840727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Leave Action</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Ledger Entries - Field Leave Action - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2195580240 - Field 257616034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Application No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12312,11 +12342,6 @@
           <source>Leave Entry Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Ledger Entries - Field Leave Entry Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2195580240 - Field 2646255241 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Positive Adjustment,Leave Taken,Reimbursement,Opening Balance,Accrued,Advance,Earned</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Ledger Entries - Field Leave Entry Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2195580240 - Field 456123437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Type</source>
@@ -24368,6 +24393,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grievance Card - Property PromotedActionCategories</note>
         </trans-unit>
+        <trans-unit id="Page 4075839962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handover Notes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Handover Notes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4075839962 - Control 257616034 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Leave Application No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Handover Notes - Control Leave Application No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4075839962 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Handover Notes - Control Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4075839962 - Control 2898143332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Note field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Handover Notes - Control Note - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1527248835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activities</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -28047,6 +28092,11 @@
           <source>General</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Leave Calendar Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 303492199 - Action 444139444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign Entitlement</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Leave Calendar Card - Action Assign Entitlement - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 303492199 - Action 1021451843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Accrual Periods</source>
@@ -31958,6 +32008,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Describe Disability - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 2410438289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Directorate Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Directorate Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 668471555 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Disability Id</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32317,11 +32372,6 @@
           <source>Religion</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Religion - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1028528413 - Field 3462160122 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
-          <source>Section Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Section Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 3299627436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Service Period</source>
@@ -33152,6 +33202,61 @@
           <source>Sharepoint</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Graph API types - EnumValue Sharepoint - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 4181767958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Application</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Application - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 629510381 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assignment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Assignment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 3289904075 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entitlement</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Entitlement - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 3200344712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adjustment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Negative Adjustment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 1562843158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opening Balance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Opening Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 3696795487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recall</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Recall - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1178840727 - EnumValue 782498566 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reimbursement</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Action - EnumValue Reimbursement - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2646255241 - EnumValue 2147358147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earned</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Entry Type - EnumValue Earned - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2646255241 - EnumValue 2274978501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Negative</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Entry Type - EnumValue Negative - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2646255241 - EnumValue 629037869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Positive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Leave Entry Type - EnumValue Positive - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 410449147 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>

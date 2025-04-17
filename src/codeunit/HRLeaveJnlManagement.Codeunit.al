@@ -201,5 +201,185 @@ codeunit 52203458 "HR Leave Jnl Management"
             OldFANo := FA."No.";
         end;
     end;
+
+    Procedure IsEmployeeOnLeave(EmpNo: Code[20]; DateToCheck: Date): Boolean
+    var
+        LeaveApplication: Record "Leave Application";
+    begin
+        if DateToCheck = 0D then
+            DateToCheck := Today;
+        LeaveApplication.Reset();
+        LeaveApplication.SetRange("Employee No", EmpNo);
+        LeaveApplication.SetFilter(Status, '%1|%2', LeaveApplication.Status::Approved, LeaveApplication.Status::"Pending Approval");
+        LeaveApplication.SetFilter("Start Date", '<=%1', DateToCheck);
+        LeaveApplication.SetFilter("end Date", '>=%1', DateToCheck);
+        if LeaveApplication.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
+    // leaveApplication.Reset();
+    //             leaveApplication.SetFilter(Status, '%1|%2', leaveApplication.Status::Approved, leaveApplication.Status::"Pending Approval");
+    //             //leaveApplication.SETFILTER("Start Date",'%1..%2',Rec."Start Date",Rec."End Date");
+    //             leaveApplication.SetRange("Employee No", Rec.Reliever);
+    //             if leaveApplication.FindSet then begin
+    //                 repeat
+    //                     if ((leaveApplication."Start Date" <= Rec."Start Date") and (leaveApplication."End Date" >= Rec."End Date")) or
+    //                       ((leaveApplication."End Date" >= Rec."Start Date") and (leaveApplication."End Date" <= Rec."End Date")) then
+    //                         Error('%1 is on leave between %2 and %3 which is within the period you are applying for', leaveApplication."Employee Name",
+    //                                 leaveApplication."Start Date", leaveApplication."End Date");
+    //                 until leaveApplication.Next = 0;
+    //             end;
+
+    Procedure ValidateLeaveApplicationReliever(LeaveApplication: Record "Leave Application")
+    var
+    begin
+        //Check Leave
+        CheckRelieverIsOnLeave(LeaveApplication);
+        //Check Training
+    end;
+
+    Procedure CheckRelieverIsOnLeave(LeaveApplication: Record "Leave Application")
+    var
+        ReleaverDaysOnLeave: Integer;
+        Factory: Codeunit IanSoftFactory;
+        CurrentDate: Date;
+    begin
+        ReleaverDaysOnLeave := 0;
+        CurrentDate := LeaveApplication."Start Date";
+        while CurrentDate < LeaveApplication."End Date" do begin
+            if (IsEmployeeOnLeave(LeaveApplication.Reliever, CurrentDate)) and (Factory.IsNonWorkingDay(CurrentDate, false, false, false)) then
+                ReleaverDaysOnLeave := ReleaverDaysOnLeave + 1;
+            CurrentDate := CurrentDate + 1;
+        end;
+        if ReleaverDaysOnLeave > 0 then begin
+            Error('The reliever %1 is on leave for %2 days during the period of leave application %3', LeaveApplication.Reliever, ReleaverDaysOnLeave, LeaveApplication."Application No");
+        end;
+    end;
+
+    procedure CheckRelieverHasLeavePlan(LeaveApplication: Record "Leave Application"): Text
+    var
+        LeavePlan: Record "Leave Plan";
+        LeavePlanLines: Record "Leave Plan Lines";
+        RelieverName: Text[100];
+        Emp: Record Employee;
+    begin
+        if Emp.Get(LeaveApplication.Reliever) then
+            RelieverName := Emp.FullName()
+        else
+            exit;
+        LeavePlan.Reset();
+        LeavePlan.SetRange("Employee No.", LeaveApplication.Reliever);
+        LeavePlan.SetRange(Status, LeavePlan.Status::Approved);
+        LeavePlan.SetRange("Leave Calender Code", LeaveApplication."Leave Calender Code");
+        if LeavePlan.FindFirst() then begin
+            LeavePlanLines.Reset();
+            LeavePlanLines.SetRange("Plan No.", LeavePlan."Plan No.");
+            LeavePlanLines.SetRange("Employee Code.", LeavePlan."Employee No.");
+            LeavePlanLines.SetFilter("End Date", '>%1', LeaveApplication."Start Date");
+            if LeavePlanLines.FindFirst() then
+                exit(StrSubstNo('Warning*Please note that %1 has a leave planned between %2 and %3 ', RelieverName, LeavePlanLines."Start Date", LeavePlanLines."End Date"));
+        end;
+    end;
+
+    Procedure ValidateLeaveDoesNotOverlap(LeaveApplication: Record "Leave Application")
+    var
+        LeaveApplicationb: Record "Leave Application";
+    begin
+        LeaveApplicationb.Reset();
+        LeaveApplicationb.SetRange("Employee No", LeaveApplication."Employee No");
+        LeaveApplicationb.SetFilter(Status, '%1|%2', LeaveApplicationb.Status::Approved, LeaveApplicationb.Status::"Pending Approval");
+        LeaveApplicationb.SetFilter("Start Date", '<=%1', LeaveApplication."Start Date");
+        LeaveApplicationb.SetFilter("end Date", '>=%1', LeaveApplication."End Date");
+        if LeaveApplication.FindFirst() then
+            Error('Leave Application %1 overlaps with another leave application %2 ', LeaveApplicationb."Application No", LeaveApplication."Application No");
+    end;
+
+
+    //Validate that there is at least one person on duty in the department
+    local Procedure ValidateDepartmentonLeaveApplication(LeaveApplication: Record "Leave Application")
+    var
+        Department: Record "Dimension Value";
+        DepartmentCount: Integer;
+        EmployeesOnLeave: Integer;
+        Emp: Record Employee;
+        Empb: Record Employee;
+        DepartmentName: Text[100];
+    begin
+        Department.Reset();
+        Department.SetRange("Code", LeaveApplication."Global Dimension 2 Code");
+        Department.SetRange("Global Dimension No.", 2);
+        if Department.FindFirst() then
+            DepartmentName := Department.Name;
+        DepartmentCount := 0;
+        EmployeesOnLeave := 0;
+        Emp.Reset();
+        Emp.SetRange("Global Dimension 2 Code", LeaveApplication."Global Dimension 2 Code");
+        if Emp.FindSet() then begin
+            DepartmentCount := Emp.Count();
+            repeat
+                if CheckEmpIsOnLeave(Emp."No.", LeaveApplication."Start Date", LeaveApplication."End Date") then
+                    EmployeesOnLeave := EmployeesOnLeave + 1;
+            until Emp.Next() = 0;
+        end;
+        if (EmployeesOnLeave + 1) >= DepartmentCount then begin
+            Error('There is no one on duty in the department %1 during the period of leave application %2', LeaveApplication."Global Dimension 2 Code", LeaveApplication."Application No");
+        end;
+
+    end;
+
+    Procedure CheckEmpIsOnLeave(EmpNo: Code[20]; StartDate: Date; EndDate: Date): Boolean
+    var
+        ReleaverDaysOnLeave: Integer;
+        Factory: Codeunit IanSoftFactory;
+        CurrentDate: Date;
+    begin
+        ReleaverDaysOnLeave := 0;
+        CurrentDate := StartDate;
+        while CurrentDate < EndDate do begin
+            if (IsEmployeeOnLeave(EmpNo, CurrentDate)) and (Factory.IsNonWorkingDay(CurrentDate, false, false, false)) then
+                ReleaverDaysOnLeave := ReleaverDaysOnLeave + 1;
+            CurrentDate := CurrentDate + 1;
+        end;
+        if ReleaverDaysOnLeave > 0 then
+            exit(true);
+        exit(false);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", OnSendLeaveAppForApproval, '', false, false)]
+    Procedure OnbeforesendLeaveAppForApproval(var LeaveApp: Record "Leave Application")
+    begin
+        ValidateDepartmentonLeaveApplication(LeaveApp);
+    end;
+
+
+    Procedure GetLeaveEntryType(LeaveAction: Enum "Leave Action"): Enum "Leave Entry Type"
+    var
+        LeaveEntryType: Enum "Leave Entry Type";
+    begin
+        case LeaveAction of
+            Leaveaction::Entitlement,
+            Leaveaction::"Opening Balance",
+            Leaveaction::Reimbursement,
+            Leaveaction::Recall,
+            LeaveAction::Assignment:
+                LeaveEntryType := LeaveEntryType::Positive;
+            LeaveAction::"Negative Adjustment",
+            LeaveAction::Application:
+                LeaveEntryType := LeaveEntryType::Negative;
+            LeaveAction::Accrual:
+                LeaveEntryType := LeaveEntryType::Earned;
+        end;
+    end;
+
+    Procedure GetSickLeave():Code[40]
+    var
+        LeaveType: Record "Leave Types";
+    begin   
+        LeaveType.Reset();
+        LeaveType.SetRange("Is Sick Leave",true);
+        if LeaveType.FindFirst() then
+            exit(LeaveType.Code);
+        Error('Sick Leave Type not found'); 
+    end;
 }
 

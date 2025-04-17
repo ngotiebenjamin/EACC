@@ -12,7 +12,7 @@ tableextension 52203427 "Employee Ext" extends Employee
             trigger OnAfterValidate()
             begin
                 if CalcDate('-18Y', Today) < "Birth Date" then
-                    Error('You Must be 18 Years and Above');
+                    Error('An employee Must be 18 Years and Above');
             end;
         }
         modify("Global Dimension 1 Code")
@@ -24,11 +24,15 @@ tableextension 52203427 "Employee Ext" extends Employee
                 DimensionValue.SetRange("Global Dimension No.", 1);
                 if DimensionValue.FindFirst() then
                     "Global Dimension 1 Name" := DimensionValue.Name;
-                "Division Name" := "Global Dimension 1 Name";
+                "Directorate Name" := "Global Dimension 1 Name";
             end;
         }
         modify("Global Dimension 2 Code")
         {
+            TableRelation = "Dimension Value"where("Dimension 1 Link Code" = FIELD("Global Dimension 1 Code"),
+                                                   "Dimension Value Type" = CONST(Standard),
+                                                   Blocked = CONST(false),
+                                                   "Global Dimension No." = CONST(2));
             trigger OnAfterValidate()
             begin
                 DimensionValue.Reset();
@@ -495,10 +499,10 @@ tableextension 52203427 "Employee Ext" extends Employee
                 DimensionValue: record "dimension value";
             begin
                 DimensionValue.Reset();
-                DimensionValue.SetRange("Dimension Code", 'SECTIONS');
+                DimensionValue.SetRange("Dimension Code", 'DIVISION');
                 DimensionValue.SetRange(Code, "Global Dimension 3 Code");
                 if DimensionValue.FindFirst() then
-                    "Section Name" := DimensionValue.Name;
+                    "Division Name" := DimensionValue.Name;
             end;
         }
         field(70032; "Period To Retirement"; Text[50])
@@ -831,7 +835,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                      "Posting Date" = FIELD("Date Filter"),
                                                                      "Leave Type" = CONST('ANNUAL'),
                                                                      Closed = CONST(false),
-                                                                     "Leave Entry Type" = CONST(Reimbursement)));
+                                                                     "Leave Action" = CONST(Reimbursement)));
             FieldClass = FlowField;
         }
         field(71004; "Allocated Leave Days"; Decimal)
@@ -840,7 +844,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                      "Posting Date" = FIELD("Date Filter"),
                                                                      "Leave Type" = CONST('ANNUAL'),
                                                                      Closed = CONST(false),
-                                                                     "Leave Entry Type" = FILTER(Accrued | Positive | OpeinigBalance)));
+                                                                     "Leave Action" = FILTER(Accrual|Entitlement|"Opening Balance")));
             FieldClass = FlowField;
         }
         field(71005; "Total Leave Days Taken"; Decimal)
@@ -1121,7 +1125,7 @@ tableextension 52203427 "Employee Ext" extends Employee
 
             Editable = false;
         }
-        field(71035; "Division Name"; Text[70])
+        field(71035; "Division Name"; Text[100])
         {
 
         }
@@ -1129,7 +1133,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
 
         }
-        field(71037; "Section Name"; Text[70])
+        field(71037; "Directorate Name"; Text[70])
         {
 
         }

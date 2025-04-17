@@ -91,6 +91,24 @@ page 52203679 "Leave Calendar Card"
                     CreateAccrualCalender.CreateAccrualCalender(Rec."Calendar Code", Rec."Start Date",Rec."End Date", DateFormulaVariable, 11);
                 end;
             }
+            action("Assign Entitlement")
+            {
+                Caption = 'Assign Entitlement';
+                Image = Add;
+                Promoted = true;
+                PromotedCategory = Category6;
+                ApplicationArea = Basic;
+
+                trigger OnAction()
+                var
+                    CloseLeavePeriod: Codeunit "Close Leave Period";
+                begin
+                    Rec.TestField("Calendar Code");
+                    Rec.TestField("Start Date");
+                    CloseLeavePeriod.AssignPeriodEntitlement(Rec);
+                end;
+
+            }
         }
     }
 

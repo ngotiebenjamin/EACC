@@ -949,7 +949,7 @@ codeunit 52203477 "Portal Factory"
             ResponseMessage.AddText('"First_Name":"' + Employee."First Name" + '",');
             ResponseMessage.AddText('"Middle_Name":"' + Employee."Middle Name" + '",');
             ResponseMessage.AddText('"Last_Name":"' + Employee."Last Name" + '",');
-            ResponseMessage.AddText('"Full_Name":"' + Employee."Full Name" + '",');
+            ResponseMessage.AddText('"Full_Name":"' + Employee.FullName() + '",');
             ResponseMessage.AddText('"Gender":"' + Format(Employee.Gender) + '",');
             ResponseMessage.AddText('"County_of_Origin":"' + Employee."County of Origin" + '",');
             ResponseMessage.AddText('"Sub_County":"' + Employee."Sub-County" + '",');
@@ -992,10 +992,10 @@ codeunit 52203477 "Portal Factory"
             ResponseMessage.AddText('"Global_Dimension_2_Code":"' + Employee."Global Dimension 2 Code" + '",');
             ResponseMessage.AddText('"Global_Dimension_3_Code":"' + Employee."Global Dimension 3 Code" + '",');
             ResponseMessage.AddText('"Global_Dimension_4_Code":"' + Employee."Global Dimension 4 Code" + '",');
-            ResponseMessage.AddText('"Division_Name":"' + Employee."Division Name" + '",');
+            ResponseMessage.AddText('"Directorate_Name":"' + Employee."Directorate Name" + '",');
             ResponseMessage.AddText('"Department_Name":"' + Employee."Department Name" + '",');
-            ResponseMessage.AddText('"Section_Name":"' + Employee."Section Name" + '",');
-            ResponseMessage.AddText('"Unit_Name":"' + Employee."Unit Name" + '",');
+            ResponseMessage.AddText('"Division_Name":"' + Employee."Division Name" + '",');
+            // ResponseMessage.AddText('"Unit_Name":"' + Employee."Unit Name" + '",');
             ResponseMessage.AddText('"Probation_Period_Extended":"' + Format(Employee."Probation Period Extended") + '",');
             ResponseMessage.AddText('"Notice_Period":"' + Format(Employee."Notice Period") + '",');
             ResponseMessage.AddText('"Probation_Status":"' + Format(Employee."Probation Status") + '",');

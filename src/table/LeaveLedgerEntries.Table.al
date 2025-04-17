@@ -19,7 +19,7 @@ table 52203609 "Leave Ledger Entries"
         field(20; "Application No."; Code[20])
         {
         }
-        field(25; Description; Text[50])
+        field(25; Description; Text[100])
         {
         }
         field(30; "Employee No."; Code[20])
@@ -52,12 +52,11 @@ table 52203609 "Leave Ledger Entries"
         {
             TableRelation = "Leave Calendar";
         }
-        field(124; "Leave Entry Type"; Option)
+        field(124; "Leave Entry Type"; Enum "Leave Entry Type")
         {
             Caption = 'Leave Entry Type';
-            Editable = true;
-            OptionCaption = 'Positive Adjustment,Leave Taken,Reimbursement,Opening Balance,Accrued,Advance,Earned';
-            OptionMembers = Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned;
+            Editable = true;;
+            // OptionMembers = Positive,Negative,Earned;
         }
         field(125; "Leave Approval Date"; Date)
         {
@@ -99,25 +98,6 @@ table 52203609 "Leave Ledger Entries"
         {
             Caption = 'Leave Application No.';
             TableRelation = "leave Application"."Application No";
-
-            trigger OnValidate()
-            begin
-                // IF "Leave Application No." = '' THEN BEGIN
-                //  CreateDim(DATABASE::Insurance,"Leave Application No.");
-                //  EXIT;
-                // END;
-                // Insurance.Reset();
-                // Insurance.SETRANGE(Insurance."Application Code","Leave Application No.");
-                // IF Insurance.FIND('-')THEN BEGIN
-                // //Insurance.GET("Leave Application No.");
-                // //Insurance.TESTFIELD(Blocked,FALSE);
-                // Description := Insurance."Applicant Comments";
-                // "Leave Approval Date":=Insurance."Start Date";
-                // "No. of Days":=Insurance."Approved days";
-                // "Leave Type":=Insurance."Leave Type";
-                // END;
-                // CreateDim(DATABASE::Insurance,"Leave Application No.");
-            end;
         }
         field(138; "Journal Batch Name"; Code[50])
         {
@@ -131,6 +111,16 @@ table 52203609 "Leave Ledger Entries"
             FieldClass = FlowField;
             TableRelation = Employee."No.";
         }
+        field(142; "Leave Action"; Enum "Leave Action")
+        {
+            Caption = 'Leave Action';
+            trigger OnValidate()
+            var
+            HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
+            begin
+                Rec."Leave Entry Type" := HRLeaveJnlManagement.GetLeaveEntryType(Rec."Leave Action");
+            end;
+        }
     }
 
     keys
@@ -143,8 +133,15 @@ table 52203609 "Leave Ledger Entries"
         }
     }
 
-    fieldgroups
-    {
-    }
+     procedure GetLastEntryNo(): Integer;
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+    begin
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
+    trigger OnDelete()
+    begin
+        error('You cannot delete this document');
+    end;
 }
 

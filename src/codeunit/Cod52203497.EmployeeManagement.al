@@ -43,4 +43,13 @@ codeunit 52203497 "Employee Management"
          end;
          exit(ResponseMessage);
      end;
+
+     Procedure ReliverHasLeavePlan(LeaveApplicationNo:Code[20]):Text
+     var
+     LeaveApplication: Record "Leave Application";
+     HRLeave: Codeunit "HR Leave Jnl Management";
+     begin
+        LeaveApplication.Get(LeaveApplicationNo);
+        exit(HRLeave.CheckRelieverHasLeavePlan(LeaveApplication));
+     end;
 }

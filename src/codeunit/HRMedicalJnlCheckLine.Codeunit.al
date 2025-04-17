@@ -78,7 +78,7 @@ codeunit 52203465 "HR Medical Jnl.- Check Line"
         //Dann
         fn_HRCalendar;
 
-        if not (InsuranceJnlLine."Leave Entry Type" in [InsuranceJnlLine."Leave Entry Type"::OpeinigBalance]) then
+        if not (InsuranceJnlLine."Leave Action" in [InsuranceJnlLine."Leave Action"::"Opening Balance"]) then
             if (HRLeaveCal."Start Date" <> 0D) and (HRLeaveCal."End Date" <> 0D) then begin
                 if (InsuranceJnlLine."Posting Date" < HRLeaveCal."Start Date") or
                    (InsuranceJnlLine."Posting Date" > HRLeaveCal."End Date") then

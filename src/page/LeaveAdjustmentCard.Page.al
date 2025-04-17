@@ -139,9 +139,9 @@ page 52203672 "Leave Adjustment Card"
 
 
                     if Rec.Type in [Rec.Type::Negative] then
-                        LeaveEntryType := LeaveEntryType::Negative
+                        LeaveEntryType := LeaveEntryType::"Negative Adjustment"
                     else
-                        LeaveEntryType := LeaveEntryType::Positive;
+                        LeaveEntryType := LeaveEntryType::Assignment;
 
                     LeaveAdjustmentsLine.Reset();
                     LeaveAdjustmentsLine.SetRange("No.", Rec."Leave Adjustments No.");
@@ -326,7 +326,7 @@ page 52203672 "Leave Adjustment Card"
         LeaveCalendar: Record "Leave Calendar";
         LeaveYearPeriod: Code[30];
         EmployeesHR: Record Employee;
-        LeaveEntryType: Option Positive,Negative,Reimbursement,OpeinigBalance;
+        LeaveEntryType: Enum "Leave Action";
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         OpenApprovalEntriesExist: Boolean;
         OpenApprovalEntriesExistForCurrUser: Boolean;

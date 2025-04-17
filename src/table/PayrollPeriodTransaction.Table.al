@@ -177,7 +177,7 @@ table 52203662 "Payroll Period Transaction"
                                                           "Dimension Value Type" = CONST(Standard),
                                                           Blocked = CONST(false));
         }
-        field(39003900; "Global Dimension 1 Code"; Code[70])
+        field(39003900; "Global Dimension 1 Code"; Code[100])
         {
             CalcFormula = Lookup(Employee."Division Name" WHERE("No." = FIELD("Employee Code")));
             CaptionClass = '1,1,1';

@@ -30,12 +30,12 @@ codeunit 52203423 "Accrue Leave Days"
                                 LineNo := LineNo + 1;
                                 if Employee."Long Term" then
                                     IanSoftFactory.IanBuildLeaveJournal(JournalTemplate, JournalBatch, LineNo, LeaveCalendar."Calendar Code", Employee."No.",
-                                                                            Today, LeaveJournalLine."Leave Entry Type"::Accrued, 'ACCRUED', DaysToPost,
+                                                                            Today,LeaveJournalLine."Leave Action"::Accrual, 'ACCRUED', DaysToPost,
                                                                             'Days Accrued for ' + Format(Today, 0, '<Month Text>/<Year4>'), Employee."Global Dimension 1 Code",
                                                                             Employee."Global Dimension 2 Code", LeaveTypes.Code, 0D, 0D, 'ACCRUED');
                                 if not Employee."Long Term" then
                                     IanSoftFactory.IanBuildLeaveJournal(JournalTemplate, JournalBatch, LineNo, LeaveCalendar."Calendar Code", Employee."No.",
-                                                                            Today, LeaveJournalLine."Leave Entry Type"::Accrued, 'ACCRUED', DaysToPost,
+                                                                            Today, LeaveJournalLine."Leave Action"::Accrual, 'ACCRUED', DaysToPost,
                                                                             'Days accrued for ' + Format(Today, 0, '<Month Text>/<Year4>'), Employee."Global Dimension 1 Code",
                                                                             Employee."Global Dimension 2 Code", LeaveTypes.Code, 0D, 0D, 'ACCRUED');
                                 NotifyOnAccruedLeaveDays(Employee."No.", LeaveCalendar."Calendar Code");
@@ -78,7 +78,7 @@ codeunit 52203423 "Accrue Leave Days"
         LeaveEntries.SetCurrentKey("Posting Date");
         LeaveEntries.SetRange("Employee No.", EmployeeCode);
         LeaveEntries.SetRange("Leave Type", LeaveType);
-        LeaveEntries.SetRange("Leave Entry Type", LeaveEntries."Leave Entry Type"::Accrued);
+        LeaveEntries.SetRange("Leave Action", LeaveEntries."Leave Action"::Accrual);
         if LeaveEntries.FindLast then
             exit(LeaveEntries."Posting Date");
     end;
@@ -151,7 +151,7 @@ codeunit 52203423 "Accrue Leave Days"
             LeaveEntries.SetRange("Employee No.", EmployeeNo);
             LeaveEntries.SetRange("Leave Type", LeaveTypes.Code);
             LeaveEntries.SetRange("Leave Year Code", LeaveCalendar);
-            LeaveEntries.SetFilter("Leave Entry Type", '<>%1', LeaveEntries."Leave Entry Type"::Earned);
+            LeaveEntries.SetFilter("Leave Action", '<>%1', LeaveEntries."Leave Action"::Entitlement);
             LeaveEntries.SetRange(Closed, false);
             if LeaveEntries.findSet() then begin
 

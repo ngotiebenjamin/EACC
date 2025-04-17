@@ -173,7 +173,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Applicationarea = all;
 
                 }
-                field("Division Name"; Rec."Division Name")
+                field("Directorate Name";Rec."Directorate Name")
                 {
                     Applicationarea = all;
                     Editable = false;
@@ -196,7 +196,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Caption = 'Section Code';
 
                 }
-                field("Section Name"; Rec."Section Name")
+                field("Division Name"; Rec."Division Name")
                 {
                     Applicationarea = all;
                     Editable = false;

@@ -137,19 +137,19 @@ codeunit 52203434 "Close Leave Period"
                                 LineNo := LineNo + 1;
                                 if NoOfFDaysCarryFoward > 0 then
                                     IanSoftFactory.IanBuildLeaveJournal(LeaveJournalTemplate, LeaveJournalBatch, LineNo, Format(Date2DMY(CalcDate('1D', LeaveCalendar."End Date"), 3)), EmployeesHR."No.",
-                                                                        Today, LeaveJournalLine."Leave Entry Type"::OpeinigBalance, 'OPENBAL', NoOfFDaysCarryFoward,
+                                                                        Today, LeaveJournalLine."Leave Action"::"Opening Balance", 'OPENBAL', NoOfFDaysCarryFoward,
                                                                         'Balance from ' + Format(LeaveCalendar."Calendar Code") + ' brought foward',
                                                                         EmployeesHR."Global Dimension 1 Code", EmployeesHR."Global Dimension 2 Code",
                                                                         LeaveTypes.Code, 0D, 0D, 'OPENBAL');
-                                if EmployeesHR."Long Term" then begin
-                                    LineNo := LineNo + 1;
+                                //if EmployeesHR."Long Term" then begin
+                                LineNo := LineNo + 1;
                                     if RenewableDays > 0 then
                                         IanSoftFactory.IanBuildLeaveJournal(LeaveJournalTemplate, LeaveJournalBatch, LineNo, Format(Date2DMY(CalcDate('1D', LeaveCalendar."End Date"), 3)), EmployeesHR."No.",
-                                                                            Today, LeaveJournalLine."Leave Entry Type"::Advance, 'OPENBAL', RenewableDays,
+                                                                            Today, LeaveJournalLine."Leave Action"::Entitlement, 'OPENBAL', RenewableDays,
                                                                             'Opening Balance for the period ' + Format(Date2DMY(CalcDate('1D', LeaveCalendar."End Date"), 3)),
                                                                             EmployeesHR."Global Dimension 1 Code", EmployeesHR."Global Dimension 2 Code",
                                                                             LeaveTypes.Code, 0D, 0D, 'OPENBAL');
-                                end;
+                                //end;
                             end else begin
                                 RenewableDays := 0;
                                 if LeaveTypes.Gender in [LeaveTypes.Gender::" "] then
@@ -164,7 +164,7 @@ codeunit 52203434 "Close Leave Period"
                                 LineNo := LineNo + 1;
                                 if RenewableDays > 0 then
                                     IanSoftFactory.IanBuildLeaveJournal(LeaveJournalTemplate, LeaveJournalBatch, LineNo, Format(Date2DMY(CalcDate('1D', LeaveCalendar."End Date"), 3)), EmployeesHR."No.",
-                                                                        Today, LeaveJournalLine."Leave Entry Type"::OpeinigBalance, 'OPENBAL', RenewableDays,
+                                                                        Today, LeaveJournalLine."Leave Action"::"Opening Balance", 'OPENBAL', RenewableDays,
                                                                         'Opening Balance for the period ' + Format(Date2DMY(CalcDate('1D', LeaveCalendar."End Date"), 3)),
                                                                         EmployeesHR."Global Dimension 1 Code", EmployeesHR."Global Dimension 2 Code",
                                                                         LeaveTypes.Code, 0D, 0D, 'OPENBAL');
@@ -235,6 +235,135 @@ codeunit 52203434 "Close Leave Period"
                 LeaveEntries.Closed := true;
                 LeaveEntries.Modify(true);
             until LeaveEntries.Next = 0;
+        end;
+    end;
+
+
+    Procedure InitiateLeavePeriodBalance(LeaveCalendar: Record "Leave Calendar")
+    var
+        LeaveEntries: Record "Leave Ledger Entries";
+        LeaveTypes: Record "Leave Types";
+        EmployeesHR: Record Employee;
+        LeaveJournalLine: Record "Leave Journal Line";
+        LeaveSetup: Record "Leave Setup";
+        LineNo: Integer;
+    begin
+        LeaveTypes.Reset();
+
+    end;
+
+    Procedure AssignPeriodEntitlement(LeavePeriod: Record "Leave Calendar")
+    var
+        LeaveTypes: Record "Leave Types";
+    begin
+        LeaveTypes.Reset();
+        LeaveTypes.SetRange(Disabled, false);
+        LeaveTypes.SetFilter(Days, '<>%1', 0);
+        if LeaveTypes.FindSet() then begin
+            repeat
+                AssignEmployeesLeavePeriodEntitlement(LeavePeriod."Calendar Code", LeaveTypes.Code, LeaveTypes.Days);
+            until LeaveTypes.Next = 0;
+        end;
+    end;
+
+    local Procedure AssignEmployeesLeavePeriodEntitlement(LeaveCalendar: Code[30]; LeaveType: Code[20]; Entitlement: Decimal)
+    var
+        Emp: Record Employee;
+        Window: Dialog;
+        Name: Text[250];
+        LeaveTypes: Record "Leave Types";
+    begin
+        LeaveTypes.Get(LeaveType);
+        Emp.Reset();
+        Emp.SetRange(Status, Emp.Status::Active);
+        if Emp.FindSet() then begin
+            Name := StrSubstNo('%1 for %2 %3', LeaveType, LeaveCalendar, EMp.FullName());
+            Window.Open('Assigning #1#################################################################');
+            repeat
+                Window.Update(1, Name);
+                if LeaveTypes.Gender <> LeaveTypes.Gender::" " then begin
+                    IF LeaveTypes.Gender = Emp.Gender then
+                        AssignmentAdjustment(StrSubstNo('%1%2', LeaveType, LeaveCalendar), Emp."No.", LeaveType, "Leave Action"::Entitlement, Entitlement, LeaveCalendar, StrSubstNo('%1 entitlement for the calendar %2: %3', LeaveType, LeaveCalendar, Emp."No."));
+                end
+                else begin
+                    AssignmentAdjustment(StrSubstNo('%1%2', LeaveType, LeaveCalendar), Emp."No.", LeaveType, "Leave Action"::Entitlement, Entitlement, LeaveCalendar, StrSubstNo('%1 entitlement for the calendar %2: %3', LeaveType, LeaveCalendar, Emp."No."));
+                end;
+            until Emp.Next() = 0;
+            Window.Update(1, 'Done');
+            Window.Close();
+        end;
+    end;
+
+    Procedure AssignmentAdjustment(DocNo: Code[20]; EmpNo: Code[20]; LeaveCode: Code[30]; Leaveaction: Enum "Leave Action"; NoOfDays: Decimal; LeaveCalendar: Code[30]; Description: Text[250])
+    var
+        LeaveLedgerEntries: Record "Leave Ledger Entries";
+        HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
+    begin
+        case Leaveaction of
+            Leaveaction::Entitlement:
+                begin
+                    LeaveLedgerEntries.Reset();
+                    LeaveLedgerEntries.SetRange("Leave Action", LeaveLedgerEntries."Leave Action"::Entitlement);
+                    LeaveLedgerEntries.SetRange("Leave Year Code", LeaveCalendar);
+                    LeaveLedgerEntries.SetRange("Leave Type", LeaveCode);
+                    LeaveLedgerEntries.SetRange("Employee No.", EmpNo);
+                    if LeaveLedgerEntries.FindFirst() then BEGIN
+                        if NoOfDays <> 0 then begin
+                            LeaveLedgerEntries.Quantity := NoOfDays;
+                            LeaveLedgerEntries.Modify(true);
+                        end else begin
+                            LeaveLedgerEntries.Delete();
+                        end;
+                    END else begin
+                        CreateLeaveEntry(DocNo, EmpNo, LeaveCode, NoOfDays, Leaveaction, LeaveCalendar, Description);
+                    end;
+                end;
+            else begin
+                CreateLeaveEntry(DocNo, EmpNo, LeaveCode, NoOfDays, Leaveaction, LeaveCalendar, Description);
+            end;
+        End;
+
+    end;
+
+    Procedure CreateLeaveEntry(DocNo: Code[20]; EmpNo: Code[20]; LeaveCode: Code[30]; NoOfDays: Decimal; Leaveaction: Enum "Leave Action"; LeaveCalendar: Code[30]; Description: Text[250])
+    var
+        LeaveLedgerEntries: Record "Leave Ledger Entries";
+        HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
+    begin
+        LeaveLedgerEntries.Init();
+        LeaveLedgerEntries."Document No." := DocNo;
+        LeaveLedgerEntries.Validate("Leave Year Code", LeaveCalendar);
+        LeaveLedgerEntries.Validate("Leave Type", LeaveCode);
+        LeaveLedgerEntries.Validate("Leave Action", Leaveaction);
+        LeaveLedgerEntries.Validate("Employee No.", EmpNo);
+        LeaveLedgerEntries.Validate(Quantity, NoOfDays);
+        LeaveLedgerEntries.Description := Description;
+        LeaveLedgerEntries."Entry No." := LeaveLedgerEntries.GetLastEntryNo() + 1;
+        LeaveLedgerEntries.Insert(true);
+    end;
+
+
+    procedure GetEntitlement(EmpNo: Code[20]; LeaveCode: Code[30]): Decimal
+    var
+        Emp: Record Employee;
+        LeaveType: Record "Leave Types";
+    begin
+        Emp.Get(EmpNo);
+        LeaveType.Reset();
+        LeaveType.SetRange(Code, LeaveCode);
+        if LeaveType.FindFirst() then
+            exit(LeaveType.Days);
+    end;
+
+    Procedure ClearEntitlement(LeaveYear: Code[30])
+    var
+        LeaveLedgerEntries: Record "Leave Ledger Entries";
+    begin
+        LeaveLedgerEntries.Reset();
+        LeaveLedgerEntries.SetRange("Leave Action", LeaveLedgerEntries."Leave Action"::Entitlement);
+        LeaveLedgerEntries.SetRange("Leave Year Code", LeaveYear);
+        if LeaveLedgerEntries.FindSet() then begin
+            LeaveLedgerEntries.DeleteAll();
         end;
     end;
 }

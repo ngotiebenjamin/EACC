@@ -180,6 +180,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
     procedure RunWorkflowOnSendLeaveAppForApproval(var LeaveApp: Record "Leave Application")
     begin
+        OnBeforesendLeaveAppForApproval(LeaveApp);
         WorkflowManagement.HandleEvent(RunWorkflowOnSendLeaveAppForApprovalCode, LeaveApp);
     end;
 
@@ -189,6 +190,11 @@ codeunit 52203488 "Workflow Event Handling Ext"
     procedure RunWorkflowOnCancelLeaveAppApprovalRequest(var LeaveApp: Record "Leave Application")
     begin
         WorkflowManagement.HandleEvent(RunWorkflowOnCancelLeaveAppApprovalRequestCode, LeaveApp);
+    end;
+    [IntegrationEvent(false, false)]
+    Procedure OnbeforesendLeaveAppForApproval(var LeaveApp: Record "Leave Application")
+    begin
+
     end;
 
     local procedure "*******************Leave Plan****************"()

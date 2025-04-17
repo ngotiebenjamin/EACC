@@ -5,20 +5,18 @@ report 52203478 "Processing Only Report"
     UsageCategory = ReportsAndAnalysis;
     ProcessingOnly = true;
     
-    Permissions =tabledata "Approval Entry" =RMID;
+    Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem("Payroll Transaction Code";"Payroll Transaction Code")
+        dataitem("G/L Account";"G/L Account")
         {
             trigger OnAfterGetRecord()
             begin
               
-               Taxable := true;
-               modify;
+               Delete();
             end;
             trigger OnPreDataItem()
             begin
-              setrange("Transaction Type", "Transaction Type"::Income);
             end;
         }
         dataitem("Approval Entry2"; "Approval Entry")

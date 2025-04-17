@@ -159,6 +159,12 @@ page 52203675 "Leave Application Header"
                     ApplicationArea = all;
                 }
             }
+            part("Handover Notes"; "Handover Notes")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Leave Application No." = FIELD("Application No"),
+                              "Employee No." = FIELD("Employee No");
+            }
         }
         area(factboxes)
         {
