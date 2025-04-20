@@ -391,6 +391,18 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
 
         }
+        field(500133;"Committee Nos";Code[20])
+        {
+            TableRelation = "No. Series".Code;
+        }
+        field(500134; "Executive Position"; Code[20])
+        {
+            TableRelation = "HR Jobs"."Job ID";
+        }
+        field(500135;"Board Position";Code[20])
+        {
+            TableRelation = "HR Jobs"."Job ID";
+        }
         
        
     }

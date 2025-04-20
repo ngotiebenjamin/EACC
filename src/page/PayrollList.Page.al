@@ -11,8 +11,7 @@ page 52203765 "Payroll List"
     SourceTable = Employee;
     PromotedActionCategories ='New,Process,Reports,Process';
     SourceTableView = WHERE("Employee Status" = FILTER(Active | OnLeave | "Pending Final Payment"),
-                            "Board Member" = CONST(false),
-                            "Type of Employee" = FILTER(Contract | "Expertriate-Payable" | Arch));
+                            "Board Member" = CONST(false));
 
     layout
     {

@@ -48,8 +48,6 @@ codeunit 52203449 "Expetriate Expiry Notification"
         HrNotificationSetup.Get;
 
         Employee.Reset();
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::"Expertriate-Non-Payable"
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -85,8 +83,6 @@ codeunit 52203449 "Expetriate Expiry Notification"
         HrNotificationSetup.Get;
 
         Employee.Reset();
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::"Expertriate-Non-Payable"
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat

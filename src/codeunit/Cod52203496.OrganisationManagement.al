@@ -5,5 +5,334 @@ codeunit 52203496 "Organisation Management"
         Message('Hello World');
     end;
 
-    
+    procedure GetEmployeeDesignation(EmployeeID: Code[20]): Text
+    var
+        Emp: Record Employee;
+    begin
+        If Emp.Get(EmployeeID) then begin
+            exit(GenerateDesignation(Emp."Job Title", Emp."Global Dimension 1 Code", Emp."Global Dimension 1 Code", Emp."Global Dimension 3 Code"));
+        end else begin
+            exit('');
+        end;
+    end;
+
+    Procedure GenerateDesignation(JobPosition: Code[20]; GlobalDimension1Code: Code[20]; GlobalDimension2Code: Code[20]; GlobalDimension3Code: Code[20]): Text
+    var
+        DimensionValue: Record "Dimension Value";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        HRJobs: Record "HR Jobs";
+    begin
+        HRJobs.Get(JobPosition);
+        GeneralLedgerSetup.Get();
+        if GlobalDimension3Code <> '' then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 3 Code", GlobalDimension3Code);
+            exit(HRJobs."Job Description" + ' - ' + DimensionValue.Name);
+        end;
+        if GlobalDimension2Code <> '' then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
+            exit(HRJobs."Job Description" + ' - ' + DimensionValue.Name);
+        end;
+        if GlobalDimension1Code <> '' then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", GlobalDimension1Code);
+            exit(HRJobs."Job Description" + ' - ' + DimensionValue.Name);
+        end;
+        exit(HRJobs."Job Description");
+    end;
+
+
+    Procedure GetEmployeeSupervisors(EmployeeID: Code[20]): array[3] of Code[50]
+    var
+        Emp: Record Employee;
+        UserSetup: Record "User Setup";
+        JobPosition: Record "HR Jobs";
+        
+        GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        exit(GetSupervisors(EmployeeID, Emp."Global Dimension 1 Code", Emp."Global Dimension 2 Code", Emp."Global Dimension 3 Code"));
+    end;
+
+    Procedure GetSupervisors(EmpNo: Code[20]; GlobalDimension1Code: Code[20]; GlobalDimension2Code: Code[20]; GlobalDimension3Code: Code[20]): array[3] of Code[50]
+    var
+        DimensionValue: Record "Dimension Value";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        Supervisors: array[3] of Code[50];
+        HRJobs: Record "HR Jobs";
+    begin
+        Clear(Supervisors);
+        GeneralLedgerSetup.Get();
+        if GlobalDimension3Code <> '' then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 3 Code", GlobalDimension3Code);
+            Supervisors[1] := GetDimensionHead(GlobalDimension3Code, DimensionValue.Code);
+            Supervisors[2]:= GetDimensionHead(DimensionValue."Dimension 2 Link Code", DimensionValue.Code);
+            if Supervisors[1] = EmpNo then begin
+                Supervisors[1] := GetDimensionHead(GlobalDimension2Code, DimensionValue.Code);
+                Supervisors[2]:= GetDimensionHead(GlobalDimension1Code, DimensionValue.Code);
+            end;
+            exit(Supervisors);
+        end;
+        if (GlobalDimension2Code <> '') AND (GlobalDimension1Code <> '') then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
+            Supervisors[1] := GetDimensionHead(GlobalDimension2Code, DimensionValue.Code);
+            Supervisors[2]:= GetDimensionHead(DimensionValue."Dimension 1 Link Code", DimensionValue.Code);
+            if Supervisors[1] = EmpNo then begin
+                Supervisors[1] := GetDimensionHead(GlobalDimension1Code, DimensionValue.Code);
+                Supervisors[2]:= GetExecutiveHead();
+            end;
+            exit(Supervisors);
+        end;
+        if (GlobalDimension2Code <> '') AND (GlobalDimension1Code = '') then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
+            Supervisors[1] := GetDimensionHead(GlobalDimension2Code, DimensionValue.Code);
+            Supervisors[2]:= GetExecutiveHead();
+            if Supervisors[1] = EmpNo then begin
+                Supervisors[1] := GetExecutiveHead();
+                Supervisors[2]:= '';
+            end;
+            exit(Supervisors);
+        end;
+        if GlobalDimension1Code <> '' then begin
+            DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", GlobalDimension1Code);
+            Supervisors[1] := GetDimensionHead(GlobalDimension1Code, DimensionValue.Code);
+            Supervisors[2]:= GetDimensionHead(DimensionValue."Dimension 1 Link Code", DimensionValue.Code);
+            exit(Supervisors);
+        end;
+        if GlobalDimension1Code = '' then begin
+            Supervisors[1] := GetExecutiveHead();
+            Supervisors[2]:= GetExecutiveHead();
+            if Supervisors[1] = EmpNo then begin
+                Supervisors[1] := GetExecutiveHead();
+                Supervisors[2]:= '';
+            end;
+        end;
+        exit(Supervisors);
+    end;
+
+    local Procedure GetBoardChair(): Code[50]
+    var
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Emp: Record Employee;
+        UserSetup: Record "User Setup";
+    begin
+        HumanResourcesSetup.Get();
+        Emp.Reset();
+        Emp.SetRange(Status, Emp.Status::Active);
+        Emp.SetRange("Job Title", HumanResourcesSetup."Board Position");
+        if Emp.FindFirst() then begin
+            UserSetup.Reset();
+            UserSetup.SetRange("Employee No.", Emp."No.");
+            if UserSetup.FindFirst() then begin
+                exit(UserSetup."User ID");
+            end;
+        end;
+        exit('');
+    end;
+
+    local Procedure GetExecutiveHead(): Code[50]
+    var
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Emp: Record Employee;
+        UserSetup: Record "User Setup";
+    begin
+        HumanResourcesSetup.Get();
+        Emp.Reset();
+        Emp.SetRange(Status, Emp.Status::Active);
+        Emp.SetRange("Job Title", HumanResourcesSetup."Executive Position");
+        if Emp.FindFirst() then begin
+            UserSetup.Reset();
+            UserSetup.SetRange("Employee No.", Emp."No.");
+            if UserSetup.FindFirst() then begin
+                exit(UserSetup."User ID");
+            end;
+        end;
+        exit('');
+    end;
+
+    local Procedure GetNextLevelSupervisor(DimensionCode: Code[20]; DimensionValue: Code[20]): Code[50]
+    var
+        DimensionValueRec: Record "Dimension Value";
+        DimensionHead: Text;
+        UserSetup: Record "User Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        DimensionHead := '';
+        if DimensionValueRec.Get(DimensionCode, DimensionValue) then begin
+            UserSetup.Reset();
+            UserSetup.SetRange("Employee No.", DimensionValueRec."Headed By");
+            if UserSetup.FindFirst() then begin
+                DimensionHead := UserSetup."User ID";
+            end;
+        end;
+        exit(DimensionHead);
+    end;
+
+    Procedure GetDimensionHead(DimensionCode: Code[20]; DimensionValue: Code[20]): Code[50]
+    var
+        DimensionValueRec: Record "Dimension Value";
+        DimensionHead: Text;
+        UserSetup: Record "User Setup";
+    begin
+        DimensionHead := '';
+        if DimensionValueRec.Get(DimensionCode, DimensionValue) then begin
+            UserSetup.Reset();
+            UserSetup.SetRange("Employee No.", DimensionValueRec."Headed By");
+            if UserSetup.FindFirst() then begin
+                DimensionHead := UserSetup."User ID";
+            end;
+        end;
+        exit(DimensionHead);
+    end;
+
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnCreateApprovalRequestsOnElseCase', '', false, false)]
+    local procedure OnCreateApprovalRequestsOnElseCase(WorkflowStepArgument: Record "Workflow Step Argument"; var ApprovalEntryArgument: Record "Approval Entry")
+    var
+        Approvers: array[2] of Code[50];
+        Approver: Code[50];
+        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+        Sequence: Integer;
+        EmpNo: Code[20];
+        i: Integer;
+    begin
+        case WorkflowStepArgument."Approver Type" of
+            WorkflowStepArgument."Approver Type"::Hierachy:
+                begin
+                    Sequence := 0;
+                    Clear(Approvers);
+                    EmpNo := '';
+                    EmpNo := GetEmployeeNoFromRecordID(ApprovalEntryArgument."Record ID to Approve");
+                    for i := 1 to ArrayLen(GetEmployeeSupervisors(EmpNo)) do begin
+                        Approvers[i] := GetEmployeeSupervisors(EmpNo)[i];
+                        ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, Sequence, Approvers[i], WorkflowStepArgument);
+                    end;
+                    // foreach Approver in Approvers do begin
+                    //     if Approver = '' then begin
+                    //         Sequence += 1;
+                    //         ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, Sequence, Approver, WorkflowStepArgument);
+                    //     end;
+                    // end;
+                end;
+        end;
+    end;
+
+    local Procedure GetEmployeeNoFromRecordID(RecordID: RecordID): Code[20]
+    var
+        Employee: Record Employee;
+        UserSetup: Record "User Setup";
+        RecRef: RecordRef;
+        OvertimeApp: Record "Employee Overtime Application";
+        ReqHeader: Record "Request Header";
+        Emp: Record Employee;
+        LeaveApp: Record "leave Application";
+        LeaveRecall: Record "Leave Recall";
+        JobRequisition: Record "Job Requisition";
+        TrainingApp: Record "Training Application";
+        TrainingNeed: Record "Training Need";
+        LeavePlan: Record "Leave Plan";
+        EmployeeExit: Record "Employee Exit";
+    begin
+        RecRef.Get(RecordID);
+        case RecRef.Number of
+            Database::"Employee Overtime Application":
+                begin
+                    RecRef.SetTable(OvertimeApp);
+                    exit(OvertimeApp."Employee No");
+                end;
+            Database::"Request Header":
+                begin
+                    RecRef.SetTable(ReqHeader);
+                    exit(ReqHeader."Employee No.");
+                end;
+            Database::"Leave Application":
+                begin
+                    RecRef.SetTable(LeaveApp);
+                    exit(LeaveApp."Employee No");
+                end;
+            Database::"Leave Recall":
+                begin
+                    RecRef.SetTable(LeaveRecall);
+                    exit(LeaveRecall."Employee No");
+                end;
+            Database::"Job Requisition":
+                begin
+                    RecRef.SetTable(JobRequisition);
+                    exit(JobRequisition."Employee No");
+                end;
+            Database::"Training Application":
+                begin
+                    RecRef.SetTable(TrainingApp);
+                    exit(TrainingApp."Employee No");
+                end;
+            Database::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    exit(TrainingNeed."Employee No");
+                end;
+            Database::"Leave Plan":
+                begin
+                    RecRef.SetTable(LeavePlan);
+                    exit(LeavePlan."Employee No.");
+                end;
+            Database::"Employee Exit":
+                begin
+                    RecRef.SetTable(EmployeeExit);
+                    exit(EmployeeExit."Employee No");
+                end;
+            Database::Employee:
+                begin
+                    RecRef.SetTable(Employee);
+                    exit(Employee."No.");
+                end;
+            else begin
+                UserSetup.Get(UserID);
+                exit(UserSetup."Employee No.");
+            end;
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Response Handling", 'OnAfterGetDescription', '', false, false)]
+    local procedure OnAfterGetDescription(WorkflowStepArgument: Record "Workflow Step Argument"; WorkflowResponse: Record "Workflow Response"; var Result: Text[250])
+    var
+        Workflowresponsehandling: Codeunit "Workflow Response Handling";
+        ApproverLimitDesc: Text;
+        ApproverTypeTok: Label '<Approver Type>';
+        CreateApprovalRequestsTxt: Label 'Create an approval request for the record using approver type %1';
+    begin
+        case WorkflowResponse."Function Name" of
+            Workflowresponsehandling.CreateApprovalRequestsCode():
+                begin
+                    if WorkflowStepArgument."Approver Type" = WorkflowStepArgument."Approver Type"::Hierachy then
+                        Result := (CopyStr(StrSubstNo(CreateApprovalRequestsTxt, Format(WorkflowStepArgument."Approver Type")), 1, 250));
+                end;
+        end;
+    end;
+
+    local procedure GetTokenValue(TokenValue: Text; FieldValue: Text): Text
+    begin
+        if FieldValue <> '' then
+            exit(FieldValue);
+
+        exit(TokenValue);
+    end;
+    //Do not run the approval comments page if request is from portal.
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnBeforeRunApprovalCommentsPage', '', false, false)]
+    local procedure OnBeforeRunApprovalCommentsPage(var ApprovalCommentLine: Record "Approval Comment Line"; WorkflowStepInstanceID: Guid; var IsHandle: Boolean)
+    begin
+        if not GuiAllowed then
+            IsHandle := true;
+    end;
+
+    [EventSubscriber(ObjectType::Page, Page::"Workflow Response Options", 'OnAfterSetVisibilityOptions', '', false, false)]
+
+    local procedure OnAfterSetVisibilityOptions(var WorkflowStepArgument: Record "Workflow Step Argument"; var ShowApprovalLimitType: Boolean; var ShowApproverUserId: Boolean; var ShowResponseUserID: Boolean)
+    begin
+        if WorkflowStepArgument."Approver Type" = WorkflowStepArgument."Approver Type"::Hierachy then begin
+            ShowApprovalLimitType := false;
+            ShowApproverUserId := false;
+            ShowResponseUserID := false;
+        end;
+            
+    end;
+
+
 }

@@ -34,6 +34,10 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         {
 
         }
+        field(70007;"Headed By"; Code[20])
+        {
+            TableRelation = Employee."No." WHERE("Employee Status" = const(Active));
+        }
         // field(70007; "No. of Employees"; Integer)
         // {
         //     FieldClass = FlowField;

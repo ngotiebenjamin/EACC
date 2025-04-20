@@ -10,7 +10,13 @@ tableextension 52203435 "User Setup Ext" extends "User Setup"
             trigger OnValidate()
             var
                 Employee: Record Employee;
+                UserSetUp: Record "User Setup";
             begin
+                UserSetUp.Reset();
+                UserSetUp.SetRange("Employee No.",Rec."Employee No.");
+                UserSetUp.SetFilter("User ID", '<>%1', Rec."User ID");
+                if UserSetUp.FindFirst then
+                    Error('User ID %1 already assigned to Employee No. %2', UserSetUp."User ID", Rec."Employee No.");
                 if Employee.Get("Employee No.") then begin
                     Employee."User ID" := "User ID";
                     Employee.Modify;

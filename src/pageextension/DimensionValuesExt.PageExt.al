@@ -7,6 +7,11 @@ pageextension 52203424 "Dimension Values Ext" extends "Dimension Values"
         {
             field("Global Dimension No."; Rec."Global Dimension No.") { ApplicationArea = all; }
             field(Establishment;Rec.Establishment) { ApplicationArea = all; }
+            field("Headed By"; Rec."Headed By")
+            {
+                ApplicationArea = all;
+                TableRelation = Employee."No." WHERE("Employee Status" = const(Active));
+            }
             field("Max No. of Employees"; Rec."Max No. of Employees")
             {
                 ApplicationArea = all;

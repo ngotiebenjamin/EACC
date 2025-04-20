@@ -290,7 +290,8 @@ codeunit 52203458 "HR Leave Jnl Management"
         LeaveApplicationb.SetFilter(Status, '%1|%2', LeaveApplicationb.Status::Approved, LeaveApplicationb.Status::"Pending Approval");
         LeaveApplicationb.SetFilter("Start Date", '<=%1', LeaveApplication."Start Date");
         LeaveApplicationb.SetFilter("end Date", '>=%1', LeaveApplication."End Date");
-        if LeaveApplication.FindFirst() then
+        LeaveApplicationb.SetFilter("Application No", '<>%1', LeaveApplication."Application No");
+        if LeaveApplicationb.FindFirst() then
             Error('Leave Application %1 overlaps with another leave application %2 ', LeaveApplicationb."Application No", LeaveApplication."Application No");
     end;
 

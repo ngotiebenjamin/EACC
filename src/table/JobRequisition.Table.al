@@ -310,7 +310,13 @@ table 52203584 "Job Requisition"
         }
         field(90; "Reporting Date"; Date)
         {
-            
+            trigger OnValidate()
+            begin
+                if "Reporting Date" < Today then
+                    Error('The reporting date cannot be back-dated');
+                if"Reporting Date" < "End Date" then
+                    Error(StrSubstNo('The reporting date %1 cannot be before the end of the requisition period. End Date %2', "Reporting Date", "End Date"));
+            end;
         }
         field(91;"Requisition Days";Integer)
         {

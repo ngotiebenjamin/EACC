@@ -9,7 +9,6 @@ report 52203463 "Employee Management Report"
     {
         dataitem(Employee; Employee)
         {
-            DataItemTableView = WHERE(Status = CONST(Active), "Type of Employee" = FILTER(Contract | Arch));
             RequestFilterFields = "No.", "Employment Date", "Active Contract Code", "Contract Start Date", "Contract End Date", Title;
             column(CompanyName; CompanyInformation.Name)
             {

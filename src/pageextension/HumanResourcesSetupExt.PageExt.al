@@ -80,6 +80,15 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
             field(HOH; Rec.HOH) { ApplicationArea = all; }
             field("Cut off Date S Advance"; Rec."Cut off Date S Advance") { ApplicationArea = all; }
             field("HR E-Mail"; Rec."HR E-Mail") { ApplicationArea = all; }
+            field("Executive Position";Rec."Executive Position")
+            
+            {
+                ApplicationArea = All;
+            }
+            field("Board Position";Rec."Board Position")
+            {
+                ApplicationArea = All;
+            }
         }
          addbefore("Numbering")
          {
@@ -192,6 +201,7 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 field("Training Application Nos"; Rec."Training Application Nos") { ApplicationArea = all; }
                 field("Training Evaluation Nos"; Rec."Training Evaluation Nos") { ApplicationArea = all; }
                 field("Training Need Nos";Rec."Training Need Nos") { ApplicationArea = all; }
+                field("Committee Nos";Rec."Committee Nos") { ApplicationArea = all; }
             }
         }
     }

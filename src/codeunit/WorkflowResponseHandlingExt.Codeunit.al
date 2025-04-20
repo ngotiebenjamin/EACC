@@ -22,6 +22,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendEmployeeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendPayrollForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
                 end;
             WorkflowResponseHandling.CreateApprovalRequestsCode:
                 begin
@@ -38,6 +39,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendEmployeeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendPayrollForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
                 end;
             WorkflowResponseHandling.SendApprovalRequestForApprovalCode:
                 begin
@@ -54,6 +56,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendEmployeeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendPayrollForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
                 end;
             WorkflowResponseHandling.OpenDocumentCode:
                 begin
@@ -70,6 +73,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelEmployeeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelRequestHeaderApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelPayrollApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelCommitteeApprovalRequestCode);
                 end;
             WorkflowResponseHandling.CancelAllApprovalRequestsCode:
                 begin
@@ -86,6 +90,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelEmployeeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelRequestHeaderApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelPayrollApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelCommitteeApprovalRequestCode);
                 end;
         end;
     end;
@@ -106,6 +111,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
         Employee: Record Employee;
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
+        CommitteeHeader: Record "Committee Header";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -182,6 +188,12 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     TrainingApp.Modify();
                     Handled := true;
                 end;
+            DATABASE::"Committee Header":
+                begin
+                    RecRef.SetTable(CommitteeHeader);
+                    ReleaseCustomDocuments.IanPerformManualReleaseCommittee(CommitteeHeader);
+                    Handled := true;
+                end;
         end;
     end;
 
@@ -201,6 +213,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
         Employee: Record Employee;
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
+        CommitteeHeader: Record "Committee Header";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -284,6 +297,12 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     TrainingApp.Modify();
                     Handled := true;
                 end;
+            DATABASE::"Committee Header":
+                begin
+                    RecRef.SetTable(CommitteeHeader);
+                    ReleaseCustomDocuments.IanPerformManualReopenCommittee(CommitteeHeader);
+                    Handled := true;
+                end;
         end;
     end;
 
@@ -341,6 +360,69 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     DocumentNo := Format(FieldRef.Value);
                     IsHandled := true;
                 end;
+            Database::"Employee Overtime Application":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Employee Change Request":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Job Requisition":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Training Application":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Employee Exit":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::Employee:
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"HR Jobs":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Payroll Periods":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Committee Header":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
         end;
     end;
     /*************Customize notification report mail*****************************/
@@ -368,6 +450,19 @@ codeunit 52203489 "Workflow Response Handling Ext"
         "Vendor Name": Text[80];
         SourceRecRef: RecordRef;
         BankRecon: Record "Bank Acc. Reconciliation";
+        CommitteeHeader: Record "Committee Header";
+        Emp: Record Employee;
+        HRJobs: Record "HR Jobs";
+        EmployeeChangeRequest: Record "Employee Change Request";
+        LeavePlan: Record "Leave Plan";
+        LeaveRecall: Record "Leave Recall";
+        OvertimeApp: Record "Employee Overtime Application";
+        JobRequisition: Record "Job Requisition";
+        TrainingApp: Record "Training Application";
+        EmployeeExit: Record "Employee Exit";
+        EmployeeNo: Code[20];
+        EmployeeName: Text[80];
+
     begin
         case RecRef.Number of
             Database::"Leave Application":
@@ -387,6 +482,98 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     Field2Label := 'Bank';
                     Field2Value := BankRecon."Bank Account No.";
                 end;
+            Database::"Request Header":
+                begin
+                    RecRef.SetTable(ReqHeader);
+                    Field1Label := 'Request Type';
+                    Field1Value := Format(ReqHeader."Request Type");
+                    Field2Label := 'Request No.';
+                    Field2Value := ReqHeader."No.";
+                end;
+                Database::"Committee Header":
+                begin
+                    RecRef.SetTable(CommitteeHeader);
+                    Field1Label := 'Committee No.';
+                    Field1Value := CommitteeHeader."No.";
+                    Field2Label := 'Details';
+                    CommitteeHeader.CalcFields("No. of Members");
+                    Field2Value := StrSubstNo('Committee Name: %1; Role: %2; Members %3', CommitteeHeader.Name, CommitteeHeader.Role, CommitteeHeader."No. of Members");
+                end;
+            Database::"HR Jobs":
+                begin
+                    RecRef.SetTable(HRJobs);
+                    Field1Label := 'Reference No.';
+                    Field1Value := HRJobs."Job ID";
+                    Field2Label := 'Job Name';
+                    Field2Value := HRJobs."Job Description";
+                end;
+            Database::"Employee Change Request":
+                begin
+                    RecRef.SetTable(EmployeeChangeRequest);
+                    Field1Label := 'Employee No.';
+                    Field1Value := EmployeeChangeRequest."Employee No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Employee Name: %1; Type of Change: %2', EmployeeChangeRequest."Employee Name", EmployeeChangeRequest."Nature of Change");
+                end;
+            Database::"Leave Plan":
+                begin
+                    RecRef.SetTable(LeavePlan);
+                    Field1Label := 'Leave Plan No.';
+                    Field1Value := LeavePlan."Plan No.";
+                    Field2Label := 'Details';
+                    LeavePlan.CalcFields("No. of Staff");
+                    Field2Value := StrSubstNo('Calendar: %1 ;  No. of Staff %2', LeavePlan."Leave Calendar Description", LeavePlan."No. of Staff");
+                end;
+            Database::"Leave Recall":
+                begin
+                    RecRef.SetTable(LeaveRecall);
+                    Field1Label := 'Leave Recall No.';
+                    Field1Value := LeaveRecall."Recall No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Employee Name: %1; Start Date: %2; End Date: %3', LeaveRecall."Employee Name", format(LeaveRecall."Start Date", 0, 0), format(LeaveRecall."End Date", 0, 0));
+                end;
+            Database::"Employee Overtime Application":
+                begin
+                    RecRef.SetTable(OvertimeApp);
+                    Field1Label := 'Overtime Application No.';
+                    Field1Value := OvertimeApp."No.";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Employee Name: %1; Date: %2; Hours: %3', OvertimeApp."Employee Name", format(OvertimeApp."Date", 0, 4), format(OvertimeApp."Hours Worked"));
+                end;
+            Database::"Job Requisition":
+                begin
+                    RecRef.SetTable(JobRequisition);
+                    Field1Label := 'Job Requisition No.';
+                    Field1Value := JobRequisition."Requisition No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Job Title: %1; No. of Posts: %2', JobRequisition."Job Description", format(JobRequisition."No Posts"));
+                end;
+            Database::"Training Application":
+                begin
+                    RecRef.SetTable(TrainingApp);
+                    Field1Label := 'Training Application No.';
+                    Field1Value := TrainingApp."Application No";
+                    Field2Label := 'Details';
+                    TrainingApp.CalcFields("CPD Approved Cost");
+                    Field2Value := StrSubstNo('Training Title: %1; Start Date: %2; End Date: %3; Venue: %4; Cost: %5', TrainingApp."Training Title", format(TrainingApp."Start Date", 0, 0), format(TrainingApp."End Date", 0, 0), TrainingApp.Venue, format(TrainingApp."CPD Approved Cost"));
+                end;
+            Database::"Employee Exit":
+                begin
+                    RecRef.SetTable(EmployeeExit);
+                    Field1Label := 'Employee Exit No.';
+                    Field1Value := EmployeeExit."Exit No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Employee Name: %1; Exit Date: %2', EmployeeExit."Employee Name", format(EmployeeExit."Date of Exit", 0, 4));
+                end;
+            Database::Employee:
+                begin
+                    RecRef.SetTable(Emp);
+                    Field1Label := 'Employee No.';
+                    Field1Value := Emp."No.";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Employee Name: %1; Designation: %2; Grade: %3', Emp.FullName(),Emp."Job Description" ,Emp."Payroll Grade");
+                end;
+                
 
         end;
     End;

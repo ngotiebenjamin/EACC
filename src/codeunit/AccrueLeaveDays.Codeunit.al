@@ -20,7 +20,6 @@ codeunit 52203423 "Accrue Leave Days"
                     repeat
                         Employee.Reset();
                         Employee.SetRange(Status, Employee.Status::Active);
-                        Employee.SetFilter("Type of Employee", '%1|%2', Employee."Type of Employee"::Arch, Employee."Type of Employee"::Contract);
                         Employee.SetFilter("Employment Date", '<>%1', 0D);
                         if Employee.FindSet then begin
                             repeat

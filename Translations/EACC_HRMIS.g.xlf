@@ -1703,6 +1703,76 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Code of Conduct - Field Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 602779262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committee Header</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 1878856189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field Approval Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 1565924551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Members</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field No. of Members - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 3083556976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reference No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field Reference No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 2339353424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Role</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field Role - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602779262 - Field 888170859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standing Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Header - Field Standing Committee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965379338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committee Members</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Members - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965379338 - Field 1750076273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Designation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Members - Field Designation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965379338 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Members - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965379338 - Field 3178072769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Member Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Members - Field Member Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965379338 - Field 1364069073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Member No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Members - Field Member No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965379338 - Field 2339353424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Role</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Committee Members - Field Role - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1317487224 - Field 592299019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Behaviour</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12443,6 +12513,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Plan - Field Line Manager - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1509179460 - Field 3127999852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Staff</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Plan - Field No. of Staff - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1509179460 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Series</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21643,6 +21718,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Leave Calendar - NamedType NoLeaveSelectedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 8034139 - Method 3698558559 - NamedType 399816359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&lt;Approver Type&gt;</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Organisation Management - Method OnAfterGetDescription - NamedType ApproverTypeTok</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 8034139 - Method 3698558559 - NamedType 1991935275" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create an approval request for the record using approver type %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Organisation Management - Method OnAfterGetDescription - NamedType CreateApprovalRequestsTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 438018514 - NamedType 2939533186" size-unit="char" translate="yes" xml:space="preserve">
           <source>You have entered an illegal value or a nonexistent row number.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21742,6 +21827,11 @@
           <source>An approval request for Budget Reallocation Request is cancelled</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CancelBudgetReallocationTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4250605875 - NamedType 1185877912" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An approval request for Committee is cancelled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CancelCommitteeApprovalTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 4250605875 - NamedType 2413037467" size-unit="char" translate="yes" xml:space="preserve">
           <source>An approval request for Consolidated Procurement Plan has been cancelled</source>
@@ -21902,6 +21992,11 @@
           <source>An approval request for Budget Reallocation Request is created</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CreateBudgetReallocationTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4250605875 - NamedType 3637629802" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An approval request for Committee is created</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CreateCommitteeApprovalTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 4250605875 - NamedType 3876430125" size-unit="char" translate="yes" xml:space="preserve">
           <source>An approval request for Consolidated Procurement Plan has been created</source>
@@ -22293,616 +22388,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Approved Salary Advance - NamedType Text0001</note>
         </trans-unit>
-        <trans-unit id="Page 943475610 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee Card</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - NamedType 3704376103" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show on Map</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - NamedType ShowMapLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - NamedType 2344539320" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Extend,Terminate,Confirm</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - NamedType Text0001</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3168444338 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Address - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2306852000 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies additional address information.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Address 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3969695312 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a code for an alternate address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Alt. Address Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 880604112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Alternative Phone No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Alternative Phone No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 714791889 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the city of the address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control City - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3908535498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's email address at the company.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Company E-Mail - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1541011875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's private email address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control E-Mail - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1541011875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Private Email</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control E-Mail - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3986423421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's telephone number.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Phone No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3986423421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Phone No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Phone No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3660300303 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the postal code.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Post Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>General</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control General - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 284764054 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the country/region of the address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Country/Region Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3444679095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's first name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control First Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2303302321 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's gender.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Gender - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 4068742839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's last name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Last Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1064199390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's middle name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Middle Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3085568115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Important Dates</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Important Dates - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1722922112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date when the employee began to work for the company.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Employment Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1722922112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Secondment Date</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Employment Date - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3875685501 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employment status of the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Employe Status - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1303377601 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Division</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Global Dimension 1 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1337243520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Department</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Global Dimension 2 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2991555307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Title</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Job Description - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 602795601 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Code</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Job Title - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 4245796576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line manager</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Manager No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1962628692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overview Manager</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Overview Manager - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1004196339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Payments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Payments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 4248640148 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number used by the bank for the bank account.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Bank Account No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 3089817519 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a number of the bank branch.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Bank Branch No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2743298303 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's type to link business transactions made for the employee with the appropriate account in the general ledger.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Employee Posting Group - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 1667569833 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a code for the cause of inactivity by the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Cause of Inactivity Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2783216052 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a termination code for the employee who has been terminated.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Grounds for Term. Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Control 2535411820 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date when the employee was terminated, due to retirement or dismissal, for example.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Control Termination Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 803889193 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approve the requested changes.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Approve - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 803889193 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approve</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Approve - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Comment - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Comments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Comment - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delegate the approval to a substitute approver.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Delegate - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delegate</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Delegate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 113888489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reject the approval request.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Reject - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 113888489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reject</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Reject - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3254300328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;mployee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action E&amp;mployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3559850348 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of any confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &amp;Confidential Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3559850348 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Confidential Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &amp;Confidential Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1235454278 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add a picture of the employee or, for example, the company's logo.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &amp;Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1235454278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Picture</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &amp;Picture - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1909966532 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &lt;Page Employee Work History&gt; - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1909966532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work History</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &lt;Page Employee Work History&gt; - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1694990363 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &lt;Page Proffesional Bodies&gt; - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1694990363 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Proffesional Bodies</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action &lt;Page Proffesional Bodies&gt; - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3812731140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action A&amp;bsences - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3812731140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A&amp;bsences</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action A&amp;bsences - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3915550385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of addresses that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action AlternativeAddresses - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3915550385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Alternate Addresses</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action AlternativeAddresses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1225782422 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Add a file as an attachment. You can attach images as well as documents.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Attachments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1225782422 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Attachments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Attachments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1688715527 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Beneficiaries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1688715527 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Beneficiaries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Beneficiaries - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 2173385693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Dimensions - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3070292652 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Employee emergency Contacts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3070292652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Emergency Contacts</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Employee emergency Contacts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1146489215 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Employee Relatives - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1146489215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Relatives</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Employee Relatives - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 3488426639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Grants</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Grants - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the history of transactions that have been posted for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Ledger E&amp;ntries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Ledger E&amp;ntries - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 2649481008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Mi&amp;sc. Article Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 2649481008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mi&amp;sc. Article Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Mi&amp;sc. Article Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 947957056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Q&amp;ualifications - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 943475610 - Action 947957056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Q&amp;ualifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee Card - Action Q&amp;ualifications - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employees</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 3444679095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's first name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control First Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 1955082680 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the full name of the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control FullName - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 1955082680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Full Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control FullName - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 2303302321 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Gender</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control Gender - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 2817493743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Grade</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control Grade - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 602795601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's job title.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control Job Title - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 4068742839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's last name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control Last Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 1064199390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's middle name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control Middle Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 2255653197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>National ID Number</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control National ID - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Control 1474709573 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee Type</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Control Type of Employee - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1391257448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Register absence for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Absence Registration - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1391257448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absence Registration</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Absence Registration - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the history of transactions that have been posted for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Ledger E&amp;ntries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Ledger E&amp;ntries - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 2179725014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View employee ledger entries for the selected record with remaining amount that have not been paid yet.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action PayEmployee - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 2179725014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pay Employee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action PayEmployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3254300328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;mployee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action E&amp;mployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1235454278 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add a picture of the employee or, for example, the company's logo.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action &amp;Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1235454278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Picture</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action &amp;Picture - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 591007867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action &amp;Relatives - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 591007867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Relatives</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action &amp;Relatives - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3812731140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action A&amp;bsences - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3812731140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A&amp;bsences</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action A&amp;bsences - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1536197423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View categorized absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Absences by Ca&amp;tegories - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 1536197423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absences by Ca&amp;tegories</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Absences by Ca&amp;tegories - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3915550385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of addresses that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action AlternativeAddresses - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3915550385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Alternate Addresses</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action AlternativeAddresses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3133964540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of any confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Co&amp;nfidential Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3133964540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;nfidential Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Co&amp;nfidential Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3088815929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Con&amp;fidential Info. Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 3088815929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Con&amp;fidential Info. Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Con&amp;fidential Info. Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 937422408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the single set of dimensions that are set up for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Dimensions-Single - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 937422408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-Single</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Dimensions-Single - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 2649481008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Mi&amp;sc. Article Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 2649481008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mi&amp;sc. Article Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Mi&amp;sc. Article Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 106601596 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Misc. Articles &amp;Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 106601596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Misc. Articles &amp;Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Misc. Articles &amp;Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 947957056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Q&amp;ualifications - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3534420764 - Action 947957056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Q&amp;ualifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Arch Employee List - Action Q&amp;ualifications - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1077092760 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>areasofFurtherDevelopmentAPI</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23032,6 +22517,186 @@
           <source>Work Exp Change Subform</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Change Request Card - Control Work Exp Change Subform - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New,Process,Report,Request Approval,Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Property PromotedActionCategories</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 4191737898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committee Members</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control CommitteeMembers - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 1878856189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Approval Status field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control Approval Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 1565924551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. of Members field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control No. of Members - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 3083556976 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Reference No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control Reference No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 2339353424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Role field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control Role - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Control 888170859 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Standing Committee field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Control Standing Committee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 401516382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve the requested changes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action ApproveCommittee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 401516382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action ApproveCommittee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate the approval to a substitute approver.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action Delegate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action Delegate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 3770024583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action RejectCommitteeApproval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 3770024583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action RejectCommitteeApproval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action Request Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 2068083478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Approvals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action &amp;Approvals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action CancelApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Approval Re&amp;quest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action CancelApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request approval of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action SendApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 122789959 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send A&amp;pproval Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee - Action SendApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 965379338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committee Members</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee Members - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 965379338 - Control 1750076273 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Designation field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee Members - Control Designation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 965379338 - Control 3178072769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Member Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee Members - Control Member Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 965379338 - Control 1364069073 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Member No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee Members - Control Member No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 965379338 - Control 2339353424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Role field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committee Members - Control Role - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3914126898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committees</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committees - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3914126898 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committees - Control Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3914126898 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committees - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3914126898 - Control 1565924551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. of Members field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committees - Control No. of Members - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3914126898 - Control 2339353424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Role field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Committees - Control Role - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1018223649 - Control 2854289444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Weight</source>
@@ -24133,196 +23798,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Employees Pending Approval - Action Q&amp;ualifications - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2405900751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employees</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Control 3444679095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's first name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Control First Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Control 602795601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's job title.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Control Job Title - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Control 4068742839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's last name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Control Last Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Control 1064199390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's middle name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Control Middle Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1391257448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Register absence for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Absence Registration - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1391257448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absence Registration</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Absence Registration - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the history of transactions that have been posted for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Ledger E&amp;ntries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Ledger E&amp;ntries - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 2179725014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View employee ledger entries for the selected record with remaining amount that have not been paid yet.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action PayEmployee - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 2179725014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pay Employee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action PayEmployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3254300328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;mployee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action E&amp;mployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1235454278 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add a picture of the employee or, for example, the company's logo.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action &amp;Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1235454278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Picture</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action &amp;Picture - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 591007867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action &amp;Relatives - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 591007867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Relatives</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action &amp;Relatives - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3812731140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action A&amp;bsences - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3812731140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A&amp;bsences</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action A&amp;bsences - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1536197423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View categorized absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Absences by Ca&amp;tegories - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 1536197423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absences by Ca&amp;tegories</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Absences by Ca&amp;tegories - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3915550385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of addresses that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action AlternativeAddresses - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3915550385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Alternate Addresses</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action AlternativeAddresses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3133964540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of any confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Co&amp;nfidential Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3133964540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;nfidential Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Co&amp;nfidential Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3088815929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Con&amp;fidential Info. Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 3088815929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Con&amp;fidential Info. Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Con&amp;fidential Info. Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 937422408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the single set of dimensions that are set up for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Dimensions-Single - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 937422408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-Single</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Dimensions-Single - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 2649481008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Mi&amp;sc. Article Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 2649481008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mi&amp;sc. Article Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Mi&amp;sc. Article Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 106601596 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Misc. Articles &amp;Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 106601596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Misc. Articles &amp;Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Misc. Articles &amp;Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 947957056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Q&amp;ualifications - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2405900751 - Action 947957056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Q&amp;ualifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Expetriate List - Action Q&amp;ualifications - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 122149504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grant List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24552,6 +24027,11 @@
           <source>Reject</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Hr Job Requisition Card - Action Reject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1313066402 - Control 1124376109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reporting to</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Hr Jobs - Control Reporting to Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1882923878 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>Home,Process,Report,Approval,Position</source>
@@ -25208,16 +24688,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action All Employees - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3082950923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Arch Employees - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3082950923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Arch Employees</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Arch Employees - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 87805577 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Renew expired and in progress contracts for employees</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25478,30 +24948,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employees Pending Approval - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3366135632 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Expetriates - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3366135632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Expetriates</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Expetriates - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2698411412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inactive Contract Employees</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Inactive Employees List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1130171914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Part-Time Employees - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1130171914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Part-Time Employees</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Part-Time Employees - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3506884180 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.</source>
@@ -25517,6 +24967,21 @@
           <source>Terminated Contract Employees</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Terminated Employees List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 980664871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approved Committees</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Committees - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 1404499345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Committees</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Committee List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2119194845 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Committees Pending Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Committes Pending Approval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 545527678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Separation</source>
@@ -27568,281 +27033,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Employee List - Action Q&amp;ualifications - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3906759568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee List</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if a comment has been entered for this entry.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Comment - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 284764054 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the country/region of the address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Country/Region Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 1541011875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's private email address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control E-Mail - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 1541011875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Private Email</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control E-Mail - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 3979136067 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's telephone extension.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Extension - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 3444679095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's first name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control First Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 1955082680 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the full name of the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control FullName - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 1955082680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Full Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control FullName - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 2282272855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's initials.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Initials - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 602795601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's job title.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Job Title - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 4068742839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's last name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Last Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 1064199390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's middle name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Middle Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 352546477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's private telephone number.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Mobile Phone No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 352546477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Private Phone No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Mobile Phone No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 3986423421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's telephone number.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Phone No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 3986423421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Company Phone No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Phone No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 3660300303 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the postal code.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Post Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 880902346 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Privacy Blocked - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 3961767479 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a resource number for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Resource No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 411528779 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Search Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Control 68521825 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a statistics group code to assign to the employee for statistical purposes.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Control Statistics Group Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3254300328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;mployee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action E&amp;mployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1235454278 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add a picture of the employee or, for example, the company's logo.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action &amp;Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1235454278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Picture</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action &amp;Picture - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 591007867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action &amp;Relatives - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 591007867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Relatives</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action &amp;Relatives - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3812731140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action A&amp;bsences - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3812731140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A&amp;bsences</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action A&amp;bsences - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1536197423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View categorized absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Absences by Ca&amp;tegories - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1536197423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absences by Ca&amp;tegories</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Absences by Ca&amp;tegories - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3915550385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of addresses that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action AlternativeAddresses - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3915550385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Alternate Addresses</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action AlternativeAddresses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3133964540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of any confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Co&amp;nfidential Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3133964540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;nfidential Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Co&amp;nfidential Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3088815929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Con&amp;fidential Info. Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 3088815929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Con&amp;fidential Info. Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Con&amp;fidential Info. Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1990766644 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Dimensions-&amp;Multiple - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1990766644 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-&amp;Multiple</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Dimensions-&amp;Multiple - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 937422408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the single set of dimensions that are set up for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Dimensions-Single - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 937422408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-Single</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Dimensions-Single - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 2649481008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Mi&amp;sc. Article Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 2649481008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mi&amp;sc. Article Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Mi&amp;sc. Article Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 106601596 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Misc. Articles &amp;Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 106601596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Misc. Articles &amp;Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Misc. Articles &amp;Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 947957056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Q&amp;ualifications - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 947957056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Q&amp;ualifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Q&amp;ualifications - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1391257448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Register absence for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Absence Registration - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1391257448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absence Registration</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Absence Registration - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the history of transactions that have been posted for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Ledger E&amp;ntries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3906759568 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Ianctive Expertriate List - Action Ledger E&amp;ntries - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2895706194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insurance Card</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -28732,206 +27922,6 @@
           <source>Specifies the value of the Overtime Factor field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Overtime Matrix - Control Overtime Factor - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employees</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 3444679095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's first name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control First Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 1955082680 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the full name of the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control FullName - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 1955082680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Full Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control FullName - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 602795601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's job title.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control Job Title - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 4068742839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's last name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control Last Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 1064199390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's middle name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control Middle Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1391257448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Register absence for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Absence Registration - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1391257448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absence Registration</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Absence Registration - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the history of transactions that have been posted for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Ledger E&amp;ntries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Ledger E&amp;ntries - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 2179725014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View employee ledger entries for the selected record with remaining amount that have not been paid yet.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action PayEmployee - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 2179725014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pay Employee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action PayEmployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3254300328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;mployee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action E&amp;mployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1235454278 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add a picture of the employee or, for example, the company's logo.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action &amp;Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1235454278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Picture</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action &amp;Picture - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 591007867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action &amp;Relatives - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 591007867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Relatives</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action &amp;Relatives - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3812731140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action A&amp;bsences - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3812731140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A&amp;bsences</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action A&amp;bsences - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1536197423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View categorized absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Absences by Ca&amp;tegories - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 1536197423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absences by Ca&amp;tegories</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Absences by Ca&amp;tegories - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3915550385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of addresses that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action AlternativeAddresses - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3915550385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Alternate Addresses</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action AlternativeAddresses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3133964540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of any confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Co&amp;nfidential Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3133964540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;nfidential Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Co&amp;nfidential Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3088815929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Con&amp;fidential Info. Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 3088815929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Con&amp;fidential Info. Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Con&amp;fidential Info. Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 937422408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the single set of dimensions that are set up for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Dimensions-Single - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 937422408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-Single</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Dimensions-Single - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 2649481008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Mi&amp;sc. Article Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 2649481008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mi&amp;sc. Article Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Mi&amp;sc. Article Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 106601596 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Misc. Articles &amp;Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 106601596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Misc. Articles &amp;Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Misc. Articles &amp;Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 947957056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Q&amp;ualifications - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1365743807 - Action 947957056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Q&amp;ualifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Part-Time List - Action Q&amp;ualifications - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 553195962 - Action 803889193 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approve the requested changes.</source>
@@ -30178,281 +29168,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Employee List - Action Q&amp;ualifications - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3648761526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee List</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if a comment has been entered for this entry.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Comment - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 284764054 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the country/region of the address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Country/Region Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 1541011875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's private email address.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control E-Mail - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 1541011875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Private Email</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control E-Mail - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 3979136067 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's telephone extension.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Extension - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 3444679095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's first name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control First Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 1955082680 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the full name of the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control FullName - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 1955082680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Full Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control FullName - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 2282272855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's initials.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Initials - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 602795601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's job title.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Job Title - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 4068742839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's last name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Last Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 1064199390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's middle name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Middle Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 352546477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's private telephone number.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Mobile Phone No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 352546477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Private Phone No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Mobile Phone No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 3986423421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the employee's telephone number.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Phone No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 3986423421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Company Phone No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Phone No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 3660300303 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the postal code.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Post Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 880902346 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Privacy Blocked - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 3961767479 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a resource number for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Resource No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 411528779 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Search Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Control 68521825 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a statistics group code to assign to the employee for statistical purposes.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Control Statistics Group Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1391257448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Register absence for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Absence Registration - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1391257448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absence Registration</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Absence Registration - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the history of transactions that have been posted for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Ledger E&amp;ntries - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Ledger E&amp;ntries - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3254300328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;mployee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action E&amp;mployee - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1235454278 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add a picture of the employee or, for example, the company's logo.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action &amp;Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1235454278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Picture</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action &amp;Picture - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 591007867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of relatives that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action &amp;Relatives - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 591007867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Relatives</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action &amp;Relatives - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3812731140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action A&amp;bsences - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3812731140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A&amp;bsences</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action A&amp;bsences - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1536197423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View categorized absence information for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Absences by Ca&amp;tegories - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1536197423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Absences by Ca&amp;tegories</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Absences by Ca&amp;tegories - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3915550385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of addresses that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action AlternativeAddresses - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3915550385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Alternate Addresses</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action AlternativeAddresses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3133964540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of any confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Co&amp;nfidential Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3133964540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;nfidential Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Co&amp;nfidential Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3088815929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View confidential information that is registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Con&amp;fidential Info. Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 3088815929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Con&amp;fidential Info. Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Con&amp;fidential Info. Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1990766644 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Dimensions-&amp;Multiple - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 1990766644 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-&amp;Multiple</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Dimensions-&amp;Multiple - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 937422408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the single set of dimensions that are set up for the selected record.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Dimensions-Single - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 937422408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-Single</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Dimensions-Single - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 2649481008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Mi&amp;sc. Article Information - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 2649481008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mi&amp;sc. Article Information</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Mi&amp;sc. Article Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 106601596 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View miscellaneous articles that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Misc. Articles &amp;Overview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 106601596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Misc. Articles &amp;Overview</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Misc. Articles &amp;Overview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 947957056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of qualifications that are registered for the employee.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Q&amp;ualifications - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3648761526 - Action 947957056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Q&amp;ualifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Terminated Expertriate List - Action Q&amp;ualifications - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 4196671669 - Control 584157061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approval Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30687,6 +29402,16 @@
           <source>Create Payroll EFT</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Create Payroll EFT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 114811473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Gender Analysis</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Gender Analysis - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 114811473 - NamedType 3933403076" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Employees are %2  which is more than 2/3 of the total employees (%3) </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Gender Analysis - NamedType ExceedstwoThirdLabel</note>
         </trans-unit>
         <trans-unit id="Report 3536237320 - NamedType 4102208217" size-unit="char" translate="yes" xml:space="preserve">
           <source>Department:</source>
@@ -31533,16 +30258,6 @@
           <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 2.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Change Category_Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 735251833 - Control 2308462143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
-          <source>Section Code</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Global Dimension 3 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 735251833 - Control 1098789766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
-          <source>Unit Code</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Global Dimension 4 Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 735251833 - Control 3684128069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
           <source>Location</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -31783,6 +30498,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Dimension Value Ext - Field Establishment - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2889811678 - Field 3709348710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1468132285">
+          <source>Headed By</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Dimension Value Ext - Field Headed By - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2889811678 - Field 2535924229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1468132285">
           <source>Max No. of Employees</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -31947,6 +30667,11 @@
           <source>Describe Disability</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Describe Disability - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 1750076273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Designation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Designation - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 2410438289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Directorate Name</source>
@@ -32169,7 +30894,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Nature Of Employment - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 1317749308 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
-          <source> ,Contract,Permanent,Board,Secondary</source>
+          <source> ,Contract,Permanent,Commission,Secondary</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Nature Of Employment - Property OptionCaption</note>
         </trans-unit>
@@ -32389,7 +31114,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Type of Employee - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 1474709573 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
-          <source>,Contract,Expertriate(Payable),Expertriate(Non-Payable),Casual,Part Time,Seconded,Arch</source>
+          <source>Permanent,Contract,Seconded</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Type of Employee - Property OptionCaption</note>
         </trans-unit>
@@ -32603,10 +31328,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Appraisal Notification Period - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 4138614421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Board Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Board Position - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 770740365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Change Request Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Change Request Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 411002977 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Committee Nos</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Committee Nos - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 2287093601 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Competencies Percentage</source>
@@ -32652,6 +31387,11 @@
           <source>Executive Director</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Executive Director - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 4281072491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Executive Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Executive Position - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 1426488582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Exit Form Nos.</source>
@@ -33108,6 +31848,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Workflow User Group Member - Field Sender Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 4184763735 - EnumValue 2913119229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approved</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum App Status - EnumValue Approved - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4184763735 - EnumValue 4259830144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum App Status - EnumValue Open - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4184763735 - EnumValue 1487485508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pending Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum App Status - EnumValue Pending Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3502412395 - EnumValue 3904392680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Chairperson</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Committee Role - EnumValue Chairperson - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3502412395 - EnumValue 69905980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Member</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Committee Role - EnumValue Member - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3502412395 - EnumValue 3762452456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Secretary</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Committee Role - EnumValue Secretary - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 2488773513 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33337,6 +32107,11 @@
           <source>Salary Advance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Salary Advance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2741983249 - EnumValue 3870045799 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3986422194">
+          <source>Hierachy</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Workflow Approver Type Ext - EnumValue Hierachy - Property Caption</note>
         </trans-unit>
       </group>
     </body>

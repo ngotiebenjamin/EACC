@@ -9,7 +9,6 @@ report 52203560 "Payroll Summary Standard"
     {
         dataitem(Employee; Employee)
         {
-            DataItemTableView = WHERE("Type of Employee" = FILTER(Contract | Arch));
             RequestFilterFields = "Global Dimension 6 Code";
             column(USERID; UserId)
             {

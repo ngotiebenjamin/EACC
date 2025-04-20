@@ -149,13 +149,13 @@ page 52203598 "Hr Jobs Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                 Enabled = NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                 trigger OnAction()
                 begin
                     Rec.TestField(Status, rec.Status::New);
                     Rec.TestField("Job Description");
-                    Rec.TestField("Global Dimension 1 Code");
-                    Rec.TestField("Global Dimension 2 Code");
+                    // Rec.TestField("Global Dimension 1 Code");
+                    // Rec.TestField("Global Dimension 2 Code");
                     if not Confirm('Are you sure you want to send the job id ' + Format(Rec."Job ID") + ' for approval?') then
                         exit;
 
@@ -202,12 +202,13 @@ page 52203598 "Hr Jobs Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                Enabled = CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                 trigger OnAction()
                 begin
                     Rec.TestField(Status, Rec.Status::"Pending Approval");
                     if not Confirm('Are you sure you want to cancel approval request for job id ' + Format(Rec."Job ID")) then
                         exit;
+                        Rec.TestField(Establishment);
 
                     if ApprovalsMgmtCust.CheckHrJobsApprovalPossible(Rec) then
                         ApprovalsMgmtCust.OnCancelHrJobsApprovalRequest(Rec);
@@ -364,6 +365,10 @@ page 52203598 "Hr Jobs Card"
         JobReqSpecifications: Record "Job Req. Specifications";
         JobRespSpecifications: Record "Job Resp. Specifications";
         PageEditable: Boolean;
+         CanCancelApprovalForRecord: Boolean;
+        CanRequestApprovalForFlow: Boolean;
+        CanCancelApprovalForFlow: Boolean;
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
 
     local procedure SetControlAppearance()
     var
@@ -377,6 +382,14 @@ page 52203598 "Hr Jobs Card"
             PageEditable := true
         else
             PageEditable := false;
+            OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
+        WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        CanRequestApprovalForFlow := ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
+        //       if Rec.Status <> Rec.Status::New then begin
+        //     CurrPage.Editable(false);
+        // end;
     end;
 }
 

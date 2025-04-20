@@ -163,8 +163,7 @@ codeunit 52203447 "Employee Contract Expiries"
         Employee.SetRange("Long Term", true);
         Employee.SetRange(Status, Employee.Status::Active);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -204,8 +203,7 @@ codeunit 52203447 "Employee Contract Expiries"
         Employee.SetRange("Long Term", true);
         Employee.SetRange(Status, Employee.Status::Active);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -280,8 +278,7 @@ codeunit 52203447 "Employee Contract Expiries"
         Employee.SetRange("Long Term", false);
         Employee.SetRange(Status, Employee.Status::Active);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '%1|%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -355,8 +352,7 @@ codeunit 52203447 "Employee Contract Expiries"
         Employee.SetFilter("Employee Status", '%1|%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
         Employee.SetRange("Long Term", true);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -433,8 +429,7 @@ codeunit 52203447 "Employee Contract Expiries"
         Employee.SetFilter("Employee Status", '%1|%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
         Employee.SetRange("Long Term", false);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -486,8 +481,7 @@ codeunit 52203447 "Employee Contract Expiries"
         Employee.SetFilter("Employee Status", '%1|%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
         Employee.SetRange("Long Term", true);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat

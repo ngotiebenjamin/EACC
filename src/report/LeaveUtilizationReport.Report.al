@@ -9,7 +9,6 @@ report 52203515 "Leave Utilization Report"
     {
         dataitem(Employee; Employee)
         {
-            DataItemTableView = WHERE("Type of Employee" = FILTER(Contract | Arch));
             column(CompanyName; CompanyInformation.Name)
             {
             }

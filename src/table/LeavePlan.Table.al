@@ -7,11 +7,11 @@ table 52203610 "Leave Plan"
     {
         field(1; "Plan No."; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Employee No."; Code[20])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -32,29 +32,29 @@ table 52203610 "Leave Plan"
         }
         field(3; "Employee Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Global Dimension 1 Code"; Code[20])
         {
             CaptionClass = '1,1,1';
-            DataClassification = CustomerContent;
+            
         }
         field(5; "Global Dimension 1 Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "Global Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,1,2';
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Global Dimension 2 Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; "Leave Calender Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -67,45 +67,50 @@ table 52203610 "Leave Plan"
         }
         field(9; "Leave Calendar Description"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(10; "Leave Calendar Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Leave Calendar End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "Created By"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; "Created On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Open,Pending Approval,Approved,Rejected,Taken';
             OptionMembers = Open,"Pending Approval",Approved,Rejected,Taken;
         }
         field(15; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(16; "Line Manager"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; "Overview Manager"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(18; "Grant Approver"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(19; "No. of Staff"; Integer)
+        {
+           FieldClass = FlowField;
+            CalcFormula = Count("Leave Plan Lines" where("Plan No." = field("Plan No.")));
         }
     }
 

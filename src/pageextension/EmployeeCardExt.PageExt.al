@@ -157,6 +157,12 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 field("Job Description"; Rec."Job Description")
                 {
                     Applicationarea = all;
+                    Editable = false;
+                }
+                field(Designation;Rec.Designation)
+                {
+                    Applicationarea = all;
+                    Editable = false;
                 }
                 field("Nature Of Employment"; Rec."Nature Of Employment")
                 {
@@ -193,7 +199,6 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 field("Global Dimension 3 Code"; Rec."Global Dimension 3 Code")
                 {
                     Applicationarea = all;
-                    Caption = 'Section Code';
 
                 }
                 field("Division Name"; Rec."Division Name")
@@ -206,13 +211,14 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 {
                     Applicationarea = all;
                     ShowCaption = true;
-                    Caption = 'Unit Code';
+                    Visible =false;
 
                 }
                 field("Unit Name"; Rec."Unit Name")
                 {
                     Applicationarea = all;
                     Editable = false;
+                    Visible =false;
 
                 }
                 field("Global Dimension 5 Code"; Rec."Global Dimension 5 Code")
@@ -220,7 +226,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Applicationarea = all;
                     ShowCaption = true;
                     Caption = 'Location';
-
+                    Visible =false;
                 }
                 field("Type of Employee"; Rec."Type of Employee")
                 {

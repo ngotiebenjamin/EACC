@@ -69,6 +69,8 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
         CreatePayrollApprovalTxt: Label 'An approval request for Payroll is created';
         CancelPayrollApprovalTxt: Label 'An approval request for Payroll is cancelled';
+        CreateCommitteeApprovalTxt: Label 'An approval request for Committee is created';
+        CancelCommitteeApprovalTxt: Label 'An approval request for Committee is cancelled';
 
     local procedure "******************Hr Jobs*********************"()
     begin
@@ -466,6 +468,26 @@ codeunit 52203488 "Workflow Event Handling Ext"
     begin
         WorkflowManagement.HandleEvent(RunWorkflowOnCancelRequestHeaderApprovalRequestCode, RequestHeader);
     end;
+    /*************************************Committee**********************************/
+    procedure RunWorkflowOnSendCommitteeForApprovalCode(): Code[128]
+    begin
+        exit(UpperCase('RunWorkflowOnSendCommitteeForApproval'));
+    end;
+    procedure RunWorkflowOnCancelCommitteeApprovalRequestCode(): Code[128]
+    begin
+        exit(UpperCase('RunWorkflowOnCancelCommitteeApprovalRequest'));
+    end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnSendCommitteeForApproval', '', false, false)]
+    procedure RunWorkflowOnSendCommitteeForApproval(var Committee: Record "Committee Header")
+    begin
+        WorkflowManagement.HandleEvent(RunWorkflowOnSendCommitteeForApprovalCode, Committee);
+    end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnCancelCommitteeApprovalRequest', '', false, false)]
+    procedure RunWorkflowOnCancelCommitteeApprovalRequest(var Committee: Record "Committee Header")
+    begin
+        WorkflowManagement.HandleEvent(RunWorkflowOnCancelCommitteeApprovalRequestCode, Committee);
+    end;
+    /*************************************Committee**********************************/
 
 
 
@@ -512,7 +534,9 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
         WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnSendPayrollForApprovalCode, DATABASE::"Payroll Periods", createpayrollapprovaltxt, 0, false);
         WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnCancelPayrollApprovalRequestCode, DATABASE::"Payroll Periods", cancelpayrollapprovaltxt, 0, false);
-        //End of korir addition
+        
+        WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnSendCommitteeForApprovalCode, DATABASE::"Committee Header", CreateCommitteeApprovalTxt, 0, false);
+        WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnCancelCommitteeApprovalRequestCode, DATABASE::"Committee Header", CancelCommitteeApprovalTxt, 0, false);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling", 'OnAddWorkflowEventPredecessorsToLibrary', '', false, false)]
@@ -539,6 +563,8 @@ codeunit 52203488 "Workflow Event Handling Ext"
                 WorkflowEventHandling.AddEventPredecessor(RunWorkflowOnCancelRequestHeaderApprovalRequestCode, RunWorkflowOnSendRequestHeaderForApprovalCode);
             RunWorkflowOnCancelPayrollApprovalRequestCode:
                 WorkflowEventHandling.AddEventPredecessor(RunWorkflowOnCancelPayrollApprovalRequestCode, RunWorkflowOnSendPayrollForApprovalCode);
+            RunWorkflowOnCancelCommitteeApprovalRequestCode:
+                WorkflowEventHandling.AddEventPredecessor(RunWorkflowOnCancelCommitteeApprovalRequestCode, RunWorkflowOnSendCommitteeForApprovalCode);
             WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode:
                 begin
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendLeaveAppForApprovalCode);
@@ -553,6 +579,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendEmployeeForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendPayrollForApprovalCode);
+                    WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendCommitteeForApprovalCode);
                 end;
             WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode:
                 begin
@@ -568,6 +595,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendPayrollForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendJobRequisitionForApprovalCode());
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendHrJobsForApprovalCode());
+                    WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendCommitteeForApprovalCode);
                 end;
             WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode:
                 begin
@@ -583,6 +611,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendEmployeeForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, runworkflowonsendpayrollForApprovalCode);
+                    WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendCommitteeForApprovalCode);
                 end;
         end;
     end;

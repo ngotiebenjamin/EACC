@@ -21,24 +21,16 @@ page 52203596 "Hr Jobs"
                 {
                     Applicationarea = all;
                 }
+                field("Reporting to Description";Rec."Reporting to Description")
+                {
+                    Applicationarea = all;
+                    Caption = 'Reporting to';
+                }
                 field(Status; Rec.Status)
                 {
                     Applicationarea = all;
                 }
                 field("Occupied Positions"; Rec."Occupied Positions")
-                {
-                    Applicationarea = all;
-                }
-                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
-                {
-                    DrillDownPageID = "Dimension Value List";
-                    LookupPageID = "Dimension Value List";
-                }
-                field("Supervisor/Manager"; Rec."Supervisor/Manager")
-                {
-                    Applicationarea = all;
-                }
-                field("Supervisor Name"; Rec."Supervisor Name")
                 {
                     Applicationarea = all;
                 }

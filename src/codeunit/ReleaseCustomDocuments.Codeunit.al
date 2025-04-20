@@ -924,6 +924,48 @@ codeunit 52203482 "Release Custom Documents"
     local procedure IanOnAfterReopenChangeRequest(var EmpChangeReq: Record "Employee Change Request")
     begin
     end;
+    /**********************************Committee **********************************/
+    local procedure IanReopenCommittee(var CommitteeHeader: Record "Committee Header")
+    begin
+        IanOnBeforeReopenCommittee(CommitteeHeader);
+        if CommitteeHeader."Approval Status" = CommitteeHeader."Approval Status"::Open then
+            exit;
+        CommitteeHeader."Approval Status" := CommitteeHeader."Approval Status"::Open;
+        CommitteeHeader.Modify(true);
+        IanOnAfterReopenCommittee(CommitteeHeader);
+    end;
+    procedure IanPerformManualReleaseCommittee(var CommitteeHeader: Record "Committee Header")
+    var
+        PrepaymentMgt: Codeunit "Prepayment Mgt.";
+    begin
+        IanOnBeforeReleaseCommittee(CommitteeHeader);
+        CommitteeHeader."Approval Status" := CommitteeHeader."Approval Status"::Approved;
+        CommitteeHeader.Modify(true);
+        IanOnAfterReleaseCommittee(CommitteeHeader);
+    end;
+    procedure IanPerformManualReopenCommittee(var CommitteeHeader: Record "Committee Header")
+    begin
+        if CommitteeHeader."Approval Status" = CommitteeHeader."Approval Status"::Approved then
+            Error(Text003);
+        IanReopenCommittee(CommitteeHeader);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReleaseCommittee(var CommitteeHeader: Record "Committee Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReleaseCommittee(var CommitteeHeader: Record "Committee Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenCommittee(var CommitteeHeader: Record "Committee Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenCommittee(var CommitteeHeader: Record "Committee Header")
+    begin
+    end;
+    /**********************************End Committee **********************************/
 
     // [EventSubscriber(ObjectType::Codeunit, 1535, 'IanOnAfterRejectDocument', '', false, false)]
     // local procedure IanRejectContractRenewal(var ApprovalEntry: Record "Approval Entry")

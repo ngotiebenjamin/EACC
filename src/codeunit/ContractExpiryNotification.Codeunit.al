@@ -111,11 +111,6 @@ codeunit 52203437 "Contract Expiry Notification"
             if EmployeeContract.FindSet() then begin
                 repeat
                     Emp.Get(EmployeeContract."Employee No");
-                    case Emp."Type of Employee" of
-                        Emp."Type of Employee"::"Expertriate-Non-Payable",
-                        Emp."Type of Employee"::"Expertriate-Payable":
-                            IsExpartriate := true;
-                    end;
                     Clear(ToRecipients);
                     Clear(CCRecipients);
                     Clear(BCCRecipients);

@@ -1811,7 +1811,7 @@ codeunit 52203472 IanSoftFactory
             Error('Could not find User for Employee %1, %2', EmpNo, Emp.FullName());
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnSendJobRequisitionForApproval', '', false, false)]
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnSendJobRequisitionForApproval', '', false, false)]
     procedure CheckJobRequisitionDonors(var JobRequisition: Record "Job Requisition")
     var
         Donors: Record "Requisition Donors";
@@ -2125,18 +2125,22 @@ codeunit 52203472 IanSoftFactory
     local procedure OnBeforeCompany(var AddrArray: array[8] of Text[100]; var CompanyInfo: Record "Company Information"; var IsHandled: Boolean)
    var
    FormatAddress: Codeunit "Format Address";
+       CountryRegion: Record "Country/Region";
     begin
             AddrArray[1] := CompanyInfo.Name;
             AddrArray[2] := CompanyInfo.Address;
-            AddrArray[3] := CompanyInfo."Address 2";
-            AddrArray[4] := CompanyInfo.City + ''+CompanyInfo."Country/Region Code";
-            AddrArray[5] := CompanyInfo."Post Code";
+            AddrArray[3] := CompanyInfo."Address 2"+ ' - ' + CompanyInfo."Post Code";
+        IF CountryRegion.Get(CompanyInfo."Country/Region Code") then
+            AddrArray[4] := CompanyInfo.City + ', ' + CountryRegion.Name
+        else
+            AddrArray[4] := CompanyInfo.City;
+          
             if CompanyInfo."Phone No. 2" <> '' then
-                AddrArray[6] :='Tel: '+ CompanyInfo."Phone No." + ' | Mobile: '+CompanyInfo."Phone No. 2"
+                AddrArray[5] :='Tel: '+ CompanyInfo."Phone No." + ' | Mobile: '+CompanyInfo."Phone No. 2"
             else
-            AddrArray[6] := CompanyInfo."Phone No.";
-            AddrArray[7] := CompanyInfo."E-Mail";
-            AddrArray[8] := CompanyInfo."Home Page";
+            AddrArray[5] := CompanyInfo."Phone No.";
+            AddrArray[6] := CompanyInfo."E-Mail";
+            AddrArray[7] := CompanyInfo."Home Page";
         IsHandled := true;
     end;
 

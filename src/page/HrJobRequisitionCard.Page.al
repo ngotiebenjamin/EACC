@@ -196,6 +196,7 @@ page 52203593 "Hr Job Requisition Card"
             }
             part(Requisition_Grants; "Requisition Grants")
             {
+                Visible = false;
                 ApplicationArea = all;
                 SubPageLink = "Requisition No" = FIELD("Requisition No");
             }
@@ -217,7 +218,7 @@ page 52203593 "Hr Job Requisition Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                 Enabled = NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                 trigger OnAction()
                 begin
 
@@ -236,7 +237,7 @@ page 52203593 "Hr Job Requisition Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                Enabled = CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                 trigger OnAction()
                 begin
 
@@ -269,6 +270,7 @@ page 52203593 "Hr Job Requisition Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                Visible =  Rec.Status = Rec.Status::Advertised;
 
                 trigger OnAction()
                 begin
@@ -363,7 +365,7 @@ page 52203593 "Hr Job Requisition Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                Visible = Rec.Status = Rec.Status::Advertised;
                 trigger OnAction()
                 begin
                     if not Confirm('Are you sure you want to close the job requisition?') then
@@ -411,7 +413,7 @@ page 52203593 "Hr Job Requisition Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                Visible = Rec.Status = Rec.Status::Approved;
                 trigger OnAction()
                 begin
                     Rec.TestField(Status, Rec.Status::Approved);
@@ -434,7 +436,7 @@ page 52203593 "Hr Job Requisition Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                Visible = Rec.Status = Rec.Status::Advertised;
                 trigger OnAction()
                 begin
                     if not Confirm('Are you sure you want to close the job requisition?') then
@@ -613,6 +615,10 @@ page 52203593 "Hr Job Requisition Card"
         HRJobs: Record "HR Jobs";
         Text00001: Label '';
         HistoryVisible: Boolean;
+        CanCancelApprovalForRecord: Boolean;
+        CanRequestApprovalForFlow: Boolean;
+        CanCancelApprovalForFlow: Boolean;
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
 
     local procedure SetControlAppearance()
     var
@@ -624,6 +630,14 @@ page 52203593 "Hr Job Requisition Card"
         HistoryVisible := false;
         if (Rec.Status = Rec.Status::Advertised) or (Rec.Status = Rec.Status::Approved) then
             HistoryVisible := true;
+                    if Rec.Status <> Rec.Status::New then begin
+            CurrPage.Editable(false);
+        end;
+        OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
+        WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        CanRequestApprovalForFlow := ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
     end;
 }
 

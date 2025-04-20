@@ -458,9 +458,34 @@ codeunit 52203430 "Approvals Mgmt. Ext"
 
         exit(true);
     end;
+    /******************************************Commitees******************************************/
+    [IntegrationEvent(false, false)]
+    procedure OnSendCommitteeForApproval(var Committee: Record "Committee Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnCancelCommitteeApprovalRequest(var Committee: Record "Committee Header")
+    begin
+    end;
+
+    procedure IsCommitteeWorkflowEnabled(var Committee: Record "Committee Header"): Boolean
+    begin
+        exit(WorkflowManagement.CanExecuteWorkflow(Committee, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode));
+    end;
+
+    procedure CheckCommitteeApprovalsWorkflowEnabled(var Committee: Record "Committee Header"): Boolean
+    begin
+        if not IsCommitteeWorkflowEnabled(Committee) then
+            Error(NoWorkflowEnabledErr);
+
+        exit(true);
+    end;
+    /******************************************Commitees******************************************/
+
 
     //#region PopulateApprovalEntryArgument
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnPopulateApprovalEntryArgument', '', true, true)]
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnPopulateApprovalEntryArgument', '', true, true)]
     local procedure FnClearSender(var RecRef: RecordRef; var ApprovalEntryArgument: Record "Approval Entry")
     var
         ApprovalEntry: Record "Approval Entry";
@@ -498,6 +523,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         EmployeeExit: Record "Employee Exit";
         RequestHeader: Record "Request Header";
         PayrollPeriod: Record "Payroll Periods";
+        CommitteeHeader: Record "Committee Header";
     begin
         case RecRef.Number of
             //Begining of korir addition
@@ -598,10 +624,17 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                             end
                         else begin
                             ApprovalEntryArgument."Document No." := Format(RequestHeader."No.");
-                            ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Request Header";
+                            //ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Request Header";
                             ApprovalEntryArgument."Current Round" := true;
                         end;
                     end;
+                end;
+            DATABASE::"Committee Header":
+                begin
+                    RecRef.SetTable(CommitteeHeader);
+                    ApprovalEntryArgument."Document No." := Format(CommitteeHeader."No.");
+                    ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::Committee;
+                    ApprovalEntryArgument."Current Round" := true;
                 end;
         //End of korir addition Account Openning Header
         end;
@@ -623,6 +656,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
         Employee: Record Employee;
+        CommitteeHeader: Record "Committee Header";
     begin
         RecRef.GetTable(Variant);
         case RecRef.Number of
@@ -711,6 +745,13 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                 TrainingApp.Modify(true);
                 IsHandled := true;
              end;
+            DATABASE::"Committee Header":
+                begin
+                    RecRef.SetTable(CommitteeHeader);
+                    CommitteeHeader.Validate("Approval Status", CommitteeHeader."Approval Status"::"Pending Approval");
+                    CommitteeHeader.Modify(true);
+                    IsHandled := true;
+                end;
         end;
     end;
 
@@ -787,6 +828,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         Employee: Record Employee;
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
+        CommitteeHeader: Record "Committee Header";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         DateString: Date;
@@ -865,6 +907,11 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                 TrainingApp.Validate(Status,TrainingApp.Status::Approved);
                 TrainingApp.Modify(true);
                 end;
+            DATABASE::"Committee Header":
+                begin
+                    CommitteeHeader.Get(DocNo);
+                    ReleaseCustomDocuments.IanPerformManualReleaseCommittee(CommitteeHeader);
+                end;
         end;
     end;
 
@@ -883,6 +930,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         Grant: code[70];
         GrantEndDate: Date;
         HRTrainers: Record "HR Trainers";
+        CommiteeHeader: Record "Committee Header";
     begin
         case RecRef.Number of
             DATABASE::"Request Header":
@@ -971,6 +1019,13 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                                                                    FORMAT(EmployeeChangeRequest."Employee Name"), GetGrantLines(EmployeeChangeRequest));
                     END;
                 END;
+            DATABASE::"Committee Header":
+                BEGIN
+                    RecRef.SETTABLE(CommiteeHeader);
+                    CommiteeHeader.CALCFIELDS("No. of Members");
+                    Details := STRSUBSTNO(
+                             'Committee %1 Role: %2  Members: %3', CommiteeHeader.Name, CommiteeHeader.Role, CommiteeHeader."No. of Members");
+                END;
         end;
         //Message(Details);
     end;
@@ -1009,5 +1064,20 @@ codeunit 52203430 "Approvals Mgmt. Ext"
             exit(UserSetup."Employee No.");
     end;
 
+    procedure HasApprovalEntries(RecordID: RecordID) Result: Boolean
+    var
+        ApprovalEntry: Record "Approval Entry";
+        IsHandled: Boolean;
+    begin
+        ApprovalEntry.RESET;
+        ApprovalEntry.SetRange("Table ID", RecordID.TableNo);
+        ApprovalEntry.SetRange("Record ID to Approve", RecordID);
+        ApprovalEntry.SetFilter(Status, '=%1|=%2|%3', ApprovalEntry.Status::Open, ApprovalEntry.Status::Created, ApprovalEntry.Status::Approved);
+        // Initial check before performing an expensive query due to the "Related to Change" flow field.
+        if ApprovalEntry.IsEmpty() then
+            exit(true);
+        ApprovalEntry.SetRange("Related to Change", false);
+        exit(ApprovalEntry.IsEmpty);
+    end;
 }
 

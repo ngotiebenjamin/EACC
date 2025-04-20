@@ -81,9 +81,6 @@ page 52203848 "Staff Mail Card"
                     Rec.TestField(Subject);
                     Employee.Reset();
                     Employee.SetRange(Status, Employee.Status::Active);
-                    Employee.SetFilter("Type of Employee", '%1|%2|%3',
-                                       Employee."Type of Employee"::Contract, Employee."Type of Employee"::"Expertriate-Non-Payable",
-                                       Employee."Type of Employee"::Seconded);
                     if Employee.FindSet then begin
                         MailLookup.SetTableView(Employee);
                         MailLookup.LookupMode := true;

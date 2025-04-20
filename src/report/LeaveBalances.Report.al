@@ -77,10 +77,6 @@ report 52203510 "Leave Balances"
                 JobGroup := '';
                 if Employee.Get("Leave Ledger Entries"."Employee No.") then
                     JobGroup := Employee.Grade;
-
-                if not (Employee."Type of Employee" in [Employee."Type of Employee"::Contract, Employee."Type of Employee"::Arch]) then
-                    CurrReport.Skip;
-
                 if not (Employee.Status in [Employee.Status::Active]) then
                     CurrReport.Skip;
             end;

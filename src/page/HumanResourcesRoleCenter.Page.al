@@ -163,36 +163,6 @@ page 52203621 "HR Role Center"
                     RunObject = Page "Employee List";
                     RunPageLink = "Employee Status" = const(Terminated), "Nature Of Employment" = const(contract);
                 }
-                action("Expetriates")
-                {
-                    ApplicationArea = all;
-                    Caption = 'Expetriates';
-                    Visible = false;
-
-                    RunObject = Page "Expetriate List";
-                    RunPageLink = "Employee Status" = const(active);
-                    ToolTip = 'Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.';
-                }
-                action("Arch Employees")
-                {
-                    ApplicationArea = all;
-                    Caption = 'Arch Employees';
-                    Visible = false;
-
-                    RunObject = Page "Arch Employee List";
-                    RunPageLink = "Employee Status" = const(active);
-                    ToolTip = 'Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.';
-                }
-                action("Part-Time Employees")
-                {
-                    ApplicationArea = all;
-                    Caption = 'Part-Time Employees';
-
-
-                    RunObject = Page "Part-Time List";
-                    RunPageLink = "Employee Status" = const(active);
-                    ToolTip = 'Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.';
-                }
                 action("Employee Change Request")
                 {
                     ApplicationArea = all;
@@ -2451,6 +2421,46 @@ page 52203621 "HR Role Center"
                         ToolTip = 'Succession Calender';
                     }
                 }
+            }
+            group("Committee Management")
+            {
+                action("Committee List")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Open Committees';
+                    Image = Process;
+                    RunObject = page Committees;
+                    RunPageLink = "Approval Status" = const(Open);
+                }
+                action("Committes Pending Approval")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Committees Pending Approval';
+                    Image = Process;
+                    RunObject = page Committees;
+                    RunPageLink = "Approval Status" = const("Pending Approval");
+                }
+                action("Approved Committees")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Approved Committees';
+                    Image = Process;
+                    RunObject = page Committees;
+                    RunPageLink = "Approval Status" = const(Approved);
+                }
+            }
+        }
+        area(Reporting)
+        {
+            group(EmployeeReports)
+            {
+                action("Employes Gender")
+                {
+                    ApplicationArea = all;
+                    RunObject = Report "Employee Gender Analysis";
+
+                }
+              
             }
         }
     }

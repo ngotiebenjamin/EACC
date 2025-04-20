@@ -71,7 +71,7 @@ table 52203547 "HR Jobs"
         }
         field(10; "Created By"; Code[50])
         {
-
+            Editable = false;
         }
         field(11; "Supervisor/Manager"; Code[50])
         {
@@ -192,7 +192,7 @@ table 52203547 "HR Jobs"
         {
 
         }
-        field(33; Level; Code[5])
+        field(33; Level; Code[20])
         {
             TableRelation = Dimension.Code WHERE(Blocked = CONST(false));
         }

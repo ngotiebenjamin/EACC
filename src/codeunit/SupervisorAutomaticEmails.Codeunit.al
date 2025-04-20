@@ -74,8 +74,6 @@ codeunit 52203485 "Supervisor Automatic Emails"
             Employee.SetRange("Overview Manager", ManagerNo);
         Employee.SetRange("Probation Status", Employee."Probation Status"::"On Probation");
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat

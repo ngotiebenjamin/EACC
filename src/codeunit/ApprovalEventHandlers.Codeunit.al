@@ -318,10 +318,6 @@ codeunit 52203429 "Approval Event Handlers"
         HumanResourcesSetup.TestField("Employee Nos.");
         if Employee."Type of Employee" in [Employee."Type of Employee"::Contract] then
             NextEmployeeNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Employee Nos.", 0D, true);
-        if Employee."Type of Employee" in [Employee."Type of Employee"::"Expertriate-Non-Payable", Employee."Type of Employee"::"Expertriate-Payable"] then
-            NextEmployeeNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Expertriate Nos.", 0D, true);
-        if Employee."Type of Employee" in [Employee."Type of Employee"::"Part Time"] then
-            NextEmployeeNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Part Time Employee Nos.", 0D, true);
         if Employee."Type of Employee" in [Employee."Type of Employee"::Seconded] then
             NextEmployeeNo := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Seconded Nos.", 0D, true);
 

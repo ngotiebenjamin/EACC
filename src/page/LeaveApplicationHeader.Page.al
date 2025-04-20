@@ -335,6 +335,7 @@ page 52203675 "Leave Application Header"
                 Image = Attach;
                 Promoted = true;
                 PromotedCategory = Category9;
+                Visible = false;
                 ToolTip = 'Add a file as an attachment. You can attach images as well as documents.';
 
                 trigger OnAction()

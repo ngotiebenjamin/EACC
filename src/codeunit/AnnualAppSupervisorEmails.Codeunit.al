@@ -70,8 +70,7 @@ codeunit 52203427 "Annual App Supervisor Emails"
         Employee.SetRange("Probation Status", Employee."Probation Status"::Confirmed);
         Employee.SetRange("Long Term", true);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat
@@ -113,8 +112,7 @@ codeunit 52203427 "Annual App Supervisor Emails"
         Employee.SetRange("Probation Status", Employee."Probation Status"::Confirmed);
         Employee.SetRange("Long Term", true);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
-        Employee.SetFilter("Type of Employee", '=%1|=%2', Employee."Type of Employee"::Contract
-                                                       , Employee."Type of Employee"::"Expertriate-Payable");
+
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
             repeat

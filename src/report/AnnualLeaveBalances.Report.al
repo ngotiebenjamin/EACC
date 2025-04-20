@@ -83,8 +83,6 @@ report 52203424 "Annual Leave Balances"
                 end;
 
 
-                if not (Employee."Type of Employee" in [Employee."Type of Employee"::Contract, Employee."Type of Employee"::Arch]) then
-                    CurrReport.Skip;
 
                 if not (Employee.Status in [Employee.Status::Active]) then
                     CurrReport.Skip;

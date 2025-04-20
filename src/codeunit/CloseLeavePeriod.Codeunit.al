@@ -114,8 +114,6 @@ codeunit 52203434 "Close Leave Period"
                     MaxLeaveDaysToCarry := IanGetMaxNooLeaveDaysCarryFoward(LeaveTypes.Code);
                     EmployeesHR.Reset();
                     EmployeesHR.SetFilter("employee status", '=%1|=%2', EmployeesHR."employee status"::Active, EmployeesHR."employee status"::OnLeave);
-                    EmployeesHR.SetFilter("Type of Employee", '%1|%2|%3', EmployeesHR."Type of Employee"::Contract, EmployeesHR."Type of Employee"::Seconded,
-                                                                        EmployeesHR."Type of Employee"::Arch);
                     if EmployeesHR.FindSet then begin
                         repeat
                             LeaveBalance := IanGetBalanceForEmployeeForLeaveType(LeaveTypes.Code, EmployeesHR."No.", LeaveCalendar."Calendar Code");

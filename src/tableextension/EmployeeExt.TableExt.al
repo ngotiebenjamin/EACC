@@ -23,8 +23,11 @@ tableextension 52203427 "Employee Ext" extends Employee
                 DimensionValue.SetRange(Code, "Global Dimension 1 Code");
                 DimensionValue.SetRange("Global Dimension No.", 1);
                 if DimensionValue.FindFirst() then
-                    "Global Dimension 1 Name" := DimensionValue.Name;
+                    "Global Dimension 1 Name" := DimensionValue.Name
+                    else
+                    "Global Dimension 1 Name" := '';
                 "Directorate Name" := "Global Dimension 1 Name";
+                Designation :=OrganisationManagement.GenerateDesignation("Job Title", "Global Dimension 1 Code", "Global Dimension 2 Code", "Global Dimension 3 Code");
             end;
         }
         modify("Global Dimension 2 Code")
@@ -35,11 +38,15 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                    "Global Dimension No." = CONST(2));
             trigger OnAfterValidate()
             begin
+
                 DimensionValue.Reset();
                 DimensionValue.SetRange(Code, "Global Dimension 2 Code");
                 DimensionValue.SetRange("Global Dimension No.", 2);
                 if DimensionValue.FindFirst() then
-                    "Department Name" := DimensionValue.Name;
+                    "Department Name" := DimensionValue.Name
+                    else
+                    "Department Name" := '';
+                    Designation :=OrganisationManagement.GenerateDesignation("Job Title", "Global Dimension 1 Code", "Global Dimension 2 Code", "Global Dimension 3 Code");
             end;
         }
         modify("Job Title")
@@ -47,8 +54,12 @@ tableextension 52203427 "Employee Ext" extends Employee
             TableRelation = "HR Jobs" where(Status = const(Approved));
             trigger OnAfterValidate()
             begin
-                if hrJobs.Get("Job Title") then
-                    "Job Description" := hrJobs."Job Description"
+                if hrJobs.Get("Job Title") then begin
+                    "Job Description" := hrJobs."Job Description";
+                    Designation := OrganisationManagement.GenerateDesignation("Job Title", "Global Dimension 1 Code", "Global Dimension 2 Code", "Global Dimension 3 Code");
+
+                end
+                    
                 else
                     "Job Description" := '';
             end;
@@ -203,8 +214,21 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(70005; "Nature Of Employment"; Option)
         {
 
-            OptionCaption = ' ,Contract,Permanent,Board,Secondary';
+            OptionCaption = ' ,Contract,Permanent,Commission,Secondary';
             OptionMembers = " ",Contract,Permanent,Board,Secondary;
+            trigger OnValidate()
+            begin
+                case Rec."Nature Of Employment" of
+                    Rec."Nature Of Employment"::Contract:
+                    Rec."Type of Employee" := Rec."Type of Employee"::Contract;
+                    Rec."Nature Of Employment"::Permanent:
+                    Rec."Type of Employee" := Rec."Type of Employee"::Permanent;
+                    Rec."Nature Of Employment"::Board:
+                    Rec."Type of Employee" := Rec."Type of Employee"::Contract;
+                    Rec."Nature Of Employment"::Secondary:
+                    Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
+                end;
+            end;
         }
         field(70006; "Global Dimension 1 Name"; Text[70])
         {
@@ -502,7 +526,10 @@ tableextension 52203427 "Employee Ext" extends Employee
                 DimensionValue.SetRange("Dimension Code", 'DIVISION');
                 DimensionValue.SetRange(Code, "Global Dimension 3 Code");
                 if DimensionValue.FindFirst() then
-                    "Division Name" := DimensionValue.Name;
+                    "Division Name" := DimensionValue.Name
+                    else
+                    "Division Name" := '';
+                Designation :=OrganisationManagement.GenerateDesignation("Job Title", "Global Dimension 1 Code", "Global Dimension 2 Code", "Global Dimension 3 Code");
             end;
         }
         field(70032; "Period To Retirement"; Text[50])
@@ -859,8 +886,22 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71006; "Type of Employee"; Option)
         {
 
-            OptionCaption = ',Contract,Expertriate(Payable),Expertriate(Non-Payable),Casual,Part Time,Seconded,Arch';
-            OptionMembers = ,Contract,"Expertriate-Payable","Expertriate-Non-Payable",Casual,"Part Time",Seconded,Arch;
+            OptionCaption = 'Permanent,Contract,Seconded';
+            OptionMembers = Permanent,Contract,Seconded;
+            trigger OnValidate()
+            begin
+                case Rec."Type of Employee" of
+                    Rec."Type of Employee"::Permanent:
+                        Rec."Nature Of Employment" := Rec."Nature Of Employment"::Permanent;
+                    Rec."Type of Employee"::Contract:
+                    begin
+                        if Rec."Nature Of Employment" <> Rec."Nature Of Employment"::Board then
+                        Rec."Nature Of Employment" := Rec."Nature Of Employment"::Contract;
+                    end; 
+                    Rec."Type of Employee"::Seconded:
+                        Rec."Nature Of Employment" := Rec."Nature Of Employment"::Secondary;
+                end;
+            end;
         }
         field(71007; Religion; Code[50])
         {
@@ -1236,6 +1277,10 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                       "Payroll Period" = field("Pay Period Filter")));
             FieldClass = FlowField;
         }
+        field(71055; Designation; Text[300])
+        {
+           
+        }
 
     }
 
@@ -1292,23 +1337,6 @@ tableextension 52203427 "Employee Ext" extends Employee
                 "Probation Status" := "Probation Status"::"On Probation";
         end;
 
-        IF "Type of Employee" IN ["Type of Employee"::"Part Time"] THEN BEGIN
-            HumanResSetup.GET;
-            HumanResSetup.TESTFIELD("Part Time Employee Nos.");
-            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."Part Time Employee Nos.", Today, true);
-        END;
-
-        IF "Type of Employee" IN ["Type of Employee"::"Expertriate-Payable"] THEN BEGIN
-            HumanResSetup.GET;
-            HumanResSetup.TESTFIELD("Expertriate Nos.");
-            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."New Employee Nos.", Today, true);
-        END;
-
-        IF "Type of Employee" IN ["Type of Employee"::"Expertriate-Non-Payable"] THEN BEGIN
-            HumanResSetup.GET;
-            HumanResSetup.TESTFIELD("Expertriate Nos.");
-            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."New Employee Nos.", Today, true);
-        END;
 
         IF "Type of Employee" IN ["Type of Employee"::Seconded] THEN BEGIN
             HumanResSetup.GET;
@@ -1464,6 +1492,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         ProbationDurationText: Text;
         AppraisalHeader: Record "Appraisal Header";
         TrainingApplication: Record "Training Application";
+        OrganisationManagement: Codeunit "Organisation Management";
 
     /*//[Scope('Personalization')]
     procedure AssistEdit(): Boolean
