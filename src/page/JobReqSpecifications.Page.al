@@ -41,9 +41,18 @@ page 52203661 "Job Req. Specifications"
                     Visible =false;
                     
                 }
-                field("Level/Examiner Description"; Rec."Level/Examiner Description")
+                field("Qualification Sector";Rec."Qualification Sector")
                 {
                     Applicationarea = all;
+                    Visible = (Rec.Nature = Rec.Nature::Academic);
+                    Enabled = (Rec.Nature = Rec.Nature::Academic);
+                }
+                field("Level/Examiner Description"; Rec."Level/Examiner Description")
+                {
+                    Caption = 'Qualification';
+                    Applicationarea = all;
+                    Visible = (Rec.Nature = Rec.Nature::Academic);
+                    Enabled = (Rec.Nature = Rec.Nature::Academic);
                 }
                 field(Mandatory;Rec.Mandatory)
                 {

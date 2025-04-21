@@ -164,6 +164,7 @@ page 52203593 "Hr Job Requisition Card"
                 field("Sitting Location"; Rec."Sitting Location")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field(Grade; Rec.Grade)
                 {
@@ -186,7 +187,7 @@ page 52203593 "Hr Job Requisition Card"
             part(Hr_job_requirements; "Hr job requirements")
             {
                 ApplicationArea = all;
-                Editable = false;
+               // Editable = false;
                 SubPageLink = "Job ID" = FIELD("Job Id");
             }
             part(Hr_Job_Responsibilities; "Hr Job Responsibilities")
@@ -194,11 +195,22 @@ page 52203593 "Hr Job Requisition Card"
                 ApplicationArea = all;
                 SubPageLink = "Job ID" = FIELD("Job Id");
             }
+            part("Requisition Required Documents"; "Requisition Required Documents")
+            {
+                ApplicationArea = all;
+                SubPageLink = "Requisition No." = FIELD("Requisition No");
+            }
             part(Requisition_Grants; "Requisition Grants")
             {
                 Visible = false;
                 ApplicationArea = all;
                 SubPageLink = "Requisition No" = FIELD("Requisition No");
+            }
+            part("Req Sychometric Questions"; "Req Sychometric Questions")
+            {
+                Caption = 'Sychometric Questions';
+                ApplicationArea = all;
+                SubPageLink = "Requisition No." = FIELD("Requisition No");
             }
             part(Qualification_Criteria; "Qualification Criteria")
             {

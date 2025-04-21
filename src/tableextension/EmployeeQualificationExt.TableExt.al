@@ -12,7 +12,7 @@ tableextension 52203429 "Employee Qualification Ext" extends "Employee Qualifica
             OptionCaption = 'Academic,Professional';
             OptionMembers = Academic,Professional;
         }
-        field(500016; "Level/Examiner"; Text[50])
+        field(500016; "Level/Examiner"; Text[100])
         {
             DataClassification = CustomerContent;
             TableRelation = IF (Nature = CONST(Academic)) "Education Level".Level

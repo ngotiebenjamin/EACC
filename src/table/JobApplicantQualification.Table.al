@@ -97,7 +97,7 @@ table 52203577 "Job Applicant Qualification"
             DataClassification = CustomerContent;
             TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD(Level));
         }
-        field(18; "Professional Examiner"; Text[50])
+        field(18; "Professional Examiner"; Text[100])
         {
             DataClassification = CustomerContent;
             TableRelation = "Professional Examiners"."Professional Examiner";

@@ -91,6 +91,11 @@ page 52203621 "HR Role Center"
                 Caption = 'Portal Approval Requests';
                 RunObject = page "Portal Approvals";
             }
+            action("Document Types")
+            {
+                Caption = 'Document Types';
+                RunObject = page "Document Types";
+            }
          
         }
         area(sections)
@@ -644,6 +649,14 @@ page 52203621 "HR Role Center"
 
                     RunObject = Page "Employed Job Applicants";
                     ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                }
+                group(RecruitmentSetup)
+                {
+                    Caption ='Setup';
+                    action("Sychometric Questions")
+                    {
+                        RunObject = Page "Sychometric Questions";
+                    }
                 }
             }
             group(Action62)

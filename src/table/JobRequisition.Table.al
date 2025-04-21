@@ -69,8 +69,8 @@ table 52203584 "Job Requisition"
         field(7; "Employment Type"; Option)
         {
             
-            OptionCaption = ' ,Permanent,Contract,Consultant,Intern,Board';
-            OptionMembers = " ",Permanent,Contract,Consultant,Intern,Board;
+            OptionCaption = 'Permanent,Contract';
+            OptionMembers = Permanent,Contract;
         }
         field(8; "Reasons For Requisition"; Text[250])
         {
@@ -314,7 +314,7 @@ table 52203584 "Job Requisition"
             begin
                 if "Reporting Date" < Today then
                     Error('The reporting date cannot be back-dated');
-                if"Reporting Date" < "End Date" then
+                if"Reporting Date" <= "End Date" then
                     Error(StrSubstNo('The reporting date %1 cannot be before the end of the requisition period. End Date %2', "Reporting Date", "End Date"));
             end;
         }

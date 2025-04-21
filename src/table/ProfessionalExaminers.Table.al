@@ -5,7 +5,7 @@ table 52203671 "Professional Examiners"
 
     fields
     {
-        field(1; "Professional Examiner"; Text[50])
+        field(1; "Professional Examiner"; Text[100])
         {
             DataClassification = CustomerContent;
         }

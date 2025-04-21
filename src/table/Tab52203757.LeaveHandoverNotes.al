@@ -29,4 +29,15 @@ table 52203757 "Leave Handover Notes"
             Clustered = true;
         }
     }
+    trigger OnInsert()
+    var
+        LeaveHandoverNotes: Record "Leave Handover Notes";
+    begin
+        LeaveHandoverNotes.Reset();
+        LeaveHandoverNotes.SetRange("Leave Application No.", "Leave Application No.");
+        if LeaveHandoverNotes.FindLast() then
+            "Line No." := LeaveHandoverNotes."Line No." + 1
+        else
+            "Line No." := 1;
+    end;
 }

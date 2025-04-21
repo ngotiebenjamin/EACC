@@ -226,7 +226,7 @@ codeunit 52203487 "Workflow Email Notification"
         ApprovalCommentLine.SetCurrentKey("Entry No.");
         ApprovalCommentLine.SetAscending("Entry No.", true);
         ApprovalCommentLine.SetRange("Table ID", ApprovalEntry."Table ID");
-        ApprovalCommentLine.SetRange("Document No.", ApprovalEntry."Document No.");
+        ApprovalCommentLine.SetRange("Record ID to Approve", ApprovalEntry."Record ID to Approve");
         //ApprovalCommentLine.SETRANGE("Document No.")
         if not ApprovalCommentLine.FindLast() then
         //if ApprovalCommentLine.IsEmpty then

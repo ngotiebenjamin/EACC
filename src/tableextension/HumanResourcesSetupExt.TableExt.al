@@ -403,6 +403,13 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
             TableRelation = "HR Jobs"."Job ID";
         }
+        field(500136; "Maximum Recruitment Age"; Integer)
+        {
+        }
+        field(500137;"Default Country";Code[30])
+        {
+            TableRelation = "Country/Region";
+        }
         
        
     }

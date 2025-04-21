@@ -247,6 +247,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
 
     procedure OnSendJobRequisitionForApproval(var JobRequisition: Record "Job Requisition")
     begin
+        
     end;
 
     [IntegrationEvent(false, false)]
@@ -1078,6 +1079,12 @@ codeunit 52203430 "Approvals Mgmt. Ext"
             exit(true);
         ApprovalEntry.SetRange("Related to Change", false);
         exit(ApprovalEntry.IsEmpty);
+    end;
+
+    Procedure Onbeforesendjobrequisitionforapproval(var JobRequisition: Record "Job Requisition")
+    begin
+        JobRequisition.TestField("Role Description");
+        
     end;
 }
 

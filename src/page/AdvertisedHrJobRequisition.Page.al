@@ -25,6 +25,10 @@ page 52203429 "Advertised Hr Job Requisition"
                 {
                     Applicationarea = all;
                 }
+                field("Role Description";Rec."Role Description")
+                {
+                    Applicationarea = all;
+                }
                 field("Occupied Position"; Rec."Occupied Position")
                 {
                     Applicationarea = all;

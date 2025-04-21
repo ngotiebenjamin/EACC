@@ -66,7 +66,25 @@ table 52203583 "Job Req. Specifications"
         {
             DataClassification = CustomerContent;
             Caption = 'Qualification/Examiner';
-            TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD("Level/Examiner"));
+            //TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD("Level/Examiner"));
+        }
+        field(12;"Qualification Sector";Text[50])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Academic Qualification"."Academic Sector" WHERE(Level = FIELD("Level/Examiner"));
+            trigger OnValidate()
+            var
+                AcademicQualification: Record "Academic Qualification";
+            begin
+                if "Qualification Sector" <> '' then begin
+                    AcademicQualification.SetRange("Academic Sector", "Qualification Sector");
+                    AcademicQualification.SetRange(Level, "Level/Examiner");
+                    if AcademicQualification.FindFirst() then
+                        "Level/Examiner Description" := AcademicQualification.Qualification
+                    else
+                        "Level/Examiner Description" := '';
+                end;
+            end;
         }
     }
 

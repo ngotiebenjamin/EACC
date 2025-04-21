@@ -10,14 +10,15 @@ page 52203423 "Academic Qualification"
         {
             repeater(Group)
             {
+                 field(Level; Rec.Level)
+                {
+                    Applicationarea = all;
+                }
                 field("Academic Sector";Rec."Academic Sector")
                 {
                     ApplicationArea = All;
                 }
-                field(Level; Rec.Level)
-                {
-                    Applicationarea = all;
-                }
+               
                 field(Qualification; Rec.Qualification)
                 {
                     Applicationarea = all;

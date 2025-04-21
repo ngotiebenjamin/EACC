@@ -940,6 +940,12 @@ table 52203580 "Job Applications"
         {
             DataClassification = CustomerContent;
             TableRelation = "Job Requisition"."Requisition No";
+            trigger OnValidate()
+            var
+            JobApplicationManagement: Codeunit "Job Application Management";
+            begin
+                JobApplicationManagement.InitsychometricQuestions(Rec);
+            end;
         }
         field(70059; "Profile No"; Code[20])
         {
@@ -1023,6 +1029,10 @@ table 52203580 "Job Applications"
         field(90019; "Accept Offer Letter"; Boolean)
         {
             DataClassification = ToBeClassified;
+        }
+         field(90020;"Sub County";Text[30])
+        {
+            TableRelation = "Sub-Counties"."Sub-County" where(County = field(County));
         }
     }
 

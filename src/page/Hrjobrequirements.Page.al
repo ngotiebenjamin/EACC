@@ -36,6 +36,7 @@ page 52203591 "Hr job requirements"
                 ApplicationArea = all;
                 RunObject = Page "Job Req. Specifications";
                 RunPageLink = "Job Id" = FIELD("Job ID"),
+                Nature = field(Requirement),
                               "Requirement Line No" = FIELD("Line No");
             }
         }

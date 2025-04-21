@@ -115,11 +115,7 @@ page 52203598 "Hr Jobs Card"
                     Applicationarea = all;
                 }
             }
-            part(Control1; "Position Dimensions")
-            {
-                ApplicationArea = All;
-                SubPageLink = "Job ID" = FIELD("Job ID");
-            }
+
             part(Control30; "Hr job requirements")
             {
                 ApplicationArea = all;

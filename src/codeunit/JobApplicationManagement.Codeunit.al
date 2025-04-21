@@ -367,7 +367,7 @@ codeunit 52203473 "Job Application Management"
         JobReqSpecifications: Record "Job Req. Specifications";
         HrJobReqAnalysis: Record "Hr Job App  Req Analysis";
         JobRequisition: Record "Job Requisition";
-        Employee: Record Employee;
+        Employee: Record "job applicant profiles";
         JobApplicantQualification: Record "Job Applicant Qualification";
         EmployeeQualification: Record "Employee Qualification";
         IanSoftFactory: Codeunit IanSoftFactory;
@@ -1491,5 +1491,30 @@ codeunit 52203473 "Job Application Management"
             end;
         end;
     end;
+
+    Procedure InitsychometricQuestions(JobApplication: Record "Job Applications")
+    var
+    RequisitionSychometricQuestions: Record "Req Sychometric Question";
+    ApplicationSychometricQuestions: Record "Application Sychometric Quiz";
+    ApplicationSychometricQuestionsb: Record "Application Sychometric Quiz";
+    begin
+        ApplicationSychometricQuestionsb.Reset();
+        ApplicationSychometricQuestionsb.SetRange("Job Application No.", JobApplication."No.");
+        if ApplicationSychometricQuestionsb.FindSet() then
+            ApplicationSychometricQuestionsb.DeleteAll;
+        RequisitionSychometricQuestions.Reset();
+        RequisitionSychometricQuestions.SetRange("Requisition No.", JobApplication."Requisition No");
+        if RequisitionSychometricQuestions.FindSet() then begin
+            repeat
+                ApplicationSychometricQuestions.Init();
+                ApplicationSychometricQuestions."Job Application No." := JobApplication."No.";
+                ApplicationSychometricQuestions."Question" := RequisitionSychometricQuestions.Question;
+                ApplicationSychometricQuestions."Answer" := '';
+                //ApplicationSychometricQuestions."Line No" := ApplicationSychometricQuestions.GetLastEntryNo() +1;
+                ApplicationSychometricQuestions.Insert(true);
+            until RequisitionSychometricQuestions.Next = 0;
+        end;
+    end;
+
 }
 

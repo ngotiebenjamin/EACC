@@ -62,6 +62,10 @@ page 52203653 "Job Applicant Profile Card"
                 {
                     Applicationarea = all;
                 }
+                field("Sub County";Rec."Sub County")
+                {
+                    Applicationarea = all;
+                }
                 field("Phone No."; Rec."Phone No.")
                 {
                     Applicationarea = all;

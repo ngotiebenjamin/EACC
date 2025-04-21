@@ -121,6 +121,7 @@ table 52203576 "Job Applicant Profiles"
         {
             CaptionClass = '5,1,' + "Country/Region Code";
             Caption = 'County';
+            TableRelation = Counties;
         }
         field(13; "Phone No."; Text[30])
         {
@@ -961,6 +962,10 @@ table 52203576 "Job Applicant Profiles"
         {
             DataClassification = CustomerContent;
         }
+        field(90004;"Sub County";Text[30])
+        {
+            TableRelation = "Sub-Counties"."Sub-County" where(County = field(County));
+        }
     }
 
     keys
@@ -1025,7 +1030,9 @@ table 52203576 "Job Applicant Profiles"
             HumanResSetup.Get;
             HumanResSetup.TestField("Profile Nos");
             "No." := NoSeriesMgt.GetNextNo(HumanResSetup."Profile Nos", Today, true);
+            Rec."Country/Region Code" := HumanResSetup."Default Country";
         end;
+        
 
         // DimMgt.UpdateDefaultDim(
         //  DATABASE::Employee,"No.",

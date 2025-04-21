@@ -337,7 +337,10 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
 
     procedure RunWorkflowOnSendJobRequisitionForApproval(var JobRequisition: Record "Job Requisition")
+    var
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
     begin
+        ApprovalsMgmtExt.Onbeforesendjobrequisitionforapproval(JobRequisition);
         WorkflowManagement.HandleEvent(RunWorkflowOnSendJobRequisitionForApprovalCode, JobRequisition);
     end;
 

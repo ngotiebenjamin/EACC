@@ -16,6 +16,7 @@ table 52203428 "Applicant Relatives"
         {
             DataClassification = CustomerContent;
             TableRelation = Employee."No.";
+            ValidateTableRelation=false;
 
             trigger OnValidate()
             begin

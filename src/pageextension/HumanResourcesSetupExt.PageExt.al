@@ -12,6 +12,10 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
         // }
         addafter("Automatically Create Resource")
         {
+            field("Default Country";Rec."Default Country")
+            {
+                ApplicationArea = All;
+            }
             field("Retirement Age"; Rec."Retirement Age")
             {
                 ApplicationArea = All;
@@ -92,6 +96,13 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
         }
          addbefore("Numbering")
          {
+            group(Recruitment)
+            {
+                field("Maximum Recruitment Age";Rec."Maximum Recruitment Age")
+                {
+                    ApplicationArea = All;
+                }
+            }
             group(Payroll)
             {
                 field("Payroll Rounding Type";Rec."Payroll Rounding Type")
@@ -148,7 +159,7 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 {
                     ApplicationArea = All;
                 }
-                field("Profile Nos"; Rec."Profile Nos") { }
+                field("Profile Nos"; Rec."Profile Nos") {ApplicationArea = All; }
                 field("Training Plan Nos"; Rec."Training Plan Nos")
                 {
                     ApplicationArea = All;

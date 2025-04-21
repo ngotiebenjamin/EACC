@@ -22,9 +22,11 @@ table 52203423 "Academic Qualification"
 
     keys
     {
-        key(Key1; Level, Qualification)
+        key(Key1; Level, "Academic Sector", Qualification)
         {
+            Clustered = true;
         }
+       
     }
 
     fieldgroups

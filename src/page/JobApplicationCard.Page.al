@@ -115,6 +115,10 @@ page 52203658 "Job Application Card"
                 {
                     Applicationarea = all;
                 }
+                field("Sub County";Rec."Sub County")
+                {
+                    Applicationarea = all;
+                }
                 field("Phone No."; Rec."Phone No.")
                 {
                     Applicationarea = all;
@@ -190,6 +194,12 @@ page 52203658 "Job Application Card"
             {
                // Editable = false;
                 SubPageLink = "Employee No." = FIELD("Profile No");
+            }
+            part(Control34;"Application Sychometric Quiz")
+            {
+                SubPageLink = "Job Application No." = FIELD("No.");
+                ApplicationArea = All;
+                Editable = false;
             }
         }
     }

@@ -48,12 +48,14 @@ codeunit 52203496 "Organisation Management"
         
         GeneralLedgerSetup: Record "General Ledger Setup";
     begin
+        Emp.Get(EmployeeID);
         exit(GetSupervisors(EmployeeID, Emp."Global Dimension 1 Code", Emp."Global Dimension 2 Code", Emp."Global Dimension 3 Code"));
     end;
 
     Procedure GetSupervisors(EmpNo: Code[20]; GlobalDimension1Code: Code[20]; GlobalDimension2Code: Code[20]; GlobalDimension3Code: Code[20]): array[3] of Code[50]
     var
         DimensionValue: Record "Dimension Value";
+        DimensionValueb: Record "Dimension Value";
         GeneralLedgerSetup: Record "General Ledger Setup";
         Supervisors: array[3] of Code[50];
         HRJobs: Record "HR Jobs";
@@ -62,27 +64,29 @@ codeunit 52203496 "Organisation Management"
         GeneralLedgerSetup.Get();
         if GlobalDimension3Code <> '' then begin
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 3 Code", GlobalDimension3Code);
-            Supervisors[1] := GetDimensionHead(GlobalDimension3Code, DimensionValue.Code);
-            Supervisors[2]:= GetDimensionHead(DimensionValue."Dimension 2 Link Code", DimensionValue.Code);
+            Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 3 Code", DimensionValue.Code);
+            Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 2 Code",DimensionValue."Dimension 2 Link Code");
             if Supervisors[1] = EmpNo then begin
-                Supervisors[1] := GetDimensionHead(GlobalDimension2Code, DimensionValue.Code);
-                Supervisors[2]:= GetDimensionHead(GlobalDimension1Code, DimensionValue.Code);
+                Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 2 Code", DimensionValue."Dimension 2 Link Code");
+                DimensionValueb.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", DimensionValue."Dimension 2 Link Code");
+                Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValueb."Dimension 1 Link Code");
             end;
             exit(Supervisors);
         end;
         if (GlobalDimension2Code <> '') AND (GlobalDimension1Code <> '') then begin
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
-            Supervisors[1] := GetDimensionHead(GlobalDimension2Code, DimensionValue.Code);
-            Supervisors[2]:= GetDimensionHead(DimensionValue."Dimension 1 Link Code", DimensionValue.Code);
+            Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 2 Code", DimensionValue.Code);
+            Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
             if Supervisors[1] = EmpNo then begin
-                Supervisors[1] := GetDimensionHead(GlobalDimension1Code, DimensionValue.Code);
-                Supervisors[2]:= GetExecutiveHead();
+                Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
+                DimensionValueb.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
+                Supervisors[2]:= GetDimensionHead(GlobalDimension1Code, DimensionValueb.Code);
             end;
             exit(Supervisors);
         end;
         if (GlobalDimension2Code <> '') AND (GlobalDimension1Code = '') then begin
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
-            Supervisors[1] := GetDimensionHead(GlobalDimension2Code, DimensionValue.Code);
+            Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue.Code);
             Supervisors[2]:= GetExecutiveHead();
             if Supervisors[1] = EmpNo then begin
                 Supervisors[1] := GetExecutiveHead();
@@ -92,15 +96,15 @@ codeunit 52203496 "Organisation Management"
         end;
         if GlobalDimension1Code <> '' then begin
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", GlobalDimension1Code);
-            Supervisors[1] := GetDimensionHead(GlobalDimension1Code, DimensionValue.Code);
-            Supervisors[2]:= GetDimensionHead(DimensionValue."Dimension 1 Link Code", DimensionValue.Code);
+            Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue.Code);
+             Supervisors[2] := GetExecutiveHead();
             exit(Supervisors);
         end;
         if GlobalDimension1Code = '' then begin
             Supervisors[1] := GetExecutiveHead();
-            Supervisors[2]:= GetExecutiveHead();
+            Supervisors[2]:= '';
             if Supervisors[1] = EmpNo then begin
-                Supervisors[1] := GetExecutiveHead();
+                Supervisors[1] := GetBoardChair();
                 Supervisors[2]:= '';
             end;
         end;
@@ -186,7 +190,7 @@ codeunit 52203496 "Organisation Management"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnCreateApprovalRequestsOnElseCase', '', false, false)]
     local procedure OnCreateApprovalRequestsOnElseCase(WorkflowStepArgument: Record "Workflow Step Argument"; var ApprovalEntryArgument: Record "Approval Entry")
     var
-        Approvers: array[2] of Code[50];
+        Approvers: array[3] of Code[50];
         Approver: Code[50];
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         Sequence: Integer;
@@ -202,7 +206,9 @@ codeunit 52203496 "Organisation Management"
                     EmpNo := GetEmployeeNoFromRecordID(ApprovalEntryArgument."Record ID to Approve");
                     for i := 1 to ArrayLen(GetEmployeeSupervisors(EmpNo)) do begin
                         Approvers[i] := GetEmployeeSupervisors(EmpNo)[i];
-                        ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, Sequence, Approvers[i], WorkflowStepArgument);
+                        if Approvers[i] <> '' then
+                        ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, i, Approvers[i], WorkflowStepArgument);
+                       // i := i + 1;
                     end;
                     // foreach Approver in Approvers do begin
                     //     if Approver = '' then begin
