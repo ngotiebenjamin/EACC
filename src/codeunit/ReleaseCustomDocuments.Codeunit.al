@@ -966,6 +966,90 @@ codeunit 52203482 "Release Custom Documents"
     begin
     end;
     /**********************************End Committee **********************************/
+    /**********************************Shortlisting Committee **********************************/
+    local procedure IanReopenShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+        IanOnBeforeReopenShortlistingCommittee(ShortlistingCommittee);
+        if ShortlistingCommittee."Approval Status" = ShortlistingCommittee."Approval Status"::New then
+            exit;
+        ShortlistingCommittee."Approval Status" := ShortlistingCommittee."Approval Status"::New;
+        ShortlistingCommittee.Modify(true);
+        IanOnAfterReopenShortlistingCommittee(ShortlistingCommittee);
+    end;
+    procedure IanPerformManualReleaseShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")
+    var
+        PrepaymentMgt: Codeunit "Prepayment Mgt.";
+    begin
+        IanOnBeforeReleaseShortlistingCommittee(ShortlistingCommittee);
+        ShortlistingCommittee."Approval Status" := ShortlistingCommittee."Approval Status"::Approved;
+        ShortlistingCommittee.Modify(true);
+        IanOnAfterReleaseShortlistingCommittee(ShortlistingCommittee);
+    end;
+    procedure IanPerformManualReopenShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+        if ShortlistingCommittee."Approval Status" = ShortlistingCommittee."Approval Status"::Approved then
+            Error(Text003);
+        IanReopenShortlistingCommittee(ShortlistingCommittee);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReleaseShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReleaseShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")  
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenShortlistingCommittee(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+    end;
+    /**********************************End Shortlisting Committee **********************************/
+    /************************************Interviewing Committee **********************************/
+    local procedure IanReopenInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    begin
+        IanOnBeforeReopenInterviewingCommittee(InterviewingCommittee);
+        if InterviewingCommittee."Approval Status" = InterviewingCommittee."Approval Status"::New then
+            exit;
+        InterviewingCommittee."Approval Status" := InterviewingCommittee."Approval Status"::New;
+        InterviewingCommittee.Modify(true);
+        IanOnAfterReopenInterviewingCommittee(InterviewingCommittee);
+    end;
+    procedure IanPerformManualReleaseInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    var
+        PrepaymentMgt: Codeunit "Prepayment Mgt.";
+    begin
+        IanOnBeforeReleaseInterviewingCommittee(InterviewingCommittee);
+        InterviewingCommittee."Approval Status" := InterviewingCommittee."Approval Status"::Approved;
+        InterviewingCommittee.Modify(true);
+        IanOnAfterReleaseInterviewingCommittee(InterviewingCommittee);
+    end;
+    procedure IanPerformManualReopenInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    begin
+        if InterviewingCommittee."Approval Status" = InterviewingCommittee."Approval Status"::Approved then
+            Error(Text003);
+        IanReopenInterviewingCommittee(InterviewingCommittee);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReleaseInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReleaseInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenInterviewingCommittee(var InterviewingCommittee: Record "Interviewing Committee")
+    begin
+    end;
+    /**********************************End Interviewing Committee **********************************/
 
     // [EventSubscriber(ObjectType::Codeunit, 1535, 'IanOnAfterRejectDocument', '', false, false)]
     // local procedure IanRejectContractRenewal(var ApprovalEntry: Record "Approval Entry")

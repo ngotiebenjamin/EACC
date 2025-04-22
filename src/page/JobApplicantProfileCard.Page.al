@@ -39,6 +39,14 @@ page 52203653 "Job Applicant Profile Card"
                 {
                     Applicationarea = all;
                 }
+                field(Religion;Rec.Religion)
+                {
+                    Applicationarea = all;
+                }
+                field(Ethnicity;Rec.Ethnicity)
+                {
+                    Applicationarea = all;
+                }
             }
             group(Communication)
             {

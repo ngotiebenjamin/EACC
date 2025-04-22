@@ -483,6 +483,51 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         exit(true);
     end;
     /******************************************Commitees******************************************/
+    /******************************************Shortlisting Commitee******************************************/
+    [IntegrationEvent(false, false)]
+    procedure OnSendShortlistingCommitteeForApproval(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnCancelShortlistingCommitteeApprovalRequest(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+    end;
+
+    procedure IsShortlistingCommitteeWorkflowEnabled(var ShortlistingCommittee: Record "Shortlisting Committee"): Boolean
+    begin
+        exit(WorkflowManagement.CanExecuteWorkflow(ShortlistingCommittee, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode));
+    end;
+    procedure CheckShortlistingCommitteeApprovalsWorkflowEnabled(var ShortlistingCommittee: Record "Shortlisting Committee"): Boolean
+    begin
+        if not IsShortlistingCommitteeWorkflowEnabled(ShortlistingCommittee) then
+            Error(NoWorkflowEnabledErr);
+
+        exit(true);
+    end;
+    /******************************************Shortlisting Commitee******************************************/
+    /******************************************Interview Commitee******************************************/
+    [IntegrationEvent(false, false)]
+    procedure OnSendInterviewCommitteeForApproval(var InterviewCommittee: Record "Interviewing Committee")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    procedure OnCancelInterviewCommitteeApprovalRequest(var InterviewCommittee: Record "Interviewing Committee")
+    begin
+    end;
+    procedure IsInterviewCommitteeWorkflowEnabled(var InterviewCommittee: Record "Interviewing Committee"): Boolean
+    begin
+        exit(WorkflowManagement.CanExecuteWorkflow(InterviewCommittee, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode));
+    end;
+    procedure CheckInterviewCommitteeApprovalsWorkflowEnabled(var InterviewCommittee: Record "Interviewing Committee"): Boolean
+    begin
+        if not IsInterviewCommitteeWorkflowEnabled(InterviewCommittee) then
+            Error(NoWorkflowEnabledErr);
+
+        exit(true);
+    end;
+    /******************************************Interview Commitee******************************************/
+
 
 
     //#region PopulateApprovalEntryArgument
@@ -525,6 +570,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         RequestHeader: Record "Request Header";
         PayrollPeriod: Record "Payroll Periods";
         CommitteeHeader: Record "Committee Header";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
     begin
         case RecRef.Number of
             //Begining of korir addition
@@ -637,6 +684,20 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::Committee;
                     ApprovalEntryArgument."Current Round" := true;
                 end;
+            DATABASE::"Shortlisting Committee":
+                begin
+                    RecRef.SetTable(ShortlistingCommittee);
+                    ApprovalEntryArgument."Document No." := Format(ShortlistingCommittee.No);
+                    ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Shortlisting Committee";
+                    ApprovalEntryArgument."Current Round" := true;
+                end;
+            DATABASE::"Interviewing Committee":
+                begin
+                    RecRef.SetTable(InterviewingCommittee);
+                    ApprovalEntryArgument."Document No." := Format(InterviewingCommittee."No");
+                    ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Interviewing Committee";
+                    ApprovalEntryArgument."Current Round" := true;
+                end;
         //End of korir addition Account Openning Header
         end;
     end;
@@ -658,6 +719,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         PayrollPeriods: Record "Payroll Periods";
         Employee: Record Employee;
         CommitteeHeader: Record "Committee Header";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
     begin
         RecRef.GetTable(Variant);
         case RecRef.Number of
@@ -753,6 +816,20 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     CommitteeHeader.Modify(true);
                     IsHandled := true;
                 end;
+            DATABASE::"Shortlisting Committee":
+                begin
+                    RecRef.SetTable(ShortlistingCommittee);
+                    ShortlistingCommittee.Validate("Approval Status", ShortlistingCommittee."Approval Status"::"Pending Approval");
+                    ShortlistingCommittee.Modify(true);
+                    IsHandled := true;
+                end;
+            DATABASE::"Interviewing Committee":
+                begin
+                    RecRef.SetTable(InterviewingCommittee);
+                    InterviewingCommittee.Validate("Approval Status", InterviewingCommittee."Approval Status"::"Pending Approval");
+                    InterviewingCommittee.Modify(true);
+                    IsHandled := true;
+                end;
         end;
     end;
 
@@ -830,6 +907,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
         CommitteeHeader: Record "Committee Header";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         DateString: Date;
@@ -913,6 +992,16 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     CommitteeHeader.Get(DocNo);
                     ReleaseCustomDocuments.IanPerformManualReleaseCommittee(CommitteeHeader);
                 end;
+            DATABASE::"Shortlisting Committee":
+                begin
+                    ShortlistingCommittee.Get(DocNo);
+                    ReleaseCustomDocuments.IanPerformManualReleaseShortlistingCommittee(ShortlistingCommittee);
+                end;
+            DATABASE::"Interviewing Committee":
+                begin
+                    InterviewingCommittee.Get(DocNo);
+                    ReleaseCustomDocuments.IanPerformManualReleaseInterviewingCommittee(InterviewingCommittee);
+                end;
         end;
     end;
 
@@ -932,6 +1021,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         GrantEndDate: Date;
         HRTrainers: Record "HR Trainers";
         CommiteeHeader: Record "Committee Header";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
     begin
         case RecRef.Number of
             DATABASE::"Request Header":
@@ -1026,6 +1117,18 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     CommiteeHeader.CALCFIELDS("No. of Members");
                     Details := STRSUBSTNO(
                              'Committee %1 Role: %2  Members: %3', CommiteeHeader.Name, CommiteeHeader.Role, CommiteeHeader."No. of Members");
+                END;
+            DATABASE::"Shortlisting Committee":
+                BEGIN
+                    RecRef.SETTABLE(ShortlistingCommittee);
+                    Details := STRSUBSTNO(
+                             'Shortlisting Committee %1 : %2', ShortlistingCommittee."Requisition Purpose", ShortlistingCommittee."No. of Members");
+                END;
+            DATABASE::"Interviewing Committee":
+                BEGIN
+                    RecRef.SETTABLE(InterviewingCommittee);
+                    Details := STRSUBSTNO(
+                             'Interviewing Committee %1 : %2', InterviewingCommittee."Requisition Purpose", InterviewingCommittee."No. of Members");
                 END;
         end;
         //Message(Details);

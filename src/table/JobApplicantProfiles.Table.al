@@ -966,6 +966,14 @@ table 52203576 "Job Applicant Profiles"
         {
             TableRelation = "Sub-Counties"."Sub-County" where(County = field(County));
         }
+        field(90006;Religion;Text[50])
+        {
+            TableRelation = Religions.Religion;
+        }
+        field(90007;Ethnicity;Text[50])
+        {
+            TableRelation = Tribes.Tribe;
+        }
     }
 
     keys

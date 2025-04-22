@@ -53,4 +53,14 @@ enumextension 52203423 "Approval Document Type Ext" extends "Approval Document T
         Caption ='Contract Renewal';
 
     }
+    value(50016;"Shortlisting Committee")
+    {
+        Caption ='Shortlisting Committee';
+
+    }
+    value(50017;"Interviewing Committee")
+    {
+        Caption ='Interviewing Committee';
+
+    }
 }

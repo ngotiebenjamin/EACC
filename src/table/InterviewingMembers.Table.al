@@ -5,11 +5,11 @@ table 52203569 "Interviewing Members"
     {
         field(1; "Interview No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Commitee No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = Employee."No.";
 
             trigger OnValidate()
@@ -20,14 +20,15 @@ table 52203569 "Interviewing Members"
         }
         field(3; "Employee Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'New,In Progress,Submited';
             OptionMembers = New,"In Progress",Submited;
         }
+        
     }
 
     keys

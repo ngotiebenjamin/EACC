@@ -596,7 +596,13 @@ codeunit 52203473 "Job Application Management"
         Body: Text;
         UserSetup: Record "User Setup";
         Employee: Record Employee;
+        ExceedstwoThirdsTxt: Text[250];
     begin
+        CheckGenderBeforeTransferEmployeeDetails(HrJobApplication, ExceedstwoThirdsTxt);
+        if ExceedstwoThirdsTxt <> '' then begin
+            Error(ExceedstwoThirdsTxt);
+            exit;
+        end;
         AssignedEmployeeNo := IanTransferEmployeeDetails(HrJobApplication);
         IanTransaferHobbies(HrJobApplication, AssignedEmployeeNo);
         IanTransferEducationQualification(HrJobApplication, AssignedEmployeeNo);
@@ -618,6 +624,49 @@ codeunit 52203473 "Job Application Management"
             until UserSetup.Next = 0;
         end;
     end;
+    local Procedure CheckGenderBeforeTransferEmployeeDetails(HrJobApplication: Record "Job Applications";var ExceedstwoThirdsTxt:Text): Boolean
+    var
+      Emp: Record Employee;
+    GenderCount: Integer;
+    TotalEmployees: Integer;
+    Genders: Enum "Employee Gender";
+    Gendersb: Enum "Employee Gender";
+    Gender:Text;
+    ApplicantGender:Text;
+    ExceedstwoThirdLabel: Label '%1 Employees are %2  which is more than 2/3 of the total employees (%3) ';
+    begin
+        ExceedstwoThirdsTxt := '';
+         Emp.Reset();
+        Emp.SetRange(Status, Emp.Status::Active);
+        if Emp.FindSet() then
+        TotalEmployees := Emp.Count()+1;
+        foreach gender in Genders.Names do begin
+            Gendersb := GetGenderEnumValue(gender);
+            Emp.Reset();
+            Emp.SetRange(Status, Emp.Status::Active);
+            Emp.SetFilter(Gender,'=%1',Gendersb);
+            if Emp.FindSet() then begin
+                GenderCount := Emp.Count();
+                if ApplicantGender = gender then
+                 GenderCount := GenderCount + 1;
+                if GenderCount >= (TotalEmployees * 2 / 3) then begin
+                   ExceedstwoThirdsTxt := StrSubstNo(ExceedstwoThirdLabel,gender,GenderCount,TotalEmployees);
+                   exit(true);
+                end;
+            end;
+        end;
+    end;
+     Procedure GetGenderEnumValue(GenderText:Text)EmpGender:Enum "Employee Gender"
+        begin
+            case GenderText of
+            'Male':
+            exit(EmpGender::Male);
+            'Female':
+            exit(EmpGender::Female);
+            else
+            exit(EmpGender::" ");
+            end;
+        end;
 
     local procedure IanTransferEmployeeDetails(HrJobApplication: Record "Job Applications"): Code[40]
     var
@@ -811,6 +860,12 @@ codeunit 52203473 "Job Application Management"
             ShortlistMemberEntries.Preference := Preference;
             ShortlistMemberEntries.Modify;
         end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", IanOnAfterReleaseShortlistingCommittee, '', false,false)]
+    local procedure GenerateShortlistEntry(ShortListingCommittee: Record "ShortListing Committee")
+    begin
+        IanGenerateShortListEntry(ShortListingCommittee);
     end;
 
     procedure IanGenerateShortListEntry(ShortListingCommittee: Record "ShortListing Committee")
@@ -1019,6 +1074,12 @@ codeunit 52203473 "Job Application Management"
     begin
         HrJobApplication."Job Application status" := HrJobApplication."Job Application status"::Interview;
         HrJobApplication.Modify(true);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents",IanOnAfterReleaseInterviewingCommittee, '', false,false)]
+    local procedure GenerateInterviewEntry(InterviewingCommittee: Record "Interviewing Committee")
+    begin
+        IanGenerateInterviewListEntry(InterviewingCommittee);
     end;
 
     procedure IanGenerateInterviewListEntry(ShortListingCommittee: Record "Interviewing Committee")

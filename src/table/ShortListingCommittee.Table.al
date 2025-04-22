@@ -5,11 +5,11 @@ table 52203691 "ShortListing Committee"
     {
         field(1; No; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Requisition No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Job Requisition"."Requisition No";
 
             trigger OnValidate()
@@ -23,45 +23,45 @@ table 52203691 "ShortListing Committee"
         }
         field(3; "Job Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Job Description"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(5; "Created By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "Created On"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; "Requisition Purpose"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'New,Closed';
             OptionMembers = New,Closed;
         }
         field(10; "Pass Mark"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "ShortList Period"; Integer)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -128,7 +128,17 @@ table 52203691 "ShortListing Committee"
         }
         field(13; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(14; "Approval Status"; Option)
+        {
+            OptionCaption = 'New,Pending Approval,Appointed';
+            OptionMembers =New,"Pending Approval",Approved;
+        }
+        field(15;"No. of Members"; Integer)
+        {
+            FieldClass =flowfield;
+            CalcFormula = count("Shortlisting Members" where("Commitee No"=field(No)));
         }
     }
 

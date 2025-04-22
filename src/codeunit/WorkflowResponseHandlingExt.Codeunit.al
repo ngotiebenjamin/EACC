@@ -23,6 +23,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendPayrollForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                 end;
             WorkflowResponseHandling.CreateApprovalRequestsCode:
                 begin
@@ -40,6 +42,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendPayrollForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                 end;
             WorkflowResponseHandling.SendApprovalRequestForApprovalCode:
                 begin
@@ -57,6 +61,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendRequestHeaderForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendPayrollForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                 end;
             WorkflowResponseHandling.OpenDocumentCode:
                 begin
@@ -74,6 +80,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelRequestHeaderApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelPayrollApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelCommitteeApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelShortlistingCommitteeApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode);
                 end;
             WorkflowResponseHandling.CancelAllApprovalRequestsCode:
                 begin
@@ -91,6 +99,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelRequestHeaderApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelPayrollApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelCommitteeApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelShortlistingCommitteeApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode);
                 end;
         end;
     end;
@@ -112,6 +122,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
         CommitteeHeader: Record "Committee Header";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -194,6 +206,18 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     ReleaseCustomDocuments.IanPerformManualReleaseCommittee(CommitteeHeader);
                     Handled := true;
                 end;
+            DATABASE::"Shortlisting Committee":
+                begin
+                    RecRef.SetTable(ShortlistingCommittee);
+                    ReleaseCustomDocuments.IanPerformManualReleaseShortlistingCommittee(ShortlistingCommittee);
+                    Handled := true;
+                end;
+            DATABASE::"Interviewing Committee":
+                begin
+                    RecRef.SetTable(InterviewingCommittee);
+                    ReleaseCustomDocuments.IanPerformManualReleaseInterviewingCommittee(InterviewingCommittee);
+                    Handled := true;
+                end;
         end;
     end;
 
@@ -214,6 +238,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
         RequestHeader: Record "Request Header";
         PayrollPeriods: Record "Payroll Periods";
         CommitteeHeader: Record "Committee Header";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee"; 
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -301,6 +327,18 @@ codeunit 52203489 "Workflow Response Handling Ext"
                 begin
                     RecRef.SetTable(CommitteeHeader);
                     ReleaseCustomDocuments.IanPerformManualReopenCommittee(CommitteeHeader);
+                    Handled := true;
+                end;
+            DATABASE::"Shortlisting Committee":
+                begin
+                    RecRef.SetTable(ShortlistingCommittee);
+                    ReleaseCustomDocuments.IanPerformManualReopenShortlistingCommittee(ShortlistingCommittee);
+                    Handled := true;
+                end;
+            DATABASE::"Interviewing Committee":
+                begin
+                    RecRef.SetTable(InterviewingCommittee);
+                    ReleaseCustomDocuments.IanPerformManualReopenInterviewingCommittee(InterviewingCommittee);
                     Handled := true;
                 end;
         end;
@@ -423,6 +461,20 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     DocumentNo := Format(FieldRef.Value);
                     IsHandled := true;
                 end;
+            Database::"Shortlisting Committee":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Interviewing Committee":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
         end;
     end;
     /*************Customize notification report mail*****************************/
@@ -460,6 +512,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
         JobRequisition: Record "Job Requisition";
         TrainingApp: Record "Training Application";
         EmployeeExit: Record "Employee Exit";
+        ShortListingCommittee: Record "Shortlisting Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
         EmployeeNo: Code[20];
         EmployeeName: Text[80];
 
@@ -573,8 +627,22 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     Field2Label := 'Details';
                     Field2Value := StrSubstNo('Employee Name: %1; Designation: %2; Grade: %3', Emp.FullName(),Emp."Job Description" ,Emp."Payroll Grade");
                 end;
-                
-
+            Database::"Shortlisting Committee":
+                begin
+                    RecRef.SetTable(ShortListingCommittee);
+                    Field1Label := 'Shortlisting Committee No.';
+                    Field1Value := ShortListingCommittee."No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Committee Name: %1; Role: %2', ShortListingCommittee."Requisition Purpose", '');
+                end;
+            Database::"Interviewing Committee":
+                begin
+                    RecRef.SetTable(InterviewingCommittee);
+                    Field1Label := 'Interviewing Committee No.';
+                    Field1Value := InterviewingCommittee."No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Committee Name: %1; Role: %2', InterviewingCommittee."Requisition Purpose", '');
+                end;
         end;
     End;
 

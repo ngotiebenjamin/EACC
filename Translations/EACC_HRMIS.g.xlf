@@ -8803,6 +8803,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Interview Ratings - Field Upper Limit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2387886696 - Field 1878856189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interviewing Committee - Field Approval Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2387886696 - Field 1878856189 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New,Pending Approval,Appointed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interviewing Committee - Field Approval Status - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 2387886696 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created By</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8837,6 +8847,11 @@
           <source>No</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Interviewing Committee - Field No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2387886696 - Field 1565924551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Members</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interviewing Committee - Field No. of Members - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2387886696 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Series</source>
@@ -9168,6 +9183,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Profiles - Field End of Probation Period - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4009698765 - Field 3076523443 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ethnicity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Profiles - Field Ethnicity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4009698765 - Field 3979136067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Extension</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9472,6 +9492,11 @@
           <source>Reasons For Extension</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Profiles - Field Reasons For Extension - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4009698765 - Field 909762047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Religion</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Profiles - Field Religion - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4009698765 - Field 3961767479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Resource No.</source>
@@ -19003,6 +19028,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Shortlist Preference - Field Sequence - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1841975671 - Field 1878856189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field Approval Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1841975671 - Field 1878856189 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New,Pending Approval,Appointed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field Approval Status - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 1841975671 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created By</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19032,6 +19067,11 @@
           <source>No</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1841975671 - Field 1565924551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Members</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field No. of Members - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1841975671 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Series</source>
@@ -21773,6 +21813,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit IanSoftFactory - Method IanCheckIDNumber - NamedType IDFOUNDERROR</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4191368514 - Method 138027781 - NamedType 3933403076" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Employees are %2  which is more than 2/3 of the total employees (%3) </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Application Management - Method CheckGenderBeforeTransferEmployeeDetails - NamedType ExceedstwoThirdLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3471280371 - NamedType 3619932402" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no applicable leave application for this action</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21938,6 +21983,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CancelInspectionTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4250605875 - NamedType 1240877119" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An approval request for Interview Committee is cancelled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CancelInterviewCommitteeApprovalTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4250605875 - NamedType 3447145766" size-unit="char" translate="yes" xml:space="preserve">
           <source>An approval request for Item Journal has been cancelled</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22002,6 +22052,11 @@
           <source>An approval request for Supplier Appraisal creation is cancelled</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CancelSAppraisalTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4250605875 - NamedType 2241411792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An approval request for Shortlisting Committee is cancelled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CancelShortlistingCommitteeApprovalTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 4250605875 - NamedType 3634433458" size-unit="char" translate="yes" xml:space="preserve">
           <source>An approval request for Supplier Activation has been cancelled</source>
@@ -22103,6 +22158,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CreateInspectionTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4250605875 - NamedType 4262495937" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An approval request for Interview Committee is created</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CreateInterviewCommitteeApprovalTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4250605875 - NamedType 83467764" size-unit="char" translate="yes" xml:space="preserve">
           <source>An approval request for Item Journal has been created</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22167,6 +22227,11 @@
           <source>An approval request for Supplier Appraisal creation is created</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CreateSAppraisalTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4250605875 - NamedType 3861007778" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An approval request for Shortlisting Committee is created</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Event Handling Ext - NamedType CreateShortlistingCommitteeApprovalTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 4250605875 - NamedType 871015760" size-unit="char" translate="yes" xml:space="preserve">
           <source>An approval request for Supplier Activation has been created</source>
@@ -27188,6 +27253,81 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page InsuranceList - Control Policy Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 401516382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve the requested changes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action ApproveCommittee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 401516382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action ApproveCommittee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate the approval to a substitute approver.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action Delegate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action Delegate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 3770024583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action RejectCommitteeApproval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 3770024583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action RejectCommitteeApproval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action Request Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 2068083478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Approvals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action &amp;Approvals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action CancelApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Approval Re&amp;quest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action CancelApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request approval of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action SendApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2832743292 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send A&amp;pproval Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action SendApprovalRequest - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1690770347 - Control 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -28917,6 +29057,81 @@
           <source>Specifies the value of the Comment field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlist Comments - Control Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 401516382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve the requested changes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action ApproveCommittee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 401516382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action ApproveCommittee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate the approval to a substitute approver.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action Delegate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action Delegate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 3770024583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action RejectCommitteeApproval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 3770024583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action RejectCommitteeApproval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action Request Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 2068083478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Approvals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action &amp;Approvals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action CancelApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Approval Re&amp;quest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action CancelApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request approval of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action SendApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122196523 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send A&amp;pproval Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action SendApprovalRequest - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 22939641 - Control 2256317303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Global Dimension 1 Code</source>
@@ -32218,6 +32433,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Contract Renewal - Property Caption</note>
         </trans-unit>
+        <trans-unit id="EnumExtension 2894187107 - EnumValue 2387886696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 736532068">
+          <source>Interviewing Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Interviewing Committee - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 2894187107 - EnumValue 32587538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 736532068">
           <source>New Contract</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32227,6 +32447,11 @@
           <source>Salary Advance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Salary Advance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2894187107 - EnumValue 1780150423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 736532068">
+          <source>Shortlisting Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Shortlisting Committee - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2741983249 - EnumValue 3870045799 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3986422194">
           <source>Hierachy</source>
