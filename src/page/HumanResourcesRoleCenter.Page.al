@@ -1242,12 +1242,22 @@ page 52203621 "HR Role Center"
                 }
                 group("Payroll Setups")
                 {
+                    action(Earnings)
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Earnings';
+                        RunObject = page Earnings;
+                    }
+                    action(Deductions)
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Deductions';
+                        RunObject = page Deductions;
+                    }
                     action("Payroll Transactions Code")
                     {
                         ApplicationArea = all;
                         Caption = 'payroll Transactions Codes';
-
-
                         RunObject = page "Payroll Transaction Codes";
                         
                     }                    

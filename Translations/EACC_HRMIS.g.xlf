@@ -1478,11 +1478,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Bracket Lines - Field Lower Limit - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1915867007 - Field 3557664220 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Percentage</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Bracket Lines - Field Percentage - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 1915867007 - Field 1462588013 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Table Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1492,6 +1487,16 @@
           <source>Tax Band</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Bracket Lines - Field Tax Band - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1915867007 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bracket Lines - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1915867007 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Percentage,Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bracket Lines - Field Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 1915867007 - Field 3810796937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upper Limit</source>
@@ -22703,11 +22708,6 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Lines - Control Lower Limit - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1915867007 - Control 3557664220 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Percentage field.</source>
-          <note from="Developer" annotates="general" priority="2">%</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Lines - Control Percentage - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 1915867007 - Control 1462588013 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Table Code field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
@@ -22717,6 +22717,11 @@
           <source>Specifies the value of the Tax Band field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Lines - Control Tax Band - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1915867007 - Control 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Type field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Lines - Control Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1915867007 - Control 3810796937 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Upper Limit field.</source>
@@ -26082,6 +26087,16 @@
           <source>Bracket Tables</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Bracket Tables - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2510073176 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deductions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Deductions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 877584957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earnings</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Earnings - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3990883434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Paye Matrix</source>

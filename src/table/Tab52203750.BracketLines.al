@@ -26,9 +26,12 @@ table 52203750 "Bracket Lines"
         field(6; Amount; Decimal)
         {
         }
-        field(7; Percentage; Decimal)
+        field(7; Type; Option)
         {
+            OptionMembers = "Percentage","Amount";
+            OptionCaption = 'Percentage,Amount';
         }
+       
         
         
     }

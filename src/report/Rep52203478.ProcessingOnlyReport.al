@@ -8,12 +8,13 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem("G/L Account";"G/L Account")
+        dataitem(Employee;Employee)
         {
             trigger OnAfterGetRecord()
             begin
               
-               Delete();
+               Validate("Last Name");
+               Modify();
             end;
             trigger OnPreDataItem()
             begin

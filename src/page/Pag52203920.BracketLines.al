@@ -37,16 +37,17 @@ page 52203920 "Bracket Lines"
                     ApplicationArea = Basic;
                     Visible = false;
                 }
+                field(Type;Rec.Type)
+                {
+                    ToolTip = 'Specifies the value of the Type field.', Comment = '%';
+                    ApplicationArea = Basic;
+                }
                 field(Amount; Rec.Amount)
                 {
                     ToolTip = 'Specifies the value of the Amount field.', Comment = '%';
                     ApplicationArea = Basic;
                 }
-                field(Percentage; Rec.Percentage)
-                {
-                    ToolTip = 'Specifies the value of the Percentage field.', Comment = '%';
-                    ApplicationArea = Basic;
-                }
+                
             }
         }
     }

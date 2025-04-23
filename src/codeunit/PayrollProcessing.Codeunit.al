@@ -447,7 +447,7 @@ codeunit 52203476 "Payroll Processing"
             TSubGroupOrder := 0;
             fnUpdatePeriodTrans(strEmpCode, 'REGPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
              intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
-            //  //ProcessStatutoryDeductions(SelectedPeriod,strEmpCode);
+            ProcessStatutoryDeductions(SelectedPeriod,strEmpCode);
             NSSFIAmount := 0;
             prVitalSetup.Get();
             prVitalSetup.TestField("NSSF Tier I Code");
@@ -1157,15 +1157,13 @@ codeunit 52203476 "Payroll Processing"
         end;
 
         // RONO
-        PRPeriodTrans.Reset;
+        PRPeriodTrans.Reset();
         PRPeriodTrans.SetRange(PRPeriodTrans."Employee Code", strEmpCode);
         PRPeriodTrans.SetRange(PRPeriodTrans."Transaction Code", 'DEDUCTIONS');
         PRPeriodTrans.SetRange(PRPeriodTrans."Payroll Period", SelectedPeriod);
-        if PRPeriodTrans.Find('-') then begin
-
+        if PRPeriodTrans.FindSet() then begin
             repeat
                 IansTotalDeduction := PRPeriodTrans.Amount;
-
             until PRPeriodTrans.Next = 0;
         end;
         curNetPay := curGrossPay - (curNSSF + curSHIF + curNHFAmount + curPAYE + curPayeArrears + curTotalDeductions);//-curIncludeinNet;                                                                                                         //...Excess pension is only used for tax. Staff is not paid the amount hence substract it
@@ -2091,13 +2089,16 @@ codeunit 52203476 "Payroll Processing"
         IF BracketTable.FINDSet() THEN BEGIN
             REPEAT
                 IF ((BasicPay >= BracketTable."Lower Limit") AND (BasicPay < BracketTable."Upper Limit")) THEN BEGIN
-                    if BracketTable.Amount <> 0 then
+                    if BracketTable.Type = BracketTable.Type::Amount then
                         TableAmount += BracketTable.Amount
                     else
-                        TableAmount += (BracketTable.Percentage / 100) * BasicPay;
+                        TableAmount += (BracketTable.Amount / 100) * BasicPay;
                 END ELSE
                     IF (BasicPay >= BracketTable."Upper Limit") THEN BEGIN
-                        TableAmount += (BracketTable."Upper Limit" - BracketTable."Lower Limit") * BracketTable.Percentage / 100;
+                       if BracketTable.Type = BracketTable.Type::Amount then
+                        TableAmount += BracketTable.Amount
+                    else
+                        TableAmount += (BracketTable."Upper Limit" - BracketTable."Lower Limit") * BracketTable.Amount/ 100;
                     END;
             UNTIL BracketTable.NEXT = 0;
            
@@ -2116,12 +2117,18 @@ codeunit 52203476 "Payroll Processing"
         IF BracketTable.FINDSet() THEN BEGIN
             REPEAT
                 IF ((BasicPay >= BracketTable."Lower Limit") AND (BasicPay < BracketTable."Upper Limit")) THEN BEGIN
-                    TableAmount += (BasicPay - BracketTable."Lower Limit" + 1) * BracketTable.Percentage / 100;
-                    IF TableAmount <> BracketTable.Amount THEN
-                        TableAmount += BracketTable.Amount;
+                    if BracketTable.Type = BracketTable.Type::Amount then
+                        TableAmount += BracketTable.Amount
+                    else
+                    TableAmount += (BasicPay - BracketTable."Lower Limit" + 1) * BracketTable.Amount / 100;
+                    // IF TableAmount <> BracketTable.Amount THEN
+                    //     TableAmount += BracketTable.Amount;
                 END ELSE
                     IF (BasicPay >= BracketTable."Upper Limit") THEN BEGIN
-                        TableAmount += (BracketTable."Upper Limit" - BracketTable."Lower Limit" + 1) * BracketTable.Percentage / 100;
+                    if BracketTable.Type = BracketTable.Type::Amount then
+                        TableAmount += BracketTable.Amount
+                        else
+                        TableAmount += (BracketTable."Upper Limit" - BracketTable."Lower Limit" + 1) * BracketTable.Amount / 100;
                     END;
             UNTIL BracketTable.NEXT = 0;
         END;
@@ -2198,9 +2205,11 @@ codeunit 52203476 "Payroll Processing"
         Emp.Reset();
         Emp.SetRange("No.", EmpNo);
         Emp.SetRange("Pay Period Filter", PayPeriod);
+        Emp.findfirst();
         Emp.CalcFields("Basic Pay", "Gross Pay", "Taxable Pay", "Regular Pay");
         payrollTransactionCodes.Reset();
         PayrollTransactionCodes.SetRange(Statutory, true);
+        PayrollTransactionCodes.SetRange("Transaction Type",PayrollTransactionCodes."Transaction Type"::Deduction);
         if PayrollTransactionCodes.FindSet() then begin
             repeat
                 PayrollEmployeeTransaction.Reset();
@@ -2363,10 +2372,16 @@ codeunit 52203476 "Payroll Processing"
         IF BracketTable.FINDSet() THEN BEGIN
             REPEAT
                 IF ((BaseAmount >= BracketTable."Lower Limit") AND (BaseAmount < BracketTable."Upper Limit")) THEN BEGIN
-                    TableAmount := TableAmount + (BaseAmount - BracketTable."Lower Limit") * BracketTable.Percentage / 100;
+                if BracketTable.Type = BracketTable.Type::Amount then
+                    TableAmount := TableAmount + BracketTable.Amount
+                else
+                    TableAmount := TableAmount + (BaseAmount - BracketTable."Lower Limit") * BracketTable.Amount / 100;
                 END ELSE
                     IF (BaseAmount >= BracketTable."Upper Limit") THEN BEGIN
-                        TableAmount := TableAmount + (BracketTable."Upper Limit" - BracketTable."Lower Limit") * BracketTable.Percentage / 100;
+                    if BracketTable.Type = BracketTable.Type::Amount then
+                        TableAmount := TableAmount + BracketTable.Amount
+                        else
+                        TableAmount := TableAmount + (BracketTable."Upper Limit" - BracketTable."Lower Limit") * BracketTable.Amount / 100;
                     END;
             UNTIL BracketTable.NEXT = 0;
         END;
@@ -2474,7 +2489,7 @@ codeunit 52203476 "Payroll Processing"
         BasicSalary := 0;
         PayrollsalCard.Reset;
         PayrollsalCard.SetRange("Employee Code", EmpNo);
-        if PayrollsalCard.Find('-') then begin
+        if PayrollsalCard.FindLast() then begin
             BasicSalary := PayrollsalCard."Basic Pay";
         end;
     end;
@@ -2490,34 +2505,58 @@ codeunit 52203476 "Payroll Processing"
         EndDate: Date;
         nonworkingDays: Decimal;
         Factory: Codeunit IanSoftFactory;
+        LeaveDays:Decimal;
+        DaysBeforeJoining: Integer;
+        DaysAfterTermination: Integer;
+        Emp:Record Employee;
     begin
+        DaysBeforeJoining := 0;
+        DaysAfterTermination := 0;
         DaysinMonth := 0;
+        LeaveDays := 0;
         LeaveDaysinMonth := 0;
         //Remove Leave Days and check if terminated
         MonthStartDate := CalcDate('<-CM>', PayPeriod);
         MonthEndDate := CalcDate('<CM>', PayPeriod);
         DaysinMonth := (MonthEndDate - MonthStartDate) + 1;
-        // EmpLeaveApp.Reset();
-        // EmpLeaveApp.SetRange("Employee No", EmpCode);
-        // EmpLeaveApp.SetFilter("End Date", '>=%1', MonthStartDate);
-        // EmpLeaveApp.SetRange(Status, EmpLeaveApp.Status::Approved);
-        // //EmpLeaveApp.SetRange(Post, true);
-        // if EmpLeaveApp.FindSet() then begin
-        //     repeat
-        //         if EmpLeaveApp."Start Date" < MonthStartDate then
-        //             StartDate := MonthStartDate
-        //         else
-        //             StartDate := EmpLeaveApp."Start Date";
-        //         if EmpLeaveApp."End Date" > MonthEndDate then
-        //             EndDate := MonthEndDate
-        //         else
-        //             EndDate := EmpLeaveApp."End Date";
-        //         LeaveDaysinMonth += (EndDate - StartDate);
-        //         LeaveDaysinMonth := Factory.BaseCalendarRemoveNonWorkingDays(StartDate, EndDate, false, false, false);
-        //     until EmpLeaveApp.Next() = 0;
-        // end;
+         Emp.Get(EmpCode);
+        if Emp."Termination Date" <> 0D then begin
+            if Emp."Termination Date" < MonthStartDate  then
+                exit(0);
+           if Emp."Termination Date" < MonthEndDate  then
+                MonthEndDate := Emp."Termination Date";
+            DaysWorked := DaysWorked - (DaysBeforeJoining + DaysAfterTermination);
+        end;
+        if Emp."Employment Date" <> 0D then begin
+            if Emp."Employment Date" > MonthStartDate then
+                MonthStartDate := Emp."Employment Date";
+                if Emp."Employment Date" > MonthEndDate then
+                exit(0);
+        end;
+        EmpLeaveApp.Reset();
+        EmpLeaveApp.SetRange("Employee No", EmpCode);
+        EmpLeaveApp.SetFilter("End Date", '>=%1', MonthStartDate);
+        EmpLeaveApp.SetRange(Status, EmpLeaveApp.Status::Approved);
+        //EmpLeaveApp.SetRange(Post, true);
+        if EmpLeaveApp.FindSet() then begin
+            repeat
+                if EmpLeaveApp."Start Date" < MonthStartDate then
+                    StartDate := MonthStartDate
+                else
+                    StartDate := EmpLeaveApp."Start Date";
+                if EmpLeaveApp."End Date" > MonthEndDate then
+                    EndDate := MonthEndDate
+                else
+                    EndDate := EmpLeaveApp."End Date";
+                LeaveDaysinMonth := (EndDate - StartDate)+1;
+                LeaveDaysinMonth :=LeaveDaysinMonth - Factory.BaseCalendarRemoveNonWorkingDays(StartDate, EndDate, false, false, false);
+                LeaveDays+=LeaveDaysinMonth;
+            until EmpLeaveApp.Next() = 0;
+        end;
         nonworkingDays := Factory.BaseCalendarRemoveNonWorkingDays(MonthStartDate, MonthEndDate, false, false, false);
-        DaysWorked := DaysinMonth - (LeaveDaysinMonth + nonworkingDays);
+        DaysWorked := DaysinMonth - (LeaveDays+ nonworkingDays);
+        
+       
         exit(DaysWorked);
     end;
 
