@@ -199,7 +199,7 @@ page 52203658 "Job Application Card"
             {
                 SubPageLink = "Job Application No." = FIELD("No.");
                 ApplicationArea = All;
-                Editable = false;
+               // Editable = false;
             }
         }
     }

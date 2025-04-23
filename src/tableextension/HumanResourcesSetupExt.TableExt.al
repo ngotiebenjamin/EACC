@@ -410,6 +410,14 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
             TableRelation = "Country/Region";
         }
+        field(500138;"Car Loan Nos";Code[20])
+        {
+            TableRelation = "No. Series".Code;
+        }
+        field(500139;"Mortgage Application Nos";Code[20])
+        {
+            TableRelation = "No. Series".Code;
+        }
         
        
     }

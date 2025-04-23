@@ -4,6 +4,7 @@ page 52203642 "Interviewing Committee Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "Interviewing Committee";
+    PromotedActionCategories = 'New,Process,Reports,Request Approval,Approval';
 
     layout
     {

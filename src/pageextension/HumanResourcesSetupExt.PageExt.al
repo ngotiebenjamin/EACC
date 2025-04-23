@@ -196,6 +196,14 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 {
                     ApplicationArea = All;
                 }
+                field("Car Loan Nos";Rec."Car Loan Nos")
+                {
+                    ApplicationArea = All;
+                }
+                field("Mortgage Application Nos";Rec."Mortgage Application Nos")
+                {
+                    ApplicationArea = All;
+                }
                 //field("Expertriate Nos."; Rec."Expertriate Nos.") { ApplicationArea = all; }
                 field("New Employee Nos."; Rec."New Employee Nos.") { ApplicationArea = all; }
                 field("Seconded Nos."; Rec."Seconded Nos.") { ApplicationArea = all; }

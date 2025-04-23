@@ -13378,6 +13378,76 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table List Of Schools - Field Institution - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1122778004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Loan Calculator</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Calculator - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1122778004 - Field 665443949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Calculator - Field Employee No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1122778004 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Calculator - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Loan Product Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 3594204533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field InActive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 1213267064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interest Rate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Interest Rate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 3702132136 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Maximum Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 2067073716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Installments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Maximum Installments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 29090838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rate Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Rate Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 29090838 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amortised,Straight Line,Reducing Balance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Rate Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 1093055731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Request Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 486415489 - Field 1093055731 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance,Car Loan,Mortgage</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Loan Product Type - Field Request Type - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 4128648626 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created By</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17928,6 +17998,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Religions - Field Religion - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2755709940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Repayment Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 1970472942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expected Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Expected Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 3806865217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Installment Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Installment Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 2036366240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Installment No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Installment No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 1682473398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interest Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Interest Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 3465500804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Month</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Month - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 1878897450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Principal Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Principal Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 3959455890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Request No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2755709940 - Field 2606309027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Running Balance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Repayment Schedule - Field Running Balance - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2917006192 - Field 985328067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>E-mail</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18134,14 +18254,24 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Imprest Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2590085546 - Field 411067720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Instalments</source>
+          <source>Instalments (Months)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Instalments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2590085546 - Field 1213267064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interest Rate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Interest Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2590085546 - Field 2191944843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Approval Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Last Approval Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2590085546 - Field 2025945561 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Product</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Loan Product - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2590085546 - Field 2228618656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Loan Type</source>
@@ -18223,6 +18353,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Purpose Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2590085546 - Field 29090838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rate Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Rate Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2590085546 - Field 29090838 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amortised,Straight Line,Reducing Balance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Rate Type - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 2590085546 - Field 2398451668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Receipt Amount</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18243,6 +18383,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Repayment Period - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2590085546 - Field 4289176515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Repayment Start Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Repayment Start Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2590085546 - Field 4270398966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Request For</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18259,7 +18404,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Request Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2590085546 - Field 1093055731 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance</source>
+          <source> ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance,Car Loan,Mortgage</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Request Type - Property OptionCaption</note>
         </trans-unit>
@@ -22623,6 +22768,161 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Tables - Control Table Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3566435452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Car Loan Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 1420553352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Amount Requested field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control Amount Requested - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 1480804031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control Employee Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 1964419135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control Employee No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 1213267064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Interest Rate field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control Interest Rate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 2025945561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Loan Product field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control Loan Product - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 29090838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Rate Type field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control Rate Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Control 2084350420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Repayment Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Control RepaymentSchedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 401516382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve the requested changes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action ApproveCommittee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 401516382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action ApproveCommittee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate the approval to a substitute approver.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Delegate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Delegate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 3770024583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action RejectCommitteeApproval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 3770024583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action RejectCommitteeApproval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 2002686996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Repayment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Calculate Loan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action Request Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 2068083478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Approvals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action &amp;Approvals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action CancelApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Approval Re&amp;quest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action CancelApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request approval of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action SendApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3566435452 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send A&amp;pproval Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan Card - Action SendApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2962442586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Car Loan List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2962442586 - Control 1420553352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Amount Requested field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan List - Control Amount Requested - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2962442586 - Control 1480804031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan List - Control Employee Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2962442586 - Control 1964419135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan List - Control Employee No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2962442586 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Car Loan List - Control No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2919421893 - Control 2516259491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Asset Assignment Subform</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24598,110 +24898,55 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action99 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 248850159 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Calender - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 248850159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Calender</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Calender - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 819016758 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave general setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 819016758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave General Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave general setup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2112311745 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Annual Leave Balances - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2112311745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Annual Leave Balances</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Annual Leave Balances - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2061235461 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Application History - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2061235461 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Reports</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Application History - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1683895682 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Balances - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1683895682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Balances</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Balances - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3392722024 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Days Dropped - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3392722024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Days Dropped</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Days Dropped - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2306564416 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Liability - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2306564416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Liability</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Liability - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3565420791 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Plan Schedule - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3565420791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Plan Schedule</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Plan Schedule - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1199519081 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Utilization Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1199519081 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Utilization Report"</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Utilization Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3117989090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Monthly Leave Application History - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3117989090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Monthly Leave Application History</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Monthly Leave Application History - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2419260452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Leave Types - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2419260452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Types</source>
@@ -25152,6 +25397,61 @@
           <source>Committees Pending Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Committes Pending Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2776019575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approved Car Loan List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Car Loan List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2962442586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Car Loan List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Car Loan List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3025182672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Car Loan Pending Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Car Loan Pending Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3909313851 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approved Mortgage List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Mortgage List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 1685161134 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Mortgage List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mortgage List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2248245892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mortgage Pending Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mortgage Pending Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3074588688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Salary Advance Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Advance Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3284801180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Salary Advance Purpose</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance Purpose - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 1283382913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approved Salary Advance List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Salary Advance List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3098119840 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Salary Advance List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3857532938 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Salary Advance Pending Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance Pending Approval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 545527678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Separation</source>
@@ -25628,20 +25928,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overtime Process - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 405751766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Overtime List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 405751766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approved Overtime List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Overtime List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2952358751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action New Overtime List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2952358751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Overtime List</source>
@@ -25653,270 +25943,135 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overtime Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1337584003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overtime Pending Approval List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1337584003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overtime Pending Approval List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overtime Pending Approval List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1626370751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overtime Report - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1626370751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overtime Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overtime Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1438520385 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1438520385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>payroll List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 644357069 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Get Detailed Variance - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 644357069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Detailed Variance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Get Detailed Variance - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3207370391 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Grant payroll Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3207370391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grant payroll Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Grant payroll Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 348716105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Gratuity Report - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 348716105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gratuity Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Gratuity Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 635689787 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Individual Allowance - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 635689787 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Individual Allowance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Individual Allowance - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1722078423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Individual Deductions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1722078423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Individual Deductions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Individual Deductions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 858516076 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Less than a third - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 858516076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Less than a third</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Less than a third - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3958130827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Net Pay Report - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3958130827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Net Pay Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Net Pay Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 527718946 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action NSSF Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 527718946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NSSF Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action NSSF Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3445324483 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P9 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3445324483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>P9</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P9 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3968100069 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PAYE Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3968100069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>PAYE Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PAYE Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2707394513 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payment Held - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2707394513 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payment Held</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payment Held - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 434266316 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action payroll Changes - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 434266316 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>payroll Changes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action payroll Changes - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3107033178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Company Deductions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3107033178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Company Deductions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Company Deductions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 4265966464 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Deduction Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 4265966464 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Deduction Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Deduction Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 614066537 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Deductions Report - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 614066537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Deductions Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Deductions Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2383125539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Grant Summary Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2383125539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Grant Summary Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Grant Summary Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3665276732 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Income Report - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3665276732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Income Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Income Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2785377890 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll new transactions - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2785377890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>payroll New Transactions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll new transactions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2478117536 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Breakdown - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2478117536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Summary Breakdown</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Breakdown - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2397350498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Company - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2397350498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Summary Company</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Company - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1944600454 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Standard - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1944600454 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Summary Standard</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Standard - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3757406498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Pension Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3757406498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pension Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Pension Report - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 583401398 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action SHIF Report - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 583401398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>SHIF Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action SHIF Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 319899765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Variance Report - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 319899765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Variance Report</source>
@@ -25928,70 +26083,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Bracket Tables - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3990883434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Paye Matrix - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3990883434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Paye Matrix</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Paye Matrix - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1305536227 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Historical Data - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1305536227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Historical Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Historical Data - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 439257618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Scales - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 439257618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Scales</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Scales - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2008245601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Transactions Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2008245601 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>payroll Transactions Codes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Transactions Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3261449576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Posting Groups - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3261449576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Posting Groups</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Posting Groups - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1544048901 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Rates &amp; Ceillings - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1544048901 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rates &amp; Ceillings</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Rates &amp; Ceillings - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3757659715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action EFT File - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3757659715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EFT File</source>
@@ -26008,30 +26128,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Historical Data - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1617436249 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P10 File - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1617436249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>p10 File</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P10 File - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 664444159 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P9 Years - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 664444159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>P9 Years</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P9 Years - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 906825949 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Periods - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 906825949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Periods</source>
@@ -26048,100 +26153,50 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Performance Management - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3618852775 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Closed Appraisal List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3618852775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closed Appraisal List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Closed Appraisal List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1832142512 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Agreement List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1832142512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Year Agreement List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Agreement List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2526465366 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Appraisee List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2526465366 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Year Appraisee List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Appraisee List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 335068209 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Line Manager List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 335068209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Year Line Manager List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Line Manager List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2895369787 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Overview List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2895369787 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Year Overview List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action End Year Overview List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 209193652 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Objective List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 209193652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Manager Objective List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Objective List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3784070637 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Agreement List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3784070637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Agreement List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Agreement List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3736087159 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Appraisee List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3736087159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Appraisee List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Appraisee List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 113870404 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Line Manager List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 113870404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Line Manager List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Line Manager List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3669583002 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Mid Year Overview List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3669583002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Overview List</source>
@@ -26153,20 +26208,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Nulified Appraisal List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3299079973 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Objective Setting List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3299079973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Objective Setting List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Objective Setting List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1189451019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Objective Approval List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1189451019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview Objective Approval List</source>
@@ -26208,190 +26253,95 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Training needs from appraisal - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1397442512 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Appraisee Appraisal - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1397442512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisee Appraisal</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Appraisee Appraisal - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 841652441 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Closed Probation Appraisals - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 841652441 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closed Appraisal</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Closed Probation Appraisals - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1179691411 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Line Manager Appraisal - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1179691411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Manager Appraisal List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Line Manager Appraisal - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2420630715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Nullified Probation Appraisals - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2420630715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Nullified Appraisals</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Nullified Probation Appraisals - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2760226204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Overview Appraisal Approval - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2760226204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview Appraisal Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action PIP Overview Appraisal Approval - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3803519735 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisee Appraisal - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3803519735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisee Appraisal</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisee Appraisal - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3095963603 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisee Objective Setting - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3095963603 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisee Objective Setting List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisee Objective Setting - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3128744626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Closed Probation Appraisals - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3128744626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closed Appraisal</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Closed Probation Appraisals - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2689259476 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Appraisal - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2689259476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Manager Appraisal List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Appraisal - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 207692823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Objective Approval - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 207692823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Manager Objective Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Objective Approval - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 282457788 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Nullified Probation Appraisals - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 282457788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Nullified Appraisals</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Nullified Probation Appraisals - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2899624851 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Appraisal Approval - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2899624851 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview Appraisal Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Appraisal Approval - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3268093628 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Manager Objective Approval - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3268093628 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview Manager Objective Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Manager Objective Approval - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1791995653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisal Calender - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1791995653 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisal Calender</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisal Calender - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2088464203 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisal ratings - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2088464203 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisal ratings</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisal ratings - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2869352985 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Competence Behaviours - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2869352985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Competence Behaviours</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Competence Behaviours - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2696298597 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Competence Categories - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2696298597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Competence Categories</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Competence Categories - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1841474978 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Type of Support - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1841474978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type of Support</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Type of Support - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2445205953 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraisee Appraisal List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2445205953 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisee Appraisal List</source>
@@ -26403,20 +26353,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Appraiser Appraisal List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2646586856 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Closed Appraisals - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2646586856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closed Appraisals</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Closed Appraisals - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2206667233 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Line Manager Objective Approval List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2206667233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Manager Objective Approval List</source>
@@ -26428,11 +26368,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Appraisal List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3913042510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Overview Manager Objective Approval List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3913042510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview Manager Objective Approval List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -26443,20 +26378,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Short term Agreement Appraisal List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3539350306 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Short Term Nullified Appraisals - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3539350306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Nullified Appraisals</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Short Term Nullified Appraisals - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2712695537 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Short Term Objective Setting List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2712695537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Objective Setting List</source>
@@ -26562,56 +26487,6 @@
           <source>Staff Mail List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Staff Mail List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3074588688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Advance Report - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3074588688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Salary Advance Report</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Advance Report - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3284801180 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance Purpose - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3284801180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Salary Advance Purpose</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance Purpose - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1283382913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Salary Advance List - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1283382913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approved Salary Advance List</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Approved Salary Advance List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3098119840 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance List - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3098119840 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Salary Advance List</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3857532938 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit the codes for item charges that you can assign to purchase and sales transactions to include any added costs, such as freight, physical handling, and insurance that you incur when purchasing or selling items. This is important to ensure correct inventory valuation. For purchases, the landed cost of a purchased item consists of the vendor's purchase price and all additional direct item charges that can be assigned to individual receipts or return shipments. For sales, knowing the cost of shipping sold items can be as vital to your company as knowing the landed cost of purchased items.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance Pending Approval - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3857532938 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Salary Advance Pending Approval</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Salary Advance Pending Approval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2073998253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set Up</source>
@@ -27253,6 +27128,11 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page InsuranceList - Control Policy Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2832743292 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New,Process,Reports,Request Approval,Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Property PromotedActionCategories</note>
+        </trans-unit>
         <trans-unit id="Page 2832743292 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -27722,6 +27602,161 @@
           <source>You do not have required permissions to access this Page.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Medical Types Setup - NamedType Text000</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mortgage Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 1420553352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Amount Requested field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control Amount Requested - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 1480804031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control Employee Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 1964419135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control Employee No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 1213267064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Interest Rate field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control Interest Rate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 2025945561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Loan Product field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control Loan Product - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 29090838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Rate Type field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control Rate Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Control 2084350420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Repayment Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Control RepaymentSchedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 401516382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve the requested changes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action ApproveCommittee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 401516382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action ApproveCommittee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate the approval to a substitute approver.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Delegate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Delegate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 3770024583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action RejectCommitteeApproval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 3770024583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action RejectCommitteeApproval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 2002686996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Repayment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Calculate Loan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action Request Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 2068083478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Approvals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action &amp;Approvals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action CancelApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Approval Re&amp;quest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action CancelApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request approval of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action SendApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2093253928 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send A&amp;pproval Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage Card - Action SendApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1685161134 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mortgage List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1685161134 - Control 1420553352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Amount Requested field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage List - Control Amount Requested - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1685161134 - Control 1480804031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage List - Control Employee Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1685161134 - Control 1964419135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage List - Control Employee No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1685161134 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Mortgage List - Control No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2355079647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MS Graph Setup</source>
@@ -28312,6 +28347,51 @@
           <source>Self,Other</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Salary Advance - NamedType Text0001</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Repayment Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 1970472942 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Expected Date field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Expected Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 3806865217 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Installment Amount field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Installment Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 2036366240 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Installment No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Installment No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 1682473398 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Interest Amount field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Interest Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 3465500804 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Month field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Month - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 1878897450 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Principal Amount field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Principal Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 3959455890 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Request No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Request No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2755709940 - Control 2606309027 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Running Balance field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Repayment Schedule - Control Running Balance - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 813761899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Req Sychometric Questions</source>
@@ -29132,6 +29212,86 @@
           <source>Send A&amp;pproval Request</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Commitee - Action SendApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New,Process,Reports,Request Approval,Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Property PromotedActionCategories</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 401516382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve the requested changes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action ApproveCommittee - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 401516382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action ApproveCommittee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 1013253961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate the approval to a substitute approver.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Delegate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 1013253961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delegate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Delegate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 3770024583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action RejectCommitteeApproval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 3770024583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reject</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action RejectCommitteeApproval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Request Approval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 2068083478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Approvals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action &amp;Approvals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the approval request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action CancelApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Approval Re&amp;quest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action CancelApprovalRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request approval of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action SendApprovalRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send A&amp;pproval Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action SendApprovalRequest - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 22939641 - Control 2256317303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Global Dimension 1 Code</source>
@@ -31658,6 +31818,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Board Position - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 1402571522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Car Loan Nos</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Car Loan Nos - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 770740365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Change Request Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -31847,6 +32012,11 @@
           <source>Maximum S Advance Applications</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Maximum S Advance Applications - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 1243759500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Mortgage Application Nos</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Mortgage Application Nos - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 1822545494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>New Employee Nos.</source>

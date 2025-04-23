@@ -84,8 +84,8 @@ table 52203678 "Request Header"
         field(5; "Request Type"; Option)
         {
             DataClassification = CustomerContent;
-            OptionCaption = ' ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance';
-            OptionMembers = " ",Imprest,Surrender,Claim,"Petty Cash","Staff_Board Allowance","Re-imbursement","Salary Advance";
+            OptionCaption = ' ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance,Car Loan,Mortgage';
+            OptionMembers = " ",Imprest,Surrender,Claim,"Petty Cash","Staff_Board Allowance","Re-imbursement","Salary Advance","Car Loan",Mortgage;
 
             trigger OnValidate()
             begin
@@ -486,6 +486,7 @@ table 52203678 "Request Header"
         }
         field(57; Instalments; Decimal)
         {
+            Caption = 'Instalments (Months)';
             DataClassification = CustomerContent;
             Editable = false;
         }
@@ -597,6 +598,52 @@ table 52203678 "Request Header"
                                                                                 Status = CONST(Approved)));
             FieldClass = FlowField;
         }
+        field(69; "Interest Rate"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if "Interest Rate" < 0 then
+                    Error('Interest rate cannot be less than 0');
+            end;
+        }
+        field(70; "Loan Product"; Code[30])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Loan Product Type"."Code" where("Request Type" = FIELD("Request Type"),
+                                                            "InActive" = CONST(true));
+            Caption = 'Product';
+            trigger OnValidate()
+            var
+                LoanProductType: Record "Loan Product Type";
+            begin
+                if LoanProductType.Get("Loan Product") then begin
+                    LoanProductType.TestField("Interest Rate");
+                    LoanProductType.TestField("Maximum Amount");
+                    LoanProductType.TestField("Maximum Installments");
+                    LoanProductType.TestField("Rate Type");
+                    "Interest Rate" := LoanProductType."Interest Rate";
+                    // "Repayment Period" := LoanProductType."Repayment Period";
+                    //  "Repayment Start Date" := LoanProductType."Repayment Start Date";
+                    "Rate Type" := LoanProductType."Rate Type";
+                end;
+            end;
+        }
+        field(71; "Repayment Start Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if "Repayment Start Date" < Today then
+                    Error('Repayment start date cannot be less than today');
+            end;
+        }
+        field(72; "Rate Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionCaption = 'Amortised,Straight Line,Reducing Balance';
+            OptionMembers = Amortised,"Straight Line","Reducing Balance";
+        }
     }
 
     keys
@@ -620,13 +667,29 @@ table 52203678 "Request Header"
         HumanResourcesSetup: Record "Human Resources Setup";
     begin
         if "No." = '' then begin
-            if "Request Type" in ["Request Type"::"Salary Advance"] then begin
+            Case "Request Type" of
+                "Request Type"::"Salary Advance":
+                    begin
                 HumanResourcesSetup.Get;
                 HumanResourcesSetup.TestField("Salary Advance Nos.");
                 "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Salary Advance Nos.", Today, true);
                 "Year of Application" := Date2DMY(Today, 3);
                 Validate("Loan Type");
             end;
+                "Request Type"::Mortgage:
+                    begin
+                        HumanResourcesSetup.Get;
+                        HumanResourcesSetup.TestField("Mortgage Application Nos");
+                        "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Mortgage Application Nos", Today, true);
+                    end;
+                "Request Type"::"Car Loan":
+                    begin
+                        HumanResourcesSetup.Get;
+                        HumanResourcesSetup.TestField("Car Loan Nos");
+                        "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Car Loan Nos", Today, true);
+                    end;
+            end;
+
         end;
 
 

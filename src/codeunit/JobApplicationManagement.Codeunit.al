@@ -209,7 +209,7 @@ codeunit 52203473 "Job Application Management"
                 until JobReqSpecifications.Next = 0;
             end;
         end;
-        exit(false);
+        exit(true);
     end;
 
     local procedure GetAcademicSector("Academic Qualification": Text[150]): Text

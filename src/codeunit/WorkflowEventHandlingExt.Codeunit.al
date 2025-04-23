@@ -464,6 +464,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
     procedure RunWorkflowOnSendRequestHeaderForApproval(var RequestHeader: Record "Request Header")
     begin
+        OnBeforesendRequestHeaderForApproval(RequestHeader);
         WorkflowManagement.HandleEvent(RunWorkflowOnSendRequestHeaderForApprovalCode, RequestHeader);
     end;
 
@@ -473,6 +474,11 @@ codeunit 52203488 "Workflow Event Handling Ext"
     procedure RunWorkflowOnCancelRequestHeaderApprovalRequest(var RequestHeader: Record "Request Header")
     begin
         WorkflowManagement.HandleEvent(RunWorkflowOnCancelRequestHeaderApprovalRequestCode, RequestHeader);
+    end;
+    [IntegrationEvent(false, false)]
+    procedure OnBeforesendRequestHeaderForApproval(var RequestHeader: Record "Request Header")
+    begin
+
     end;
     /*************************************Committee**********************************/
     procedure RunWorkflowOnSendCommitteeForApprovalCode(): Code[128]

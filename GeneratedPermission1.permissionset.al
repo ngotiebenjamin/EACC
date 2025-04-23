@@ -1240,7 +1240,7 @@ permissionset 52203424 GeneratedPermission1
         page "Qualification Criteria"=X,
         page "Recommended Trainings"=X,
         page Religions=X,
-        page "Repayment Schedule"=X,
+        page "Salary Adv Repayment Schedule"=X,
         page "Report Receivers"=X,
         page "Reported Case List"=X,
         page "Requisition Grants"=X,

@@ -25,6 +25,10 @@ page 52203659 "Job Application List"
                 {
                     Applicationarea = all;
                 }
+                field("E-Mail";Rec."E-Mail")
+                {
+                    Applicationarea = all;
+                }
                 field("Job Description"; Rec."Job Description")
                 {
                     Applicationarea = all;

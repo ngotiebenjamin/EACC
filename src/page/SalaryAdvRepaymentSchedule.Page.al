@@ -1,4 +1,4 @@
-page 52203804 "Repayment Schedule"
+page 52203804 "Salary Adv Repayment Schedule"
 {
     DeleteAllowed = false;
     InsertAllowed = false;
