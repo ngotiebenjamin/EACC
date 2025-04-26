@@ -335,7 +335,8 @@ codeunit 52203471 "Hr Training Management"
         TrainingApplication."Training Need Description" := TrainingNeed.Description;
         TrainingApplication."Training Calender" := TrainingNeed."Appraisal Calender";
         TrainingApplication.Division := TrainingNeed."Global Dimension 1 Code";
-        TrainingApplication."Expected Cost" := TrainingNeed."Approved Cost";
+        TrainingApplication.CalcFields("Total Cost");
+        TrainingApplication."Expected Cost" := TrainingNeed."Total Cost";
         Employee.Get(TrainingNeed."Employee No");
         TrainingApplication."Line Manager" := Employee."Manager No.";
         TrainingApplication."Manager Name" := Employee."Line Manager Name";
@@ -935,5 +936,308 @@ codeunit 52203471 "Hr Training Management"
         BatchISBlankMsg: Label 'Batch name is blank';
         ExcelImportSucess: Label 'Excel is successfully imported.';
         Pack: Page "Config. Package Card";
+
+    Procedure RequestTrainingNeedApproval(TrainingNeed: Record "Training Need")
+    var
+        PageManagement: Codeunit "Page Management";
+        RecRef: RecordRef;
+        DocumentURL: Text;
+    begin
+        Recref := TrainingNeed.RecordId.GetRecord();
+        DocumentURL := PageManagement.GetWebUrl(RecRef, Page::"Training Need Card");
+        SendTraininingNeedToLineManager(TrainingNeed."Document No", DocumentURL);
+    end;
+
+    Procedure SendTraininingNeedToLineManager(TrainingNeedNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingNeed: Record "Training Need";
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Emp: Record Employee;
+        Sup: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        TrainingNeed.Reset();
+        TrainingNeed.Get(TrainingNeedNo);
+        OnbeforeSendTrainingNeedToLineManager(TrainingNeed);
+        TrainingNeed.Status := TrainingNeed.Status::"Pending Approval";
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Supervisor;
+        TrainingNeed.Validate("Employee No");
+        TrainingNeed.Modify;
+        Emp.Get(TrainingNeed."Employee No");
+        Sup.Get(Emp."Manager No.");
+        Recepient.Add(Sup."Company E-Mail");
+        Subject := 'Training Need Approval';
+        Body := 'Dear ' + Format(Sup.FullName()) + ', <br><br>' + Format(Emp.FullName()) + '<b> (' + Emp."No." + ')<b>' +
+              ' has sent their training need for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br>' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeSendTrainingNeedToLineManager(TrainingNeed: Record "Training Need")
+    begin
+    end;
+
+    Procedure ApproveTrainingNeed(TrainingNeedNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingNeed: Record "Training Need";
+        HR: Boolean;
+    begin
+
+        TrainingNeed.Reset();
+        TrainingNeed.Get(TrainingNeedNo);
+        if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::HR then
+            HR := true
+        else
+            HR := false;
+        if HR then
+            HRApproveTrainingNeed(TrainingNeedNo, UrLToSend)
+        else
+            LineManagerApproveTrainingNeed(TrainingNeedNo, UrLToSend);
+    end;
+
+    local Procedure LineManagerApproveTrainingNeed(TrainingNeedNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingNeed: Record "Training Need";
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Emp: Record Employee;
+        Sup: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        TrainingNeed.Reset();
+        TrainingNeed.Get(TrainingNeedNo);
+        OnbeforeLineManagerApproveTrainingNeed(TrainingNeed);
+        TrainingNeed.Status := TrainingNeed.Status::"Pending Approval";
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::HR;
+        TrainingNeed.Modify;
+        ForwardTrainingNeedToHR(TrainingNeed);
+        Emp.Get(TrainingNeed."Employee No");
+        Sup.Get(TrainingNeed.Supervisor);
+        Recepient.Add(Emp."Company E-Mail");
+        Subject := 'Training Need Approval';
+        Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(Sup.FullName()) +
+              ' has approved your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' + ' and has been forwarded to Human Resources Department for Approval.' +
+              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeLineManagerApproveTrainingNeed(TrainingNeed: Record "Training Need")
+    begin
+    end;
+
+    Procedure RejectTrainingNeed(TrainingNeedNo: Code[20])
+    var
+        TrainingNeed: Record "Training Need";
+    begin
+        TrainingNeed.Get(TrainingNeedNo);
+        RejectTrainingNeed(TrainingNeed);
+    end;
+
+    local Procedure RejectTrainingNeed(TrainingNeed: Record "Training Need")
+    var
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Emp: Record Employee;
+        Sup: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        RejectionComment: Text;
+        HR: Boolean;
+    begin
+        OnbeforeLineManagerRejectTrainingNeed(TrainingNeed);
+        if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::HR then begin
+            RejectionComment := TrainingNeed."HR Comment";
+            HR := true;
+        end
+        else
+            RejectionComment := TrainingNeed."Supervisor Comment";
+        TrainingNeed.Status := TrainingNeed.Status::Rejected;
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Rejected;
+        TrainingNeed.Modify;
+
+        Emp.Get(TrainingNeed."Employee No");
+        if HR then
+            Sup.Get(TrainingNeed.HRO)
+        else
+            Sup.Get(Emp."Manager No.");
+        Recepient.Add(Emp."Company E-Mail");
+        Subject := 'Training Need Rejection';
+        Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(Sup.FullName()) +
+              ' has rejected your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')';
+        Body := Body + 'with the following comments:';
+        Body := Body + '<br><br>' + Format(RejectionComment) + '<br><br>';
+        Body := Body + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeLineManagerRejectTrainingNeed(TrainingNeed: Record "Training Need")
+    begin
+    end;
+
+    Procedure ForwardTrainingNeedToHR(TrainingNeed: Record "Training Need")
+    var
+
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Emp: Record Employee;
+        Sup: Record Employee;
+        HR: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        OnbeforeForwardTrainingNeedToHR(TrainingNeed);
+        TrainingNeed.Status := TrainingNeed.Status::"Pending Approval";
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::HR;
+        TrainingNeed.Modify;
+        Emp.Get(TrainingNeed."Employee No");
+        Sup.Get(TrainingNeed.Supervisor);
+        HR.Get(TrainingNeed.HRO);
+        Recepient.Add(HR."Company E-Mail");
+        Subject := 'Training Need Approval';
+        Body := 'Dear ' + Format(HR.FullName()) + ', <br><br>' +
+                Format(Sup.FullName()) + ' has approved ' + Emp.FullName() + ' (' + Emp."No." + ')' + 'training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' +
+                ' and has been forwarded to Human Resources Department for your Approval.';
+        Body := Body + 'with the following comments:';
+        Body := Body + '<br><br>' + Format(TrainingNeed."Supervisor Comment") + '<br><br>';
+        Body := Body + 'Kindly log into the employee self service to approve or reject the training need.<br><br>';
+        Body := Body + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeForwardTrainingNeedToHR(TrainingNeed: Record "Training Need")
+    begin
+    end;
+
+    local Procedure HRApproveTrainingNeed(TrainingNeedNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingNeed: Record "Training Need";
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        Emp: Record Employee;
+        HR: Record Employee;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        RejectionComment: Text;
+    begin
+        TrainingNeed.Reset();
+        TrainingNeed.Get(TrainingNeedNo);
+        OnbeforeHRApproveTrainingNeed(TrainingNeed);
+        TrainingNeed.Status := TrainingNeed.Status::Approved;
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Approved;
+        TrainingNeed.Modify;
+        OnafterHRApproveTrainingNeed(TrainingNeed);
+        Emp.Get(TrainingNeed."Employee No");
+        HR.Get(TrainingNeed.HRO);
+        Recepient.Add(Emp."Company E-Mail");
+        Subject := 'Training Need Approval';
+        Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(HR.FullName()) +
+              ' has approved your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' +
+              ' and is now included in the Annual Training Plan.';
+        // Body := Body + 'with the following comments:';
+        // Body := Body + '<br><br>' + Format(TrainingNeed."HR Comment") + '<br><br>';
+        Body := Body + Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeHRApproveTrainingNeed(TrainingNeed: Record "Training Need")
+    begin
+    end;
+
+    //[IntegrationEvent(false, false)]
+    local procedure OnafterHRApproveTrainingNeed(TrainingNeed: Record "Training Need")
+    begin
+        SendTrainingNeedToTrainingPlan(TrainingNeed);
+    end;
+
+    Procedure ApproveTrainingNeed(TrainingNeed: Record "Training Need")
+    var
+        PageManagement: Codeunit "Page Management";
+        RecRef: RecordRef;
+        DocumentURL: Text;
+    begin
+        RecRef := TrainingNeed.RecordId.GetRecord();
+        DocumentURL := PageManagement.GetWebUrl(RecRef, Page::"Training Need Card");
+        ApproveTrainingNeed(TrainingNeed."Document No", DocumentURL);
+    end;
+
+
+    Procedure SendTrainingNeedToTrainingPlan(TrainingNeed: Record "Training Need")
+    var
+        TrainingPlan: Record "Training Plan";
+        TrainingPlanLine: Record "Training Plan Line";
+        TrainingPlanLineb: Record "Training Plan Line";
+        TrainingCalendar: Record "Training Calender";
+        Noseries: Codeunit "No. Series";
+        HumanResourcesSetup: Record "Human Resources Setup";
+    begin
+        if TrainingNeed."Sent To Plan" and (TrainingNeed."Plan Line No." <> 0) then begin
+            TrainingPlanLineb.Reset();
+            TrainingPlanLineb.SetRange("Plan No.", TrainingNeed."Training Calender");
+            TrainingPlanLineb.SetRange("Line No.", TrainingNeed."Plan Line No.");
+            if TrainingPlanLineb.FindFirst() then begin
+                TrainingPlanLineb.Validate("Plan No.", TrainingNeed."Training Calender");
+                TrainingPlanLineb.Validate(Type, TrainingPlanLine.Type::Individual);
+                TrainingPlanLineb.Validate("Need No.", TrainingNeed."Document No");
+                TrainingPlanLineb.Validate("Employee No.", TrainingNeed."Employee No");
+                TrainingPlanLineb."Training Need Description" := TrainingNeed.Description;
+                TrainingPlanLineb.Validate("Training Source", TrainingNeed."Training Source");
+                TrainingPlanLineb.Validate("Training Category", TrainingNeed."Training Category");
+                TrainingPlanLineb."Training Title" := TrainingNeed."Training Title";
+                TrainingPlanLineb.Validate(Trainer, TrainingNeed."Proposed Trainer");
+                TrainingPlanLineb."Training Mode" := TrainingNeed."Training Mode";
+                TrainingPlanLineb.Modify(true);
+            end else
+                Error('Training Plan Line not found');
+            exit;
+        end;
+        TrainingPlan.Reset();
+        TrainingPlan.setrange("Calender Code", TrainingNeed."Training Calender");
+        if not TrainingPlan.FindFirst() then begin
+            TrainingPlan.Init();
+            TrainingPlan.Validate("Calender Code", TrainingNeed."Training Calender");
+            HumanResourcesSetup.Get;
+            TrainingPlan."Plan No." := Noseries.GetNextNo(HumanResourcesSetup."Training Plan Nos");
+            TrainingPlan.Insert();
+        end;
+        TrainingPlanLine.Init();
+        TrainingPlanLine.Validate("Plan No.", TrainingNeed."Training Calender");
+        TrainingPlanLine.Validate(Type, TrainingPlanLine.Type::Individual);
+        TrainingPlanLine.Validate("Need No.", TrainingNeed."Document No");
+        TrainingPlanLine.Validate("Employee No.", TrainingNeed."Employee No");
+        TrainingPlanLine."Training Need Description" := TrainingNeed.Description;
+        TrainingPlanLine.Validate("Training Source", TrainingNeed."Training Source");
+        TrainingPlanLine.Validate("Training Category", TrainingNeed."Training Category");
+        TrainingPlanLine."Training Title" := TrainingNeed."Training Title";
+        TrainingPlanLine.Validate(Trainer, TrainingNeed."Proposed Trainer");
+        TrainingPlanLine."Training Mode" := TrainingNeed."Training Mode";
+        // TrainingPlanLine.GetNextNo(TrainingPlanLine);
+        if TrainingPlanLine.Insert(true) then begin
+            TrainingNeed."Sent To Plan" := true;
+            TrainingNeed."Plan Line No." := TrainingPlanLine."Line No.";
+            TrainingNeed.Modify(true);
+        end else
+            Error('Could not insert training plan line');
+    end;
+
+
 }
 

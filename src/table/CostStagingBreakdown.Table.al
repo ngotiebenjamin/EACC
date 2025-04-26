@@ -7,29 +7,29 @@ table 52203463 "Cost Staging Breakdown"
     {
         field(1; "Application No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Cost Description"; Text[30])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Training Cost";
         }
         field(3; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Line No"; Integer)
         {
             AutoIncrement = true;
-            DataClassification = CustomerContent;
+            
         }
         field(5; Editable; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "Employee No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Training Calendar"; Code[50])
         {

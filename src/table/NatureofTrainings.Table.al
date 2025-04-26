@@ -7,7 +7,6 @@ table 52203637 "Nature of Trainings"
     {
         field(1; Nature; Text[50])
         {
-            DataClassification = CustomerContent;
         }
     }
 
@@ -20,6 +19,12 @@ table 52203637 "Nature of Trainings"
 
     fieldgroups
     {
+        fieldgroup(DropDown;Nature)
+        {
+        }
+        fieldgroup(Brick;Nature)
+        {
+        }
     }
 }
 

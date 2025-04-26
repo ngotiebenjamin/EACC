@@ -366,5 +366,27 @@ codeunit 52203496 "Organisation Management"
         end;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Hr Training Management", 'OnbeforeSendTrainingNeedToLineManager', '', false, false)]
+    local procedure OnbeforeSendTrainingNeedToLineManager(TrainingNeed: Record "Training Need")
+    var
+        Supervisor: array[3] of Code[50];
+        i: Integer;
+        Emp: Record Employee;
+    begin
+        TrainingNeed.SetLoadFields("Employee No");
+        TrainingNeed.TestField("Employee No");
+        Clear(Supervisor);
+        //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+        for i := 1 to 3 do begin
+            Supervisor[i] := GetEmployeeSupervisors(TrainingNeed."Employee No") [i];
+        end;
+        Emp.Get(TrainingNeed."Employee No");
+        if (Supervisor[1] <> '') and (Emp."Manager No." <> Supervisor[1]) then begin
+            Emp.Validate("Manager No.", Supervisor[1]);
+            Emp.Modify();
+            Commit();
+        end;
+
+    end;
 
 }

@@ -92,8 +92,10 @@ table 52203725 "Training Plan"
         TrainingCalender.Reset();
         TrainingCalender.SetRange(Closed, false);
         TrainingCalender.SetRange("Current Period", true);
-        if TrainingCalender.FindFirst() then
-            Validate("Calender Code", TrainingCalender."Calender Code")
+        if TrainingCalender.FindFirst() then begin
+            Validate("Calender Code", TrainingCalender."Calender Code");
+            Rec."Plan No." := Rec."Calender Code";
+        end
         else
             Error('No training calender of description [%1] was found', TrainingCalender.GetFilters);
 

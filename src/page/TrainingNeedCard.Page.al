@@ -19,12 +19,10 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
-                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
-                {
-                    Applicationarea = all;
-                }
+
                 field("Employee Specific"; Rec."Employee Specific")
                 {
+                    Visible = false;
                     Applicationarea = all;
                 }
                 field("Employee No"; Rec."Employee No")
@@ -35,27 +33,38 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
+                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
+                {
+                    Applicationarea = all;
+                }
+                field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
+                {
+                    Applicationarea = all;
+                }
                 field("From Appraisal"; Rec."From Appraisal")
                 {
                     Applicationarea = all;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
                 }
                 field("Appraisal Calender"; Rec."Appraisal Calender")
                 {
                     Applicationarea = all;
+                    Visible = Rec."From Appraisal";
                 }
                 field("Appraisal Period"; Rec."Appraisal Period")
                 {
                     Applicationarea = all;
+                    Visible = Rec."From Appraisal";
                 }
                 field(Supervisor; rec.Supervisor)
                 {
                     Editable = false;
+                    Visible = Rec."From Appraisal";
                 }
                 field("Training Source"; Rec."Training Source")
-                {
-                    Applicationarea = all;
-                }
-                field("Training Objective"; Rec."Training Objective")
                 {
                     Applicationarea = all;
                 }
@@ -63,7 +72,26 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
+                field("Category Name"; Rec."Category Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Training Title"; rec."Training Title")
+                {
+                    Applicationarea = all;
+                    MultiLine = true;
+                }
+                field("Training Objective"; Rec."Training Objective")
+                {
+                    Applicationarea = all;
+                    MultiLine = true;
+                }
+
                 field("Proposed Trainer"; Rec."Proposed Trainer")
+                {
+                    Applicationarea = all;
+                }
+                field("Trainer Name"; Rec."Trainer Name")
                 {
                     Applicationarea = all;
                 }
@@ -75,24 +103,99 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
-                field("Approved Cost"; Rec."Approved Cost")
+                field("Total Cost"; Rec."Total Cost")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
-                field("Group"; rec.Group)
+                field("Supervisor Comment"; Rec."Supervisor Comment")
                 {
                     Applicationarea = all;
+                    MultiLine = true;
                 }
-                field("Target Group"; Rec."Target Group")
+                field("HR Comment"; Rec."HR Comment")
                 {
                     Applicationarea = all;
+                    MultiLine = true;
                 }
+
+            }
+            part("Training Need Cost"; "Training Need Cost")
+            {
+                ApplicationArea = all;
+                Caption = 'Cost Breakdown';
+                SubPageLink = "Need No." = field("Document No"), "Need Type" = const(Individual);
+                UpdatePropagation = Both;
             }
         }
     }
 
     actions
     {
+        area(Processing)
+        {
+            action("Request Approval")
+            {
+                Applicationarea = all;
+                Caption = 'Request Approval';
+                Image = SendTo;
+                Visible = SendApprovalVisible;
+                trigger OnAction()
+                begin
+                    if Rec.Status = Rec.Status::New then begin
+                        TrainingManagement.RequestTrainingNeedApproval(Rec);
+                    end else
+                        Message('You can only request approval for new training needs.');
+                end;
+            }
+            action(Approve)
+            {
+                Applicationarea = all;
+                Caption = 'Approve';
+                Image = Approve;
+                Visible = ApproveVisible;
+                trigger OnAction()
+                begin
+                    if Rec.Status = Rec.Status::"Pending Approval" then begin
+                        TrainingManagement.ApproveTrainingNeed(Rec);
+                    end else
+                        Message('You can only approve training needs that are pending approval.');
+                end;
+            }
+            action(Reject)
+            {
+                Applicationarea = all;
+                Caption = 'Reject';
+                Image = Reject;
+                Visible = RejectVisible;
+                trigger OnAction()
+                begin
+                    if Rec.Status = Rec.Status::"Pending Approval" then begin
+                        TrainingManagement.RejectTrainingNeed(Rec."Document No");
+                    end else
+                        Message('You can only reject training needs that are pending approval.');
+                end;
+            }
+        }
     }
+    var
+        TrainingManagement: Codeunit "Hr Training Management";
+        SendApprovalVisible: Boolean;
+        ApproveVisible: Boolean;
+        RejectVisible: Boolean;
+
+    local Procedure SetControlVisibility()
+    begin
+        SendApprovalVisible := false;
+        ApproveVisible := false;
+        RejectVisible := false;
+
+        if Rec.Status = Rec.Status::New then
+            SendApprovalVisible := true
+        else if Rec.Status = Rec.Status::"Pending Approval" then begin
+            ApproveVisible := true;
+            RejectVisible := true;
+        end;
+    end;
 }
 

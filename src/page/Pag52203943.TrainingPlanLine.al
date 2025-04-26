@@ -1,0 +1,110 @@
+page 52203943 "Training Plan Line"
+{
+    ApplicationArea = All;
+    Caption = 'Training Plan Line';
+    PageType = ListPart;
+    SourceTable = "Training Plan Line";
+    
+    layout
+    {
+        area(Content)
+        {
+            repeater(General)
+            {
+                field("Plan No."; Rec."Plan No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Plan No. field.', Comment = '%';
+                }
+                field("Need No."; Rec."Need No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Need No. field.', Comment = '%';
+                }
+                field("Line No."; Rec."Line No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Line No. field.', Comment = '%';
+                }
+                 field("Type"; Rec."Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Type field.', Comment = '%';
+                }
+                field("Employee No."; Rec."Employee No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Employee No. field.', Comment = '%';
+                }
+                field("Employee Name"; Rec."Employee Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Employee Name field.', Comment = '%';
+                }
+                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Global Dimension 1 Code field.', Comment = '%';
+                }
+                field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Global Dimension 2 Code field.', Comment = '%';
+                }
+                field(Supervisor; Rec.Supervisor)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Supervisor field.', Comment = '%';
+                }
+                
+                
+                field("Training Title"; Rec."Training Title")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Training Title field.', Comment = '%';
+                }
+                field("Training Need Description"; Rec."Training Need Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Training Need Description field.', Comment = '%';
+                }
+                field("Training Objective"; Rec."Training Objective")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Training Objective field.', Comment = '%';
+                }
+                field("Training Category"; Rec."Training Category")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Training Category field.', Comment = '%';
+                }
+                field("Category Name"; Rec."Category Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Category Name field.', Comment = '%';
+                }
+                field("Training Mode"; Rec."Training Mode")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Training Mode field.', Comment = '%';
+                }
+                field("Training Source"; Rec."Training Source")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Training Source field.', Comment = '%';
+                }
+                field(Trainer; Rec.Trainer)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Trainer field.', Comment = '%';
+                }
+                field("Trainer Name"; Rec."Trainer Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Trainer Name field.', Comment = '%';
+                }
+               
+            }
+        }
+    }
+}

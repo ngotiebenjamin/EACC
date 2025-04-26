@@ -79,6 +79,10 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 ApplicationArea = all;
             }
             field("Maximum S Advance Applications"; Rec."Maximum S Advance Applications") { ApplicationArea = all; }
+            field("Training HRO";Rec."Training HRO")
+            {
+                ApplicationArea = All;
+            }
             field(HRO; Rec.HRO) { ApplicationArea = all; }
             field(HRM; Rec.HRM) { ApplicationArea = all; }
             field(HOH; Rec.HOH) { ApplicationArea = all; }

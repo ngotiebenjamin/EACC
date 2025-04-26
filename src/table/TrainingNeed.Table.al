@@ -8,7 +8,7 @@ table 52203724 "Training Need"
         {
            
         }
-        field(2; Description; Text[100])
+        field(2; Description; Text[200])
         {
            
         }
@@ -38,7 +38,10 @@ table 52203724 "Training Need"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee.FullName();
+                    Rec."Employee Name" := Employee.FullName();
+                    Rec."Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
+                    Rec."Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
+                    Rec.Supervisor := Employee."Manager No.";
                     "Employee Specific" := true;
                 end;
             end;
@@ -64,9 +67,9 @@ table 52203724 "Training Need"
            
             Editable = false;
         }
-        field(12; Supervisor; Code[50])
+        field(12; Supervisor; Code[20])
         {
-           
+           TableRelation = Employee."No.";
         }
         field(13; "Training Source"; Text[150])
         {
@@ -80,43 +83,95 @@ table 52203724 "Training Need"
         field(15; "Training Category"; Text[50])
         {
            TableRelation = "Training Category";
+           trigger OnValidate()
+            var
+                TrainingCategory: Record "Training Category";
+            begin
+                if TrainingCategory.Get("Training Category") then
+                    "Category Name" := TrainingCategory."Category Description";
+            end;
         }
-        field(16; "Proposed Trainer"; Text[250])
+        field(16; "Proposed Trainer"; Code[20])
         {
            
             TableRelation = "Hr Trainers";
             ValidateTableRelation =false;
+            trigger OnValidate()
+            var
+            HRTrainers: Record "Hr Trainers";
+            begin
+                if HRTrainers.Get("Proposed Trainer") then
+                    "Trainer Name" := HRTrainers.Name;
+            end;
         }
         field(17; Status; Option)
         {
            
-            OptionCaption = 'New,Approved,Rejected,Applied';
-            OptionMembers = New,Approved,Rejected,Applied;
+            OptionCaption = 'New,Pending Approval,Approved,Rejected';
+            OptionMembers = New,"Pending Approval",Approved,Rejected;
         }
-        field(18; "Approved Cost"; Decimal)
+        field(18; "Total Cost"; Decimal)
         {
-           
-        }
-        field(19; Group; Code[20])
-        {
-           TableRelation = Dimension.Code where(Blocked=const(false));
-        }
-        field(20; "Target Group"; Text[100])
-        {
-           TableRelation = "Dimension Value".Code where("Dimension Code"=field(Group));
+           FieldClass = FlowField;
+            CalcFormula = Sum("Training Need Cost".Amount WHERE("Need No." = field("Document No")));
+            Editable = false;
         }
         field(21; "No. Series"; Code[20])
         {
            
         }
-        field(22; "Training Mode"; Code[30])
+        field(22; "Training Mode"; Text[50])
         {
             TableRelation = "Nature of Trainings";
         }
-        field(23;"Training Calender";Code[30])
+        field(23;"Training Calender";Code[50])
         {
-            
+            TableRelation = "Training Calender"."Calender Code";
         }
+        field(24;"Global Dimension 2 Code";Code[20])
+        {
+            CaptionClass = '1,1,2';
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2)
+                ,Blocked=const(false),"Dimension 1 Link Code"=field("Global Dimension 1 Code"));
+        }
+        field(25;"Trainer Name";Text[100])
+        {
+            Editable = false;
+        }
+        field(26;"Category Name";Text[100])
+        {
+            Editable = false;
+        }
+        field(27;"Training Title";Text[200])
+        {
+
+        }
+        field(28;"Approval Status";Option)
+        {
+            OptionMembers = " ",Supervisor,HR,"Approved","Rejected";
+            OptionCaption = ',Supervisor,HR,Approved,Rejected';
+        }
+        field(29;HRO;Code[20])
+        {
+            TableRelation = Employee."No.";
+        }
+        field(30;"Supervisor Comment";Text[250])
+        {
+          
+        }
+        field(31;"HR Comment";Text[250])
+        {
+           
+        }
+        field(32;"Sent To Plan";Boolean)
+        {
+            Editable = false;
+        }
+        field(33;"Plan Line No.";Integer)
+        {
+            Editable = false;
+        }
+ 
     }
 
     keys
@@ -135,6 +190,7 @@ table 52203724 "Training Need"
         HumanResourcesSetup.Get;
         HumanResourcesSetup.TestField("Training Need Nos");
         "Document No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Need Nos", Today, true);
+        Rec.HRO := HumanResourcesSetup."Training HRO";
         "Created By" := UserId;
         "Created On" := Today;
 
@@ -142,7 +198,7 @@ table 52203724 "Training Need"
         TrainingCalender.SetRange(Closed, false);
         TrainingCalender.SetRange("Current Period", true);
         if TrainingCalender.FindFirst() then
-            Validate("Training Calender", TrainingCalender."Calender Code");
+            Rec.Validate("Training Calender", TrainingCalender."Calender Code");
     end;
 
     var

@@ -1723,6 +1723,7 @@ page 52203621 "HR Role Center"
             }
             group("Overtime Management")
             {
+                Visible = false;
                 group("Overtime Process")
                 {
                     Caption = 'Process';

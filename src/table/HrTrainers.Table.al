@@ -7,19 +7,19 @@ table 52203552 "Hr Trainers"
     {
         field(1; No; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; Name; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
-        field(3; Address; Code[20])
+        field(3; Address; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Postal Code"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Post Code".Code;
 
             trigger OnValidate()
@@ -33,47 +33,66 @@ table 52203552 "Hr Trainers"
         }
         field(5; City; Code[40])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "E-Mail"; Text[30])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Phone No"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; "Physical Location"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; "Contact Person"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(10; "Contact Person Phone No"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Contact Person E-mail"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; "Created By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; "Created On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(15; "Last Modified Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(16;"Vendor No.";Code[20])
+        {
+            TableRelation = Vendor;
+            trigger OnValidate()
+            var
+                Vendor: Record Vendor;
+            begin
+                Vendor.Reset();
+                Vendor.SetRange("No.", "Vendor No.");
+                if Vendor.FindFirst() then begin
+                    Name := Vendor.Name;
+                    Address := Vendor.Address;
+                    "Postal Code" := Vendor."Post Code";
+                    City := Vendor.City;
+                    "E-Mail" := Vendor."E-Mail";
+                    "Phone No" := Vendor."Phone No.";
+                end;
+            end;
         }
     }
 

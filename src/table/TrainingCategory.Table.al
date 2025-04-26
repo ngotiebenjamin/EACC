@@ -9,7 +9,7 @@ table 52203718 "Training Category"
         {
             
         }
-        field(2; "Category Description"; Text[70])
+        field(2; "Category Description"; Text[100])
         {
             
         }
@@ -24,6 +24,14 @@ table 52203718 "Training Category"
 
     fieldgroups
     {
+        fieldgroup(DropDown;"Category Code","Category Description")
+        {
+         
+        }
+        fieldgroup(Brick;"Category Code","Category Description")
+        {
+            
+        }
     }
 }
 

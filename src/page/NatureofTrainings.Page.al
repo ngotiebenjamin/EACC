@@ -19,8 +19,5 @@ page 52203716 "Nature of Trainings"
         }
     }
 
-    actions
-    {
-    }
 }
 

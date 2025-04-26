@@ -22,6 +22,10 @@ page 52203620 "Hr Trainers Card"
                 {
                     Applicationarea = all;
                 }
+                field("Vendor No.";Rec."Vendor No.")
+                {
+                    Applicationarea = all;
+                }
                 field(Address; Rec.Address)
                 {
                     Applicationarea = all;

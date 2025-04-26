@@ -236,19 +236,9 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
 
             trigger OnValidate()
             var
-                TrainingApplication: Record "Training Application";
+
             begin
-                if Rec.HRO <> '' then begin
-                    TrainingApplication.Reset();
-                    TrainingApplication.SetRange("Employee No", HRO);
-                    TrainingApplication.SetFilter(Status, '<>%1', TrainingApplication.Status::Closed);
-                    if TrainingApplication.FindSet then begin
-                        repeat
-                            TrainingApplication.Validate("HRO No", Rec.HRO);
-                            TrainingApplication.Modify;
-                        until TrainingApplication.Next = 0;
-                    end;
-                end;
+               
             end;
         }
         field(500114; "Succession Nos."; Code[20])
@@ -418,8 +408,40 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
             TableRelation = "No. Series".Code;
         }
-        
-       
+        field(500140; "Training HRO"; Code[20])
+        {
+            TableRelation = Employee."No.";
+            trigger OnValidate()
+            var
+                TrainingApplication: Record "Training Application";
+                TrainingNeed: Record "Training Need";
+            begin
+                IF xRec."Training HRO" <> Rec."Training HRO" then begin
+                    TrainingApplication.Reset();
+                    TrainingApplication.SetFilter(Status, '<>%1', TrainingApplication.Status::Closed);
+                    if TrainingApplication.FindSet then begin
+                        repeat
+                            TrainingApplication.Validate("HRO No", xRec."Training HRO");
+                            TrainingApplication.Modify;
+                        until TrainingApplication.Next = 0;
+                    end;
+                    TrainingNeed.Reset();
+                    TrainingNeed.SetRange("Employee No", xRec."Training HRO");
+                end;
+                TrainingNeed.Reset();
+                TrainingNeed.SetFilter(Status, '=%1|=%2', TrainingNeed.Status::New, TrainingNeed.Status::"Pending Approval");
+                if TrainingNeed.FindSet then begin
+                    repeat
+                        TrainingNeed.Validate(HRO, Rec."Training HRO");
+                        TrainingNeed.Modify;
+                    until TrainingNeed.Next = 0;
+                end;
+
+            end;
+        }
+
+
+
     }
     var
         AppraisalRatings: Record "Appraisal Ratings";

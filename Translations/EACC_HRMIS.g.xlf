@@ -8048,6 +8048,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Hr Trainers - Field Postal Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 527172458 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Hr Trainers - Field Vendor No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2774689820 - Field 2730530445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee no</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21103,10 +21108,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Appraisal Period - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1037560038 - Field 2655007196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approved Cost</source>
+        <trans-unit id="Table 1037560038 - Field 516071817 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Approved Cost - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Category Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1037560038 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created By</source>
@@ -21153,10 +21158,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Global Dimension 1 Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1037560038 - Field 739346273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Group</source>
+        <trans-unit id="Table 1037560038 - Field 1337243520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Global Dimension 2 Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Group - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Global Dimension 2 Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1037560038 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Series</source>
@@ -21174,7 +21179,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1037560038 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Approved,Rejected,Applied</source>
+          <source>New,Approved,Rejected</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Status - Property OptionCaption</note>
         </trans-unit>
@@ -21183,10 +21188,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Supervisor - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1037560038 - Field 2349232554 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Target Group</source>
+        <trans-unit id="Table 1037560038 - Field 3996842083 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Target Group - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Total Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1037560038 - Field 425087284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Trainer Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Trainer Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1037560038 - Field 3627553810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Calender</source>
@@ -21213,6 +21223,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Training Source - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1037560038 - Field 3512560340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Title</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Training Title - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2015678014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Need Category</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21227,6 +21242,56 @@
           <source>Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Category - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Need Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 636392376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 2946344431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Cost Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 2853697946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Editable</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Editable - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 3123372377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Line No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 2166986343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Need No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Need No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 2247012998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Need Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Need Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 2247012998 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Individual,Group Training</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Need Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 3996842083 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Total Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2268438827 - Field 2596593430 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Calendar</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need Cost - Field Training Calendar - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3605379141 - Field 3822566277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calender Code</source>
@@ -29933,6 +29998,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Costs - Control Cost Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 410164034 - Control 2268438827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost Breakdown</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Card - Control Training Need Cost - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2502345072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Need Categories</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -29947,6 +30017,41 @@
           <source>Specifies the value of the Description field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Categories - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost Breakdown</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Control 636392376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Amount field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Control Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Control 2946344431 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Cost Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Control Cost Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Control 3123372377 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Line No field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Control Line No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Control 2166986343 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Need No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Control Need No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Control 2247012998 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Need Type field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Control Need Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2268438827 - Control 3996842083 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Total Cost field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Need Cost - Control Total Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3605379141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Plan</source>
