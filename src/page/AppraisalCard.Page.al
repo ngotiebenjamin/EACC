@@ -98,6 +98,10 @@ page 52203439 "Appraisal Card"
                 {
                     Applicationarea = all;
                 }
+                field("End Year Score";Rec."End Year Score")
+                {
+                    Applicationarea =All;
+                }
                 field("Overall Score"; Rec."Overall Score")
                 {
                     Applicationarea = all;
@@ -122,6 +126,11 @@ page 52203439 "Appraisal Card"
                 {
                     Applicationarea = all;
                 }
+                field("Mid Year Score";Rec."Mid Year Score")
+                {
+                    ApplicationArea = All;
+                }
+
                 field("Mid Year Overrall rating"; Rec."Mid Year Overrall rating")
                 {
                     Applicationarea = all;

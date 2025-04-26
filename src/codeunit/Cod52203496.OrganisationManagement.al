@@ -337,7 +337,33 @@ codeunit 52203496 "Organisation Management"
             ShowApproverUserId := false;
             ShowResponseUserID := false;
         end;
-            
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Hr Appraisal Management", IanOnBeforeInitializeAppraisal, '', false, false)]
+    local procedure IanOnBeforeInitializeAppraisal(AppraisalCalendar: Record "Appraisal Calender")
+    var
+        Emp: Record Employee;
+        Supervisor: array[3] of Code[50];
+        i: Integer;
+    begin
+        Emp.Reset();
+        Emp.SetLoadFields("No.", "Global Dimension 1 Code", "Global Dimension 2 Code", "Global Dimension 3 Code", Status);
+        Emp.SetRange(Status, Emp.Status::Active);
+        IF Emp.FindSet() then begin
+            repeat
+                Clear(Supervisor);
+                //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                for i := 1 to 3 do begin
+                    Supervisor[i] := GetEmployeeSupervisors(Emp."No.") [i];
+
+                end;
+                if Supervisor[1] <> '' then
+                    Emp.Validate("Manager No.", Supervisor[1]);
+                if Supervisor[2] <> '' then
+                    Emp.Validate("Overview Manager", Supervisor[2]);
+                Emp.Modify();
+            until Emp.Next() = 0;
+        end;
     end;
 
 

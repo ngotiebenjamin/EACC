@@ -25,7 +25,7 @@ page 52203437 "Appraisal Calender"
                     Editable = PageFieldEditable;
                     Applicationarea = all;
                 }
-                field("Appraisal Period"; Rec."Appraisal Period")
+                field("Appraisal Frequency"; Rec."Appraisal Frequency")
                 {
                     Editable = PageFieldEditable;
                     Applicationarea = all;

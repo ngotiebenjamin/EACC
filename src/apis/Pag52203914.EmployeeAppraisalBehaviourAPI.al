@@ -112,6 +112,10 @@ page 52203914 EmployeeAppraisalBehaviourAPI
                 {
                     Applicationarea = all;
                 }
+                field(MidYearAppraiseeScore;Rec."Mid Year Appraisee Score")
+                {
+                    Applicationarea =All;
+                }
                 field(MidYearEmployeeRating; Rec."Mid Year Employee Rating")
                 {
                     Applicationarea = all;

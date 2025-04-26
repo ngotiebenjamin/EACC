@@ -50,7 +50,15 @@ page 52203512 "Employee Appraisal Behaviors"
                 {
                     Applicationarea = all;
                 }
+                field("Appraisee Score";Rec."Appraisee Score")
+                {
+                    Applicationarea = All;
+                }
                 field("Self Rating"; Rec."Self Rating")
+                {
+                    Applicationarea = all;
+                }
+                field("Agreed Rating"; Rec."Agreed Rating")
                 {
                     Applicationarea = all;
                 }
@@ -66,10 +74,7 @@ page 52203512 "Employee Appraisal Behaviors"
                 {
                     Applicationarea = all;
                 }
-                field("Agreed Rating"; Rec."Agreed Rating")
-                {
-                    Applicationarea = all;
-                }
+                
                 field("Overall Remarks"; Rec."Overall Remarks")
                 {
                     Applicationarea = all;
@@ -106,7 +111,15 @@ page 52203512 "Employee Appraisal Behaviors"
                 {
                     Applicationarea = all;
                 }
+                field("Mid Year Appraisee Score";Rec."Mid Year Appraisee Score")
+                {
+                    Applicationarea = All;
+                }
                 field("Mid Year Employee Rating"; Rec."Mid Year Employee Rating")
+                {
+                    Applicationarea = all;
+                }
+                field("Mid Year Score"; Rec."Mid Year Score")
                 {
                     Applicationarea = all;
                 }

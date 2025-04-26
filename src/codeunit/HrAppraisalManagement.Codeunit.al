@@ -1023,11 +1023,36 @@ codeunit 52203454 "Hr Appraisal Management"
     AppraisalRating: Record "Appraisal Ratings";
     Percentage: Decimal;
     begin
+        if Score > MaximumScore then
+        Error('Score %1 is greater than Maximum Score %2',Score,MaximumScore);
+           // Score := MaximumScore;
         Percentage :=0;
          if MaximumScore <> 0 then
         Percentage := (Score / MaximumScore) * 100;
         AppraisalRating.Reset();
-        AppraisalRating.SetRange("From Percentage", 0);
+        AppraisalRating.SetCurrentKey("Lower Limit");
+        AppraisalRating.Setfilter("Lower Limit", '<=%1', Percentage);
+        AppraisalRating.Setfilter("Upper Limit", '>=%1', Percentage);
+        if AppraisalRating.FindFirst() then begin
+            Rating := AppraisalRating.Rating;
+            exit(Rating);
+        end else
+            Rating := '';
+    end;
+
+    Procedure GetMinimumRateScore(Rating: Text[50]): Decimal
+    var
+        AppraisalRating: Record "Appraisal Ratings";
+        Percentage: Decimal;
+    begin
+        AppraisalRating.Reset();
+        AppraisalRating.SetCurrentKey("Lower Limit");
+        AppraisalRating.SetRange(Rating, Rating);
+        if AppraisalRating.FindFirst() then begin
+            Percentage := AppraisalRating."Lower Limit";
+            exit(Percentage);
+        end else
+            Percentage := 0;
     end;
 }
 

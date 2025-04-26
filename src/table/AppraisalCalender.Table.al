@@ -5,30 +5,30 @@ table 52203430 "Appraisal Calender"
     {
         field(1; "Calendar Code"; Code[40])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Calendar Description"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(3; "Calendar Type"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Predifined,Custom';
             OptionMembers = " ",Predifined,Custom;
         }
-        field(4; "Appraisal Period"; Option)
+        field(4; "Appraisal Frequency"; Option)
         {
-            DataClassification = CustomerContent;
-            OptionCaption = ' ,Monthly,Quarterly,Yearly';
-            OptionMembers = " ",Monthly,Quarterly,Yearly;
+            
+            OptionCaption = 'Bi-Annually,Annually';
+            OptionMembers = "Bi-Annually",Annually;
 
             trigger OnValidate()
             begin
-                if not ("Appraisal Period" in ["Appraisal Period"::" "]) then begin
+            //if not ("Appraisal Period" in ["Appraisal Period"::" "]) then begin
                     TestField("Period Start Date");
                     TestField("Period End Date");
-                end;
+              
 
                 // IF xRec."Appraisal Period"<>Rec."Appraisal Period" THEN
                 //  IF IanFindAppraisalCalenderLines("Calendar Code") THEN
@@ -47,7 +47,7 @@ table 52203430 "Appraisal Calender"
         }
         field(5; "Period Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -65,11 +65,11 @@ table 52203430 "Appraisal Calender"
         }
         field(6; "Period End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Period Length"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -84,27 +84,27 @@ table 52203430 "Appraisal Calender"
         }
         field(8; "Current Calender"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; Closed; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(10; "Closed By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Closed On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "Opened On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; "Opened By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; "Mid Year Appraisal Start Date"; Date)
         {
@@ -126,11 +126,11 @@ table 52203430 "Appraisal Calender"
         }
         field(20; "Long Term Objective End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(21; "Previous Calender"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 

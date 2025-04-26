@@ -318,15 +318,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Application Sychometric Quiz - Field Requisition No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1791995653 - Field 542303508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Appraisal Period</source>
+        <trans-unit id="Table 1791995653 - Field 1308048763 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Appraisal Frequency</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender - Field Appraisal Period - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender - Field Appraisal Frequency - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1791995653 - Field 542303508 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Monthly,Quarterly,Yearly</source>
+        <trans-unit id="Table 1791995653 - Field 1308048763 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bi-Annually,Annually</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender - Field Appraisal Period - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender - Field Appraisal Frequency - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 1791995653 - Field 3932961761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calendar Code</source>
@@ -598,6 +598,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field End Year Overview Approval - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 882026764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overall Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field End Year Score - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 423556712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Year Submition</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -733,6 +738,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Mid Year Overview Approval - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 131361417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mid Year Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Mid Year Score - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1392180077 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Submition</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -804,7 +814,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Over View Manager Comments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 380703177 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overall Score</source>
+          <source>Overall Rating</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Overall Score - Property Caption</note>
         </trans-unit>
@@ -2859,7 +2869,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Email Entries - Field Time Sent - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2214719330 - Field 2037228664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Agree</source>
+          <source>Agreement</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Agree - Property Caption</note>
         </trans-unit>
@@ -2882,6 +2892,11 @@
           <source>Appraisee Remark</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Appraisee Remark - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2214719330 - Field 4249642788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Appraisee Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Appraisee Score - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2214719330 - Field 3730244436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraiser Rating</source>
@@ -2938,6 +2953,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Mid Year Agreement - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2214719330 - Field 253538033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mid Year Appraisee Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Mid Year Appraisee Score - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2214719330 - Field 2000900665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Disagreement Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2983,6 +3003,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Peer 1 Remark - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2214719330 - Field 1054501237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Peer 1 Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Peer 1 Score - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2214719330 - Field 1179698460 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Peer 2</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2992,6 +3017,11 @@
           <source>Peer 2 Remark</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Peer 2 Remark - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2214719330 - Field 2267644428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Peer 2 Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal Behaviour - Field Peer 2 Score - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2214719330 - Field 1102446869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Self Rating</source>
@@ -3057,6 +3087,11 @@
           <source>Appraisal No</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Appraisal No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4293801402 - Field 4249642788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Appraisee Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Appraisee Score - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4293801402 - Field 1108556749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Appraisee Self Rating</source>
@@ -3147,6 +3182,11 @@
           <source>Mid Year Appraisee Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Mid Year Appraisee Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4293801402 - Field 253538033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mid Year Appraisee Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Mid Year Appraisee Score - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4293801402 - Field 2281157976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Disagreement Comment</source>
@@ -32522,6 +32562,26 @@
           <source>Sender Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Workflow User Group Member - Field Sender Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1669747314 - EnumValue 2660130648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entirely Agree</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Agreement Scale - EnumValue Entirely - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1669747314 - EnumValue 3233380724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mostly Agree</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Agreement Scale - EnumValue Mostly - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1669747314 - EnumValue 636880803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not at all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Agreement Scale - EnumValue Not at all - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1669747314 - EnumValue 1754276196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Somehow Agree</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Agreement Scale - EnumValue Somehow Agree - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4184763735 - EnumValue 2913119229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approved</source>

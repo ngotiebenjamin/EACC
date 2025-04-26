@@ -258,27 +258,27 @@ table 52203432 "Appraisal Header"
         }
         field(33; "New Emp. App. Status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Appraisee Level,Supervisor Level,HR Level,Closed';
             OptionMembers = " ","Appraisee Level","Supervisor Level","HR Level",Closed;
         }
         field(34; "Hr UserId"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(35; "Action Taken"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Confirmed,Probation Extension,Terminated';
             OptionMembers = " ",Confirmed,"Probation Extension",Terminated;
         }
         field(36; "New Employee"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(37; "Overview Manager"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = Employee."No.";
 
             trigger OnValidate()
@@ -294,35 +294,35 @@ table 52203432 "Appraisal Header"
         }
         field(38; "Action To Implement"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Extend Probation,Confirm Employeee,Terminate Employee';
             OptionMembers = " ","Extend Probation","Confirm Employee","Terminate Employee";
         }
         field(39; "Overview Manager Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(40; "Overview Manager UserID"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(41; "Is Short Term"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(42; "Recomended Action"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Perfomance Improvement';
             OptionMembers = " ","Perfomance Improvement";
         }
         field(43; "Is Perfomance Improvement"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(44; "Probation Recomended Action"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Confirm,Extend Probation,Terminate';
             OptionMembers = " ",Confirm,"Extend Probation",Terminate;
 
@@ -335,125 +335,125 @@ table 52203432 "Appraisal Header"
         }
         field(45; "Probation Extended"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(46; "Global Dimension 1 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(47; "Global Dimension 2 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(48; "Global Dimension 3 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(49; "Global Dimension 4 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(50; "Global Dimension 5 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(51; "Global Dimension 6 Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(52; "Technical Objective Score"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(53; "Qualitative Objective Score"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(54; "Over View Manager Comments"; Text[140])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(55; "Overall Score"; Text[50])
         {
-            DataClassification = CustomerContent;
+            Caption = 'Overall Rating';
         }
         field(56; "Is Long Term"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(57; "Supervisor Overall Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(58; "Overview Rejection Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(59; "Supervisor Rejection Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(60; "PIP Recomended Action"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Extend PIP,End PIP';
             OptionMembers = " ","Extend PIP","End PIP";
         }
         field(61; "One Point Done"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(62; "Eligible for one point"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(63; "Overview Mid Year Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(64; "Mid Year Overrall rating"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(65; "Line Manager Mid Year Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(66; "Objective Submition"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(67; "Objective Line Approval"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(68; "Objective Overview Approval"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(69; "Mid Year Submition"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70; "Mid Year Line Approval"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(71; "Mid Year Overview Approval"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(72; "End Year Submition"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(73; "End Year Line Approval"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(74; "End Year Overview Approval"; DateTime)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(75; "Employee Status"; Enum "Employee Status")
         {
@@ -469,16 +469,24 @@ table 52203432 "Appraisal Header"
         }
         field(77; "Mid Year Employee Comment"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(78; "End Year Employee Comment"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
          field(79; "Appraisal Status"; Option)
         {
             OptionCaption = ' ,Appraisee Level,Supervisor Level,Overview Manager,Agreement Level,Closed,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Overview Manager","Agreement Level",Closed,Nullified;
+        }
+        field(80;"Mid Year Score";Decimal)
+        {
+            
+        }
+        field(81;"End Year Score";Decimal)
+        {
+           Caption ='Overall Score'; 
         }
     }
 

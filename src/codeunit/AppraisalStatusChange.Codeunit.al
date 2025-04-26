@@ -224,12 +224,20 @@ codeunit 52203428 "Appraisal Status Change"
         Recepient: list of [Text];
         Body: Text;
         Subject: Text;
+        AppraisalCalendar: Record "Appraisal Calender";
+        MidYearAvailable: Boolean;
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             IanCheckCalenderDates(AppraisalHeader, true, false, false, IanSoftFactory.IanIsWebServiceUser(UserId));
+            AppraisalCalendar.Get(AppraisalHeader."Appraisal Period");
+            if AppraisalCalendar."Appraisal Frequency" = AppraisalCalendar."Appraisal Frequency"::Annually then
+                MidYearAvailable := false
+            else
+                MidYearAvailable := true;
             AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::Closed;
-            if not AppraisalHeader."Is Short Term" then begin
+           // if not AppraisalHeader."Is Short Term" then begin
+           if MidYearAvailable then begin
                 AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::"Appraisee Level"
             end else begin
                 AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Appraisee Level";
@@ -452,6 +460,7 @@ codeunit 52203428 "Appraisal Status Change"
         Subject: Text;
         EmployeeAppraisalKPIs: Record "Employee Appraisal KPIs";
         EmployeeAppraisalBehaviour: Record "Employee Appraisal Behaviour";
+        AgreementLevel: Enum "Agreement Scale";
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
@@ -459,24 +468,24 @@ codeunit 52203428 "Appraisal Status Change"
             IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, false);
             AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::"Agreement Level";
             if AppraisalHeader.Modify(true) then begin
-                EmployeeAppraisalKPIs.Reset();
-                EmployeeAppraisalKPIs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
-                EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
-                if EmployeeAppraisalKPIs.FindSet then begin
-                    repeat
-                        EmployeeAppraisalKPIs."Mid Year Agreement" := true;
-                        EmployeeAppraisalKPIs.Modify(true);
-                    until EmployeeAppraisalKPIs.Next = 0;
-                end;
-                EmployeeAppraisalBehaviour.Reset();
-                EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
-                EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
-                if EmployeeAppraisalBehaviour.FindSet then begin
-                    repeat
-                        EmployeeAppraisalBehaviour."Mid Year Agreement" := true;
-                        EmployeeAppraisalBehaviour.Modify(true);
-                    until EmployeeAppraisalBehaviour.Next = 0;
-                end;
+                // EmployeeAppraisalKPIs.Reset();
+                // EmployeeAppraisalKPIs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
+                // EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
+                // if EmployeeAppraisalKPIs.FindSet then begin
+                //     repeat
+                //         EmployeeAppraisalKPIs."Mid Year Agreement" := true;
+                //         EmployeeAppraisalKPIs.Modify(true);
+                //     until EmployeeAppraisalKPIs.Next = 0;
+                // end;
+                // EmployeeAppraisalBehaviour.Reset();
+                // EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
+                // EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
+                // if EmployeeAppraisalBehaviour.FindSet then begin
+                //     repeat
+                //         EmployeeAppraisalBehaviour."Mid Year Agreement" := EmployeeAppraisalBehaviour."Mid Year Agreement":: ;
+                //         EmployeeAppraisalBehaviour.Modify(true);
+                //     until EmployeeAppraisalBehaviour.Next = 0;
+                // end;
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
 
@@ -485,7 +494,7 @@ codeunit 52203428 "Appraisal Status Change"
 
                         Subject := 'Appraisal Agreement';
                         Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
-                              ' has sent your appraisal to agreement stage  for your action. <br>Kindly note that the objectives are marked as agreed by default ' +
+                              ' has sent your appraisal to agreement stage  for your action. <br>Kindly note that the objectives are marked as '+ format(AgreementLevel::Entirely)+' by default ' +
                               ' <br>Kindly follow the Link below to action: <br>' +
                               Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -861,6 +870,7 @@ codeunit 52203428 "Appraisal Status Change"
         Recepient: list of [Text];
         Body: Text;
         Subject: Text;
+        AgreementLevel: Enum "Agreement Scale";
         EmployeeAppraisalKPIs: Record "Employee Appraisal KPIs";
         EmployeeAppraisalBehaviour: Record "Employee Appraisal Behaviour";
     begin
@@ -879,15 +889,15 @@ codeunit 52203428 "Appraisal Status Change"
                         EmployeeAppraisalKPIs.Modify(true);
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
-                EmployeeAppraisalBehaviour.Reset();
-                EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
-                EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
-                if EmployeeAppraisalBehaviour.FindSet then begin
-                    repeat
-                        EmployeeAppraisalBehaviour.Agree := true;
-                        EmployeeAppraisalBehaviour.Modify(true);
-                    until EmployeeAppraisalBehaviour.Next = 0;
-                end;
+                // EmployeeAppraisalBehaviour.Reset();
+                // EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
+                // EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
+                // if EmployeeAppraisalBehaviour.FindSet then begin
+                //     repeat
+                //         EmployeeAppraisalBehaviour.Agree := true;
+                //         EmployeeAppraisalBehaviour.Modify(true);
+                //     until EmployeeAppraisalBehaviour.Next = 0;
+                // end;
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
 
@@ -896,7 +906,8 @@ codeunit 52203428 "Appraisal Status Change"
                         Subject := 'End Year Appraisal Agreement';
                         Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                               ' has sent your End Year appraisal for period : ' + Format(AppraisalHeader."Appraisal Period") +
-                              ' to agreement level;<br> Please avail yourself as soon as possible to complete this process' +
+                              ' to agreement level;<br> Please avail yourself as soon as possible to complete this process.' +
+                              '<br> Please note that the objectives are marked as '+ format(AgreementLevel::Entirely) +' by default ' +
                               '<br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
                     end;
@@ -1162,8 +1173,8 @@ codeunit 52203428 "Appraisal Status Change"
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Comments" = ' ' then
                             Error('Comment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
-                        if IsToOverview then
-                            EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
+                        // if IsToOverview then
+                        //     EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
                 EmployeeAppraisalBehaviour.Reset();
@@ -1176,8 +1187,8 @@ codeunit 52203428 "Appraisal Status Change"
                             Error('Assesment must have a value for competence [%1] behaviour [%2]', EmployeeAppraisalBehaviour."Behaviour Name");
                         if EmployeeAppraisalBehaviour."Mid Year Employee Comments" = '' then
                             Error('Comments must have a value for competence [%1] behaviour [%2]', EmployeeAppraisalBehaviour."Behaviour Name");
-                        if IsToOverview then
-                            EmployeeAppraisalBehaviour.TestField("Mid Year Agreement", true);
+                        // if IsToOverview then
+                        //     EmployeeAppraisalBehaviour.TestField("Mid Year Agreement", true);
                     until EmployeeAppraisalBehaviour.Next = 0;
                 end;
             end;
@@ -1194,8 +1205,8 @@ codeunit 52203428 "Appraisal Status Change"
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Comments" = ' ' then
                             Error('Comment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
-                        if IsToOverview then
-                            EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
+                        // if IsToOverview then
+                        //     EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
                 EmployeeAppraisalBehaviour.Reset();
@@ -1205,9 +1216,9 @@ codeunit 52203428 "Appraisal Status Change"
                 if EmployeeAppraisalBehaviour.FindSet then begin
                     repeat
                         EmployeeAppraisalBehaviour.TestField("Mid Year Supervisor Rating");
-                        if IsToOverview then
-                            if not EmployeeAppraisalBehaviour."Mid Year Agreement" then
-                                Error('The employee has disagreed on Behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
+                        //if IsToOverview then
+                            // if not EmployeeAppraisalBehaviour."Mid Year Agreement" then
+                            //     Error('The employee has disagreed on Behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
                         EmployeeAppraisalBehaviour.TestField("Mid Year Supervisor Comments");
                     until EmployeeAppraisalBehaviour.Next = 0;
                 end;
@@ -1238,9 +1249,9 @@ codeunit 52203428 "Appraisal Status Change"
                     repeat
                         if EmployeeAppraisalBehaviour."Appraiser Rating" = '' then
                             Error('Assesment must have a value for competence [%1] behaviour [%2]', EmployeeAppraisalBehaviour."Behaviour Name");
-                        if IsToOverview then
-                            if not EmployeeAppraisalBehaviour.Agree then
-                                Error('The employee has disagreed on Behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
+                        // if IsToOverview then
+                        //     if not EmployeeAppraisalBehaviour.Agree then
+                        //         Error('The employee has disagreed on Behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
                         if EmployeeAppraisalBehaviour."Overall Remarks" = '' then
                             Error('Supervisor remark must have a value');
                     until EmployeeAppraisalBehaviour.Next = 0;

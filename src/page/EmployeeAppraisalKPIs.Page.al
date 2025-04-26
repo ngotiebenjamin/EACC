@@ -29,6 +29,10 @@ page 52203514 "Employee Appraisal KPI's"
                 {
                     Applicationarea = all;
                 }
+                field("Mid Year Appraisee Score";Rec."Mid Year Appraisee Score")
+                {
+                    Applicationarea = all;
+                }
                 field("Mid Year Appraisee Assesment"; Rec."Mid Year Appraisee Assesment")
                 {
                     Applicationarea = all;
@@ -37,15 +41,20 @@ page 52203514 "Employee Appraisal KPI's"
                 {
                     Applicationarea = all;
                 }
+                 field("Mid Year Supervisor Assesment"; Rec."Mid Year Supervisor Assesment")
+                {
+                    Applicationarea = all;
+                }
                 field("Mid Year Appraisee Comments"; Rec."Mid Year Appraisee Comments")
                 {
                     Applicationarea = all;
                 }
-                field("Mid Year Supervisor Assesment"; Rec."Mid Year Supervisor Assesment")
+               
+                field("Mid Year Supervisor Comments"; Rec."Mid Year Supervisor Comments")
                 {
                     Applicationarea = all;
                 }
-                field("Mid Year Supervisor Comments"; Rec."Mid Year Supervisor Comments")
+                field("Appraisee Score";Rec."Appraisee Score")
                 {
                     Applicationarea = all;
                 }
@@ -54,6 +63,10 @@ page 52203514 "Employee Appraisal KPI's"
                     Applicationarea = all;
                 }
                 field("Employee Comments"; Rec."Employee Comments")
+                {
+                    Applicationarea = all;
+                }
+                field("KPI Score";Rec."KPI Score")
                 {
                     Applicationarea = all;
                 }

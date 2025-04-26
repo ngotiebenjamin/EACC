@@ -819,15 +819,15 @@ codeunit 52203470 "Hr Succession Planning"
                         EmployeeAppraisalKPIs.Modify(true);
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
-                EmployeeAppraisalBehaviour.Reset();
-                EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
-                EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
-                if EmployeeAppraisalBehaviour.FindSet then begin
-                    repeat
-                        EmployeeAppraisalBehaviour.Agree := true;
-                        EmployeeAppraisalBehaviour.Modify(true);
-                    until EmployeeAppraisalBehaviour.Next = 0;
-                end;
+                // EmployeeAppraisalBehaviour.Reset();
+                // EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
+                // EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
+                // if EmployeeAppraisalBehaviour.FindSet then begin
+                //     repeat
+                //         EmployeeAppraisalBehaviour.Agree := true;
+                //         EmployeeAppraisalBehaviour.Modify(true);
+                //     until EmployeeAppraisalBehaviour.Next = 0;
+                // end;
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
                         Recepient.Add(EmployeesHR."Company E-Mail");

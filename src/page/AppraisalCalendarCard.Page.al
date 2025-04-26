@@ -28,13 +28,30 @@ page 52203436 "Appraisal Calendar Card"
                 {
                     Applicationarea = all;
                 }
+                field("Appraisal Frequency"; Rec."Appraisal Frequency")
+                {
+                    Applicationarea = all;
+                    trigger OnValidate()
+                    begin
+                        if Rec."Appraisal Frequency" = Rec."Appraisal Frequency"::Annually then begin
+                            Rec."Mid Year Appraisal Start Date" := 0D;
+                            Rec."Mid Year Appraisal End Date" := 0D;
+                        end else begin
+                            // Rec."Mid Year Appraisal Start Date" := Rec."Period Start Date";
+                            // Rec."Mid Year Appraisal End Date" := Rec."Period End Date";
+                        end;
+                        CurrPage.Update();
+                    end;
+                }
                 field("Mid Year Appraisal Start Date"; Rec."Mid Year Appraisal Start Date")
                 {
                     Applicationarea = all;
+                    Visible = MidYearAvailable;
                 }
                 field("Mid Year Appraisal End Date"; Rec."Mid Year Appraisal End Date")
                 {
                     Applicationarea = all;
+                    Visible = MidYearAvailable;
                 }
                 field("Goal Setting Start Date"; Rec."Goal Setting Start Date")
                 {
@@ -123,6 +140,7 @@ page 52203436 "Appraisal Calendar Card"
         PageEditable: Boolean;
         AppraisalPeriodEditable: Boolean;
         HrAppraisalManagement: Codeunit "Hr Appraisal Management";
+        MidYearAvailable: Boolean;
 
     local procedure IanControlPageAppearance()
     begin
@@ -130,8 +148,9 @@ page 52203436 "Appraisal Calendar Card"
             PageEditable := false
         else
             PageEditable := true;
-
-
+            MidYearAvailable := true;
+            if Rec."Appraisal Frequency" = Rec."Appraisal Frequency"::Annually then
+            MidYearAvailable := false;
         if Rec."Calendar Type" in [Rec."Calendar Type"::Predifined] then
             AppraisalPeriodEditable := true
         else

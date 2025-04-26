@@ -24,19 +24,19 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(7; "Mid Year Appraisee Assesment"; Text[30])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(8; "Mid Year Appraisee Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(9; "Appraisee Self Rating"; Text[30])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(10; "Appraiser Rating"; Text[30])
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnLookup()
             begin
@@ -48,22 +48,23 @@ table 52203481 "Employee Appraisal KPIs"
 
             trigger OnValidate()
             begin
-                if "Appraiser Rating" = '' then begin
-                    "KPI Score" := 0;
-                    exit;
-                end;
+                // if "Appraiser Rating" = '' then begin
+                //     "KPI Score" := 0;
+                //     exit;
+                // end;
 
                 //Evaluate(RatingAsInteger, "Appraiser Rating");
-                if AppraisalRatings.Get(RatingAsInteger) then begin
-                    "KPI Score" := Round(Weight * (AppraisalRatings.Percentage / 100));
-                end;
+                // if AppraisalRatings.Get(RatingAsInteger) then begin
+                //     "KPI Score" := Round(Weight * (AppraisalRatings.Percentage / 100));
+                // end;
 
-                Commit;
+               // Commit;
                 // Agree:=TRUE;
-                Rec.Modify(true);
+                //Rec.Modify(true);
 
 
-
+                 TotalOverallRating := 0;
+                 EmployeeAppraisalKRAs.SetLoadFields("Appraisal No","Agreed Rating");
                 EmployeeAppraisalKRAs.SetAutoCalcFields("Agreed Rating");
                 EmployeeAppraisalKRAs.Reset();
                 EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal No");
@@ -90,26 +91,13 @@ table 52203481 "Employee Appraisal KPIs"
                 CompetencePercenatge := (HumanResourcesSetup."Competencies Percentage" / 100) * CompetenceOverallRating;
 
                 CombinedRating := TotalOverallRating + CompetenceOverallRating;
-
-
-                OverallRatingText := IanGetRating(Round(CombinedRating, 1, '='));
-
-
-                HumanResourcesSetup.Get;
-              //  Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility");
-
-                AppraisalRatings.Reset();
-                AppraisalRatings.SetRange("Rating Description", OverallRatingText);
-                if AppraisalRatings.FindFirst() then
-                  //  Evaluate(OverallRatingInteger, AppraisalRatings.Rating);
-
-                RatingForCurrent := 0;
-                AppraisalRatings.Reset();
-                AppraisalRatings.SetRange(Rating, Rec."Appraiser Rating");
-                if AppraisalRatings.FindFirst() then
-                  //  Evaluate(RatingForCurrent, AppraisalRatings.Rating);
-
+                OverallRatingInteger := Round(CombinedRating, 0.01, '=');
+        
+               OverallRatingText := AppraisalManagement.GetAppraisalRating(CombinedRating,100);
                 // ERROR(FORMAT(OverallRatingInteger));
+                HumanResourcesSetup.Get();
+                RatingForPassmark := AppraisalManagement.GetMinimumRateScore(HumanResourcesSetup."One Point Eligibility");
+
 
                 if OverallRatingInteger > RatingForPassmark then begin
                     if AppraisalHeader.Get("Appraisal No", "Employee No") then begin
@@ -122,14 +110,14 @@ table 52203481 "Employee Appraisal KPIs"
                                 AppraisalHeader."Probation Recomended Action" := AppraisalHeader."Probation Recomended Action"::Terminate;
                             AppraisalHeader.Modify(true);
                         end;
-                        if AppraisalHeader."Is Long Term" then begin
+                       // if AppraisalHeader."Is Long Term" then begin
                             AppraisalHeader."Recomended Action" := AppraisalHeader."Recomended Action"::"Perfomance Improvement";
                             AppraisalHeader."Eligible for one point" := false;
-                        end;
+                        //end;
                         if AppraisalHeader."Is Perfomance Improvement" then
                             AppraisalHeader."PIP Recomended Action" := AppraisalHeader."PIP Recomended Action"::"Extend PIP";
-                        AppraisalHeader."Overall Score" := OverallRatingText + ' ' + ('Score-' + Format(Round(CombinedRating, 1, '=')));
-                        ;
+                        AppraisalHeader."Overall Score" := OverallRatingText ;
+                        AppraisalHeader."End Year Score" := CombinedRating;
                         AppraisalHeader.Modify(true);
                     end;
                 end;
@@ -138,13 +126,14 @@ table 52203481 "Employee Appraisal KPIs"
                 if OverallRatingInteger <= RatingForPassmark then begin
                     if AppraisalHeader.Get("Appraisal No", "Employee No") then begin
                         AppraisalHeader."Probation Recomended Action" := AppraisalHeader."Probation Recomended Action"::Confirm;
-                        if AppraisalHeader."Is Long Term" then begin
+                       // if AppraisalHeader."Is Long Term" then begin
                             AppraisalHeader."Recomended Action" := AppraisalHeader."Recomended Action"::" ";
                             AppraisalHeader."Eligible for one point" := true;
-                        end;
+                        //end;
                         if AppraisalHeader."Is Perfomance Improvement" then
                             AppraisalHeader."PIP Recomended Action" := AppraisalHeader."PIP Recomended Action"::"End PIP";
-                        AppraisalHeader."Overall Score" := OverallRatingText + ' ' + ('Score-' + Format(CombinedRating));
+                        AppraisalHeader."Overall Score" := OverallRatingText;
+                        AppraisalHeader."End Year Score" := CombinedRating;
                         AppraisalHeader.Modify(true);
                     end;
                 end;
@@ -152,7 +141,7 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(11; Agree; Boolean)
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnLookup()
             begin
@@ -163,33 +152,31 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(12; "Disagreement Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(13; "Employee Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(14; "Mid Year Supervisor Assesment"; Text[30])
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnValidate()
             begin
-                if "Mid Year Supervisor Assesment" = '' then begin
-                    "Mid Year Score" := 0;
-                    exit;
-                end;
+                // if "Mid Year Supervisor Assesment" = '' then begin
+                //     "Mid Year Score" := 0;
+                //     exit;
+                // end;
 
                // Evaluate(RatingAsInteger, "Mid Year Supervisor Assesment");
-                if AppraisalRatings.Get(RatingAsInteger) then begin
-                    "Mid Year Score" := Round(Weight * (AppraisalRatings.Percentage / 100), 1, '=');
-                end;
+                // if AppraisalRatings.Get(RatingAsInteger) then begin
+                //     "Mid Year Score" := Round(Weight * (AppraisalRatings.Percentage / 100), 1, '=');
+                // end;
 
-                Commit;
-                Rec.Modify(true);
-
-
-
+                // Commit;
+                // Rec.Modify(true);
+                EmployeeAppraisalKRAs.SetLoadFields("Appraisal No","Mid Year Score");
                 EmployeeAppraisalKRAs.SetAutoCalcFields("Mid Year Score");
                 EmployeeAppraisalKRAs.Reset();
                 EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal No");
@@ -198,7 +185,7 @@ table 52203481 "Employee Appraisal KPIs"
                         TotalOverallRating += EmployeeAppraisalKRAs."Mid Year Score";
                     until EmployeeAppraisalKRAs.Next = 0;
                 end;
-
+                EmployeeAppraisalCompetence.SetLoadFields("Appraisal Code","Mid Year Overall Rating");
                 EmployeeAppraisalCompetence.SetAutoCalcFields("Mid Year Overall Rating");
                 EmployeeAppraisalCompetence.Reset();
                 EmployeeAppraisalCompetence.SetRange("Appraisal Code", Rec."Appraisal No");
@@ -216,44 +203,31 @@ table 52203481 "Employee Appraisal KPIs"
                 CombinedRating := CompetenceOverallRating + TotalOverallRating;
 
 
-                OverallRatingText := IanGetRating(CombinedRating);
+                OverallRatingText := AppraisalManagement.GetAppraisalRating(CombinedRating,100);
 
 
                 HumanResourcesSetup.Get;
-                //Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility");
-
-                AppraisalRatings.Reset();
-                AppraisalRatings.SetRange("Rating Description", OverallRatingText);
-                if AppraisalRatings.FindFirst() then
-                    //Evaluate(OverallRatingInteger, AppraisalRatings.Rating);
-
-                RatingForCurrent := 0;
-                AppraisalRatings.Reset();
-                AppraisalRatings.SetRange(Rating, Rec."Appraiser Rating");
-                if AppraisalRatings.FindFirst() then
-                    //Evaluate(RatingForCurrent, AppraisalRatings.Rating);
-
-                // ERROR(FORMAT(OverallRatingInteger));
-
+                //Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility")
                 if AppraisalHeader.Get("Appraisal No", "Employee No") then begin
-                    if AppraisalHeader."Is Long Term" then begin
-                        AppraisalHeader."Mid Year Overrall rating" := OverallRatingText + ' ' + ('Score-' + Format(CombinedRating));
+                   // if AppraisalHeader."Is Long Term" then begin
+                        AppraisalHeader."Mid Year Score" := CombinedRating;
+                        AppraisalHeader."Mid Year Overrall rating" := OverallRatingText;
                         AppraisalHeader.Modify(true);
-                    end;
+                  //  end;
                 end;
             end;
         }
         field(15; "Mid Year Supervisor Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(16; "End Year Supervisor Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(17; Weight; Decimal)
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnValidate()
             begin
@@ -279,7 +253,7 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(18; "Appraisee Self Rating Ex"; Text[30])
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnLookup()
             begin
@@ -290,7 +264,7 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(19; "Appraiser Rating Ex"; Text[30])
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnLookup()
             begin
@@ -301,7 +275,7 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(20; "Agree Ex"; Boolean)
         {
-            DataClassification = CustomerContent;
+           
 
             trigger OnLookup()
             begin
@@ -312,53 +286,75 @@ table 52203481 "Employee Appraisal KPIs"
         }
         field(21; "Disagreement Comments Ex"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(22; "Employee Comments Ex"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(23; "End Year Supervisor Comments E"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(24; "Overview Manager Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(25; "KPI Score"; Decimal)
         {
-            DataClassification = CustomerContent;
+           trigger OnValidate()
+           begin
+            Validate("Appraiser Rating",AppraisalManagement.GetAppraisalRating(Rec."KPI Score",Rec.Weight));
+           end;
         }
         field(26; "Move To PIP"; Boolean)
         {
-            DataClassification = CustomerContent;
+           
         }
         field(27; Target; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(29; "Non Achievement Reasons"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(30; "Target Status"; Option)
         {
-            DataClassification = CustomerContent;
+           
             OptionCaption = 'Achieved,Not Achieved,In Progress';
             OptionMembers = Achieved,"Not Achieved","In Progress";
         }
-        field(31; "Mid Year Agreement"; Boolean)
+        field(31; "Mid Year Agreement"; Enum "Agreement Scale")
         {
-            DataClassification = CustomerContent;
+           
         }
         field(32; "Mid Year Disagreement Comment"; Text[250])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(33; "Mid Year Score"; Decimal)
         {
-            DataClassification = CustomerContent;
+           trigger OnValidate()
+              begin
+                Validate("Mid Year Supervisor Assesment",AppraisalManagement.GetAppraisalRating(Rec."Mid Year Score",Rec.Weight));
+                
+            
+              end;
+        }
+        field(34; "Appraisee Score"; Decimal)
+        {
+           trigger OnValidate()
+           begin
+            Validate("Appraisee Self Rating",AppraisalManagement.GetAppraisalRating(Rec."Appraisee Score",Rec.Weight));
+           end;
+        }
+        field(35;"Mid Year Appraisee Score";Decimal)
+        {
+           trigger OnValidate()
+           begin
+            Validate("Mid Year Appraisee Assesment",AppraisalManagement.GetAppraisalRating(Rec."Mid Year Appraisee Score",Rec.Weight));
+           end;
         }
     }
 
@@ -405,6 +401,7 @@ table 52203481 "Employee Appraisal KPIs"
         CompetenceOverallRating: Decimal;
         CombinedRating: Decimal;
         AppraisalHeaderCopy: Record "Appraisal Header";
+        AppraisalManagement:Codeunit "Hr Appraisal Management";
 
     local procedure IanGetRating(RatingParam: Decimal): Text
     begin
