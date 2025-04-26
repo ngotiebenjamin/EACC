@@ -171,6 +171,18 @@ table 52203724 "Training Need"
         {
             Editable = false;
         }
+        field(34;Venue;Text[100])
+        {
+           
+        }
+        field(35;"Expected Start Date";Date)
+        {
+           
+        }
+        field(36;"Expected End Date";Date)
+        {
+           
+        }
  
     }
 

@@ -11,7 +11,7 @@ page 52203917 "Training Plan Lines"
         {
             repeater(General)
             {
-                field("Group No"; Rec."Group No")
+                field("Group Training No"; Rec."Group Training No")
                 {
                     Applicationarea = all;
                 }

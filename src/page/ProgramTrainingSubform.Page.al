@@ -10,7 +10,7 @@ page 52203800 "Program Training Subform"
         {
             repeater(Group)
             {
-                field("Group No"; Rec."Group No")
+                field("Group Training No"; Rec."Group Training No")
                 {
                     Applicationarea = all;
                 }

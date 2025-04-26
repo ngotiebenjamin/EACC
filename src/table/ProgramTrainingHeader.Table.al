@@ -3,7 +3,7 @@ table 52203673 "Program Training Header"
 
     fields
     {
-        field(1; "Group No"; Code[20])
+        field(1; "Group Training No"; Code[20])
         {
             DataClassification = CustomerContent;
         }
@@ -17,7 +17,7 @@ table 52203673 "Program Training Header"
         }
         field(4; "Total No of Traininees"; Integer)
         {
-            CalcFormula = Count("Program Training Lines" WHERE("Group No" = FIELD("Group No")));
+            CalcFormula = Count("Program Training Lines" WHERE("Group Training No" = FIELD("Group Training No")));
             FieldClass = FlowField;
         }
         field(5; "Created By"; Code[70])
@@ -139,7 +139,7 @@ table 52203673 "Program Training Header"
 
     keys
     {
-        key(Key1; "Group No")
+        key(Key1; "Group Training No")
         {
         }
     }
@@ -152,7 +152,7 @@ table 52203673 "Program Training Header"
     begin
         HumanResourcesSetup.Get;
         HumanResourcesSetup.TestField("Program wide Training Nos.");
-        "Group No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Program wide Training Nos.", Today, true);
+        "Group Training No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Program wide Training Nos.", Today, true);
 
         "Created By" := UserId;
         "Created On" := CurrentDateTime;

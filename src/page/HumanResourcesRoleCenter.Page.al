@@ -2012,7 +2012,7 @@ page 52203621 "HR Role Center"
                     }
                     action("Group Trainings")
                     {
-                        Visible =false;
+                        //Visible =false;
                         ApplicationArea = all;
                         Caption = 'Group Trainings';
                         Image = PostedOrder;

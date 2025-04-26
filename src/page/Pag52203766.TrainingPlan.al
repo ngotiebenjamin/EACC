@@ -33,7 +33,7 @@ page 52203766 "Training Plan"
                     ApplicationArea = All;
                 }
             }
-            part("Training Plan Lines";"Training Plan Lines")
+            part("Training Plan Lines";"Training Plan Line")
             {
                 Caption = 'Training Plan Lines';
                 SubPageLink = "Training Calender" = field("Calender Code");

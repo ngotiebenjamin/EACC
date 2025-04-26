@@ -382,11 +382,20 @@ codeunit 52203496 "Organisation Management"
         end;
         Emp.Get(TrainingNeed."Employee No");
         if (Supervisor[1] <> '') and (Emp."Manager No." <> Supervisor[1]) then begin
-            Emp.Validate("Manager No.", Supervisor[1]);
+            Emp.Validate("Manager No.", GetEmployeeNoFromUserID(Supervisor[1]));
             Emp.Modify();
             Commit();
         end;
 
+    end;
+
+    Procedure GetEmployeeNoFromUserID(UserID: Code[50]): Code[20]
+    var
+        UserSetup: Record "User Setup";
+        Employee: Record Employee;
+    begin
+        UserSetup.Get(UserID);
+        exit(UserSetup."Employee No.");
     end;
 
 }

@@ -63,8 +63,9 @@ table 52203725 "Training Plan"
         }
         field(11; "Total Cost"; Decimal)
         {
-            fieldclass = FlowField;
-             CalcFormula = Sum("Cost Staging Breakdown".Amount WHERE("Training Calendar" = FIELD("Calender Code")));
+            Editable = false;
+           FieldClass = FlowField;
+           CalcFormula = sum("Training Plan Cost".Amount where("Training Calender" = field("Calender Code")));
         }
      
     }

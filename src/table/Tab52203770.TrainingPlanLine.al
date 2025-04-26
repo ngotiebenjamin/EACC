@@ -5,9 +5,9 @@ table 52203770 "Training Plan Line"
     
     fields
     {
-        field(1; "Plan No."; Code[20])
+        field(1; "Training Calender"; Code[20])
         {
-            Caption = 'Plan No.';
+           
         }
         field(2; "Line No."; Integer)
         {
@@ -23,7 +23,7 @@ table 52203770 "Training Plan Line"
         {
             Caption = 'Need No.';
             TableRelation =  if (Type = const(Individual))"Training Need"."Document No" else
-            if (Type = const("Group Training"))  "Group Training Header"."Group No";
+            if (Type = const("Group Training"))  "Group Training Header"."Group Training No";
         }
         field(5; "Training Need Description"; Text[250])
         {
@@ -116,11 +116,38 @@ table 52203770 "Training Plan Line"
             Caption = 'Supervisor';
             TableRelation = Employee."No.";
         }
+        field(19;"Total Cost"; Decimal)
+        {
+            Caption = 'Total Cost';
+           FieldClass = FlowField;
+           CalcFormula = sum("Training Plan Cost".Amount where("Plan Line No."= field("Line No."),"Training Calender" = field("Training Calender")));
+        }
+        field(20;Venue; Text[100])
+        {
+            Caption = 'Venue';
+        }
+        field(21;"Expected Start Date"; Date)
+        {
+            Caption = 'Expected Start Date';
+        }
+        field(22;"Expected End Date"; Date)
+        {
+            Caption = 'Expected End Date';
+        }
+        field(23;Applied; Boolean)
+        {
+          
+        }
+        field(24;"Application No."; Code[20])
+        {
+            Caption = 'Application No.';
+
+        }
 
     }
     keys
     {
-        key(PK; "Plan No.","Line No.")
+        key(PK; "Training Calender","Line No.")
         {
             Clustered = true;
         }
@@ -137,7 +164,7 @@ table 52203770 "Training Plan Line"
        TrainingPlanLine: Record "Training Plan Line";
     begin
         TrainingPlanLine.Reset();
-        TrainingPlanLine.SetRange("Plan No.",Rec."Plan No.");
+        TrainingPlanLine.SetRange("Training Calender",Rec."Training Calender");
         if TrainingPlanLine.FindLast() then
             Rec."Line No." := TrainingPlanLine."Line No." + 1
         else

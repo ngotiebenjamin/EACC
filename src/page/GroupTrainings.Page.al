@@ -12,7 +12,7 @@ page 52203584 "Group Trainings"
         {
             repeater(Group)
             {
-                field("Group No"; Rec."Group No")
+                field("Group Training No"; Rec."Group Training No")
                 {
                     Applicationarea = all;
                 }
@@ -28,11 +28,11 @@ page 52203584 "Group Trainings"
                 {
                     Applicationarea = all;
                 }
-                field(Trainer; Rec.Trainer)
+                field(Trainer; Rec."Proposed Trainer")
                 {
                     Applicationarea = all;
                 }
-                field("Nature of training"; Rec."Nature of training")
+                field("Training Mode"; Rec."Training Mode")
                 {
                     Visible = false;
                 }

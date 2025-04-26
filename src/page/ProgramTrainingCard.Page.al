@@ -12,7 +12,7 @@ page 52203798 "Program Training Card"
         {
             group(General)
             {
-                field("Group No"; Rec."Group No")
+                field("Group Training No"; Rec."Group Training No")
                 {
                     Applicationarea = all;
                 }
@@ -84,7 +84,7 @@ page 52203798 "Program Training Card"
             part(Control17; "Program Training Subform")
             {
                 ApplicationArea = all;
-                SubPageLink = "Group No" = FIELD("Group No");
+                SubPageLink = "Group Training No" = FIELD("Group Training No");
             }
         }
     }
@@ -114,7 +114,7 @@ page 52203798 "Program Training Card"
                     if not Confirm('Are you sure you want to apply') then
                         exit;
 
-                    Message('Training no %1 has been generated ', HrTrainingManagement.IanMakeTrainingApplicationFromProgram(Rec."Group No", Rec.Requester));
+                    Message('Training no %1 has been generated ', HrTrainingManagement.IanMakeTrainingApplicationFromProgram(Rec."Group Training No", Rec.Requester));
                 end;
             }
             action("Cost BreakDowm")
@@ -124,7 +124,7 @@ page 52203798 "Program Training Card"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Staging Cost Breakdown";
-                RunPageLink = "Application No" = FIELD("Group No"),
+                RunPageLink = "Application No" = FIELD("Group Training No"),
                               "Employee No" = FIELD(Requester);
             }
         }

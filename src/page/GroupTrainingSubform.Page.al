@@ -8,9 +8,14 @@ page 52203585 "Group Training Subform"
     {
         area(content)
         {
+            field("No. of Nominees"; Rec."No. of Nominees")
+            {
+                Applicationarea = all;
+                Caption = 'No. of Nominees';
+            }
             repeater(Group)
             {
-                field("Group No"; Rec."Group No")
+                field("Group Training No"; Rec."Group Training No")
                 {
                     Applicationarea = all;
                 }
@@ -30,7 +35,7 @@ page 52203585 "Group Training Subform"
                 {
                     Applicationarea = all;
                 }
-                field("Nature of training"; Rec."Nature of training")
+                field("Training Mode"; Rec."Training Mode")
                 {
                     Applicationarea = all;
                 }
@@ -43,10 +48,6 @@ page 52203585 "Group Training Subform"
                     Applicationarea = all;
                 }
                 field("Training Need"; Rec."Training Need")
-                {
-                    Applicationarea = all;
-                }
-                field("Training Need Description"; Rec."Training Need Description")
                 {
                     Applicationarea = all;
                 }
@@ -78,34 +79,8 @@ page 52203585 "Group Training Subform"
     {
         area(Processing)
         {
-            action(Apply)
-            {
-                Image = Apply;
-                ApplicationArea = all;
-
-                trigger OnAction()
-                begin
-                    if not Confirm('Are you sure you want to apply') then
-                        exit;
-
-                    Message('Training no %1 has been generated ', HrTrainingManagement.IanMakeTrainingApplicationFromGroup(rec."Group No", Rec."Employee No"));
-                end;
-            }
-            action("Cost BreakDowm")
-            {
-                Image = CompareCost;
-                ApplicationArea = all;
-                RunObject = Page "Staging Cost Breakdown";
-                RunPageLink = "Application No" = FIELD("Group No"),
-                              "Employee No" = FIELD("Employee No");
-            }
-            action(Grants)
-            {
-                Image = CompareCost;
-                ApplicationArea = all;
-                RunObject = Page "Training Staging Grants";
-                RunPageLink = "Application No" = FIELD("Group No");
-            }
+           
+           
         }
     }
 

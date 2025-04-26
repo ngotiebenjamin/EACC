@@ -12,7 +12,7 @@ page 52203425 "Academic Training"
         {
             repeater(Group)
             {
-                field("Group No"; Rec."Group No")
+                field("Group Training No"; Rec."Group Training No")
                 {
                     Applicationarea = all;
                 }
@@ -171,7 +171,7 @@ page 52203425 "Academic Training"
                     if not Confirm('Are you sure you want to apply') then
                         exit;
 
-                    Message('Training no %1 has been generated ', HrTrainingManagement.IanMakeTrainingApplicationFromAcademic(Rec."Group No", Rec."Employee No"));
+                    Message('Training no %1 has been generated ', HrTrainingManagement.IanMakeTrainingApplicationFromAcademic(Rec."Group Training No", Rec."Employee No"));
                 end;
             }
             action("Cost BreakDowm")
@@ -182,7 +182,7 @@ page 52203425 "Academic Training"
                 PromotedIsBig = true;
                 ApplicationArea = all;
                 RunObject = Page "Staging Cost Breakdown";
-                RunPageLink = "Application No" = FIELD("Group No"),
+                RunPageLink = "Application No" = FIELD("Group Training No"),
                               "Employee No" = FIELD("Employee No");
             }
 

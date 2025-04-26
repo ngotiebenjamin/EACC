@@ -17,7 +17,7 @@
                 fieldelement(c14; "Academic Training"."Employee Name")
                 {
                 }
-                fieldelement(c1; "Academic Training"."Group No")
+                fieldelement(c1; "Academic Training"."Group Training No")
                 {
                 }
                 fieldelement(c2; "Academic Training"."Target Group")
@@ -116,7 +116,7 @@
                 fieldelement(c14; "Academic Training"."Employee Name")
                 {
                 }
-                fieldelement(c1; "Academic Training"."Group No")
+                fieldelement(c1; "Academic Training"."Group Training No")
                 {
                 }
                 fieldelement(c2; "Academic Training"."Target Group")

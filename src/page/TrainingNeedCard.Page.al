@@ -95,6 +95,18 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
+                field("Expected Start Date"; Rec."Expected Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("Expected End Date"; Rec."Expected End Date")
+                {
+                    Applicationarea = all;
+                }
+                field(Venue;Rec.Venue)
+                {
+                    Applicationarea = all;
+                }
                 field("Training Mode";Rec."Training Mode")
                 {
                     ApplicationArea = Basic;
@@ -140,6 +152,8 @@ page 52203884 "Training Need Card"
                 Caption = 'Request Approval';
                 Image = SendTo;
                 Visible = SendApprovalVisible;
+                Promoted = true;
+                PromotedCategory = Process;
                 trigger OnAction()
                 begin
                     if Rec.Status = Rec.Status::New then begin
@@ -154,6 +168,8 @@ page 52203884 "Training Need Card"
                 Caption = 'Approve';
                 Image = Approve;
                 Visible = ApproveVisible;
+                 Promoted = true;
+                PromotedCategory = Process;
                 trigger OnAction()
                 begin
                     if Rec.Status = Rec.Status::"Pending Approval" then begin
@@ -168,6 +184,8 @@ page 52203884 "Training Need Card"
                 Caption = 'Reject';
                 Image = Reject;
                 Visible = RejectVisible;
+                 Promoted = true;
+                PromotedCategory = Process;
                 trigger OnAction()
                 begin
                     if Rec.Status = Rec.Status::"Pending Approval" then begin
@@ -184,6 +202,19 @@ page 52203884 "Training Need Card"
         ApproveVisible: Boolean;
         RejectVisible: Boolean;
 
+    trigger OnOpenPage()
+    begin
+        SetControlVisibility();
+    end;
+    // trigger OnAfterGetCurrRecord()
+    // begin
+    //     SetControlVisibility();
+    // end;
+    trigger OnAfterGetRecord()
+    begin
+        SetControlVisibility();
+    end;
+
     local Procedure SetControlVisibility()
     begin
         SendApprovalVisible := false;
@@ -191,10 +222,13 @@ page 52203884 "Training Need Card"
         RejectVisible := false;
 
         if Rec.Status = Rec.Status::New then
-            SendApprovalVisible := true
-        else if Rec.Status = Rec.Status::"Pending Approval" then begin
+            SendApprovalVisible := true;
+        if Rec.Status = Rec.Status::"Pending Approval" then begin
             ApproveVisible := true;
             RejectVisible := true;
+        end;
+        if Rec.Status = Rec.Status::Approved then begin
+           CurrPage.Editable(false);
         end;
     end;
 }

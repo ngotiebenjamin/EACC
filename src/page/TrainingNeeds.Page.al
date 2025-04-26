@@ -66,49 +66,88 @@ page 52203885 "Training Needs"
 
     actions
     {
-        area(Navigation)
+        area(Processing)
         {
-            action(Approve)
+            action("Request Approval")
             {
-                Image = Approve;
+                Applicationarea = all;
+                Caption = 'Request Approval';
+                Image = SendTo;
+                Visible = SendApprovalVisible;
                 Promoted = true;
                 PromotedCategory = Process;
-                PromotedIsBig = true;
-
                 trigger OnAction()
                 begin
-                    if not Confirm('Are you sure you want to approve the selected trainings') then
-                        exit;
-
-
-                    CurrPage.SetSelectionFilter(TrainingNeeds);
-                    repeat
-                        rec.Status := rec.Status::Approved;
-                        rec.Modify;
-                    until TrainingNeeds.Next = 0;
-                    Message('Done');
+                    if Rec.Status = Rec.Status::New then begin
+                        TrainingManagement.RequestTrainingNeedApproval(Rec);
+                    end else
+                        Message('You can only request approval for new training needs.');
                 end;
             }
-            action(Apply)
+            action(Approve)
             {
-                Image = Apply;
-                Promoted = true;
+                Applicationarea = all;
+                Caption = 'Approve';
+                Image = Approve;
+                Visible = ApproveVisible;
+                 Promoted = true;
                 PromotedCategory = Process;
-                PromotedIsBig = true;
-
                 trigger OnAction()
                 begin
-                    if not Confirm('Are you sure you want to apply') then
-                        exit;
-
-                    Message('Training no %1 has been generated ', HrTrainingManagement.IanMakeTrainingApplicationFromNeed(Rec."Document No"));
+                    if Rec.Status = Rec.Status::"Pending Approval" then begin
+                        TrainingManagement.ApproveTrainingNeed(Rec);
+                    end else
+                        Message('You can only approve training needs that are pending approval.');
+                end;
+            }
+            action(Reject)
+            {
+                Applicationarea = all;
+                Caption = 'Reject';
+                Image = Reject;
+                Visible = RejectVisible;
+                 Promoted = true;
+                PromotedCategory = Process;
+                trigger OnAction()
+                begin
+                    if Rec.Status = Rec.Status::"Pending Approval" then begin
+                        TrainingManagement.RejectTrainingNeed(Rec."Document No");
+                    end else
+                        Message('You can only reject training needs that are pending approval.');
                 end;
             }
         }
     }
-
     var
-        TrainingNeeds: Record "Training Need";
-        HrTrainingManagement: Codeunit "Hr Training Management";
-}
+        TrainingManagement: Codeunit "Hr Training Management";
+        SendApprovalVisible: Boolean;
+        ApproveVisible: Boolean;
+        RejectVisible: Boolean;
 
+    // trigger OnOpenPage()
+    // begin
+    //     SetControlVisibility();
+    // end;
+    // trigger OnAfterGetCurrRecord()
+    // begin
+    //     SetControlVisibility();
+    // end;
+    trigger OnAfterGetRecord()
+    begin
+        SetControlVisibility();
+    end;
+
+    local Procedure SetControlVisibility()
+    begin
+        SendApprovalVisible := false;
+        ApproveVisible := false;
+        RejectVisible := false;
+
+        if Rec.Status = Rec.Status::New then
+            SendApprovalVisible := true
+        else if Rec.Status = Rec.Status::"Pending Approval" then begin
+            ApproveVisible := true;
+            RejectVisible := true;
+        end;
+    end;
+}

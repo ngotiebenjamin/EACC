@@ -3,7 +3,7 @@ table 52203425 "Academic Training"
 
     fields
     {
-        field(1; "Group No"; Code[20])
+        field(1; "Group Training No"; Code[20])
         {
             trigger OnValidate()
             begin
@@ -147,7 +147,7 @@ table 52203425 "Academic Training"
         }
         field(24; "Approved Cost"; Decimal)
         {
-            CalcFormula = Sum("Cost Staging Breakdown".Amount WHERE("Application No" = FIELD("Group No")));
+            CalcFormula = Sum("Cost Staging Breakdown".Amount WHERE("Application No" = FIELD("Group Training No")));
             FieldClass = FlowField;
         }
         field(25; "Reasons For Training"; Text[250])
@@ -193,7 +193,7 @@ table 52203425 "Academic Training"
 
     keys
     {
-        key(Key1; "Group No")
+        key(Key1; "Group Training No")
         {
         }
     }
@@ -206,8 +206,8 @@ table 52203425 "Academic Training"
     begin
         HumanResourcesSetup.Get;
         HumanResourcesSetup.TestField("Academic Training Nos.");
-        if "Group No" = '' then
-        "Group No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Academic Training Nos.", Today, true);
+        if "Group Training No" = '' then
+        "Group Training No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Academic Training Nos.", Today, true);
         "Created By" := UserId;
         "Created On" := CurrentDateTime;
 

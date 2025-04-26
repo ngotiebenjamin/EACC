@@ -11,7 +11,7 @@ page 52203943 "Training Plan Line"
         {
             repeater(General)
             {
-                field("Plan No."; Rec."Plan No.")
+                field("Training Calender"; Rec."Training Calender")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Plan No. field.', Comment = '%';
@@ -103,7 +103,33 @@ page 52203943 "Training Plan Line"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Trainer Name field.', Comment = '%';
                 }
+                field("Total Cost";Rec."Total Cost")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Total Cost field.', Comment = '%';
+                }
                
+            }
+        }
+    }
+    actions{
+        area(Processing)
+        {
+            action("Training Plan Cost")
+            {
+                ApplicationArea = All;
+                Image = Cost;
+                trigger OnAction()
+                var
+                    TrainingPlanCost: Page "Training Plan Cost";
+                    TraingPlanCostRec: Record "Training Plan Cost";
+                begin
+                    TraingPlanCostRec.Reset();
+                    TraingPlanCostRec.SetRange("Training Calender",Rec."Training Calender");
+                    TraingPlanCostRec.SetRange("Plan Line No.",Rec."Line No.");
+                    TrainingPlanCost.SetTableView(TraingPlanCostRec);
+                    TrainingPlanCost.RunModal();
+                end;
             }
         }
     }
