@@ -33,6 +33,10 @@ page 52203514 "Employee Appraisal KPI's"
                 {
                     Applicationarea = all;
                 }
+                field("Mid Year Score"; Rec."Mid Year Score")
+                {
+                    Applicationarea = all;
+                }
                 field("Mid Year Appraisee Comments"; Rec."Mid Year Appraisee Comments")
                 {
                     Applicationarea = all;

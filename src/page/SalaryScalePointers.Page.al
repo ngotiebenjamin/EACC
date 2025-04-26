@@ -20,6 +20,10 @@ page 52203813 "Salary Scale Pointers"
                 {
                     Applicationarea = all;
                 }
+                field("Employee Posting group"; Rec."Employee Posting group")
+                {
+                    Applicationarea = all;
+                }
                 field("Basic Pay"; Rec."Basic Pay")
                 {
                     Applicationarea = all;
@@ -40,8 +44,9 @@ page 52203813 "Salary Scale Pointers"
             {
                 Image = Column;
                 ApplicationArea = all;
-                RunObject = Page "Income/Deduction Configuarion";
+                RunObject = Page "Income/Deduction Configuration";
                 RunPageLink = Scale = FIELD(Scale),
+                                "Employee Posting group" = FIELD("Employee Posting group"),
                               Step = FIELD(Step);
             }
         }

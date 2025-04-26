@@ -639,13 +639,13 @@ table 52203490 "Employee Change Request"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(25; "Current Pointer"; Code[10])
+        field(25; "Current Pointer"; Code[20])
         {
             
             Editable = false;
             TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD("New Grade"));
         }
-        field(26; "New Pointer"; Code[10])
+        field(26; "New Pointer"; Code[20])
         {
             
             TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD("New Grade"));

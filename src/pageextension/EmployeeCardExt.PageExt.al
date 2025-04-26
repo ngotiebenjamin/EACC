@@ -140,6 +140,11 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
         {
             group("Job Details")
             {
+                field("Posting Group";Rec."Employee Posting Group")
+                {
+                    Applicationarea = all;
+                    Caption ='Employee Category';
+                }
                 field(Grade; Rec.Grade)
                 {
                     Applicationarea = all;

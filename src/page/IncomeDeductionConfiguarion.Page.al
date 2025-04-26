@@ -1,9 +1,10 @@
-page 52203626 "Income/Deduction Configuarion"
+page 52203626 "Income/Deduction Configuration"
 {
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Income/Deduction Configuration";
+    DataCaptionFields = Scale,Step,"Employee Posting group","Transaction Code";
 
     layout
     {
@@ -11,6 +12,10 @@ page 52203626 "Income/Deduction Configuarion"
         {
             repeater(Group)
             {
+                field("Employee Posting group";Rec."Employee Posting group")
+                {
+                    Applicationarea = all;
+                }
                 field("Transaction Code"; Rec."Transaction Code")
                 {
                     Applicationarea = all;

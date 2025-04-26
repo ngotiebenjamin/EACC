@@ -1065,7 +1065,7 @@ permissionset 52203423 GeneratedPermission
         page "Ianctive Employee List" = X,
         page "ICT Clearance Lines" = X,
         page "Imprest Purpose" = X,
-        page "Income/Deduction Configuarion" = X,
+        page "Income/Deduction Configuration" = X,
         page "Induction Calender" = X,
         page "Induction Calender Card" = X,
         page "Induction Calender Periods" = X,

@@ -50,21 +50,27 @@ page 52203770 "Payroll Transaction Code Card"
                 field(Statutory;Rec.Statutory)
                 {
                     ApplicationArea = All;
-                   // Visible = (Rec."Transaction Type" <> Rec."Transaction Type"::Deduction);
+                   Visible = DeductionVisible;
                 }
                 field("Non-Cash Benefit"; Rec."Non-Cash Benefit")
                 {
                     ApplicationArea = All;
-                    // Visible = (Rec."Transaction Type" = Rec."Transaction Type"::Income);
+                    Visible = EarningsVisible;
                 }
                 field("Non-Regular Pay";Rec."Non-Regular Pay")
                 {
                     ApplicationArea = All;
+                    Visible = EarningsVisible;
                 }
                 field(Taxable; Rec.Taxable)
                 {
                     ApplicationArea = All;
-                    Visible = Rec."Transaction Type" = Rec."Transaction Type"::Income;
+                    Visible = EarningsVisible;
+                }
+                field("Reduces Taxable Pay"; Rec."Reduces Taxable Pay")
+                {
+                    ApplicationArea = All;
+                    Visible = DeductionVisible;
                 }
                 field("Calculation Method"; Rec."Calculation Method")
                 {
@@ -81,12 +87,12 @@ page 52203770 "Payroll Transaction Code Card"
                 field("Is Formula"; Rec."Is Formula")
                 {
                     ApplicationArea = All;
-                    //Visible = Rec."Calculation Method" = Rec."Calculation Method"::Formula;
+                    Visible =false;
                 }
                 field(Formula; Rec.Formula)
                 {
                     ApplicationArea = All;
-                    //Visible = Rec."Calculation Method" = Rec."Calculation Method"::Formula;
+                    Visible = FormulaVisible;
                 }
                 field("Bracket Table"; Rec."Bracket Table")
                 {
@@ -96,17 +102,17 @@ page 52203770 "Payroll Transaction Code Card"
                 field("Basic Pay";Rec."Basic Pay")
                 {
                     ApplicationArea = All;
-                    Visible = (Rec."Transaction Type" =Rec."Transaction Type"::Income);
+                    Visible = false;
                 }
                 field(PAYE;Rec.PAYE)
                 {
                     ApplicationArea = All;
-                    Visible = (Rec."Transaction Type" = Rec."Transaction Type"::Deduction);
+                    Visible = DeductionVisible;
                 }
                 field("Relief Code";Rec."Relief Code")
                 {
                     ApplicationArea = All;
-                    Visible = (Rec."Transaction Type" = Rec."Transaction Type"::Deduction);
+                    Visible = DeductionVisible;
                 }
                 field("Interest Rate"; Rec."Interest Rate")
                 {
@@ -232,6 +238,40 @@ page 52203770 "Payroll Transaction Code Card"
             }
         }
     }
+    var
+        DeductionVisible: Boolean;
+        EarningsVisible: Boolean;
+        FormulaVisible: Boolean;
+
+    trigger OnOpenPage()
+    begin
+        SetVisibleFields();
+    end;
+    trigger OnAfterGetRecord()
+    begin
+        SetVisibleFields();
+    end;
+
+    local Procedure SetVisibleFields()
+    begin
+        Case Rec."Transaction Type" of
+            Rec."Transaction Type"::"Company Deduction",
+                Rec."Transaction Type"::Deduction:
+                begin
+                    DeductionVisible := true;
+                    EarningsVisible := false;
+                end;
+            Rec."Transaction Type"::Income:
+                begin
+                    DeductionVisible := false;
+                    EarningsVisible := true;
+                end;
+        end;
+        if Rec."Is Formula" = true then
+            FormulaVisible := true
+        else
+            FormulaVisible := false;
+    end;
 
 }
 

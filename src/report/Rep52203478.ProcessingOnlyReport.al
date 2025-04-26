@@ -8,26 +8,21 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem(Employee;Employee)
+        dataitem("Salary Scale Pointers";"Salary Scale Pointers")
         {
             trigger OnAfterGetRecord()
             begin
-              
-               Validate("Last Name");
-               Modify();
+                Mystep:= Step;
+          Mystep :=  Mystep.Replace('SALARY STEP ','SS');
+            Rename(Scale,Mystep,"Employee Posting group");
+
             end;
             trigger OnPreDataItem()
             begin
+                Setfilter(Step,'SALARY STEP *')
             end;
         }
-        dataitem("Approval Entry2"; "Approval Entry")
-        {
-            trigger OnAfterGetRecord()
-            begin
-                if RecordDetails = 'The record does not exist.' then
-                    "Approval Entry2".Delete();
-            end;
-        }
+       
     }
     requestpage
     {
@@ -47,6 +42,8 @@ report 52203478 "Processing Only Report"
             }
         }
     }
+    var
+    Mystep: Text[20];
      local Procedure GetEmployeeNo("User Id": Code[50]):code[20]
     var
     UserSetup: Record "User Setup";

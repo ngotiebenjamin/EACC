@@ -23,10 +23,7 @@ page 52203442 "Appraisal Ratings"
                 {
                     ApplicationArea = all;
                 }
-                field(Percentage; Rec.Percentage)
-                {
-                    ApplicationArea = all;
-                }
+              
                 field("Lower Limit"; Rec."Lower Limit")
                 {
                     ApplicationArea = all;

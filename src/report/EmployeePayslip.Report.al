@@ -12,6 +12,10 @@ report 52203466 "Employee Payslip"
             DataItemTableView = SORTING("No.");
             PrintOnlyIfDetail = true;
             RequestFilterFields = "No.";
+            column(dept; dept)
+            {
+
+            }
               column(CompanyPicture; CompanyInfo.Picture)
             {
 
@@ -106,6 +110,10 @@ report 52203466 "Employee Payslip"
             }
             column(BranchName_Employee; Employee."Branch Name")
             {
+            }
+            column(Age; AgeTxt)
+            {
+
             }
             dataitem("Payroll Salary Card"; "Payroll Salary Card")
             {
@@ -633,7 +641,7 @@ report 52203466 "Employee Payslip"
                         dtDOE := HREmployeePR."Employment Date";
                         //Status:=FORMAT(HREmployeePR.Status);
                         //"Served Notice Period" := HREmployeePR."Served Notice Period";
-                        dept := HREmployeePR."Global Dimension 1 Code";
+                        dept := HREmployeePR."Global Dimension 2 Code";
                         if HREmployeePR."Date of Leaving" = 0D then
                             dtOfLeaving := DMY2Date(31, 12, 9999)
                         else
@@ -695,12 +703,6 @@ report 52203466 "Employee Payslip"
 
                             //****************************************************************
 
-                            if (PeriodTrans."Transaction Code" = 'D43') then begin
-                                //MESSAGE('');
-                            end;
-
-                            //****************************************************************
-
                             //Check if the group has changed
                             if strGrpText <> PeriodTrans."Group Text" then begin
                                 if PeriodTrans."Group Order" <> 1 then begin
@@ -720,7 +722,7 @@ report 52203466 "Employee Payslip"
                                 // BEGIN
                                 Index := Index + 1;
                                 Trans[ColumnNo, Index] := PeriodTrans."Transaction Name";
-                                Evaluate(TransAmt[ColumnNo, Index], Format(Round(PeriodTrans.Amount)));
+                                Evaluate(TransAmt[ColumnNo, Index], Format(Round(Abs(PeriodTrans.Amount))));
 
                                 if (PeriodTrans.Balance = 0) or (PeriodTrans."Transaction Code" = 'BPAY') then
                                     Evaluate(TransBal[ColumnNo, Index], Format('                           .'))
@@ -758,24 +760,11 @@ report 52203466 "Employee Payslip"
                     PREmployerContr.SetRange(PREmployerContr."Employee Code", strEmpCode);
                     if PREmployerContr.Find('-') then begin
                         repeat
-                            if PREmployerContr."Transaction Code" = 'NSSF' then begin
-                                Index += 1;
-                                Trans[ColumnNo, Index] := 'N.S.S.F: ';
-                                Evaluate(TransAmt[ColumnNo, Index], Format(PREmployerContr.Amount));
-                            end;
-                            if PREmployerContr."Transaction Code" = '011' then begin
-                                Index += 1;
-                                Trans[ColumnNo, Index] := 'Pension (Employer): ';
-                                Evaluate(TransAmt[ColumnNo, Index], Format(PREmployerContr.Amount));
-                            end;
+                            Index += 1;
+                            Trans[ColumnNo, Index] := PREmployerContr."Transaction Code" + ': ';
+                            Evaluate(TransAmt[ColumnNo, Index], Format(PREmployerContr.Amount));
                         until PREmployerContr.Next = 0;
                     end;
-
-                    //COMPRESSARRAY(Addr[ColumnNo]);
-                    //COMPRESSARRAY(Trans[ColumnNo]);
-                    //COMPRESSARRAY(TransAmt[ColumnNo]);
-                    //COMPRESSARRAY(TransBal[ColumnNo]);
-
                     if (RecordNo = NoOfRecords) and (ColumnNo < 3) then begin
                         for i := ColumnNo + 1 to NoOfColumns do begin
                             Clear(Addr[i]);
@@ -795,6 +784,7 @@ report 52203466 "Employee Payslip"
                     else
                         Currencycode := 'USD';
 
+
                 end;
 
                 trigger OnPreDataItem()
@@ -813,6 +803,8 @@ report 52203466 "Employee Payslip"
 
             trigger OnAfterGetRecord()
             begin
+                AgeTxt := '';
+                AgeTxt := HRDates.DetermineAge("Birth Date", SelectedPeriod);
                 DimensionValue.Reset();
                 DimensionValue.SetRange(DimensionValue."Global Dimension No.", 1);
                 DimensionValue.SetRange(DimensionValue.Code, "Global Dimension 1 Code");
@@ -840,8 +832,16 @@ report 52203466 "Employee Payslip"
     }
 
     trigger OnPreReport()
+    var
+        PayrollPeriods: Record "Payroll Periods";
     begin
         PeriodFilter := "Payroll Salary Card".GetFilter("Period Filter");
+        if PeriodFilter = '' then begin
+            PayrollPeriods.Reset;
+            PayrollPeriods.SetRange(PayrollPeriods.Closed, false);
+            if PayrollPeriods.Find('-') then
+                "Payroll Salary Card".SetRange("Period Filter",PayrollPeriods."Start Date");
+        end;
         if PeriodFilter = '' then Error('You must specify the period filter');
 
         SelectedPeriod := "Payroll Salary Card".GetRangeMin("Period Filter");
@@ -917,6 +917,9 @@ report 52203466 "Employee Payslip"
         FormatAddr: Codeunit "Format Address";
         RespCenter: Record "Responsibility Center";
         UserSetup: Record "User Setup";
+        HRDates: Codeunit "HR Dates";
+        AgeTxt: Text[50];
+
 
     procedure InitPeriod(PayrollPeriod: Date)
     begin

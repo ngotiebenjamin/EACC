@@ -91,6 +91,16 @@ page 52203436 "Appraisal Calendar Card"
                     HrAppraisalManagement.IanOnCloseAppraisalCalender(Rec);
                 end;
             }
+            action("Key Result Areas")
+            {
+                Image = CheckList;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Applicationarea = all;
+                RunObject = page "KRA List";
+                RunPageLink = "Appraisal Calendar" = field("Calendar Code");
+            }
         }
     }
 

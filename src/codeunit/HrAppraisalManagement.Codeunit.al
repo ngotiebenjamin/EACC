@@ -41,7 +41,8 @@ codeunit 52203454 "Hr Appraisal Management"
         Employee.Reset();
         Employee.SetFilter("Employee Status", '=%1', Employee."Employee Status"::Active);
         Employee.SetRange("Probation Status", Employee."Probation Status"::Confirmed);
-        Employee.SetRange("Long Term", true);
+        Employee.Setfilter("Manager No.",'<>%1','');
+       // Employee.SetRange("Long Term", true);
         if Employee.FindSet then begin
             All := Employee.Count;
             Current := 0;
@@ -52,6 +53,7 @@ codeunit 52203454 "Hr Appraisal Management"
                 AppraisalCode := '';
                 AppraisalCode := IanCreateAppraisalheader(AppraisalCalendar, Employee."No.");
                 if AppraisalCode <> '' then begin
+                    IanCreateAppraisalKRALines(Employee."No.", AppraisalCode,AppraisalCalendar."Calendar Code");
                     IanCreateAppraisalCompetenceLines(Employee."No.", AppraisalCode);
                     Recipient := Employee."E-Mail";
                     Subject := 'Annual Objective Setting';
@@ -257,14 +259,37 @@ codeunit 52203454 "Hr Appraisal Management"
         end;
     end;
 
-    local procedure IanCreateAppraisalKRALines(EmployeeCode: Code[50]; AppraisalCode: Code[50]; DepartmentLoc: Code[50])
+    local procedure IanCreateAppraisalKRALines(EmployeeCode: Code[50]; AppraisalCode: Code[50];AppraisalCalendar:Code[40])
     var
         EmployeeAppraisalKRAs: Record "Employee Appraisal KRAs";
         KRAList: Record "KRA List";
+        DepartmentLoc: Code[20];
+        Department: Code[20];
+        Directorate: Code[20];
+        Emp: Record Employee;
     begin
+        Emp.Get(EmployeeCode);
+        Department := Emp."Global Dimension 2 Code";
+        Directorate := Emp."Global Dimension 1 Code";
 
         KRAList.Reset();
-        KRAList.SetRange(Department, DepartmentLoc);
+        KRAList.SetRange("Appraisal Calendar", AppraisalCalendar);
+        IF (Department <> '') and (Directorate <>'') THEN begin
+            KRAList.SetRange(Department, Department);
+            KRAList.SetRange("Global Dimension 1 Code", Directorate);
+        end else
+        if (Department <> '') and (Directorate = '') THEN begin
+            KRAList.SetRange(Department, Department);
+            KRAList.SetRange("Global Dimension 1 Code", '');
+        end
+        else if (Department = '') and (Directorate <> '') THEN begin
+            KRAList.SetRange(Department, '');
+            KRAList.SetRange("Global Dimension 1 Code", Directorate);
+        end
+        else if (Department = '') and (Directorate = '') THEN begin
+            KRAList.SetRange(Department, '');
+            KRAList.SetRange("Global Dimension 1 Code", '');
+        end;
         if KRAList.FindSet then begin
             repeat
                 EmployeeAppraisalKRAs.Reset();
@@ -991,6 +1016,18 @@ codeunit 52203454 "Hr Appraisal Management"
         else
             LineNo := 1;
         exit(LineNo);
+    end;
+
+    Procedure GetAppraisalRating(Score:Decimal;MaximumScore:Decimal) Rating:Text[50]
+    var
+    AppraisalRating: Record "Appraisal Ratings";
+    Percentage: Decimal;
+    begin
+        Percentage :=0;
+         if MaximumScore <> 0 then
+        Percentage := (Score / MaximumScore) * 100;
+        AppraisalRating.Reset();
+        AppraisalRating.SetRange("From Percentage", 0);
     end;
 }
 

@@ -214,7 +214,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(70005; "Nature Of Employment"; Option)
         {
 
-            OptionCaption = ' ,Contract,Permanent,Commission,Secondary';
+            OptionCaption = ' ,Contract,Permanent,Commissioner,Attachment';
             OptionMembers = " ",Contract,Permanent,Board,Secondary;
             trigger OnValidate()
             begin
@@ -732,11 +732,13 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70074; Pointer; Code[20])
         {
+            Caption ='Salary Step';
 
-            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));
+            TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade),
+                                                                "Employee Posting group" = FIELD("Employee Posting group"));
             //This property is currently not supported
             //TestTableRelation = false;
-            ValidateTableRelation = false;
+           // ValidateTableRelation = false;
 
             trigger OnValidate()
             var
@@ -744,6 +746,8 @@ tableextension 52203427 "Employee Ext" extends Employee
                 PayrollSalaryCard: record "Payroll Salary Card";
                 IncomeDeductionConfiguration: record "Income/Deduction Configuration";
                 SalaryScalePointers: record "Salary Scale Pointers";
+                IncomeDeductionConfigurationb: record "Income/Deduction Configuration";
+                PayrollEmployeeTransactionb: record "Payroll Employee Transaction";
             begin
                 if Grade = '' then
                     exit;
@@ -788,21 +792,21 @@ tableextension 52203427 "Employee Ext" extends Employee
 
                     IncomeDeductionConfiguration.Reset();
                     IncomeDeductionConfiguration.SetRange(Scale, Grade);
-                    IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
+                    //IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
                     if IncomeDeductionConfiguration.FindSet then begin
                         repeat
                             PayrollEmployeeTransaction.Reset();
                             PayrollEmployeeTransaction.SetRange("Employee Code", "No.");
                             PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
-                        //IF PayrollEmployeeTransaction.FIND('-') THEN
-                        //PayrollEmployeeTransaction.DELETEALL;
+                        // IF PayrollEmployeeTransaction.FIND('-') THEN
+                        // PayrollEmployeeTransaction.DELETEALL;
                         until IncomeDeductionConfiguration.Next = 0;
                     end;
 
                 end;
 
 
-                if SalaryScalePointers.Get(Grade, Pointer) then begin
+                if SalaryScalePointers.Get(Grade, Pointer,Rec."Employee Posting Group") then begin
                     if PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard."Basic Pay" := SalaryScalePointers."Basic Pay";
                         if not Disabled then begin
@@ -825,7 +829,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                     end;
                     IncomeDeductionConfiguration.Reset();
                     IncomeDeductionConfiguration.SetRange(Scale, Grade);
-                    IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
+                    //IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
                     if IncomeDeductionConfiguration.FindSet then begin
                         repeat
                             PayrollEmployeeTransaction.Init;
@@ -834,7 +838,13 @@ tableextension 52203427 "Employee Ext" extends Employee
                             PayrollEmployeeTransaction."Transaction Code" := IncomeDeductionConfiguration."Transaction Code";
                             PayrollEmployeeTransaction.Validate("Transaction Code");
                             PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                            if PayrollEmployeeTransactionb.Get(PayrollEmployeeTransaction."Employee Code",
+                                                               PayrollEmployeeTransaction."Transaction Code",PayrollEmployeeTransaction."Payroll Period",PayrollEmployeeTransaction."Period Month",PayrollEmployeeTransaction."Period Year") then begin
+                                PayrollEmployeeTransactionb."Amount" := IncomeDeductionConfiguration.Amount;
+                                PayrollEmployeeTransactionb.Modify(true);
+                            end else
                             PayrollEmployeeTransaction.Insert(true);
+                            
                         until IncomeDeductionConfiguration.Next = 0;
                     end;
                 end;
@@ -886,8 +896,8 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71006; "Type of Employee"; Option)
         {
 
-            OptionCaption = 'Permanent,Contract,Seconded';
-            OptionMembers = Permanent,Contract,Seconded;
+            OptionCaption = 'Permanent,Contract,Secondnment,Attachment,';
+            OptionMembers = Permanent,Contract,Secondment,Seconded;
             trigger OnValidate()
             begin
                 case Rec."Type of Employee" of
@@ -898,6 +908,8 @@ tableextension 52203427 "Employee Ext" extends Employee
                         if Rec."Nature Of Employment" <> Rec."Nature Of Employment"::Board then
                         Rec."Nature Of Employment" := Rec."Nature Of Employment"::Contract;
                     end; 
+                    Rec."Type of Employee"::Secondment:
+                        Rec."Nature Of Employment" := Rec."Nature Of Employment"::Contract;
                     Rec."Type of Employee"::Seconded:
                         Rec."Nature Of Employment" := Rec."Nature Of Employment"::Secondary;
                 end;

@@ -53,7 +53,7 @@ table 52203481 "Employee Appraisal KPIs"
                     exit;
                 end;
 
-                Evaluate(RatingAsInteger, "Appraiser Rating");
+                //Evaluate(RatingAsInteger, "Appraiser Rating");
                 if AppraisalRatings.Get(RatingAsInteger) then begin
                     "KPI Score" := Round(Weight * (AppraisalRatings.Percentage / 100));
                 end;
@@ -96,18 +96,18 @@ table 52203481 "Employee Appraisal KPIs"
 
 
                 HumanResourcesSetup.Get;
-                Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility");
+              //  Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility");
 
                 AppraisalRatings.Reset();
                 AppraisalRatings.SetRange("Rating Description", OverallRatingText);
                 if AppraisalRatings.FindFirst() then
-                    Evaluate(OverallRatingInteger, AppraisalRatings.Rating);
+                  //  Evaluate(OverallRatingInteger, AppraisalRatings.Rating);
 
                 RatingForCurrent := 0;
                 AppraisalRatings.Reset();
                 AppraisalRatings.SetRange(Rating, Rec."Appraiser Rating");
                 if AppraisalRatings.FindFirst() then
-                    Evaluate(RatingForCurrent, AppraisalRatings.Rating);
+                  //  Evaluate(RatingForCurrent, AppraisalRatings.Rating);
 
                 // ERROR(FORMAT(OverallRatingInteger));
 
@@ -180,7 +180,7 @@ table 52203481 "Employee Appraisal KPIs"
                     exit;
                 end;
 
-                Evaluate(RatingAsInteger, "Mid Year Supervisor Assesment");
+               // Evaluate(RatingAsInteger, "Mid Year Supervisor Assesment");
                 if AppraisalRatings.Get(RatingAsInteger) then begin
                     "Mid Year Score" := Round(Weight * (AppraisalRatings.Percentage / 100), 1, '=');
                 end;
@@ -220,18 +220,18 @@ table 52203481 "Employee Appraisal KPIs"
 
 
                 HumanResourcesSetup.Get;
-                Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility");
+                //Evaluate(RatingForPassmark, HumanResourcesSetup."One Point Eligibility");
 
                 AppraisalRatings.Reset();
                 AppraisalRatings.SetRange("Rating Description", OverallRatingText);
                 if AppraisalRatings.FindFirst() then
-                    Evaluate(OverallRatingInteger, AppraisalRatings.Rating);
+                    //Evaluate(OverallRatingInteger, AppraisalRatings.Rating);
 
                 RatingForCurrent := 0;
                 AppraisalRatings.Reset();
                 AppraisalRatings.SetRange(Rating, Rec."Appraiser Rating");
                 if AppraisalRatings.FindFirst() then
-                    Evaluate(RatingForCurrent, AppraisalRatings.Rating);
+                    //Evaluate(RatingForCurrent, AppraisalRatings.Rating);
 
                 // ERROR(FORMAT(OverallRatingInteger));
 

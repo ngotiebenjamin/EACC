@@ -850,6 +850,18 @@ page 52203621 "HR Role Center"
                         RunObject = page "Appraisal Calender";
                         
                     }
+                    action("Strategic Objectives")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Strategic Objectives';
+                        RunObject = page "Strategic Objectives";
+                    }
+                    action("KRA List")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Key Result Areas';
+                        RunObject = page "KRA List";
+                    }
                     action("Competence Categories")
                     {
                         ApplicationArea = all;

@@ -150,7 +150,7 @@ table 52203547 "HR Jobs"
                 JobManagement.GetJobCompetencies(Rec);
             end;
         }
-        field(24; Pointer; Code[5])
+        field(24; Pointer; Code[20])
         {
 
             TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));

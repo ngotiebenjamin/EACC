@@ -3,7 +3,9 @@ page 52203530 "Employee Earning & Deductions"
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
+    
     SourceTable = "Payroll Employee Transaction";
+    DataCaptionFields = "Employee Code","Employee Name","Transaction Name";
 
     layout
     {
@@ -54,10 +56,20 @@ page 52203530 "Employee Earning & Deductions"
                 field(Grade; Rec.Grade)
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field(Pointer; rec.Step)
                 {
                     Applicationarea = all;
+                    Visible = false;
+                }
+                field("Start Date";Rec."Start Date")
+                {
+                    ApplicationArea = All;
+                }
+                field("End Date";Rec."End Date")
+                {
+                    ApplicationArea = All;
                 }
                 field("No Of Periods"; Rec."No Of Periods")
                 {
@@ -74,5 +86,9 @@ page 52203530 "Employee Earning & Deductions"
     actions
     {
     }
+    trigger OnAfterGetRecord()
+    begin
+        Rec.CalcFields("Employee Name");
+    end;
 }
 

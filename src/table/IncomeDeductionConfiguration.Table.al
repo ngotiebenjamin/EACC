@@ -84,13 +84,20 @@ table 52203557 "Income/Deduction Configuration"
         {
             
         }
+        field(7; "Employee Posting group"; Code[20])
+        {
+            Caption ='Employee Category';
+            TableRelation = "Employee Posting Group";
+            Editable = false;
+        }
     }
 
     keys
     {
-        key(Key1; Scale, "Transaction Code", Step)
+        key(Key1; Scale, "Transaction Code", Step, "Employee Posting group")
         {
         }
+
     }
 
     fieldgroups

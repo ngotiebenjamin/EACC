@@ -212,7 +212,7 @@ table 52203652 "Payroll Employee Transaction"
                                                           Surrendered = CONST(false),
                                                           "To Recover From Payroll" = CONST(true));
         }
-        field(57; Step; Code[5])
+        field(57; Step; Code[20])
         {
             
             TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD(Grade));
@@ -225,6 +225,12 @@ table 52203652 "Payroll Employee Transaction"
         {
             
             Editable = false;
+        }
+        field(60;"Employee Name";Text[150])
+        {
+            FieldClass =FlowField;
+            CalcFormula = lookup(Employee."Full Name" where("No."=field("Employee Code")));
+              
         }
     }
 

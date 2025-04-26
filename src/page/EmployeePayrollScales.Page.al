@@ -55,8 +55,11 @@ page 52203553 "Employee Payroll Scales"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Income/Deduction Configuarion";
-                RunPageLink = Scale = FIELD(Scale);
+                RunObject = Page "Income/Deduction Configuration";
+
+                RunPageLink = Scale = FIELD(Scale)
+                              //,"Employee Posting group" = FIELD("Employee Posting group")
+                              ;
             }
             action("Per Diem Configuartion")
             {

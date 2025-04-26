@@ -72,6 +72,7 @@ codeunit 52203476 "Payroll Processing"
         EmployeeInterestRate: Decimal;
         curMorgageRelief: Decimal;
         PRTransCode_2: Record "Payroll Transaction Code";
+        PAYETransaction: Record "Payroll Transaction Code";
         PREmpTrans_2: Record "Payroll Employee Transaction";
         BenifitAmount: Decimal;
         HREmpBankAC: Record "Employee Bank Account";
@@ -342,6 +343,11 @@ codeunit 52203476 "Payroll Processing"
                         end else begin
                             curTransAmount := prEmployeeTransactions.Amount;
                         end;
+                        if GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code") > 0 then begin
+                            curTransAmount := Round(GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code"), 1, '<');
+                            prEmployeeTransactions.Amount := curTransAmount;
+                            prEmployeeTransactions.Modify(true);
+                        end;
 
                         if prTransactionCodes."Balance Type" = prTransactionCodes."Balance Type"::None then
                             curTransBalance := 0;
@@ -368,6 +374,14 @@ codeunit 52203476 "Payroll Processing"
                             end;
                         end;
                         // Prorate Allowances Here
+                        if prEmployeeTransactions."Temporary Transaction" then begin
+                            if prEmployeeTransactions."Start Date" <> 0D then begin
+                                prEmployeeTransactions.TestField("End Date");
+                             curTransAmount :=    ProratePay(prEmployeeTransactions."Payroll Period", curTransAmount,prEmployeeTransactions."Start Date",prEmployeeTransactions."End Date");
+                            end;
+                            
+                        end;
+                        
 
                         //Add Non Taxable Here
                         if (not prTransactionCodes.Taxable) and (prTransactionCodes."Special Transactions" =
@@ -448,43 +462,43 @@ codeunit 52203476 "Payroll Processing"
             fnUpdatePeriodTrans(strEmpCode, 'REGPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
              intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
             ProcessStatutoryDeductions(SelectedPeriod,strEmpCode);
-            NSSFIAmount := 0;
-            prVitalSetup.Get();
-            prVitalSetup.TestField("NSSF Tier I Code");
-            prVitalSetup.TestField("NSSF Tier II Code");
-            NSSFIAmount := GetBracketNSSFI(prVitalSetup."NSSF Tier I Code", curGrossPay);
-            NSSFIAmount := Round(NSSFIAmount,1,'>');
-            curTransAmount := NSSFIAmount;
-            strTransDescription := 'N.S.S.F TIER I';
-            TGroup := 'STATUTORIES';
-            TGroupOrder := 7;
-            TSubGroupOrder := 1;
-            fnUpdatePeriodTrans(strEmpCode, 'NSSF TIER I', TGroup, TGroupOrder, TSubGroupOrder,
-            strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-            NSSFEMPyee, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::NSSF, true, PostInGlobal::ERP, TransactionType::Deduction, true);
+            // NSSFIAmount := 0;
+            // prVitalSetup.Get();
+            // prVitalSetup.TestField("NSSF Tier I Code");
+            // prVitalSetup.TestField("NSSF Tier II Code");
+            // NSSFIAmount := GetBracketNSSFI(prVitalSetup."NSSF Tier I Code", curGrossPay);
+            // NSSFIAmount := Round(NSSFIAmount,1,'>');
+            // curTransAmount := NSSFIAmount;
+            // strTransDescription := 'N.S.S.F TIER I';
+            // TGroup := 'STATUTORIES';
+            // TGroupOrder := 7;
+            // TSubGroupOrder := 1;
+            // fnUpdatePeriodTrans(strEmpCode, 'NSSF TIER I', TGroup, TGroupOrder, TSubGroupOrder,
+            // strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+            // NSSFEMPyee, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::NSSF, true, PostInGlobal::ERP, TransactionType::Deduction, true);
 
 
-            NSSFIIAmount := 0;
-            NSSFIIAmount := GetBracketNSSFII(prVitalSetup."NSSF Tier II Code", curGrossPay);
-            NSSFIIAmount := Round(NSSFIIAmount,1,'>');
-            curTransAmount := NSSFIIAmount;
-            strTransDescription := 'N.S.S.F TIER II';
-            TGroup := 'STATUTORIES';
-            TGroupOrder := 7;
-            TSubGroupOrder := 1;
-            fnUpdatePeriodTrans(strEmpCode, 'NSSF TIER II', TGroup, TGroupOrder, TSubGroupOrder,
-            strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-            NSSFEMPyee, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::NSSF, true, PostInGlobal::ERP, TransactionType::Deduction, true);
-            curNSSF := NSSFIAmount + NSSFIIAmount;
+            // NSSFIIAmount := 0;
+            // NSSFIIAmount := GetBracketNSSFII(prVitalSetup."NSSF Tier II Code", curGrossPay);
+            // NSSFIIAmount := Round(NSSFIIAmount,1,'>');
+            // curTransAmount := NSSFIIAmount;
+            // strTransDescription := 'N.S.S.F TIER II';
+            // TGroup := 'STATUTORIES';
+            // TGroupOrder := 7;
+            // TSubGroupOrder := 1;
+            // fnUpdatePeriodTrans(strEmpCode, 'NSSF TIER II', TGroup, TGroupOrder, TSubGroupOrder,
+            // strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+            // NSSFEMPyee, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::NSSF, true, PostInGlobal::ERP, TransactionType::Deduction, true);
+            // curNSSF := NSSFIAmount + NSSFIIAmount;
             //Update Employer nssf
-            curTransAmount := NSSFIAmount;
-            fnUpdateEmployerDeductions(strEmpCode, 'NSSF TIER I',
-                     'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
-                      '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee, true);
-            curTransAmount := NSSFIIAmount;
-            fnUpdateEmployerDeductions(strEmpCode, 'NSSF TIER II',
-                     'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
-                      '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee, true);
+            // curTransAmount := NSSFIAmount;
+            // fnUpdateEmployerDeductions(strEmpCode, 'NSSF TIER I',
+            //          'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
+            //           '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee, true);
+            // curTransAmount := NSSFIIAmount;
+            // fnUpdateEmployerDeductions(strEmpCode, 'NSSF TIER II',
+            //          'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
+            //           '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee, true);
 
 
             curTransAmount := 0;
@@ -492,48 +506,48 @@ codeunit 52203476 "Payroll Processing"
             curNhif_Base_Amount := 0;
             curNhif_Base_Amount := RegularGrossPay;
             if blnPaysNhif then begin
-                curSHIF := fnGetEmployeeSHIF(curNhif_Base_Amount);
-                curSHIF := Round(curSHIF,1,'>');
-                if CurSHIF < 300 then
-                curSHIF :=300;
-                curTransAmount :=Round(curSHIF,1,'>');
-                SHIFAmount := curTransAmount;
-                strTransDescription := 'S.H.I.F';
-                TGroup := 'STATUTORIES';
-                TGroupOrder := 7;
-                TSubGroupOrder := 2;
-                fnUpdatePeriodTrans(strEmpCode, 'SHIF', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
-                 curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                 SHIFEMPyee, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true);
-                curNhifRel := 0;
+                // curSHIF := fnGetEmployeeSHIF(curNhif_Base_Amount);
+                // curSHIF := Round(curSHIF,1,'>');
+                // if CurSHIF < 300 then
+                // curSHIF :=300;
+                // curTransAmount :=Round(curSHIF,1,'>');
+                // SHIFAmount := curTransAmount;
+                // strTransDescription := 'S.H.I.F';
+                // TGroup := 'STATUTORIES';
+                // TGroupOrder := 7;
+                // TSubGroupOrder := 2;
+                // fnUpdatePeriodTrans(strEmpCode, 'SHIF', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+                //  curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+                //  SHIFEMPyee, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true);
+                // curNhifRel := 0;
             end;
             //National Housing fund
-            NHF_BaseAmount := 0;
-            NHF_BaseAmount := RegularGrossPay;
-            //if NHF_Enabled then begin
-                curNHFAmount := NHFPercentage / 100 * NHF_BaseAmount;
-                curNHFAmount := Round(curNHFAmount,1,'>');
-                curTransAmount := Round(curNHFAmount,1,'>');
-                HousingLevyAmount := curTransAmount;
-                strTransDescription := 'Housing Levy';
-                TGroup := 'STATUTORIES';
-                TGroupOrder := 7;
-                TSubGroupOrder := 2;
-                fnUpdatePeriodTrans(strEmpCode, 'NHF', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
-                 curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                 "NHF Account", JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true);
-                fnUpdateEmployerDeductions(strEmpCode, 'NHF',
-                     'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
-                      '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee,true);
-           // end;
+            // NHF_BaseAmount := 0;
+            // NHF_BaseAmount := RegularGrossPay;
+            // //if NHF_Enabled then begin
+            //     curNHFAmount := NHFPercentage / 100 * NHF_BaseAmount;
+            //     curNHFAmount := Round(curNHFAmount,1,'>');
+            //     curTransAmount := Round(curNHFAmount,1,'>');
+            //     HousingLevyAmount := curTransAmount;
+            //     strTransDescription := 'Housing Levy';
+            // TGroup := 'STATUTORIES';
+            // TGroupOrder := 7;
+            // TSubGroupOrder := 2;
+            // fnUpdatePeriodTrans(strEmpCode, 'NHF', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+            //  curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+            //  "NHF Account", JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true);
+            // fnUpdateEmployerDeductions(strEmpCode, 'NHF',
+            //      'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
+            //       '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee,true);
+            // end;
             //National housing fund
             //************************************************************************************************************************************
             //**********************************NITA*****************************************/
-            curTransAmount := 0;
-            curTransAmount := 50;
-            fnUpdateEmployerDeductions(strEmpCode, 'Training Levy',
-                     'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
-                      '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee, true);
+            // curTransAmount := 0;
+            // curTransAmount := 50;
+            // fnUpdateEmployerDeductions(strEmpCode, 'Training Levy',
+            //          'EMP', TGroupOrder, TSubGroupOrder, '', curTransAmount, 0, intMonth, intYear,
+            //           '', '', SelectedPeriod, NSSFEMPyer, NSSFEMPyee, true);
             //**********************************NITA*****************************************/
 
             //Get the Defined contribution to post based on the Max Def contrb allowed   ****************All Defined Contributions not included
@@ -553,17 +567,17 @@ codeunit 52203476 "Payroll Processing"
             TGroup := 'TAX CALCULATIONS';
             TGroupOrder := 6;
             TSubGroupOrder := 1;
-            fnUpdatePeriodTrans(strEmpCode, 'SHIFCON', TGroup, TGroupOrder, TSubGroupOrder,
-             strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-             '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false);
-            strTransDescription := 'HL Contributions';
-            curTransAmount := HousingLevyAmount;
-            TGroup := 'TAX CALCULATIONS';
-            TGroupOrder := 6;
-            TSubGroupOrder := 1;
-            fnUpdatePeriodTrans(strEmpCode, 'NHFCON', TGroup, TGroupOrder, TSubGroupOrder,
-             strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-             '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false);
+            // fnUpdatePeriodTrans(strEmpCode, 'SHIFCON', TGroup, TGroupOrder, TSubGroupOrder,
+            //  strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+            //  '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false);
+            // strTransDescription := 'HL Contributions';
+            // curTransAmount := HousingLevyAmount;
+            // TGroup := 'TAX CALCULATIONS';
+            // TGroupOrder := 6;
+            // TSubGroupOrder := 1;
+            // fnUpdatePeriodTrans(strEmpCode, 'NHFCON', TGroup, TGroupOrder, TSubGroupOrder,
+            //  strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+            //  '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false);
             //Get the Gross taxable amount
             //>GrossTaxable = Gross + Benefits + nValueofQuarters  ******Confirm CurValueofQuaters
             curGrossTaxable := curGrossPay + curBenefits + curValueOfQuarters;
@@ -758,7 +772,7 @@ codeunit 52203476 "Payroll Processing"
                                    + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curFringeBenefit;//GR
             end else
                 curTaxablePay := curGrossPay + NonCashBenefits;
-
+            curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) -curPensionStaff;
 
             curTaxablePay := Round(curTaxablePay, 1, '>');
             //Gr
@@ -887,12 +901,15 @@ codeunit 52203476 "Payroll Processing"
                 curPAYE := Round(curPAYE,1,'>');
                 if not blnPaysPaye then curPAYE := 0; //Get statutory Exemption for the staff. If exempted from tax, set PAYE=0
             curTransAmount := curPAYE;
+            PAYETransaction.Reset();
+            PAYETransaction.SetRange(PAYE, true);
+            PAYETransaction.findfirst();
             if curPAYE < 0 then curTransAmount := 0;
-            strTransDescription := 'P.A.Y.E';
+            strTransDescription := PAYETransaction."Transaction Name";
             TGroup := 'STATUTORIES';
             TGroupOrder := 7;
             TSubGroupOrder := 3;
-            fnUpdatePeriodTrans(strEmpCode, 'PAYE', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+            fnUpdatePeriodTrans(strEmpCode, PAYETransaction."Transaction Code", TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
              curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
              TaxAccount, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true);
         end;
@@ -952,7 +969,7 @@ codeunit 52203476 "Payroll Processing"
         prEmployeeTransactions.SetRange(prEmployeeTransactions."Period Year", intYear);
         prEmployeeTransactions.SetRange("Payroll Period", SelectedPeriod);
         prEmployeeTransactions.SetRange(prEmployeeTransactions.Stopped, false);
-        if prEmployeeTransactions.Find('-') then begin
+        if prEmployeeTransactions.FindSet() then begin
             curTotalDeductions := 0;
             repeat
 
@@ -1166,7 +1183,7 @@ codeunit 52203476 "Payroll Processing"
                 IansTotalDeduction := PRPeriodTrans.Amount;
             until PRPeriodTrans.Next = 0;
         end;
-        curNetPay := curGrossPay - (curNSSF + curSHIF + curNHFAmount + curPAYE + curPayeArrears + curTotalDeductions);//-curIncludeinNet;                                                                                                         //...Excess pension is only used for tax. Staff is not paid the amount hence substract it
+        curNetPay := curGrossPay - (curNSSF + curSHIF + curNHFAmount  + curPayeArrears + curTotalDeductions);//-curIncludeinNet;                                                                                                         //...Excess pension is only used for tax. Staff is not paid the amount hence substract it
         curNetPay := curNetPay; //- curExcessPension
 
         //>Nett = Nett - cSumEmployerDeductions
@@ -1195,6 +1212,37 @@ codeunit 52203476 "Payroll Processing"
     procedure fnBasicPayProrated(strEmpCode: Code[20]; Month: Integer; Year: Integer; BasicSalary: Decimal; DaysWorked: Integer; DaysInMonth: Integer) ProratedAmt: Decimal
     begin
         ProratedAmt := Round((DaysWorked / DaysInMonth) * BasicSalary, 1, '<');
+    end;
+
+    Procedure ProratePay(PayPeriod: Date; AllowanceAmount: Decimal; StartDate: Date; EndDate: Date) ProratedAmt: Decimal
+    var
+        EndMonth: Date;
+        DaysInMonth: Decimal;
+        EligibleDays: Decimal;
+    begin
+        EndMonth := CALCDATE('<CM>', PayPeriod);
+        DaysInMonth := (EndMonth - Payperiod) + 1;
+        if (StartDate < PayPeriod) and (EndDate < PayPeriod) then
+            exit;
+        if (StartDate > EndMonth) then
+            exit;
+        if (StartDate <= PayPeriod) and (EndDate >= PayPeriod) then
+            exit(allowanceAmount);
+        if (StartDate > PayPeriod) and (EndDate < PayPeriod) then begin
+            EligibleDays := (EndDate - StartDate) + 1;
+            ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+            exit(ProratedAmt);
+        end;
+        if (StartDate <= PayPeriod) and (EndDate < EndMonth) then begin
+            EligibleDays := (EndDate - PayPeriod) + 1;
+            ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+        end;
+        if (StartDate > PayPeriod) and (EndDate >= EndMonth) then begin
+            EligibleDays := (EndMonth - StartDate) + 1;
+            ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+        end;
+        ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+        exit(ProratedAmt);
     end;
 
     [Scope('Onprem')]
@@ -1226,6 +1274,7 @@ codeunit 52203476 "Payroll Processing"
     procedure fnUpdatePeriodTrans(EmpCode: Code[20]; TCode: Code[20]; TGroup: Code[20]; GroupOrder: Integer; SubGroupOrder: Integer; Description: Text[50]; curAmount: Decimal; curBalance: Decimal; Month: Integer; Year: Integer; mMembership: Text[30]; ReferenceNo: Text[30]; dtOpenPeriod: Date; Department: Code[50]; JournalAC: Code[20]; PostAs: Option " ",Debit,Credit; JournalACType: Option " ","G/L Account",Customer,Vendor; LoanNo: Code[20]; CoopParam: Option "none",shares,loan,"loan Interest","Emergency loan","Emergency loan Interest","School Fees loan","School Fees loan Interest",Welfare,Pension; PostToJournal: Boolean; PostIn: Option " ",ERP,CBS; TransactionType: Enum "Payroll Transaction Type"; ShowinSummay: Boolean)
     var
         PRPeriodTransactions: Record "Payroll Period Transaction";
+        PRPeriodTransactionsB: Record "Payroll Period Transaction";
         curNetPay_2: Decimal;
         EmployeeLocal: Record Employee;
         PayrollTransactionCodeLocal: Record "Payroll Transaction Code";
@@ -1303,10 +1352,15 @@ codeunit 52203476 "Payroll Processing"
         PRPeriodTransactions."Transaction Type" := TransactionType;
         PRTransCode.Reset;
         PRTransCode.SetRange(PRTransCode."Transaction Code", TCode);
-        if PRTransCode.Find('-') then begin
+        if PRTransCode.FindFirst() then begin
             PRPeriodTransactions."Transaction Type" := PRTransCode."Transaction Type";
             PRPeriodTransactions."Show in Summary" := PRTransCode."Show on Payroll Summary";
         end;
+        IF PRPeriodTransactionsB.Get(EmpCode, Tcode, Month, Year, '', '') then begin
+            PRPeriodTransactionsB.Amount := curAmount;
+            PRPeriodTransactionsB.modify
+        end
+        else
 
         PRPeriodTransactions.Insert;
         //Update the prEmployee Transactions  with the Amount
@@ -1878,9 +1932,9 @@ codeunit 52203476 "Payroll Processing"
         prEmployeeTrans.SetRange(prEmployeeTrans."Payroll Period", PayrollPeriod);
         prEmployeeTrans.SetRange(prEmployeeTrans."Period Month", Month);
         prEmployeeTrans.SetRange(prEmployeeTrans."Period Year", Year);
-        if prEmployeeTrans.Find('-') then begin
-            prEmployeeTrans.Balance := Amount;
-            //prEmployeeTrans.Modify;
+        if prEmployeeTrans.Findfirst() then begin
+            prEmployeeTrans.Validate(Amount, Amount);
+            prEmployeeTrans.Modify;
         end;
     end;
 
@@ -2170,7 +2224,15 @@ codeunit 52203476 "Payroll Processing"
         REGPAY: Decimal;
         BPAY: Decimal;
         TAXABLEPAY: Decimal;
+        intMonth: Integer;
+        intYear: Integer;
+        JournalPostingType: Option " ","G/L Account",Customer,Vendor;
+        JournalAcc: Code[20];
+        Customer: Record Customer;
+        JournalPostAs: Option " ",Debit,Credit;
     begin
+        intMonth := Date2DMY(PayPeriod, 2);
+        intYear := Date2DMY(PayPeriod, 3);
         GPAY := 0;
         REGPAY := 0;
         BPAY := 0;
@@ -2273,16 +2335,20 @@ codeunit 52203476 "Payroll Processing"
                     Case PayrollTransactionCodes."Transaction Type" of
                         PayrollTransactionCodes."Transaction Type"::Deduction:
                             begin
-                                PayrollEmployeeTransaction.Amount := PayrollRounding(PayrollEmployeeTransaction.Amount) * -1;
+                                PayrollEmployeeTransaction.Amount := PayrollRounding(PayrollEmployeeTransaction.Amount);
                                 if PayrollTransactionCodes."Include Employer Deduction" or PayrollTransactionCodes."Employer Deduction" then
                                     PayrollEmployeeTransaction.Validate("Employer Amount", PayrollEmployeeTransaction.Amount);
                                 PayrollEmployeeTransaction.Modify();
+                                fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORY', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
+                                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
                             end;
                         PayrollTransactionCodes."Transaction Type"::"Company Deduction":
                             begin
                                 //PayrollEmployeeTransaction.Amount := PayrollRounding(PayrollEmployeeTransaction.Amount)*-1;
                                 PayrollEmployeeTransaction.Validate("Employer Amount", PayrollEmployeeTransaction.Amount);
                                 PayrollEmployeeTransaction.Modify();
+                                fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORY', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
+                                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
                             end;
                     end;
                 end else begin
@@ -2340,6 +2406,7 @@ codeunit 52203476 "Payroll Processing"
                                 end;
                                 PayrollEmployeeTransactionb.Validate(Amount, GetBracketTable(PayrollTransactionCodes."Bracket Table", BracketBaseAmount));
                             end;
+
                     end;
                     Case PayrollTransactionCodes."Transaction Type" of
                         PayrollTransactionCodes."Transaction Type"::Deduction:
@@ -2356,11 +2423,61 @@ codeunit 52203476 "Payroll Processing"
                     end;
                     PayrollEmployeeTransactionb.Amount := PayrollRounding(PayrollEmployeeTransactionb.Amount) * -1;
                     PayrollEmployeeTransactionb.Insert();
+                    fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransactionb."Transaction Code", 'STATUTORY', 7, 1, PayrollEmployeeTransactionb."Transaction Name", PayrollEmployeeTransactionb.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
+                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
                 end;
             until PayrollTransactionCodes.Next() = 0;
         end;
     end;
 
+    Procedure GetTaxablePay(PayPeriod: Date; EmpNo: Code[20]) TaxableAmount: Decimal
+    var
+        PayrollPeriodTransaction: Record "Payroll Period Transaction";
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollEmployeeTransactionb: Record "Payroll Employee Transaction";
+        PayrollPeriods: Record "Payroll Periods";
+        PayrollTransactionCodes: Record "Payroll Transaction Code";
+        Earnings: Record "Payroll Transaction Code";
+        Deductions: Record "Payroll Transaction Code";
+        BracketTable: Record "Bracket Table";
+        BracketBaseAmount: Decimal;
+        TaxableEarnings: Decimal;
+        NonTaxableDeductions: Decimal;
+    begin
+        TaxableEarnings := 0;
+        NonTaxableDeductions := 0;
+        Earnings.Reset();
+        Earnings.SetRange("Transaction Type", Earnings."Transaction Type"::Income);
+        Earnings.SetRange(taxable, true);
+        if Earnings.FindSet() then begin
+            repeat
+                PayrollPeriodTransaction.Reset();
+                PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
+                PayrollPeriodTransaction.SetRange("Employee Code", EmpNo);
+                PayrollPeriodTransaction.SetRange("Transaction Code", Earnings."Transaction Code");
+                if PayrollPeriodTransaction.FindFirst() then begin
+                    TaxableEarnings := TaxableEarnings + PayrollPeriodTransaction.Amount;
+                end;
+            until Earnings.Next() = 0;
+        end;
+        TaxableEarnings += GetEmployeeBasicPay(EmpNo);
+        Deductions.Reset();
+        Deductions.SetRange("Transaction Type", Deductions."Transaction Type"::Deduction);
+        Deductions.SetRange("Reduces Taxable Pay", true);
+        if Deductions.FindSet() then begin
+            repeat
+                PayrollPeriodTransaction.Reset();
+                PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
+                PayrollPeriodTransaction.SetRange("Employee Code", EmpNo);
+                PayrollPeriodTransaction.SetRange("Transaction Code", Deductions."Transaction Code");
+                if PayrollPeriodTransaction.FindFirst() then begin
+                    NonTaxableDeductions := NonTaxableDeductions + abs(PayrollPeriodTransaction.Amount);
+                end;
+            until Deductions.Next() = 0;
+        end;
+        TaxableAmount := TaxableEarnings - NonTaxableDeductions;
+    end;
     Procedure GetBracketTable(TableCode: Code[10]; BaseAmount: Decimal) TableAmount: Decimal
     var
         BracketTable: Record "Bracket Lines";
@@ -2560,8 +2677,116 @@ codeunit 52203476 "Payroll Processing"
         exit(DaysWorked);
     end;
 
-    
+    Procedure GetEmployeeAmountFromGrade(EmpNo:Code[20];TransCode:Code[20]) Amount:Decimal
+    var
+    IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+    Emp: Record Employee;
+    begin
+        Emp.Get(EmpNo);
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetRange(Scale, Emp.Grade);
+        // if Pointer <> '' then
+        //     IncomeDeductionConfiguration.SetRange(Step, Pointer);
+            IncomeDeductionConfiguration.SetRange("Transaction Code", TransCode);
+            IncomeDeductionConfiguration.SetRange("Employee Posting group", Emp."Employee Posting Group");
+            if IncomeDeductionConfiguration.FindFirst() then begin
+                Amount := IncomeDeductionConfiguration.Amount;
+            end else
+                Amount := 0;
+    end;
 
+    Procedure ChangeEmployeePointer(Rec: Record Employee; xRec: Record Employee)
+    var
+        EmployeePayrollScales: Record "Employee Payroll Scales";
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+        SalaryScalePointers: Record "Salary Scale Pointers";
+    begin
+
+
+        if (Rec.Pointer = '') and (xRec.Pointer <> '') then begin
+            if PayrollSalaryCard.Get(Rec."No.") then begin
+                PayrollSalaryCard."Basic Pay" := 0;
+                PayrollSalaryCard."Pays SHIF" := false;
+                PayrollSalaryCard."Pays NSSF" := false;
+                PayrollSalaryCard."Pays PAYE" := false;
+                PayrollSalaryCard.Modify(true);
+            end;
+
+            PayrollEmployeeTransaction.Reset();
+            PayrollEmployeeTransaction.SetRange("Employee Code", Rec."No.");
+            //    IF PayrollEmployeeTransaction.FINDSET THEN
+            //      PayrollEmployeeTransaction.DELETEALL;
+        end;
+
+        if (Rec.Pointer <> xRec.Pointer) then begin
+            if PayrollSalaryCard.Get(Rec."No.") then begin
+                PayrollSalaryCard."Basic Pay" := 0;
+                PayrollSalaryCard."Pays SHIF" := false;
+                PayrollSalaryCard."Pays NSSF" := false;
+                PayrollSalaryCard."Pays PAYE" := false;
+                PayrollSalaryCard.Modify(true);
+            end;
+
+
+            IncomeDeductionConfiguration.Reset();
+            IncomeDeductionConfiguration.SetRange(Scale, Rec.Grade);
+            IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
+            if IncomeDeductionConfiguration.FindSet then begin
+                repeat
+                    PayrollEmployeeTransaction.Reset();
+                    PayrollEmployeeTransaction.SetRange("Employee Code", Rec."No.");
+                    PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
+                //IF PayrollEmployeeTransaction.FIND('-') THEN
+                //PayrollEmployeeTransaction.DELETEALL;
+                until IncomeDeductionConfiguration.Next = 0;
+            end;
+
+        end;
+
+
+        if SalaryScalePointers.Get(Rec.Grade, Rec.Pointer, Rec."Employee Posting Group") then begin
+            if PayrollSalaryCard.Get(Rec."No.") then begin
+                PayrollSalaryCard."Basic Pay" := SalaryScalePointers."Basic Pay";
+                if not Rec.Disabled then begin
+                    PayrollSalaryCard."Pays SHIF" := true;
+                    PayrollSalaryCard."Pays NSSF" := true;
+                    PayrollSalaryCard."Pays PAYE" := true;
+                end;
+                PayrollSalaryCard.Modify(true);
+            end;
+            if not PayrollSalaryCard.Get(Rec."No.") then begin
+                PayrollSalaryCard.Init;
+                PayrollSalaryCard.Validate("Employee Code", Rec."No.");
+                if not Rec.Disabled then begin
+                    PayrollSalaryCard."Pays SHIF" := true;
+                    PayrollSalaryCard."Pays NSSF" := true;
+                    PayrollSalaryCard."Pays PAYE" := true;
+                end;
+                PayrollSalaryCard."Basic Pay" := SalaryScalePointers."Basic Pay";
+                PayrollSalaryCard.Insert(true);
+            end;
+            IncomeDeductionConfiguration.Reset();
+            IncomeDeductionConfiguration.SetRange(Scale, Rec.Grade);
+            IncomeDeductionConfiguration.SetRange(Step, Rec.Pointer);
+            if IncomeDeductionConfiguration.FindSet then begin
+                repeat
+                    PayrollEmployeeTransaction.Init;
+                    PayrollEmployeeTransaction."Employee Code" := Rec."No.";
+                    PayrollEmployeeTransaction.Validate("Employee Code");
+                    PayrollEmployeeTransaction."Transaction Code" := IncomeDeductionConfiguration."Transaction Code";
+                    PayrollEmployeeTransaction.Validate("Transaction Code");
+                    PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                    PayrollEmployeeTransaction.Insert(true);
+                until IncomeDeductionConfiguration.Next = 0;
+            end;
+        end;
+
+        Rec."Payroll Grade" := Rec.Grade + '.' + Rec.Pointer;
+        Rec."Payroll Scale" := Rec.Grade + '.' + Rec.Pointer;
+        Rec.modify();
+    end;
 
 }
 

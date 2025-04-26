@@ -97,9 +97,11 @@ table 52203664 "Payroll Transaction Code"
         field(35; "GL Account"; Code[50])
         {
             Description = 't';
+            TableRelation = "G/L Account"."No.";
         }
         field(36; "GL Employee Account"; Code[50])
         {
+            TableRelation = "G/L Account"."No.";
         }
         field(37; "coop parameters"; Option)
         {
@@ -366,6 +368,10 @@ table 52203664 "Payroll Transaction Code"
          field(39003969; "Non-Cash Benefit"; Boolean)
         {
             Description = 'Does staff not receive cash for this transaction';
+        }
+        field(39003970; "Reduces Taxable Pay"; Boolean)
+        {
+            Description = 'Reduces Taxable Pay';
         }
         
     }
