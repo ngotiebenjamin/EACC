@@ -16,6 +16,28 @@ page 52203583 "Group Training Card"
                 {
                     Applicationarea = all;
                 }
+                field("Employee No";Rec."Employee No")
+                {
+                    Applicationarea = all;
+                }
+                field("Employee Name"; Rec."Employee Name")
+                {
+                    Applicationarea = all;
+                }
+                field(Supervisor;Rec.Supervisor)
+                {
+                    Applicationarea = all;
+                }
+                field(HRO;Rec.HRO)
+                {
+                    Applicationarea = all;
+                }
+                field("Status"; Rec.Status)
+                {
+                    Applicationarea = all;
+                    Caption = 'Status';
+                }
+                
                 field("Target Group"; Rec."Target Group")
                 {
                     Applicationarea = all;
@@ -92,9 +114,18 @@ page 52203583 "Group Training Card"
                 {
                     Applicationarea = all;
                 }
+                field("Supervisor Comment";Rec."Supervisor Comment")
+                {
+                    Applicationarea = all;
+                }
+                field("HRO Comment";Rec."HR Comment")
+                {
+                    Applicationarea = all;
+                }
             }
             part(Control16; "Training Need Cost")
             {
+                Caption = 'Cost breakdown per employee';
                 ApplicationArea = all;
                 SubPageLink = "Need No." = FIELD("Group Training No");
             }

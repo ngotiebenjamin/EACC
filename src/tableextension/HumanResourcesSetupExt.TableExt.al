@@ -292,7 +292,7 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
                 end;
             end;
         }
-        field(500121; "Executive Director"; Code[20])
+        field(500121; "Executive Officer"; Code[20])
         {
            
             TableRelation = Employee."No.";
@@ -308,7 +308,7 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
                 EmployeeInductionHeader.SetFilter("Overall Status", '<>%1', EmployeeInductionHeader."Overall Status"::Closed);
                 if EmployeeInductionHeader.FindSet then begin
                     repeat
-                        EmployeeInductionHeader."CEO Emp No" := "Executive Director";
+                        EmployeeInductionHeader."CEO Emp No" := "Executive Officer";
                         EmployeeInductionHeader.Modify;
                     until EmployeeInductionHeader.Next = 0;
                 end;
@@ -439,6 +439,12 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
 
             end;
         }
+        field(500141;"HR Advisory Committee";Code[20])
+        {
+            TableRelation ="Committee Header"."No." where("Approval Status"=const(Approved));
+        }
+       
+        
 
 
 

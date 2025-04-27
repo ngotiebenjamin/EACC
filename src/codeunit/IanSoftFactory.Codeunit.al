@@ -2144,5 +2144,62 @@ codeunit 52203472 IanSoftFactory
         IsHandled := true;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", 'OnBeforesendCommitteeForApproval', '', false, false)]
+    Local Procedure CheckCommitteeBeforeApproval(Committee: Record "Committee Header")
+    var
+        Committeemembers: Record "Committee Members";
+        Committeemembersb: Record "Committee Members";
+    begin
+        Committeemembers.Reset();
+        Committeemembers.SetRange("Document No.", Committee."No.");
+        if Committeemembers.FindSet() then begin
+            repeat
+                if Committeemembers."Member No." = '' then
+                    Error('Committee Members must have an Employee No');
+            until Committeemembers.Next = 0;
+        end
+        else
+            Error('There are no Committee Members in your committee');
+        Committeemembersb.Reset();
+        Committeemembersb.SetRange("Document No.", Committee."No.");
+        Committeemembersb.SetRange(Role, Committeemembersb.Role::Chairperson);
+        if not Committeemembersb.FindFirst() then
+            Error('There is no Chairperson in your committee');
+        Committeemembersb.Reset();
+        Committeemembersb.SetRange("Document No.", Committee."No.");
+        Committeemembersb.SetRange(Role, Committeemembersb.Role::Secretary);
+        if not Committeemembersb.FindFirst() then
+            Error('There is no Secretary in your committee');
+    end;
+
+    Procedure GetCommitteeSecretary(CommitteeNo: Code[50]): Code[20]
+    var
+        Committeemembers: Record "Committee Members";
+        Emp: Record Employee;
+    begin
+        Committeemembers.Reset();
+        Committeemembers.SetRange("Document No.", CommitteeNo);
+        Committeemembers.SetRange(Role, Committeemembers.Role::Secretary);
+        if Committeemembers.FindFirst() then begin
+            if Emp.Get(Committeemembers."Member No.") then
+                exit(Emp."No.");
+        end;
+        Error('There is no Secretary in your committee');
+    end;
+    Procedure GetCommitteeChairperson(CommitteeNo: Code[50]): Code[20]
+    var
+        Committeemembers: Record "Committee Members";
+        Emp: Record Employee;
+    begin
+        Committeemembers.Reset();
+        Committeemembers.SetRange("Document No.", CommitteeNo);
+        Committeemembers.SetRange(Role, Committeemembers.Role::Chairperson);
+        if Committeemembers.FindFirst() then begin
+            if Emp.Get(Committeemembers."Member No.") then
+                exit(Emp."No.");
+        end;
+        Error('There is no Chairperson in your committee');
+    end;
+
 }
 

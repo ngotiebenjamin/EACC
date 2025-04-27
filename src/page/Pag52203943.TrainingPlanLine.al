@@ -108,6 +108,11 @@ page 52203943 "Training Plan Line"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Total Cost field.', Comment = '%';
                 }
+                field(Status;Rec.Status)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Status field.', Comment = '%';
+                }
                
             }
         }
@@ -119,6 +124,7 @@ page 52203943 "Training Plan Line"
             {
                 ApplicationArea = All;
                 Image = Cost;
+                
                 trigger OnAction()
                 var
                     TrainingPlanCost: Page "Training Plan Cost";
@@ -131,6 +137,20 @@ page 52203943 "Training Plan Line"
                     TrainingPlanCost.RunModal();
                 end;
             }
+            action(Apply)
+            {
+                ApplicationArea = All;
+                Image = Apply;
+                Visible = (Rec.Status = Rec.Status::Approved);
+                trigger OnAction()
+                var
+            
+                begin
+                    TrainingManagement.ApplyTrainingFromTrainingPlan(Rec."Training Calender",Rec."Line No.");
+                end;
+            }
         }
     }
+    var
+    TrainingManagement: Codeunit "Hr Training Management";
 }

@@ -30,46 +30,57 @@ page 52203585 "Group Training Subform"
                 field("Approved Amount"; Rec."Approved Amount")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field(Trainer; Rec.Trainer)
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Training Mode"; Rec."Training Mode")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Training Type"; Rec."Training Type")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Training Category"; Rec."Training Category")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Training Need"; Rec."Training Need")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field(Institution; Rec.Institution)
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field(Venue; Rec.Venue)
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Expected Start Date"; Rec."Expected Start Date")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Expected End Date"; Rec."Expected End Date")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field(Status; Rec.Status)
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
             }
         }

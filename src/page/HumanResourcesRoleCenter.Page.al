@@ -1993,14 +1993,7 @@ page 52203621 "HR Role Center"
                 group("Action435")
                 {
                     Caption = 'Process';
-                    action("Training Plans")
-                    {
-                        ApplicationArea = all;
-                        Caption = 'Training Plans';
-                        Image = Planning;
-                        RunObject = Page "Training Plans";
-                      
-                    }
+                  
                     action("Academic Training")
                     {
                         Visible =false;
@@ -2044,6 +2037,36 @@ page 52203621 "HR Role Center"
                         RunObject = Page "Training Application List";
                         ToolTip = 'Open the list of posted sales credit memos.';
                     }
+                      action("Training Plans")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Plans';
+                        Image = Planning;
+                        RunObject = Page "Training Plans";
+                      
+                    }
+                    action("Training plans pend Approval")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Plans Pending Approval';
+                        Image = PostedOrder;
+                        RunObject = Page "Training Plans Pend Approval";
+                    }
+                    action("Approved Training Plans")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Approved Training Plans';
+                        Image = Planning;
+                        RunObject = Page "Approved Training Plans";
+                    }
+                    action("Training Application List")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Application List';
+                        Image = PostedOrder;
+                        RunObject = Page "Training Application List";
+                        ToolTip = 'Open the list of posted sales credit memos.';
+                    }
                     action("Training Applications Pending Approval")
                     {
                         ApplicationArea = all;
@@ -2051,6 +2074,7 @@ page 52203621 "HR Role Center"
                         Image = PostedOrder;
                         RunObject = Page "Training Applications PA";
                         ToolTip = 'Open the list of posted sales credit memos.';
+                        Visible =false;
                     }
                     action("Approved Training Applications")
                     {
@@ -2059,6 +2083,7 @@ page 52203621 "HR Role Center"
                         Image = PostedOrder;
                         RunObject = Page "Approved Training Applications";
                         ToolTip = 'Open the list of posted sales credit memos.';
+                        Visible =false;
                     }
                     action("Line Manager Training Applications")
                     {
@@ -2082,6 +2107,14 @@ page 52203621 "HR Role Center"
                         Caption = 'Closed Training Applications';
                         Image = PostedOrder;
                         RunObject = Page "Closed Training Applications";
+                        ToolTip = 'Open the list of posted sales credit memos.';
+                    }
+                    action("Training Evaluations")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Evaluations';
+                        Image = PostedOrder;
+                        RunObject = Page "Training Evaluations";
                         ToolTip = 'Open the list of posted sales credit memos.';
                     }
                     group("Training Reports")

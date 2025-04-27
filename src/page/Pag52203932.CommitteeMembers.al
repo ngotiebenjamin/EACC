@@ -9,6 +9,11 @@ page 52203932 "Committee Members"
     {
         area(Content)
         {
+            field("No. of Members";Rec."No. of Members")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the No. of Members field.', Comment = '%';
+            }
             repeater(General)
             {
                 field("Member No."; Rec."Member No.")

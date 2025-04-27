@@ -17,11 +17,7 @@ page 52203873 "Training Application Card"
                     Editable = false;
                     ApplicationArea = all;
                 }
-                field("Training Need"; Rec."Training Need")
-                {
-                    Editable = true;
-                    ApplicationArea = all;
-                }
+
                 field("Date of Application"; Rec."Date of Application")
                 {
                     Editable = true;
@@ -30,6 +26,11 @@ page 52203873 "Training Application Card"
                 field("Training Calender"; Rec."Training Calender")
                 {
                     Editable = false;
+                    ApplicationArea = all;
+                }
+                field("Training Need"; Rec."Training Need")
+                {
+                    Editable = true;
                     ApplicationArea = all;
                 }
                 field("Training Need Description"; Rec."Training Need Description")
@@ -72,62 +73,17 @@ page 52203873 "Training Application Card"
                     Editable = false;
                     ApplicationArea = all;
                 }
-                field(Period; Rec.Period)
+                field("Training Title"; Rec."Training Title")
                 {
-                    Editable = false;
                     ApplicationArea = all;
                 }
-                field("Expected Cost"; Rec."Expected Cost")
+                field("Training Objective"; Rec."Training Objective")
                 {
-                    Editable = false;
                     ApplicationArea = all;
                 }
-                field(Trainer; rec.Trainer)
+                field("Training Source"; Rec."Training Source")
                 {
-                    Editable = false;
                     ApplicationArea = all;
-                }
-                field("Exceeds Expected Trainees"; Rec."Exceeds Expected Trainees")
-                {
-                    Editable = false;
-                    ApplicationArea = all;
-                }
-                field("Training Start Date"; Rec."Training Start Date")
-                {
-                    Editable = false;
-                    ApplicationArea = all;
-                }
-                field("CPD Approved Cost"; Rec."CPD Approved Cost")
-                {
-                    Applicationarea = all;
-                }
-                field("Extra Cost";Rec."Extra Cost")
-                {
-                    ApplicationArea = All;
-                }
-                field("Total Cost"; Rec."Total Cost")
-                {
-                    Applicationarea = all;
-                }
-                field("HRO No"; Rec."HRO No")
-                {
-                    Applicationarea = all;
-                }
-                field("HRO Name"; Rec."HRO Name")
-                {
-                    Applicationarea = all;
-                }
-                field("Line Manager"; Rec."Line Manager")
-                {
-                    Applicationarea = all;
-                }
-                field("Manager Name"; Rec."Manager Name")
-                {
-                    Applicationarea = all;
-                }
-                field("Approval rejection Comments"; Rec."Approval rejection Comments")
-                {
-                    Applicationarea = all;
                 }
                 field("Training Type"; Rec."Training Type")
                 {
@@ -145,6 +101,63 @@ page 52203873 "Training Application Card"
                 {
                     Applicationarea = all;
                 }
+                field("Training Mode"; Rec."Training Mode")
+                {
+                    Applicationarea = all;
+                }
+                field(Period; Rec.Period)
+                {
+                    Visible = false;
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+                field("Expected Cost"; Rec."Expected Cost")
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+                field(Trainer; rec.Trainer)
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+
+                field("Training Start Date"; Rec."Training Start Date")
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+                field(Venue; Rec.Venue)
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+                field("CPD Approved Cost"; Rec."CPD Approved Cost")
+                {
+                    Applicationarea = all;
+                }
+                field("Extra Cost";Rec."Extra Cost")
+                {
+                    ApplicationArea = All;
+                }
+                field("Total Cost"; Rec."Total Cost")
+                {
+                    Applicationarea = all;
+                }
+                field("Line Manager"; Rec."Line Manager")
+                {
+                    Applicationarea = all;
+                }
+                field("Manager Name"; Rec."Manager Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Approval rejection Comments"; Rec."Approval rejection Comments")
+                {
+                    Applicationarea = all;
+                }
+
+
                 field("Recomended Action"; Rec."Recomended Action")
                 {
                     Applicationarea = all;
@@ -152,6 +165,7 @@ page 52203873 "Training Application Card"
                 field("HRO Comments"; Rec."HRO Comments")
                 {
                     Applicationarea = all;
+                   // Visible = false;
                 }
                 field("Line Manager Comments"; Rec."Line Manager Comments")
                 {
@@ -164,10 +178,7 @@ page 52203873 "Training Application Card"
                 field("Allowed To Exceed Amount"; Rec."Allowed To Exceed Amount")
                 {
                     Applicationarea = all;
-                }
-                field(Venue; Rec.Venue)
-                {
-                    Applicationarea = all;
+                    Visible = false;
                 }
                 field("Reason For Training"; Rec."Reason For Training")
                 {
@@ -176,14 +187,10 @@ page 52203873 "Training Application Card"
                 field("Approval Entries";Rec."Approval Entries")
                 {
                     ApplicationArea = All;
+                    Visible = false;
                 }
             }
             part(Training_Cost_Breakdown; "Training Cost Breakdown")
-            {
-                ApplicationArea = all;
-                SubPageLink = "Application No" = FIELD("Application No");
-            }
-            part(Training_Grants; "Training Grants")
             {
                 ApplicationArea = all;
                 SubPageLink = "Application No" = FIELD("Application No");
@@ -264,6 +271,7 @@ page 52203873 "Training Application Card"
                 Caption = 'Attachments';
                 Image = Attach;
                 Promoted = true;
+                Visible = false;
                 PromotedCategory = Category9;
                 ToolTip = 'Add a file as an attachment. You can attach images as well as documents.';
 
@@ -561,13 +569,13 @@ page 52203873 "Training Application Card"
         CloseVisible := false;
         SendApprovalVisible := false;
         CancelApprovalVisisble := false;
-        if rec.Status in [rec.Status::New] then
-            SendApprovalVisible := true;
+        // if rec.Status in [rec.Status::New] then
+        //     SendApprovalVisible := true;
         if rec.Status in [rec.Status::"Pending Approval"] then
             CancelApprovalVisisble := true;
         if rec.Status in [rec.Status::Approved] then
             ConfirmVisible := true;
-        if rec.Status in [rec.Status::Approved] then
+        if rec.Status in [rec.Status::New] then
             SendToLineVisible := true;
         if rec.Status in [rec.Status::"Line Manager"] then
             SendToHrVisible := true;

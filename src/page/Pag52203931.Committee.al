@@ -46,6 +46,7 @@ page 52203931 Committee
                 }
                 field("No. of Members"; Rec."No. of Members")
                 {
+                    Visible = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the No. of Members field.', Comment = '%';
                 }

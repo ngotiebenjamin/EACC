@@ -5,12 +5,12 @@ table 52203725 "Training Plan"
     {
         field(1; "Plan No."; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(2; "Calender Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "Training Calender"."Calender Code";
 
@@ -25,37 +25,37 @@ table 52203725 "Training Plan"
         }
         field(3; "Calender Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(4; "Calender End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = FILTER(1));
         }
         field(5; "Training Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             OptionCaption = 'Open,Closed';
             OptionMembers = Open,Closed;
         }
         field(7; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; "Created By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; "Created On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(10; "Training Objective"; Text[200])
         {
@@ -67,7 +67,18 @@ table 52203725 "Training Plan"
            FieldClass = FlowField;
            CalcFormula = sum("Training Plan Cost".Amount where("Training Calender" = field("Calender Code")));
         }
-     
+        field(12;"Approval Status"; Option)
+        {
+            Editable = false;
+            OptionCaption = ',HR,CEO';
+            OptionMembers = " ",HR,CEO;
+        }
+        field(13;Approver; Code[20])
+        {
+            Editable = false;
+       
+        }
+       
     }
 
     keys

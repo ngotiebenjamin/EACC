@@ -134,14 +134,20 @@ table 52203770 "Training Plan Line"
         {
             Caption = 'Expected End Date';
         }
-        field(23;Applied; Boolean)
+        field(23;Status; Option)
         {
-          
+          OptionMembers = New,"Pending Approval",Approved,Applied,Attended,"Not Attended",Cancelled;
+          OptionCaption = 'New,Pending Approval,Approved,Applied,Attended,Not Attended,Cancelled';
         }
         field(24;"Application No."; Code[20])
         {
             Caption = 'Application No.';
 
+        }
+        field(25;"Training Type";Text[50])
+        {
+            Caption = 'Training Type';
+            TableRelation = "Training Types";
         }
 
     }

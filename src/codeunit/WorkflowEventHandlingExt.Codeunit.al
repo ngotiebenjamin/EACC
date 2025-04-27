@@ -492,12 +492,18 @@ codeunit 52203488 "Workflow Event Handling Ext"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnSendCommitteeForApproval', '', false, false)]
     procedure RunWorkflowOnSendCommitteeForApproval(var Committee: Record "Committee Header")
     begin
+        OnBeforesendCommitteeForApproval(Committee);
         WorkflowManagement.HandleEvent(RunWorkflowOnSendCommitteeForApprovalCode, Committee);
     end;
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnCancelCommitteeApprovalRequest', '', false, false)]
     procedure RunWorkflowOnCancelCommitteeApprovalRequest(var Committee: Record "Committee Header")
     begin
         WorkflowManagement.HandleEvent(RunWorkflowOnCancelCommitteeApprovalRequestCode, Committee);
+    end;
+    [IntegrationEvent(false, false)]
+    procedure OnBeforesendCommitteeForApproval(var Committee: Record "Committee Header")
+    begin
+
     end;
     /*************************************Committee**********************************/
     /*************************************Shortlisting Comitee**********************************/

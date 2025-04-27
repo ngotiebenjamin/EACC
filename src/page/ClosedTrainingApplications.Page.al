@@ -37,10 +37,6 @@ page 52203480 "Closed Training Applications"
                 {
                     Applicationarea = all;
                 }
-                field(Period; Rec.Period)
-                {
-                    Applicationarea = all;
-                }
                 field(Trainer; Rec.Trainer)
                 {
                     Applicationarea = all;

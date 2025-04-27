@@ -36,6 +36,13 @@ table 52203759 "Committee Members"
         {
             Caption = 'Role';
         }
+          field(6; "No. of Members"; Integer)
+        {
+            Caption = 'No. of Members';
+            fieldclass = FlowField;
+            CalcFormula = Count("Committee Members" where ("Document No." = field("Document No.")));
+        }
+        
     }
     keys
     {

@@ -161,12 +161,14 @@ codeunit 52203471 "Hr Training Management"
         Body: Text;
         Employee: Record Employee;
         IanSoftFactory: Codeunit IanSoftFactory;
+        HumanResourcesSetup: Record "Human Resources Setup";
     begin
         TrainingApplication.Reset();
         TrainingApplication.Get(ApplicationNo);
         TrainingApplication.TestField("Recomended Action");
         TrainingApplication.TestField("Line Manager Comments");
-
+        HumanResourcesSetup.Get;
+        TrainingApplication.Validate("HRO No", HumanResourcesSetup."Training HRO");
         TrainingApplication.Status := TrainingApplication.Status::HRO;
         TrainingApplication.Modify;
 
@@ -1075,7 +1077,7 @@ codeunit 52203471 "Hr Training Management"
         Subject := 'Training Need Rejection';
         Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(Sup.FullName()) +
               ' has rejected your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')';
-        Body := Body + 'with the following comments:';
+        Body := Body + ' with the following comments:';
         Body := Body + '<br><br>' + Format(RejectionComment) + '<br><br>';
         Body := Body + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -1111,7 +1113,7 @@ codeunit 52203471 "Hr Training Management"
         Body := 'Dear ' + Format(HR.FullName()) + ', <br><br>' +
                 Format(Sup.FullName()) + ' has approved ' + Emp.FullName() + ' (' + Emp."No." + ')' + 'training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' +
                 ' and has been forwarded to Human Resources Department for your Approval.';
-        Body := Body + 'with the following comments:';
+        Body := Body + ' with the following comments:';
         Body := Body + '<br><br>' + Format(TrainingNeed."Supervisor Comment") + '<br><br>';
         Body := Body + 'Kindly log into the employee self service to approve or reject the training need.<br><br>';
         Body := Body + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
@@ -1314,6 +1316,7 @@ codeunit 52203471 "Hr Training Management"
     begin
         TrainingNeed.Reset();
         TrainingNeed.Get(TrainingNeedNo);
+        TrainingNeed.TestField("Employee No");
         OnbeforeRequestGroupTrainingApproval(TrainingNeed);
         TrainingNeed.Status := TrainingNeed.Status::"Pending Approval";
         TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Supervisor;
@@ -1438,7 +1441,7 @@ codeunit 52203471 "Hr Training Management"
         Subject := 'Group Training Need Rejection';
         Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(Sup.FullName()) +
               ' has rejected your group training need ' + TrainingNeed."Training Need" + ' (' + TrainingNeed."Group Training No" + ')';
-        Body := Body + 'with the following comments:';
+        Body := Body + ' with the following comments:';
         Body := Body + '<br><br>' + Format(RejectionComment) + '<br><br>';
         Body := Body + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -1473,9 +1476,9 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(HR."Company E-Mail");
         Subject := 'Group Training Need Approval';
         Body := 'Dear ' + Format(HR.FullName()) + ', <br><br>' +
-                Format(Sup.FullName()) + ' has approved ' + Emp.FullName() + ' (' + Emp."No." + ')' + 'group training need ' + TrainingNeed."Training Need" + ' (' + TrainingNeed."Group Training No" + ')' +
-                ' and has been forwarded to Human Resources Department for your Approval.';
-        Body := Body + 'with the following comments:';
+                Format(Sup.FullName()) + ' has approved  group training need ' + TrainingNeed."Training Need" + ' (' + TrainingNeed."Group Training No" + ')' +
+                'sent by' + Emp.FullName() + ' (' + Emp."No." + ')' + ' and has been forwarded to Human Resources Department for your Approval';
+        Body := Body + ' with the following comments:';
         Body := Body + '<br><br>' + Format(TrainingNeed."Supervisor Comment") + '<br><br>';
         Body := Body + 'Kindly log into the employee self service to approve or reject the group training need.<br><br>';
         Body := Body + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
@@ -1599,5 +1602,375 @@ codeunit 52203471 "Hr Training Management"
             until TrainingNeedCost.Next = 0;
         end;
     end;
+
+
+    Procedure SendTrainingPlanForApproval(TrainingPlan: Record "Training Plan")
+    var
+        PageManagement: Codeunit "Page Management";
+        RecRef: RecordRef;
+        DocumentURL: Text;
+    begin
+        RecRef := TrainingPlan.RecordId.GetRecord();
+        DocumentURL := PageManagement.GetWebUrl(RecRef, Page::"Training Plan");
+        SendTrainingPlanForApproval(TrainingPlan."Calender Code", DocumentURL);
+    end;
+
+    Procedure SendTrainingPlanForApproval(TrainingPlanNo: Code[20]; UrLToSend: Text)
+    var
+        TrainingPlan: Record "Training Plan";
+        TrainingPlanLine: Record "Training Plan Line";
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        HumanResourcesSetup: Record "Human Resources Setup";
+        HR: Record Employee;
+        HRO: Code[20];
+    begin
+        HumanResourcesSetup.Get();
+        HRO := IanSoftFactory.GetCommitteeSecretary(HumanResourcesSetup."HR Advisory Committee");
+        TrainingPlan.Reset();
+        TrainingPlan.Get(TrainingPlanNo);
+        OnbeforeSendTrainingPlanForApproval(TrainingPlan);
+        TrainingPlan."Approval Status" := TrainingPlan."Approval Status"::HR;
+        TrainingPlan.Approver := HRO;
+        TrainingPlan.Modify;
+        TrainingPlanLine.Reset();
+        TrainingPlanLine.SetRange("Training Calender", TrainingPlan."Calender Code");
+        TrainingPlanLine.SetRange(Status, TrainingPlanLine.Status::New);
+        if TrainingPlanLine.FindSet() then begin
+            repeat
+                TrainingPlanLine.Status := TrainingPlanLine.Status::"Pending Approval";
+                TrainingPlanLine.Modify(true);
+            until TrainingPlanLine.Next = 0;
+        end;
+
+        HR.Get(HRO);
+        Clear(Recepient);
+        Recepient.Add(HR."Company E-Mail");
+        Subject := 'Training Plan Approval';
+        Body := 'Dear ' + Format(HR.FullName()) + ', <br><br>' +
+              'Training Plan <b>' + TrainingPlanNo + '<b> has been sent for your approval.' +
+              'Kindly log in to the employee self service portal to approve on behalf of the Human Resource Advisory Committee.<br><br>' +
+              ' <br><br>' + IanSoftFactory.GetHRMailFooter(true);
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeSendTrainingPlanForApproval(TrainingPlan: Record "Training Plan")
+    begin
+    end;
+
+    local Procedure ForwardTrainingPlanToCEOforApproval(TrainingPlan: Record "Training Plan")
+    var
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        OrganisationManagement: Codeunit "Organisation Management";
+        Emp: Record Employee;
+        CEO: Code[20];
+    begin
+        CEO := OrganisationManagement.GetExecutiveHeadEmpNo();
+        OnbeforeForwardTrainingPlanToCEOforApproval(TrainingPlan);
+        TrainingPlan."Approval Status" := TrainingPlan."Approval Status"::CEO;
+        TrainingPlan.Approver := CEO;
+        TrainingPlan.Modify;
+        Emp.Get(CEO);
+        Clear(Recepient);
+        Recepient.Add(Emp."Company E-Mail");
+        Subject := 'Training Plan Approval';
+        Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' +
+              'Training Plan <b>' + TrainingPlan."Calender Code" + '<b> has been sent for your approval.' +
+              'Kindly log in to the employee self service portal to action.<br><br>' +
+              ' <br><br>' + IanSoftFactory.GetHRMailFooter(true);
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeForwardTrainingPlanToCEOforApproval(TrainingPlan: Record "Training Plan")
+    begin
+    end;
+
+    Procedure ApproveTrainingPlan(TrainingPlanNo: Code[20])
+    var
+        TrainingPlan: Record "Training Plan";
+    begin
+        TrainingPlan.Reset();
+        TrainingPlan.Get(TrainingPlanNo);
+        if TrainingPlan."Approval Status" = TrainingPlan."Approval Status"::CEO then
+            ApproveTrainingPlan(TrainingPlan)
+        else if TrainingPlan."Approval Status" = TrainingPlan."Approval Status"::HR then
+            ForwardTrainingPlanToCEOforApproval(TrainingPlan);
+    end;
+
+    local Procedure ApproveTrainingPlan(TrainingPlan: Record "Training Plan")
+    var
+        SenderName: Text;
+        SenderAddress: Text;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+        HR: Record Employee;
+        RejectionComment: Text;
+        TrainingCalendar: Record "Training Calender";
+        TrainingPlanLine: Record "Training Plan Line";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        PlanLineCount: Integer;
+    begin
+        OnbeforeApproveTrainingPlan(TrainingPlan);
+        TrainingPlan.Status := TrainingPlan.Status::Closed;
+        TrainingPlan."Approval Status" := TrainingPlan."Approval Status"::" ";
+        TrainingPlan.Approver := '';
+        TrainingPlan.Modify;
+        PlanLineCount := 0;
+        TrainingPlanLine.Reset();
+        TrainingPlanLine.SetRange("Training Calender", TrainingPlan."Calender Code");
+        TrainingPlanLine.SetRange(Status, TrainingPlanLine.Status::"Pending Approval");
+        if TrainingPlanLine.FindSet() then begin
+            repeat
+                TrainingPlanLine.Status := TrainingPlanLine.Status::Approved;
+                TrainingPlanLine.Modify(true);
+                PlanLineCount += 1;
+            until TrainingPlanLine.Next = 0;
+        end;
+        HumanResourcesSetup.Get();
+        HR.Get(HumanResourcesSetup."Training HRO");
+        Clear(Recepient);
+        Recepient.Add(HR."Company E-Mail");
+        Subject := 'Training Plan Approved';
+        Body := 'Dear ' + Format(HR.FullName()) + ', <br><br>' +
+              'Training Plan <b>' + TrainingPlan."Calender Code" + '<b> has been approved ' +
+              'with ' + format(PlanLineCount) + ' training needs.' +
+              ' <br><br>' + IanSoftFactory.GetHRMailFooter(true);
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeApproveTrainingPlan(TrainingPlan: Record "Training Plan")
+    begin
+    end;
+
+    Procedure RejectTrainingPlan(TrainingPlanNo: Code[20])
+    var
+        TrainingPlan: Record "Training Plan";
+        TrainingPlanLine: Record "Training Plan Line";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        PlanLineCount: Integer;
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+    begin
+        TrainingPlan.Reset();
+        TrainingPlan.Get(TrainingPlanNo);
+        OnbeforeRejectTrainingPlan(TrainingPlan);
+        TrainingPlan.Status := TrainingPlan.Status::Open;
+        TrainingPlan."Approval Status" := TrainingPlan."Approval Status"::" ";
+        TrainingPlan.Approver := '';
+        TrainingPlan.Modify;
+        PlanLineCount := 0;
+        TrainingPlanLine.Reset();
+        TrainingPlanLine.SetRange("Training Calender", TrainingPlan."Calender Code");
+        TrainingPlanLine.SetRange(Status, TrainingPlanLine.Status::"Pending Approval");
+        if TrainingPlanLine.FindSet() then begin
+            repeat
+                TrainingPlanLine.Status := TrainingPlanLine.Status::New;
+                TrainingPlanLine.Modify(true);
+                PlanLineCount += 1;
+            until TrainingPlanLine.Next = 0;
+        end;
+        HumanResourcesSetup.Get();
+        Emp.Get(HumanResourcesSetup."Training HRO");
+        Clear(Recepient);
+        Recepient.Add(Emp."Company E-Mail");
+        Subject := 'Training Plan Rejected';
+        Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' +
+              'Training Plan <b>' + TrainingPlan."Calender Code" + '<b> has been rejected ' +
+              'with ' + format(PlanLineCount) + ' training needs.' +
+              ' <br><br>' + IanSoftFactory.GetHRMailFooter(true);
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeRejectTrainingPlan(TrainingPlan: Record "Training Plan")
+    begin
+    end;
+
+
+    Procedure ApplyTrainingFromTrainingPlan(TrainingPlanNo: Code[20]; TrainingPlanLineNo: Integer)
+    var
+        TrainingPlanLine: Record "Training Plan Line";
+    begin
+        TrainingPlanLine.Reset();
+        TrainingPlanLine.SetRange("Training Calender", TrainingPlanNo);
+        TrainingPlanLine.SetRange("Line No.", TrainingPlanLineNo);
+        if TrainingPlanLine.FindFirst() then begin
+            if TrainingPlanLine.Status <> TrainingPlanLine.Status::Approved then
+                Error('Training Plan Line is not approved');
+            ApplyTrainingFromTrainingPlan(TrainingPlanLine);
+        end else
+            Error('Training Plan Line not found');
+    end;
+
+    local Procedure ApplyTrainingFromTrainingPlan(TrainingPlanLine: Record "Training Plan Line")
+    Var
+        TrainingApplication: Record "Training Application";
+        TrainingApplicationb: Record "Training Application";
+        ConfirmManagement: Codeunit "Confirm Management";
+    begin
+        TrainingApplication.Reset();
+        TrainingApplication.SetRange("Training Calender", TrainingPlanLine."Training Calender");
+        TrainingApplication.SetRange("Training Plan Line No.", TrainingPlanLine."Line No.");
+        if TrainingApplication.FindFirst() then begin
+            if TrainingApplication.Status <> TrainingApplication.Status::New then
+                exit;
+
+            TrainingApplication.Validate("Training Calender", TrainingPlanLine."Training Calender");
+            TrainingApplication.Validate("Employee No", TrainingPlanLine."Employee No.");
+            TrainingApplication."Training Need Description" := TrainingPlanLine."Training Need Description";
+            TrainingApplication."Training Objective" := TrainingPlanLine."Training Objective";
+            TrainingApplication.Validate("Training Source", TrainingPlanLine."Training Source");
+            TrainingApplication.Venue := TrainingPlanLine.Venue;
+            TrainingPlanLine.CalcFields("Total Cost");
+            TrainingApplication."CPD Approved Cost" := TrainingPlanLine."Total Cost";
+            TrainingApplication."Start Date" := TrainingPlanLine."Expected Start Date";
+            TrainingApplication."End Date" := TrainingPlanLine."Expected End Date";
+            TrainingApplication.Validate("Training Category", TrainingPlanLine."Training Category");
+            TrainingApplication."Training Title" := TrainingPlanLine."Training Title";
+            TrainingApplication.Validate(Trainer, TrainingPlanLine.Trainer);
+            TrainingApplication."Training Mode" := TrainingPlanLine."Training Mode";
+            TrainingApplication."Training Plan Line No." := TrainingPlanLine."Line No.";
+            TrainingApplication."Training Plan No." := TrainingPlanLine."Training Calender";
+            TrainingApplication.Status := TrainingApplication.Status::New;
+            TrainingApplication.Modify();
+            DeleteTrainingApplicationCost(TrainingApplication);
+            CopyTrainingPlanCostToApplication(TrainingPlanLine, TrainingApplication);
+            TrainingPlanLine.Status := TrainingPlanLine.Status::Applied;
+            TrainingPlanLine."Application No." := TrainingApplication."Application No";
+            TrainingPlanLine.Modify(true);
+
+            exit;
+        end;
+        TrainingApplication.Init();
+        TrainingApplication.Validate("Training Calender", TrainingPlanLine."Training Calender");
+        TrainingApplication.Validate("Employee No", TrainingPlanLine."Employee No.");
+        TrainingApplication."Training Need Description" := TrainingPlanLine."Training Need Description";
+        TrainingApplication."Training Objective" := TrainingPlanLine."Training Objective";
+        TrainingApplication.Validate("Training Source", TrainingPlanLine."Training Source");
+        TrainingApplication.Venue := TrainingPlanLine.Venue;
+        TrainingPlanLine.CalcFields("Total Cost");
+        TrainingApplication."CPD Approved Cost" := TrainingPlanLine."Total Cost";
+        TrainingApplication."Start Date" := TrainingPlanLine."Expected Start Date";
+        TrainingApplication."End Date" := TrainingPlanLine."Expected End Date";
+        TrainingApplication.Validate("Training Category", TrainingPlanLine."Training Category");
+        TrainingApplication."Training Title" := TrainingPlanLine."Training Title";
+        TrainingApplication.Validate(Trainer, TrainingPlanLine.Trainer);
+        TrainingApplication."Training Mode" := TrainingPlanLine."Training Mode";
+        TrainingApplication."Training Plan Line No." := TrainingPlanLine."Line No.";
+        TrainingApplication."Training Plan No." := TrainingPlanLine."Training Calender";
+        TrainingApplication.Status := TrainingApplication.Status::New;
+        TrainingApplication."Training Objective" := TrainingPlanLine."Training Objective";
+        TrainingApplication.Validate("Training Source", TrainingPlanLine."Training Source");
+        TrainingApplication.Venue := TrainingPlanLine.Venue;
+        TrainingApplication."Start Date" := TrainingPlanLine."Expected Start Date";
+        TrainingApplication."End Date" := TrainingPlanLine."Expected End Date";
+        TrainingApplication.Validate("Training Category", TrainingPlanLine."Training Category");
+        TrainingApplication."Training Title" := TrainingPlanLine."Training Title";
+        TrainingApplication.Validate(Trainer, TrainingPlanLine.Trainer);
+        TrainingApplication."Training Mode" := TrainingPlanLine."Training Mode";
+        TrainingApplication."Training Plan Line No." := TrainingPlanLine."Line No.";
+        TrainingApplication."Training Plan No." := TrainingPlanLine."Training Calender";
+        TrainingApplication.insert(true);
+        CopyTrainingPlanCostToApplication(TrainingPlanLine, TrainingApplication);
+        TrainingPlanLine.Status := TrainingPlanLine.Status::Applied;
+        TrainingPlanLine."Application No." := TrainingApplication."Application No";
+        TrainingPlanLine.Modify(true);
+        if GuiAllowed then
+            if ConfirmManagement.GetResponse(StrSubstNo('Training Application %1 has been created, do you want to open it?', TrainingApplication."Application No")) then
+                Page.Run(Page::"Training Application Card", TrainingApplication);
+    end;
+
+    local procedure DeleteTrainingApplicationCost(TrainingApplication: Record "Training Application")
+    var
+        TrainingApplicationCost: Record "Training Cost Breakdown";
+    begin
+        TrainingApplicationCost.Reset();
+        TrainingApplicationCost.SetRange("Application No", TrainingApplication."Application No");
+        if TrainingApplicationCost.FindSet() then begin
+            TrainingApplicationCost.DeleteAll();
+        end;
+    end;
+
+    local Procedure CopyTrainingPlanCostToApplication(TrainingPlanLine: Record "Training Plan Line"; TrainingApplication: Record "Training Application")
+    var
+        TrainingApplicationCost: Record "Training Cost Breakdown";
+        TrainingPlanCost: Record "Training Plan Cost";
+    begin
+        TrainingPlanCost.Reset();
+        TrainingPlanCost.SetRange("Training Calender", TrainingPlanLine."Training Calender");
+        TrainingPlanCost.SetRange("Plan Line No.", TrainingPlanLine."Line No.");
+        if TrainingPlanCost.FindSet() then begin
+            repeat
+                TrainingApplicationCost.Init();
+                TrainingApplicationCost."Cost Description" := TrainingPlanCost."Cost Description";
+                TrainingApplicationCost.Amount := TrainingPlanCost.Amount;
+                TrainingApplicationCost."Line No" := TrainingPlanCost."Line No";
+                TrainingApplicationCost."Need Line No" := TrainingPlanLine."Line No.";
+                TrainingApplicationCost."Application No" := TrainingApplication."Application No";
+                if not TrainingApplicationCost.Insert(true) then
+                    Error('Could not insert training application cost');
+            until TrainingPlanCost.Next = 0;
+        end;
+    end;
+
+
+    Procedure SubmitTrainingEvaluation(EvaluationNo: Code[20])
+    var
+        TrainingEvaluation: Record "Training Evaluation";
+        TrainingEvaluationLine: Record "Training Evaluation Line";
+        TrainingEvaluationLineb: Record "Training Evaluation Line";
+        TrainingPlanLine: Record "Training Plan Line";
+        TrainingApplication: Record "Training Application";
+        Attended: Boolean;
+    begin
+        TrainingEvaluation.Get(EvaluationNo);
+        TrainingEvaluation.TestField("Training Application No.");
+        if TrainingEvaluation.Attended then begin
+            Attended:=true;
+        TrainingEvaluationLine.Reset();
+        TrainingEvaluationLine.SetRange("Evaluation No.", EvaluationNo);
+        if not TrainingEvaluationLine.FindSet() then
+            Error('Training Evaluation Line not found');
+        end
+        else
+        Attended :=false;
+        
+        TrainingEvaluation.Status := TrainingEvaluation.Status::Submitted;
+        TrainingEvaluation.Modify(true);
+        TrainingApplication.Reset();
+        TrainingApplication.SetRange("Application No", TrainingEvaluation."Training Application No.");
+        if TrainingApplication.FindFirst() then begin
+            TrainingPlanLine.Reset();
+            TrainingPlanLine.SetRange("Training Calender", TrainingApplication."Training Plan No.");
+            TrainingPlanLine.SetRange("Line No.", TrainingApplication."Training Plan Line No.");
+            if TrainingPlanLine.FindFirst() then begin
+                if Attended then
+                TrainingPlanLine.Status := TrainingPlanLine.Status::Attended
+                else
+                TrainingPlanLine.Status := TrainingPlanLine.Status::"Not Attended";
+                TrainingPlanLine.Modify(true);
+            end;
+        end;
+
+    end;
+
 }
 

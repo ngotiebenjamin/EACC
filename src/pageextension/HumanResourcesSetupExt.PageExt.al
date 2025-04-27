@@ -10,6 +10,7 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
         // {
         //     Caption = 'General';
         // }
+        
         addafter("Automatically Create Resource")
         {
             field("Default Country";Rec."Default Country")
@@ -46,6 +47,11 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
             {
                 ApplicationArea = All;
             }
+             field("Training Plan Nos"; Rec."Training Plan Nos")
+            {
+                    ApplicationArea = All;
+            }
+            
             field("Training Notification"; Rec."Training Notification")
             {
                 ApplicationArea = All;
@@ -79,10 +85,7 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 ApplicationArea = all;
             }
             field("Maximum S Advance Applications"; Rec."Maximum S Advance Applications") { ApplicationArea = all; }
-            field("Training HRO";Rec."Training HRO")
-            {
-                ApplicationArea = All;
-            }
+
             field(HRO; Rec.HRO) { ApplicationArea = all; }
             field(HRM; Rec.HRM) { ApplicationArea = all; }
             field(HOH; Rec.HOH) { ApplicationArea = all; }
@@ -117,6 +120,19 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 {
                     ApplicationArea = All;
                 }
+            }
+            group(Training)
+            {
+                field("Training HRO";Rec."Training HRO")
+                {
+                    ApplicationArea = All;
+                }
+               field("HR Advisory Committee";Rec."HR Advisory Committee")
+                {
+                    Caption = 'Human Resource Advisory Committee';
+                    ApplicationArea = All;
+                }
+             
             }
          }
         addafter(Numbering)
@@ -164,10 +180,7 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                     ApplicationArea = All;
                 }
                 field("Profile Nos"; Rec."Profile Nos") {ApplicationArea = All; }
-                field("Training Plan Nos"; Rec."Training Plan Nos")
-                {
-                    ApplicationArea = All;
-                }
+               
                 field("Probation Notifications"; Rec."Probation Notifications")
                 {
                     ApplicationArea = All;

@@ -25,6 +25,8 @@ table 52203758 "Committee Header"
         field(5; "No. of Members"; Integer)
         {
             Caption = 'No. of Members';
+            fieldclass = FlowField;
+            CalcFormula = Count("Committee Members" where ("Document No." = field("No.")));
         }
         field(6; "Standing Committee"; Boolean)
         {

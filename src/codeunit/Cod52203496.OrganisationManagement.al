@@ -151,6 +151,23 @@ codeunit 52203496 "Organisation Management"
         exit('');
     end;
 
+    Procedure GetExecutiveHeadEmpNo(): Code[20]
+    var
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Emp: Record Employee;
+    begin
+        HumanResourcesSetup.Get();
+        Emp.Reset();
+        Emp.SetRange(Status, Emp.Status::Active);
+        Emp.SetRange("Job Title", HumanResourcesSetup."Executive Position");
+        if Emp.FindFirst() then begin
+                exit(Emp."No.");
+            
+        end;
+        Error('An employee with the title %1 does not exist', HumanResourcesSetup."Executive Position");
+        exit('');
+    end;
+
     local Procedure GetNextLevelSupervisor(DimensionCode: Code[20]; DimensionValue: Code[20]): Code[50]
     var
         DimensionValueRec: Record "Dimension Value";

@@ -131,6 +131,7 @@ table 52203539 "Group Training Header"
             trigger OnValidate()
             var
                 Emp: Record Employee;
+                
                 begin
                     if Emp.Get("Employee No") then begin
                         "Employee Name" := Emp.FullName();

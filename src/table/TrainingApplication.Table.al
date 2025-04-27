@@ -32,8 +32,8 @@ table 52203713 "Training Application"
         }
         field(7; "Training Need"; Code[50])
         {
-
             TableRelation = "Training Need";
+            ValidateTableRelation = false;
         }
         field(8; "Training Need Description"; Text[100])
         {
@@ -45,17 +45,19 @@ table 52203713 "Training Application"
         }
         field(10; "Employee No"; Code[20])
         {
-
-
             trigger OnValidate()
             begin
-                if Employee.Get("Employee No") then begin
+                if Employee.Get(Rec."Employee No") then begin
                     //  Employee.TestField("Global Dimension 1 Code");
                     "Employee Name" := Employee.FullName();
                     Validate("Line Manager", Employee."Manager No.");
                     Division := Employee."Global Dimension 1 Code";
+                    "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
+                    "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     "Job Group" := Employee.Grade;
                     "Job Title" := Employee."Job Description";
+                    //"Department" := Employee."Department Code";
+                    Rec.Validate("Line Manager", Employee."Manager No.");
                 end;
             end;
         }
@@ -113,9 +115,9 @@ table 52203713 "Training Application"
         }
         field(24; "CPD Approved Cost"; Decimal)
         {
-            CalcFormula = Sum("Training Cost Breakdown".Amount WHERE("Application No" = FIELD("Application No"),
-                                                                      Editable = CONST(false)));
-            FieldClass = FlowField;
+            // CalcFormula = Sum("Training Cost Breakdown".Amount WHERE("Application No" = FIELD("Application No"),
+            //                                                           Editable = CONST(false)));
+            // FieldClass = FlowField;
         }
         field(25; "Total Cost"; Decimal)
         {
@@ -164,7 +166,14 @@ table 52203713 "Training Application"
         }
         field(32; "Training Type"; Text[50])
         {
-
+            TableRelation = "Training Types";
+            trigger OnValidate()
+            var
+                TrainingType: Record "Training Types";
+            begin
+                if TrainingType.Get("Training Type") then
+                    "Training Type Name" := TrainingType."Type Description";
+            end;
         }
         field(33; "Training Category"; Text[50])
         {
@@ -226,6 +235,71 @@ table 52203713 "Training Application"
         field(45;"Training Title";Text[100])
         {
 
+        }
+        field(46;"Training Objective";Text[250])
+        {
+
+        }
+        field(47;"Training Mode";Text[50])
+        {
+
+        }
+        field(48;"Category Name";Text[100])
+        {
+
+        }
+        field(49;"Supervisor";Code[20])
+        {
+
+            TableRelation = Employee."No.";
+            trigger OnValidate()
+            begin
+                if Employee.Get("Supervisor") then begin
+                    "Supervisor Name" := Employee.FullName();
+                end;
+            end;
+        }
+        field(50;"Supervisor Name";Text[100])
+        {
+
+        }
+        field(51;"Global Dimension 1 Code";Code[20])
+        {
+
+            TableRelation = "Dimension Value".Code where("Global Dimension No."=const(1));
+            CaptionClass ='1,1,1';
+        }
+        field(52;"Global Dimension 2 Code";Code[20])
+        {
+
+            TableRelation = "Dimension Value".Code where("Global Dimension No."=const(2));
+            CaptionClass ='1,2,1';
+        }
+        field(53;"Training Plan No.";Code[20])
+        {
+
+            TableRelation = "Training Plan Lines"."Plan No.";
+           
+        }
+        field(54;"Training Plan Line No.";Integer)
+        {
+           trigger OnValidate()
+            var
+                TrainingPlanLines: Record "Training Plan Line";
+            begin
+                if TrainingPlanLines.Get("Training Plan No.","Training Plan Line No.") then begin
+                    Rec.Validate("Training Title",TrainingPlanLines."Training Title");
+                    Rec.Validate("Training Objective",TrainingPlanLines."Training Objective");
+                    Rec.Validate("Training Mode",TrainingPlanLines."Training Mode");
+                    Rec.Validate("Training Category",TrainingPlanLines."Training Category");
+                    Rec.Validate("Training Type",TrainingPlanLines."Training Type");
+                  
+                end;
+            end;
+        }
+        field(55;"Training Source";Text[150])
+        {
+            TableRelation = "Training Sources";
         }
     }
 
