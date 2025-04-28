@@ -109,5 +109,28 @@ codeunit 52203446 "Disciplinary management"
             end;
         end;
     end;
+
+    Procedure UpdateDisciplinaryHRO("HRO Emp No": Code[20])
+    Var
+    Grievance: Record Grievances;
+    DisciplinaryCaseHeader: Record "Disciplinary Case Header";
+    begin
+        DisciplinaryCaseHeader.Reset();
+        DisciplinaryCaseHeader.SetFilter(Status,'=%1|=%2', DisciplinaryCaseHeader.Status::New,DisciplinaryCaseHeader.Status::Reported);
+        if DisciplinaryCaseHeader.FindSet then begin
+            repeat
+               DisciplinaryCaseHeader.Validate("HRO Emp No","HRO Emp No");
+               DisciplinaryCaseHeader.Modify(true);
+            until DisciplinaryCaseHeader.Next() = 0;
+        end;
+        Grievance.Reset();
+        Grievance.SetFilter(Status,'=%1|=%2', Grievance.Status::New,Grievance.Status::HRo);
+        if Grievance.FindSet then begin
+            repeat
+               Grievance.Validate("HRO Emp No","HRO Emp No");
+               Grievance.Modify(true);
+            until Grievance.Next() = 0;
+        end;
+    end;
 }
 

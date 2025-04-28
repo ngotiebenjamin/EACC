@@ -315,9 +315,6 @@ codeunit 52203472 IanSoftFactory
         Mail: Codeunit "Email Message";
         Email: Codeunit Email;
     begin
-        // Recipients.Add('ayeko@iansoftltd.com');
-        // Recipients.Add('DKimanzi@kemri-wellcome.org');
-        // Recipients.Add('RSang@kemri-wellcome.org');
         if Recipients.Count <> 0 then begin
             Mail.Create(Recipients, Subject, Body, true);
             Email.Send(Mail);

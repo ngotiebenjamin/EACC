@@ -3,7 +3,7 @@ report 52203575 "Resignation Acceptance Notice"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Resignation Acceptance Notice.rdlc';
+    RDLCLayout = './ssrs/Resignation Acceptance Notice.rdl';
 
     dataset
     {

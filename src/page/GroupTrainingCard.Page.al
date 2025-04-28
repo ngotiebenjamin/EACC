@@ -90,6 +90,10 @@ page 52203583 "Group Training Card"
                 {
                     Applicationarea = all;
                 }
+                field(Sponsorship; Rec.Sponsorship)
+                {
+                    Applicationarea = all;
+                }
                 field("Training Mode"; Rec."Training Mode")
                 {
                     Applicationarea = all;

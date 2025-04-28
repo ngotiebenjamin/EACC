@@ -184,7 +184,8 @@ codeunit 52203471 "Hr Training Management"
               Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
-     procedure IanCloseTraining(ApplicationNo: Code[20]; UrLToSend: Text)
+
+    procedure IanApproveTraining(ApplicationNo: Code[20]; UrLToSend: Text)
     var
         TrainingApplication: Record "Training Application";
 
@@ -1862,6 +1863,7 @@ codeunit 52203471 "Hr Training Management"
         TrainingApplication.Init();
         TrainingApplication.Validate("Training Calender", TrainingPlanLine."Training Calender");
         TrainingApplication.Validate("Employee No", TrainingPlanLine."Employee No.");
+
         TrainingApplication."Training Need Description" := TrainingPlanLine."Training Need Description";
         TrainingApplication."Training Objective" := TrainingPlanLine."Training Objective";
         TrainingApplication.Validate("Training Source", TrainingPlanLine."Training Source");
@@ -1969,7 +1971,30 @@ codeunit 52203471 "Hr Training Management"
                 TrainingPlanLine.Modify(true);
             end;
         end;
+        CopyTrainingEvaluationAttachmentsToEmployeeProfile(TrainingEvaluation);
+    end;
 
+    local Procedure CopyTrainingEvaluationAttachmentsToEmployeeProfile(TrainingEvaluation: Record "Training Evaluation")
+    Var
+        Emp: Record Employee;
+        DocumentAttachment: Record "Document Attachment";
+        DocumentAttachmentb: Record "Document Attachment";
+    begin
+        Emp.Get(TrainingEvaluation."Employee No.");
+        DocumentAttachment.Reset();
+        //DocumentAttachment.SetRange("Document Type", DocumentAttachment."Document Type"::"Training Evaluation");
+        DocumentAttachment.SetRange("No.", TrainingEvaluation."No.");
+        if DocumentAttachment.FindSet() then begin
+            repeat
+                DocumentAttachmentb.Init();
+                DocumentAttachmentb.Copy(DocumentAttachment);
+                //DocumentAttachmentb."Document Type" := DocumentAttachmentb."Document Type"::Employee;
+                DocumentAttachmentb."Table ID" := Database::Employee;
+
+                DocumentAttachmentb."No." := Emp."No.";
+                DocumentAttachmentb.Insert(true);
+            until DocumentAttachment.Next = 0;
+        end;
     end;
 
 }

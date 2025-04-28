@@ -547,14 +547,15 @@ page 52203873 "Training Application Card"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Visible = CloseVisible;
+                Caption = 'Approve Training Application';
 
                 trigger OnAction()
                 begin
 
-                    if not Confirm('Are you sure you want to close training application?') then
+                    if not Confirm('Are you sure you want to Approve training application?') then
                         exit;
 
-                    HrTrainingManagement.IanCloseTraining(Rec."Application No", '');
+                    HrTrainingManagement.IanApproveTraining(Rec."Application No", '');
                     CurrPage.Close();
                 end;
             }

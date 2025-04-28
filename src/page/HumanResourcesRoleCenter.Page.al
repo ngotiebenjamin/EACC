@@ -1785,7 +1785,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Type of Complaints';
                         Image = PostedOrder;
                         RunObject = Page "Type of Complaints";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action33")
                     {
@@ -1793,7 +1793,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Code of Conduct';
                         Image = PostedOrder;
                         RunObject = Page "Code of Conduct";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("List of Offenses")
                     {
@@ -1801,7 +1801,7 @@ page 52203621 "HR Role Center"
                         Caption = 'List of Offenses';
                         Image = PostedOrder;
                         RunObject = Page "List of Offenses";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Severity of Offenses")
                     {
@@ -1809,7 +1809,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Severity of Offenses';
                         Image = PostedOrder;
                         RunObject = Page "Severity of Offenses";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Severity of Complaints")
                     {
@@ -1817,7 +1817,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Severity of Complaints';
                         Image = PostedOrder;
                         RunObject = Page "Severity of Complaints";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                 }
                 group("Grievance Management")
@@ -1918,7 +1918,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Training Types';
                         Image = PostedOrder;
                         RunObject = Page "Training Types";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action433")
                     {
@@ -1926,7 +1926,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Training Sources';
                         Image = PostedOrder;
                         RunObject = Page "Training Sources";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action434")
                     {
@@ -1934,7 +1934,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Training Categories';
                         Image = PostedOrder;
                         RunObject = Page "Training Category";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action4351")
                     {
@@ -1950,7 +1950,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Nature of Trainings';
                         Image = PostedOrder;
                         RunObject = Page "Nature of Trainings";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action445")
                     {
@@ -1958,7 +1958,15 @@ page 52203621 "HR Role Center"
                         Caption = 'Training Costs';
                         Image = PostedOrder;
                         RunObject = Page "Training Costs";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
+                    }
+                    action("Training Cost Setup")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Cost Setup';
+                        Image = PostedOrder;
+                        RunObject = Page "Training Cost Setup";
+                        
                     }
                     action("Action446")
                     {
@@ -1966,7 +1974,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Training Recommendations';
                         Image = PostedOrder;
                         RunObject = Page "Training Recomendations";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action447")
                     {
@@ -1974,7 +1982,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Training Calender';
                         Image = PostedOrder;
                         RunObject = Page "Training Calender List";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                       action("Action448")
                     {
@@ -2159,7 +2167,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Induction Departments';
                         Image = PostedOrder;
                         RunObject = Page "Induction Departments";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action133")
                     {
@@ -2167,7 +2175,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Induction Questions';
                         Image = PostedOrder;
                         RunObject = Page "Induction Questions";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                     action("Action134")
                     {
@@ -2175,7 +2183,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Induction Calender';
                         Image = PostedOrder;
                         RunObject = Page "Induction Calender";
-                        ToolTip = 'Open the list of posted sales invoices.';
+                        
                     }
                 }
                 group("Individual Induction")

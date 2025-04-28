@@ -3,7 +3,7 @@ report 52203569 "Probation Confirmation Letter"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Probation Confirmation Letter.rdlc';
+    RDLCLayout = './ssrs/Probation Confirmation Letter.rdl';
 
     dataset
     {

@@ -185,6 +185,32 @@ table 52203539 "Group Training Header"
         {
             TableRelation = "Training Sources";
         }
+        field(41;Sponsorship;Enum "Training Sponsorship")
+        {
+           trigger OnValidate()
+            var
+                TrainingCostSetup: Record "Training Cost Setup";
+                TrainingNeedCost: Record "Training Need Cost";
+                TrainingNeedCostb: Record "Training Need Cost";
+            begin
+                TrainingCostSetup.Reset();
+                TrainingCostSetup.SetRange(Sponsorship, Rec.Sponsorship);
+                if TrainingCostSetup.FindSet() then begin
+                    repeat
+                        TrainingNeedCost.Reset();
+                        TrainingNeedCost.SetRange("Need No.", Rec."Group Training No");
+                        TrainingNeedCost.SetRange("Cost Description", TrainingCostSetup.Cost);
+                        if not TrainingNeedCost.FindFirst() then begin
+                            TrainingNeedCost.Init();
+                            TrainingNeedCost."Need No." := Rec."Group Training No";
+                            TrainingNeedCost."Cost Description" := TrainingCostSetup.Cost;
+                            TrainingNeedCost.Insert(true);
+                        end;
+
+                    until TrainingCostSetup.Next() = 0;
+                end;
+            end;
+        }
 
     }
 

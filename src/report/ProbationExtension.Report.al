@@ -3,7 +3,7 @@ report 52203570 "Probation Extension"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Probation Extension.rdlc';
+    RDLCLayout = './ssrs/Probation Extension.rdl';
 
     dataset
     {

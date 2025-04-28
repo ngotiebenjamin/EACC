@@ -95,6 +95,10 @@ page 52203884 "Training Need Card"
                 {
                     Applicationarea = all;
                 }
+                field(Sponsorship;Rec.Sponsorship)
+                {
+                    Applicationarea = all;
+                }
                 field("Expected Start Date"; Rec."Expected Start Date")
                 {
                     Applicationarea = all;

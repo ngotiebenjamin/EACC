@@ -7,6 +7,7 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         BankAccReconciliation: Record "Bank Acc. Reconciliation";
         LeaveApplication: Record "leave Application";
         TrainingApp: Record "Training Application";
+        TrainingEvaluation: Record "Training Evaluation";
     begin
         case DocumentAttachment."Table ID" of
           
@@ -35,6 +36,12 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     RecRef.Open(DATABASE::"Training Application");
                     if LeaveApplication.Get(DocumentAttachment."No.") then
                      RecRef.GetTable(TrainingApp);
+                end;
+                Database::"Training Evaluation":
+                begin
+                    RecRef.Open(DATABASE::"Training Evaluation");
+                    if TrainingEvaluation.Get(DocumentAttachment."No.") then
+                     RecRef.GetTable(TrainingEvaluation);
                 end;
         end;
     end;
@@ -65,6 +72,12 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     RecNo := FieldRef.Value;
                     DocumentAttachment.SetRange("No.", RecNo);
                 end;
+                Database::"Training Evaluation":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                end;
         end;
     end;
 
@@ -84,6 +97,12 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     DocumentAttachment.Validate("No.", RecNo);
                 end;
                 Database::"Training Application":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                end;
+                Database::"Training Evaluation":
                 begin
                     FieldRef := RecRef.Field(1);
                     RecNo := FieldRef.Value;
@@ -116,7 +135,12 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     RecNo := FieldRef.Value;
                     
                 end;
+                Database::"Training Evaluation":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
                 end;
+        end;
         TempBlob.CreateOutStream(varOutstream);
         TempBlob.CreateInStream(varInstream);
         Base64Convert.FromBase64(Base64, VarOutStream);

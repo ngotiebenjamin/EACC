@@ -346,7 +346,7 @@ codeunit 52203473 "Job Application Management"
                       '<br><br>We are in the process of reviewing with full attention all applications to this vacancy.' +
                       '<br><br>Provided that your skills correspond with our requirements, a member of our team will contact you via e-mail or telephone.' +
                       '<br><br>In addition, we invite you to regularly search and apply for additional opportunities on our career site.' +
-                      '<br><br>Thank you for your interest in KEMRI Wellcome Trust Research Programme.' +
+                      '<br><br>Thank you for your interest in ' +CompanyName+
                       '<br><br>Best regards,' +
                       '<br>KWTRP Recruitment Team.' +
                       '<br><br>NOTE:  THIS MESSAGE IS SYSTEM GENERATED.  PLEASE DO NO REPLY TO THIS MESSAGE.';
@@ -426,7 +426,7 @@ codeunit 52203473 "Job Application Management"
                       '<br><br>We are in the process of reviewing with full attention all applications to this vacancy.' +
                       '<br><br>Provided that your skills correspond with our requirements, a member of our team will contact you via e-mail or telephone.' +
                       '<br><br>In addition, we invite you to regularly search and apply for additional opportunities on our career site.' +
-                      '<br><br>Thank you for your interest in KEMRI Wellcome Trust Research Programme.' +
+                      '<br><br>Thank you for your interest in ' +CompanyName+
                       '<br><br>Best regards,' +
                       '<br>KWTRP Recruitment Team.' +
                       '<br><br>NOTE:  THIS MESSAGE IS SYSTEM GENERATED.  PLEASE DO NO REPLY TO THIS MESSAGE.';
@@ -1053,8 +1053,8 @@ codeunit 52203473 "Job Application Management"
         Recepients.Add(HrJobApplication."E-Mail");
         Subject := 'Interview Invitation';
         Body := 'Dear ' + Format(HrJobApplication."First Name") + ' ,' +
-              '<br><br>Thank you for applying for the position of ' + Format(HrJobApplication."Job Description") + ' with KEMRI Wellcome' +
-              ' Trust Research Programme. We are pleased to inform you that you application was successful.' +
+              '<br><br>Thank you for applying for the position of ' + Format(HrJobApplication."Job Description") + ' with ' +CompanyName+
+              ' We are pleased to inform you that you application was successful.' +
               '<br><br>We hereby invite for an oral interview session which will take place as per the below schedule:' +
               '<br><br>Type: ' + Format(JobInterview."Interview Venue Type") + ' ' + VenueText +
               '<br><br>Time:' + Format(ApplicantsToInviteForInt."From Time") + '-' + Format(ApplicantsToInviteForInt."To Time") + '(EAT)' +
@@ -1331,7 +1331,7 @@ codeunit 52203473 "Job Application Management"
               'We indeed enjoyed interacting with you and learning from you.' +
               '<br><br>You came across very strongly and no doubt that the panel saw great potential in you. ' +
               'However having fully considered your application, we regret to inform you that we have decided not to progress it any further.' +
-              '<br><br>We take this opportunity to sincerely thank you once again for your interest in working with KEMRI Wellcome Trust and wish you every success in your future endeavors.' +
+              '<br><br>We take this opportunity to sincerely thank you once again for your interest in working with '+CompanyName+' and wish you every success in your future endeavors.' +
               '<br><br>Kind regards,' +
               '<br>KWTRP Recruitment Team.';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
@@ -1502,10 +1502,10 @@ codeunit 52203473 "Job Application Management"
         Recepients.Add(HrJobApplication."E-Mail");
         Subject := 'Successfull Application';
         Body := 'Dear ' + Format(HrJobApplication."First Name") + ',' +
-              '<br>Thank you for your interest in the ' + Format(HrJobApplication."Job Description") + ' with KEMRI Wellcome Trust Research Programme.' +
+              '<br>Thank you for your interest in the ' + Format(HrJobApplication."Job Description") + ' with ' +CompanyName+
               '<br><br>While your skills and background are impressive, we have decided to proceed with other applicants who more closely fit our needs at this time.' +
               '<br><br>We appreciate your time and effort in submitting an application. We encourage you to visit our career portal for additional openings.' +
-              '<br><br>Thank you again for your interest in working with KEMRI Wellcome Trust Research Programme and we wish you success in your job search and future career.' +
+              '<br><br>Thank you again for your interest in working with '+CompanyName+ ' and we wish you success in your job search and future career.' +
               '<br>Kind regards,' +
               '<br>KWTRP Recruitment Team.';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
@@ -1576,6 +1576,15 @@ codeunit 52203473 "Job Application Management"
             until RequisitionSychometricQuestions.Next = 0;
         end;
     end;
+
+    procedure CompanyName():Text
+    var
+        Company: Record "Company Information";
+        begin
+            Company.Get;
+            exit(Company.Name);
+        end;
+
 
 }
 

@@ -21,7 +21,7 @@ table 52203772 "Training Evaluation"
                     if TrainingApplication.Get("Training Application No.") then begin
                         Rec."Training Title" := TrainingApplication."Training Title";
                         Rec."Training Objective" := TrainingApplication."Training Objective";
-                        Rec."Training Need" := TrainingApplication."Training Need";
+                        Rec."Training Need" := TrainingApplication."Training Need Description";
                         Rec."Start Date" := TrainingApplication."Start Date";
                         Rec."End Date" := TrainingApplication."End Date";
                         Rec.Validate("Employee No.",TrainingApplication."Employee No");

@@ -443,6 +443,22 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
             TableRelation ="Committee Header"."No." where("Approval Status"=const(Approved));
         }
+        field(500142;"Disciplinary Committee";Code[20])
+        {
+            TableRelation ="Committee Header"."No." where("Approval Status"=const(Approved));
+        }
+        field(500143;"Disciplinary HRO";Code[20])
+        {
+            TableRelation = Employee."No.";
+            trigger OnValidate()
+            var
+                DisciplinaryMgmt: Codeunit "Disciplinary management";
+            begin
+                IF xRec."Disciplinary HRO" <> Rec."Disciplinary HRO" then begin
+                    DisciplinaryMgmt.UpdateDisciplinaryHRO(Rec."Disciplinary HRO");
+                end;
+            end;
+        }
        
         
 

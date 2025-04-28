@@ -3,7 +3,7 @@ report 52203584 "Training Award Letter"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Training Award Letter.rdlc';
+    RDLCLayout = './ssrs/Training Award Letter.rdl';
 
     dataset
     {

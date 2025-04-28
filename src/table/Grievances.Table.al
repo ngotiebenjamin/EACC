@@ -68,7 +68,7 @@ table 52203537 Grievances
         field(11; Status; Option)
         {
             DataClassification = CustomerContent;
-            OptionCaption = 'New,HRO,Accepted,Rejected,Converted to Disciplinary,Closed,Withdraw,Awaiting Consent,HRM,HOH';
+            OptionCaption = 'New,HRO,Accepted,Rejected,Converted to Disciplinary,Closed,Withdraw,Awaiting Consent,HRM';
             OptionMembers = New,HRO,Accepted,Rejected,"Converted to Disciplinary",Closed,Withdraw,"Awaiting Consent",HRM,HOH;
         }
         field(12; "No. Series"; Code[20])

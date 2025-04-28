@@ -71,6 +71,17 @@ page 52203952 "Training Evaluation"
                 UpdatePropagation = Both;
             }
         }
+         area(factboxes)
+        {
+           
+            part("Attached Documents"; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = const(Database::"Training Evaluation"),
+                              "No." = field("No.");
+            }
+        }
     }
     actions{
         area(Processing)
@@ -84,6 +95,7 @@ page 52203952 "Training Evaluation"
                     Caption = 'Submit';
                     Image = SendTo;
                     ToolTip = 'Submits the training evaluation.';
+                    Visible = (Rec.Status = Rec.Status::Draft);
                     trigger OnAction()
                     begin
                         TrainingMangement.SubmitTrainingEvaluation(Rec."No.");
