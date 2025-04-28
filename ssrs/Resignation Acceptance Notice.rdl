@@ -11,79 +11,6 @@
       <rd:DataSourceID>d583101e-0166-4d60-9586-fd3c4628d4af</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="CompanyPicture">
-          <DataField>CompanyPicture</DataField>
-        </Field>
-        <Field Name="CompanyAddress">
-          <DataField>CompanyAddress</DataField>
-        </Field>
-        <Field Name="CompanyPhone">
-          <DataField>CompanyPhone</DataField>
-        </Field>
-        <Field Name="CompanyLocation">
-          <DataField>CompanyLocation</DataField>
-        </Field>
-        <Field Name="CompanyEmail">
-          <DataField>CompanyEmail</DataField>
-        </Field>
-        <Field Name="CompanyWebsite">
-          <DataField>CompanyWebsite</DataField>
-        </Field>
-        <Field Name="CompanyPostCode">
-          <DataField>CompanyPostCode</DataField>
-        </Field>
-        <Field Name="FullName_Employee">
-          <DataField>FullName_Employee</DataField>
-        </Field>
-        <Field Name="JobDescription_Employee">
-          <DataField>JobDescription_Employee</DataField>
-        </Field>
-        <Field Name="EmploymentDate_Employee">
-          <DataField>EmploymentDate_Employee</DataField>
-        </Field>
-        <Field Name="DateofLeaving_Employee">
-          <DataField>DateofLeaving_Employee</DataField>
-        </Field>
-        <Field Name="ExitNo_EmployeeExit">
-          <DataField>ExitNo_EmployeeExit</DataField>
-        </Field>
-        <Field Name="EmployeeNo_EmployeeExit">
-          <DataField>EmployeeNo_EmployeeExit</DataField>
-        </Field>
-        <Field Name="EmployeeName_EmployeeExit">
-          <DataField>EmployeeName_EmployeeExit</DataField>
-        </Field>
-        <Field Name="DateofExit_EmployeeExit">
-          <DataField>DateofExit_EmployeeExit</DataField>
-        </Field>
-        <Field Name="ReasonForExit_EmployeeExit">
-          <DataField>ReasonForExit_EmployeeExit</DataField>
-        </Field>
-        <Field Name="ExpiryofNotice_EmployeeExit">
-          <DataField>ExpiryofNotice_EmployeeExit</DataField>
-        </Field>
-        <Field Name="NoticePeriod_EmployeeExit">
-          <DataField>NoticePeriod_EmployeeExit</DataField>
-        </Field>
-        <Field Name="Gratuity_EmployeeExit">
-          <DataField>Gratuity_EmployeeExit</DataField>
-        </Field>
-        <Field Name="Gratuity_EmployeeExitFormat">
-          <DataField>Gratuity_EmployeeExitFormat</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -676,12 +603,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -721,4 +642,77 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyPicture">
+          <DataField>CompanyPicture</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyPhone">
+          <DataField>CompanyPhone</DataField>
+        </Field>
+        <Field Name="CompanyLocation">
+          <DataField>CompanyLocation</DataField>
+        </Field>
+        <Field Name="CompanyEmail">
+          <DataField>CompanyEmail</DataField>
+        </Field>
+        <Field Name="CompanyWebsite">
+          <DataField>CompanyWebsite</DataField>
+        </Field>
+        <Field Name="CompanyPostCode">
+          <DataField>CompanyPostCode</DataField>
+        </Field>
+        <Field Name="FullName_Employee">
+          <DataField>FullName_Employee</DataField>
+        </Field>
+        <Field Name="JobDescription_Employee">
+          <DataField>JobDescription_Employee</DataField>
+        </Field>
+        <Field Name="EmploymentDate_Employee">
+          <DataField>EmploymentDate_Employee</DataField>
+        </Field>
+        <Field Name="DateofLeaving_Employee">
+          <DataField>DateofLeaving_Employee</DataField>
+        </Field>
+        <Field Name="ExitNo_EmployeeExit">
+          <DataField>ExitNo_EmployeeExit</DataField>
+        </Field>
+        <Field Name="EmployeeNo_EmployeeExit">
+          <DataField>EmployeeNo_EmployeeExit</DataField>
+        </Field>
+        <Field Name="EmployeeName_EmployeeExit">
+          <DataField>EmployeeName_EmployeeExit</DataField>
+        </Field>
+        <Field Name="DateofExit_EmployeeExit">
+          <DataField>DateofExit_EmployeeExit</DataField>
+        </Field>
+        <Field Name="ReasonForExit_EmployeeExit">
+          <DataField>ReasonForExit_EmployeeExit</DataField>
+        </Field>
+        <Field Name="ExpiryofNotice_EmployeeExit">
+          <DataField>ExpiryofNotice_EmployeeExit</DataField>
+        </Field>
+        <Field Name="NoticePeriod_EmployeeExit">
+          <DataField>NoticePeriod_EmployeeExit</DataField>
+        </Field>
+        <Field Name="Gratuity_EmployeeExit">
+          <DataField>Gratuity_EmployeeExit</DataField>
+        </Field>
+        <Field Name="Gratuity_EmployeeExitFormat">
+          <DataField>Gratuity_EmployeeExitFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

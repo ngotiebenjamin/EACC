@@ -11,169 +11,6 @@
       <rd:DataSourceID>d583101e-0166-4d60-9586-fd3c4628d4af</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="CompanyPicture">
-          <DataField>CompanyPicture</DataField>
-        </Field>
-        <Field Name="CompanyAddress">
-          <DataField>CompanyAddress</DataField>
-        </Field>
-        <Field Name="CompanyPhone">
-          <DataField>CompanyPhone</DataField>
-        </Field>
-        <Field Name="CompanyLocation">
-          <DataField>CompanyLocation</DataField>
-        </Field>
-        <Field Name="CompanyEmail">
-          <DataField>CompanyEmail</DataField>
-        </Field>
-        <Field Name="CompanyWebsite">
-          <DataField>CompanyWebsite</DataField>
-        </Field>
-        <Field Name="CompanyPostCode">
-          <DataField>CompanyPostCode</DataField>
-        </Field>
-        <Field Name="Grant">
-          <DataField>Grant</DataField>
-        </Field>
-        <Field Name="ApplicationNo_TrainingApplication">
-          <DataField>ApplicationNo_TrainingApplication</DataField>
-        </Field>
-        <Field Name="DateofApplication_TrainingApplication">
-          <DataField>DateofApplication_TrainingApplication</DataField>
-        </Field>
-        <Field Name="CreatedBy_TrainingApplication">
-          <DataField>CreatedBy_TrainingApplication</DataField>
-        </Field>
-        <Field Name="CreatedOn_TrainingApplication">
-          <DataField>CreatedOn_TrainingApplication</DataField>
-        </Field>
-        <Field Name="NoSeries_TrainingApplication">
-          <DataField>NoSeries_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TrainingCalender_TrainingApplication">
-          <DataField>TrainingCalender_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TrainingNeed_TrainingApplication">
-          <DataField>TrainingNeed_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TrainingNeedDescription_TrainingApplication">
-          <DataField>TrainingNeedDescription_TrainingApplication</DataField>
-        </Field>
-        <Field Name="Division_TrainingApplication">
-          <DataField>Division_TrainingApplication</DataField>
-        </Field>
-        <Field Name="EmployeeNo_TrainingApplication">
-          <DataField>EmployeeNo_TrainingApplication</DataField>
-        </Field>
-        <Field Name="EmployeeName_TrainingApplication">
-          <DataField>EmployeeName_TrainingApplication</DataField>
-        </Field>
-        <Field Name="Status_TrainingApplication">
-          <DataField>Status_TrainingApplication</DataField>
-        </Field>
-        <Field Name="StartDate_TrainingApplication">
-          <DataField>StartDate_TrainingApplication</DataField>
-        </Field>
-        <Field Name="EndDate_TrainingApplication">
-          <DataField>EndDate_TrainingApplication</DataField>
-        </Field>
-        <Field Name="Period_TrainingApplication">
-          <DataField>Period_TrainingApplication</DataField>
-        </Field>
-        <Field Name="ExpectedCost_TrainingApplication">
-          <DataField>ExpectedCost_TrainingApplication</DataField>
-        </Field>
-        <Field Name="ExpectedCost_TrainingApplicationFormat">
-          <DataField>ExpectedCost_TrainingApplicationFormat</DataField>
-        </Field>
-        <Field Name="Trainer_TrainingApplication">
-          <DataField>Trainer_TrainingApplication</DataField>
-        </Field>
-        <Field Name="JobGroup_TrainingApplication">
-          <DataField>JobGroup_TrainingApplication</DataField>
-        </Field>
-        <Field Name="JobTitle_TrainingApplication">
-          <DataField>JobTitle_TrainingApplication</DataField>
-        </Field>
-        <Field Name="ExceedsExpectedTrainees_TrainingApplication">
-          <DataField>ExceedsExpectedTrainees_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TrainingStartDate_TrainingApplication">
-          <DataField>TrainingStartDate_TrainingApplication</DataField>
-        </Field>
-        <Field Name="Department_TrainingApplication">
-          <DataField>Department_TrainingApplication</DataField>
-        </Field>
-        <Field Name="CPDApprovedCost_TrainingApplication">
-          <DataField>CPDApprovedCost_TrainingApplication</DataField>
-        </Field>
-        <Field Name="CPDApprovedCost_TrainingApplicationFormat">
-          <DataField>CPDApprovedCost_TrainingApplicationFormat</DataField>
-        </Field>
-        <Field Name="TotalCost_TrainingApplication">
-          <DataField>TotalCost_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TotalCost_TrainingApplicationFormat">
-          <DataField>TotalCost_TrainingApplicationFormat</DataField>
-        </Field>
-        <Field Name="HRONo_TrainingApplication">
-          <DataField>HRONo_TrainingApplication</DataField>
-        </Field>
-        <Field Name="HROName_TrainingApplication">
-          <DataField>HROName_TrainingApplication</DataField>
-        </Field>
-        <Field Name="LineManager_TrainingApplication">
-          <DataField>LineManager_TrainingApplication</DataField>
-        </Field>
-        <Field Name="ManagerName_TrainingApplication">
-          <DataField>ManagerName_TrainingApplication</DataField>
-        </Field>
-        <Field Name="ApprovalrejectionComments_TrainingApplication">
-          <DataField>ApprovalrejectionComments_TrainingApplication</DataField>
-        </Field>
-        <Field Name="NatureofTraining_TrainingApplication">
-          <DataField>NatureofTraining_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TrainingType_TrainingApplication">
-          <DataField>TrainingType_TrainingApplication</DataField>
-        </Field>
-        <Field Name="TrainingCategory_TrainingApplication">
-          <DataField>TrainingCategory_TrainingApplication</DataField>
-        </Field>
-        <Field Name="RecomendedAction_TrainingApplication">
-          <DataField>RecomendedAction_TrainingApplication</DataField>
-        </Field>
-        <Field Name="HROComments_TrainingApplication">
-          <DataField>HROComments_TrainingApplication</DataField>
-        </Field>
-        <Field Name="LineManagerComments_TrainingApplication">
-          <DataField>LineManagerComments_TrainingApplication</DataField>
-        </Field>
-        <Field Name="LineManagerRejectionComment_TrainingApplication">
-          <DataField>LineManagerRejectionComment_TrainingApplication</DataField>
-        </Field>
-        <Field Name="AllowedToExceedAmount_TrainingApplication">
-          <DataField>AllowedToExceedAmount_TrainingApplication</DataField>
-        </Field>
-        <Field Name="Venue_TrainingApplication">
-          <DataField>Venue_TrainingApplication</DataField>
-        </Field>
-        <Field Name="ReasonForTraining_TrainingApplication">
-          <DataField>ReasonForTraining_TrainingApplication</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -455,12 +292,6 @@ Secretary, Human Resource Advisory Committee</Value>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -539,4 +370,167 @@ ZNtckM4+4R8+5blAG2Qc7BvHff2C/FyWcWOVMaJuWRf3HdI4LpSV9cu+ArIcwDby+PrC7TNFURRFURQf
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyPicture">
+          <DataField>CompanyPicture</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyPhone">
+          <DataField>CompanyPhone</DataField>
+        </Field>
+        <Field Name="CompanyLocation">
+          <DataField>CompanyLocation</DataField>
+        </Field>
+        <Field Name="CompanyEmail">
+          <DataField>CompanyEmail</DataField>
+        </Field>
+        <Field Name="CompanyWebsite">
+          <DataField>CompanyWebsite</DataField>
+        </Field>
+        <Field Name="CompanyPostCode">
+          <DataField>CompanyPostCode</DataField>
+        </Field>
+        <Field Name="Grant">
+          <DataField>Grant</DataField>
+        </Field>
+        <Field Name="ApplicationNo_TrainingApplication">
+          <DataField>ApplicationNo_TrainingApplication</DataField>
+        </Field>
+        <Field Name="DateofApplication_TrainingApplication">
+          <DataField>DateofApplication_TrainingApplication</DataField>
+        </Field>
+        <Field Name="CreatedBy_TrainingApplication">
+          <DataField>CreatedBy_TrainingApplication</DataField>
+        </Field>
+        <Field Name="CreatedOn_TrainingApplication">
+          <DataField>CreatedOn_TrainingApplication</DataField>
+        </Field>
+        <Field Name="NoSeries_TrainingApplication">
+          <DataField>NoSeries_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TrainingCalender_TrainingApplication">
+          <DataField>TrainingCalender_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TrainingNeed_TrainingApplication">
+          <DataField>TrainingNeed_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TrainingNeedDescription_TrainingApplication">
+          <DataField>TrainingNeedDescription_TrainingApplication</DataField>
+        </Field>
+        <Field Name="Division_TrainingApplication">
+          <DataField>Division_TrainingApplication</DataField>
+        </Field>
+        <Field Name="EmployeeNo_TrainingApplication">
+          <DataField>EmployeeNo_TrainingApplication</DataField>
+        </Field>
+        <Field Name="EmployeeName_TrainingApplication">
+          <DataField>EmployeeName_TrainingApplication</DataField>
+        </Field>
+        <Field Name="Status_TrainingApplication">
+          <DataField>Status_TrainingApplication</DataField>
+        </Field>
+        <Field Name="StartDate_TrainingApplication">
+          <DataField>StartDate_TrainingApplication</DataField>
+        </Field>
+        <Field Name="EndDate_TrainingApplication">
+          <DataField>EndDate_TrainingApplication</DataField>
+        </Field>
+        <Field Name="Period_TrainingApplication">
+          <DataField>Period_TrainingApplication</DataField>
+        </Field>
+        <Field Name="ExpectedCost_TrainingApplication">
+          <DataField>ExpectedCost_TrainingApplication</DataField>
+        </Field>
+        <Field Name="ExpectedCost_TrainingApplicationFormat">
+          <DataField>ExpectedCost_TrainingApplicationFormat</DataField>
+        </Field>
+        <Field Name="Trainer_TrainingApplication">
+          <DataField>Trainer_TrainingApplication</DataField>
+        </Field>
+        <Field Name="JobGroup_TrainingApplication">
+          <DataField>JobGroup_TrainingApplication</DataField>
+        </Field>
+        <Field Name="JobTitle_TrainingApplication">
+          <DataField>JobTitle_TrainingApplication</DataField>
+        </Field>
+        <Field Name="ExceedsExpectedTrainees_TrainingApplication">
+          <DataField>ExceedsExpectedTrainees_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TrainingStartDate_TrainingApplication">
+          <DataField>TrainingStartDate_TrainingApplication</DataField>
+        </Field>
+        <Field Name="Department_TrainingApplication">
+          <DataField>Department_TrainingApplication</DataField>
+        </Field>
+        <Field Name="CPDApprovedCost_TrainingApplication">
+          <DataField>CPDApprovedCost_TrainingApplication</DataField>
+        </Field>
+        <Field Name="CPDApprovedCost_TrainingApplicationFormat">
+          <DataField>CPDApprovedCost_TrainingApplicationFormat</DataField>
+        </Field>
+        <Field Name="TotalCost_TrainingApplication">
+          <DataField>TotalCost_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TotalCost_TrainingApplicationFormat">
+          <DataField>TotalCost_TrainingApplicationFormat</DataField>
+        </Field>
+        <Field Name="HRONo_TrainingApplication">
+          <DataField>HRONo_TrainingApplication</DataField>
+        </Field>
+        <Field Name="HROName_TrainingApplication">
+          <DataField>HROName_TrainingApplication</DataField>
+        </Field>
+        <Field Name="LineManager_TrainingApplication">
+          <DataField>LineManager_TrainingApplication</DataField>
+        </Field>
+        <Field Name="ManagerName_TrainingApplication">
+          <DataField>ManagerName_TrainingApplication</DataField>
+        </Field>
+        <Field Name="ApprovalrejectionComments_TrainingApplication">
+          <DataField>ApprovalrejectionComments_TrainingApplication</DataField>
+        </Field>
+        <Field Name="NatureofTraining_TrainingApplication">
+          <DataField>NatureofTraining_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TrainingType_TrainingApplication">
+          <DataField>TrainingType_TrainingApplication</DataField>
+        </Field>
+        <Field Name="TrainingCategory_TrainingApplication">
+          <DataField>TrainingCategory_TrainingApplication</DataField>
+        </Field>
+        <Field Name="RecomendedAction_TrainingApplication">
+          <DataField>RecomendedAction_TrainingApplication</DataField>
+        </Field>
+        <Field Name="HROComments_TrainingApplication">
+          <DataField>HROComments_TrainingApplication</DataField>
+        </Field>
+        <Field Name="LineManagerComments_TrainingApplication">
+          <DataField>LineManagerComments_TrainingApplication</DataField>
+        </Field>
+        <Field Name="LineManagerRejectionComment_TrainingApplication">
+          <DataField>LineManagerRejectionComment_TrainingApplication</DataField>
+        </Field>
+        <Field Name="AllowedToExceedAmount_TrainingApplication">
+          <DataField>AllowedToExceedAmount_TrainingApplication</DataField>
+        </Field>
+        <Field Name="Venue_TrainingApplication">
+          <DataField>Venue_TrainingApplication</DataField>
+        </Field>
+        <Field Name="ReasonForTraining_TrainingApplication">
+          <DataField>ReasonForTraining_TrainingApplication</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

@@ -11,121 +11,6 @@
       <rd:DataSourceID>d583101e-0166-4d60-9586-fd3c4628d4af</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="EmployeeNo_EmployeeContractDetails">
-          <DataField>EmployeeNo_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="EmployeeName_EmployeeContractDetails">
-          <DataField>EmployeeName_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ContractCode_EmployeeContractDetails">
-          <DataField>ContractCode_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ContractDescription_EmployeeContractDetails">
-          <DataField>ContractDescription_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ContractPeriod_EmployeeContractDetails">
-          <DataField>ContractPeriod_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ContractStartDate_EmployeeContractDetails">
-          <DataField>ContractStartDate_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ContractEndDate_EmployeeContractDetails">
-          <DataField>ContractEndDate_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="JobTitle_EmployeeContractDetails">
-          <DataField>JobTitle_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="Grade_EmployeeContractDetails">
-          <DataField>Grade_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="LineNo_EmployeeContractDetails">
-          <DataField>LineNo_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="CurrentContract_EmployeeContractDetails">
-          <DataField>CurrentContract_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="NoticePeriod_EmployeeContractDetails">
-          <DataField>NoticePeriod_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="Salary_EmployeeContractDetails">
-          <DataField>Salary_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="Salary_EmployeeContractDetailsFormat">
-          <DataField>Salary_EmployeeContractDetailsFormat</DataField>
-        </Field>
-        <Field Name="LineManager_EmployeeContractDetails">
-          <DataField>LineManager_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ManagerName_EmployeeContractDetails">
-          <DataField>ManagerName_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="Department_EmployeeContractDetails">
-          <DataField>Department_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="ContractStatus_EmployeeContractDetails">
-          <DataField>ContractStatus_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="Pointer_EmployeeContractDetails">
-          <DataField>Pointer_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="EmployeeTitle_EmployeeContractDetails">
-          <DataField>EmployeeTitle_EmployeeContractDetails</DataField>
-        </Field>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="CompanyPicture">
-          <DataField>CompanyPicture</DataField>
-        </Field>
-        <Field Name="CompanyAddress">
-          <DataField>CompanyAddress</DataField>
-        </Field>
-        <Field Name="CompanyPhone">
-          <DataField>CompanyPhone</DataField>
-        </Field>
-        <Field Name="CompanyLocation">
-          <DataField>CompanyLocation</DataField>
-        </Field>
-        <Field Name="CompanyEmail">
-          <DataField>CompanyEmail</DataField>
-        </Field>
-        <Field Name="CompanyWebsite">
-          <DataField>CompanyWebsite</DataField>
-        </Field>
-        <Field Name="CompanyPostCode">
-          <DataField>CompanyPostCode</DataField>
-        </Field>
-        <Field Name="GratuityAmount">
-          <DataField>GratuityAmount</DataField>
-        </Field>
-        <Field Name="GratuityAmountFormat">
-          <DataField>GratuityAmountFormat</DataField>
-        </Field>
-        <Field Name="FullName_Employee">
-          <DataField>FullName_Employee</DataField>
-        </Field>
-        <Field Name="No_Employee">
-          <DataField>No_Employee</DataField>
-        </Field>
-        <Field Name="NoticePeriod_Employee">
-          <DataField>NoticePeriod_Employee</DataField>
-        </Field>
-        <Field Name="EffectFrom">
-          <DataField>EffectFrom</DataField>
-        </Field>
-        <Field Name="ClearanceDate">
-          <DataField>ClearanceDate</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -419,12 +304,6 @@ Received by: ___________________Signature:______________Date: ________</Value>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -640,4 +519,119 @@ GhzdxbwtVtumUX1pDNTyo6JpiEBRLgsqsCVSDZYxfJSg7X6H3/6qh4+up6hTYrO2OLFroqULslRtYtWJ
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="EmployeeNo_EmployeeContractDetails">
+          <DataField>EmployeeNo_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="EmployeeName_EmployeeContractDetails">
+          <DataField>EmployeeName_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ContractCode_EmployeeContractDetails">
+          <DataField>ContractCode_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ContractDescription_EmployeeContractDetails">
+          <DataField>ContractDescription_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ContractPeriod_EmployeeContractDetails">
+          <DataField>ContractPeriod_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ContractStartDate_EmployeeContractDetails">
+          <DataField>ContractStartDate_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ContractEndDate_EmployeeContractDetails">
+          <DataField>ContractEndDate_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="JobTitle_EmployeeContractDetails">
+          <DataField>JobTitle_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="Grade_EmployeeContractDetails">
+          <DataField>Grade_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="LineNo_EmployeeContractDetails">
+          <DataField>LineNo_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="CurrentContract_EmployeeContractDetails">
+          <DataField>CurrentContract_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="NoticePeriod_EmployeeContractDetails">
+          <DataField>NoticePeriod_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="Salary_EmployeeContractDetails">
+          <DataField>Salary_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="Salary_EmployeeContractDetailsFormat">
+          <DataField>Salary_EmployeeContractDetailsFormat</DataField>
+        </Field>
+        <Field Name="LineManager_EmployeeContractDetails">
+          <DataField>LineManager_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ManagerName_EmployeeContractDetails">
+          <DataField>ManagerName_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="Department_EmployeeContractDetails">
+          <DataField>Department_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="ContractStatus_EmployeeContractDetails">
+          <DataField>ContractStatus_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="Pointer_EmployeeContractDetails">
+          <DataField>Pointer_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="EmployeeTitle_EmployeeContractDetails">
+          <DataField>EmployeeTitle_EmployeeContractDetails</DataField>
+        </Field>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyPicture">
+          <DataField>CompanyPicture</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyPhone">
+          <DataField>CompanyPhone</DataField>
+        </Field>
+        <Field Name="CompanyLocation">
+          <DataField>CompanyLocation</DataField>
+        </Field>
+        <Field Name="CompanyEmail">
+          <DataField>CompanyEmail</DataField>
+        </Field>
+        <Field Name="CompanyWebsite">
+          <DataField>CompanyWebsite</DataField>
+        </Field>
+        <Field Name="CompanyPostCode">
+          <DataField>CompanyPostCode</DataField>
+        </Field>
+        <Field Name="GratuityAmount">
+          <DataField>GratuityAmount</DataField>
+        </Field>
+        <Field Name="GratuityAmountFormat">
+          <DataField>GratuityAmountFormat</DataField>
+        </Field>
+        <Field Name="FullName_Employee">
+          <DataField>FullName_Employee</DataField>
+        </Field>
+        <Field Name="No_Employee">
+          <DataField>No_Employee</DataField>
+        </Field>
+        <Field Name="NoticePeriod_Employee">
+          <DataField>NoticePeriod_Employee</DataField>
+        </Field>
+        <Field Name="EffectFrom">
+          <DataField>EffectFrom</DataField>
+        </Field>
+        <Field Name="ClearanceDate">
+          <DataField>ClearanceDate</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

@@ -6869,7 +6869,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Grievances - Field Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3445149503 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,HRO,Accepted,Rejected,Converted to Disciplinary,Closed,Withdraw,Awaiting Consent,HRM,HOH</source>
+          <source>New,HRO,Accepted,Rejected,Converted to Disciplinary,Closed,Withdraw,Awaiting Consent,HRM</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Grievances - Field Status - Property OptionCaption</note>
         </trans-unit>
@@ -6972,6 +6972,11 @@
           <source>Proposed Trainer</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Group Training Header - Field Proposed Trainer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1202051260 - Field 1331060266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sponsorship</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Group Training Header - Field Sponsorship - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1202051260 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status</source>
@@ -21093,6 +21098,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Cost Breakdown - Field Need Line No - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3210161672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Cost Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Cost Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3210161672 - Field 4231510117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Cost Setup - Field Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3210161672 - Field 1331060266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sponsorship</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Cost Setup - Field Sponsorship - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1611212834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Evaluation</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21467,6 +21487,11 @@
           <source>Sent To Plan</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Sent To Plan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1037560038 - Field 1331060266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sponsorship</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Sponsorship - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1037560038 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status</source>
@@ -26518,50 +26543,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Group32 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 902573977 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action32 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 902573977 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type of Complaints</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action32 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1540270594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action33 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1540270594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code of Conduct</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action33 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3664927542 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action List of Offenses - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3664927542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>List of Offenses</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action List of Offenses - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2561677058 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Severity of Complaints - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2561677058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Severity of Complaints</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Severity of Complaints - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 543631837 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Severity of Offenses - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 543631837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Severity of Offenses</source>
@@ -26583,30 +26583,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Group132 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2671710602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action132 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2671710602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Induction Departments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action132 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2034013985 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action133 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2034013985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Induction Questions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action133 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 3947103836 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action134 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3947103836 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Induction Calender</source>
@@ -27563,30 +27548,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Group432 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1739268965 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action432 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1739268965 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Types</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action432 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2376965582 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action433 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2376965582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Sources</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action433 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2208056559 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action434 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2208056559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Categories</source>
@@ -27598,40 +27568,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action4351 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2738129926 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action444 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2738129926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Nature of Trainings</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action444 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 2100433309 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action445 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2100433309 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Costs</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action445 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1462736692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action446 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1462736692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Recommendations</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action446 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 825040075 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open the list of posted sales invoices.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action447 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 825040075 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Calender</source>
@@ -27642,6 +27592,11 @@
           <source>HR Trainers</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action448 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3210161672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Cost Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Training Cost Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3213908959 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
@@ -28377,6 +28332,11 @@
           <source>Reject</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Leave Reinstatement Card - Action Reject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 539883352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Leave Statistics List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Leave Statistics List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1632873065 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>You do not have required permissions to access this Page.</source>
@@ -30613,6 +30573,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Application Card - Action Award Letter - Method OnAction - NamedType Text00001</note>
         </trans-unit>
+        <trans-unit id="Page 54549650 - Action 4026154258 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approve Training Application</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Application Card - Action Close Training - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 54549650 - Action 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View or add comments for the record.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30642,6 +30607,21 @@
           <source>Reject</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Application Card - Action Reject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3210161672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Cost Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Cost Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3210161672 - Control 4231510117 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Cost field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Cost Setup - Control Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3210161672 - Control 1331060266 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Sponsorship field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Cost Setup - Control Sponsorship - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2766909916 - Control 1895217469 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type of cost incurred for training.</source>
@@ -30717,6 +30697,11 @@
           <source>Training Evaluation Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Evaluation - Control Training Evaluation Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1611212834 - Control 1658766258 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Evaluation - Control Attached Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1611212834 - Action 1829548432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Submits the training evaluation.</source>
@@ -33263,6 +33248,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Disciplinary Cases Nos - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 1263160300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Disciplinary Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Disciplinary Committee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 391359476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Disciplinary HRO</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Disciplinary HRO - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 3543523092 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Document Upload Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -34022,6 +34017,21 @@
           <source>Staff Exenditure</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Training Cost Type - EnumValue Staff Exenditure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2832794730 - EnumValue 1403364089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fully Sponsored</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Training Sponsorship - EnumValue Fully Sponsored - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2832794730 - EnumValue 2892456108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not Sponsored</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Training Sponsorship - EnumValue Not Sponsored - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2832794730 - EnumValue 3118497821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Partially Sponsored</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Training Sponsorship - EnumValue Partially Sponsored - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2894187107 - EnumValue 2997449368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 736532068">
           <source>Contract Renewal</source>
