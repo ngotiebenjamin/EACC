@@ -71,6 +71,16 @@ table 52203614 "Leave Setup"
             DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
+        field(18;"Maximum Payable Sick Leave"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Description = '//Maximum Sick Leave that can be paid out in a year';
+        }
+        field(19;"Maximum Half Pay Sick Leave"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Description = '//Maximum Sick Leave that can be paid out in a year';
+        }
     }
 
     keys

@@ -56,7 +56,17 @@ table 52203609 "Leave Ledger Entries"
         {
             Caption = 'Leave Entry Type';
             Editable = true;;
-            // OptionMembers = Positive,Negative,Earned;
+           trigger OnValidate()
+           begin
+            case Rec."Leave Entry Type" of
+                "Leave Entry Type"::Negative:
+                    begin
+                        if Rec.Quantity > 0 then
+                            Rec.Quantity := Rec.Quantity * -1;
+                    end;
+               
+            end;
+           end;
         }
         field(125; "Leave Approval Date"; Date)
         {
@@ -118,7 +128,7 @@ table 52203609 "Leave Ledger Entries"
             var
             HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
             begin
-                Rec."Leave Entry Type" := HRLeaveJnlManagement.GetLeaveEntryType(Rec."Leave Action");
+                Rec.Validate("Leave Entry Type",HRLeaveJnlManagement.GetLeaveEntryType(Rec."Leave Action"));
             end;
         }
     }

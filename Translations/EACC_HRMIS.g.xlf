@@ -13258,6 +13258,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Leave Setup - Field Leave Reinstatement Nos. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1250825048 - Field 2932630582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Half Pay Sick Leave</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Setup - Field Maximum Half Pay Sick Leave - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1250825048 - Field 1939335341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Payable Sick Leave</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Leave Setup - Field Maximum Payable Sick Leave - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1250825048 - Field 3364779832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Notify With SMS</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33378,6 +33388,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field KRA Percentage - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 2392767162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Leave HRO</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Leave HRO - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 3731025703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Leave Reimbursement Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -34062,6 +34077,11 @@
           <source>Hierachy</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Workflow Approver Type Ext - EnumValue Hierachy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2741983249 - EnumValue 3212359541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3986422194">
+          <source>Leave</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Workflow Approver Type Ext - EnumValue Leave - Property Caption</note>
         </trans-unit>
       </group>
     </body>

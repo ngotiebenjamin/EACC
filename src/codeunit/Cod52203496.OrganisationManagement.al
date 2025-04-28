@@ -234,7 +234,48 @@ codeunit 52203496 "Organisation Management"
                     //     end;
                     // end;
                 end;
+            WorkflowStepArgument."Approver Type"::Leave:
+                begin
+                    CreateLeaveApprovalRequests(WorkflowStepArgument, ApprovalEntryArgument);
+                end;
         end;
+    end;
+
+     Local Procedure CreateLeaveApprovalRequests(WorkflowStepArgument: Record "Workflow Step Argument"; ApprovalEntryArgument: Record "Approval Entry")
+    var
+        LeaveApplication: Record "Leave Application";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Employee: Record Employee;
+        ApprovalsMgt: Codeunit "Approvals Mgmt.";
+        CompanyInfo: Record "Company Information";
+        RecRef: RecordRef;
+        Factory: Codeunit IanSoftFactory;
+        Supervisor: array[3] of Code[50];
+        i : Integer;
+        HRO: Code[50];
+        HumanResourcesSetup: Record "Human Resources Setup";
+    begin
+        // RecRef := ApprovalEntryArgument."Record ID to Approve".GetRecord();
+        // Recref.SetTable(LeaveApplication);
+        LeaveApplication.Reset();
+        LeaveApplication.SetRange("Application No", ApprovalEntryArgument."Document No.");
+        LeaveApplication.FindFirst();
+        LeaveApplication.TestField("Application No");
+        LeaveApplication.TestField(Reliever);
+          Clear(Supervisor);
+                //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                for i := 1 to 3 do begin
+                    Supervisor[i] := GetEmployeeSupervisors(LeaveApplication."Employee No") [i];
+                end;
+        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Factory.GetUserId(LeaveApplication.Reliever), WorkflowStepArgument);
+        if Supervisor[1] <> '' then begin
+            ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Supervisor[1], WorkflowStepArgument);
+        end;
+        HumanResourcesSetup.Get();
+        if HumanResourcesSetup."Leave HRO" <> '' then begin
+            ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 3, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
+        end;
+
     end;
 
     local Procedure GetEmployeeNoFromRecordID(RecordID: RecordID): Code[20]

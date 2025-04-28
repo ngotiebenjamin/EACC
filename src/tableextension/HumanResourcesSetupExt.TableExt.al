@@ -459,6 +459,25 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
                 end;
             end;
         }
+        field(500144;"Leave HRO";Code[20])
+        {
+            TableRelation = Employee."No.";
+            trigger OnValidate()
+            var
+                LeaveApplication: Record "Leave Application";
+            begin
+                IF xRec."Leave HRO" <> Rec."Leave HRO" then begin
+                    // LeaveApplication.Reset();
+                    // LeaveApplication.SetFilter(Status, '=%1|=%2', LeaveApplication.Status::New, LeaveApplication.Status::"Pending Approval");
+                    // if LeaveApplication.FindSet then begin
+                    //     repeat
+                    //        // LeaveApplication.Validate("HRO No", xRec."Leave HRO");
+                    //         LeaveApplication.Modify;
+                    //     until LeaveApplication.Next = 0;
+                    // end;
+                end;
+            end;
+        }
        
         
 

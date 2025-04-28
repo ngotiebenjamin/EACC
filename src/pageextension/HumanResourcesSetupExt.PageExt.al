@@ -93,6 +93,10 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
             {
                 ApplicationArea = All;
             }
+            Field("Leave HRO";Rec."Leave HRO")
+            {
+                ApplicationArea = All;
+            }
             field(HRO; Rec.HRO) { ApplicationArea = all; }
             field(HRM; Rec.HRM) { ApplicationArea = all; }
             field(HOH; Rec.HOH) { ApplicationArea = all; }

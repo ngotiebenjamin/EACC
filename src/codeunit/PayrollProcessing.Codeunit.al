@@ -45,6 +45,7 @@ codeunit 52203476 "Payroll Processing"
         curLoanCorpRate: Decimal;
         curReliefPension: Decimal;
         curFringeBenefit: Decimal;
+        FringeInterestRate: Decimal;
 
         "curshifRel%": Decimal;
         curshifrelenabled: Boolean;
@@ -707,27 +708,11 @@ codeunit 52203476 "Payroll Processing"
                     fnUpdatePeriodTrans(strEmpCode, 'MORG-RL', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
                     '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
-
                 end;
 
 
                 //Fringe Benefits and Low interest Benefits
-                curFringeBenefit := 0;
-                fnCalcFringeBenefit := 0;
-                prEmployeeTransactions.Reset;
-                prEmployeeTransactions.SetRange("Employee Code", strEmpCode);
-                prEmployeeTransactions.SetRange("Payroll Period", SelectedPeriod);
-                if prEmployeeTransactions.FindSet then begin
-                    repeat
-                        if (prTransactionCodes.Get(prEmployeeTransactions."Transaction Code")) and (prTransactionCodes."Fringe Benefit") then begin
-                            if prTransactionCodes."Interest Rate" < curLoanMarketRate then begin
-                                fnCalcFringeBenefit := (((curLoanMarketRate - prTransactionCodes."Interest Rate")) / 1200)
-                                 * prEmployeeTransactions.Balance;
-                                curFringeBenefit := curFringeBenefit + fnCalcFringeBenefit;
-                            end;
-                        end
-                    until prEmployeeTransactions.Next = 0;
-                end;
+               
             end;
 
             BenifitAmount := 0;
@@ -759,8 +744,37 @@ codeunit 52203476 "Payroll Processing"
             curTransBalance := 0;
             strTransDescription := '';
             //Added Dann for KEPHIS
-
-
+             curFringeBenefit := 0;
+                fnCalcFringeBenefit := 0;
+                prEmployeeTransactions.Reset;
+                prEmployeeTransactions.SetRange("Employee Code", strEmpCode);
+                prEmployeeTransactions.SetRange("Payroll Period", SelectedPeriod);
+                if prEmployeeTransactions.FindSet then begin
+                    repeat
+                        if (prTransactionCodes.Get(prEmployeeTransactions."Transaction Code")) and (prTransactionCodes."Fringe Benefit") then begin
+                            if prTransactionCodes."Interest Rate" < curLoanMarketRate then begin
+                                FringeInterestRate :=0;
+                                FringeInterestRate := curLoanMarketRate - prTransactionCodes."Interest Rate";
+                                fnCalcFringeBenefit := (FringeInterestRate/100) * prEmployeeTransactions.Balance;
+                                fnCalcFringeBenefit := fnCalcFringeBenefit/12;
+                                fnCalcFringeBenefit := (30/100) * fnCalcFringeBenefit;
+                                // ((curLoanMarketRate - prTransactionCodes."Interest Rate")* prEmployeeTransactions.Balance)/12;
+                                // curFringeBenefit := (30/100) * fnCalcFringeBenefit;
+                                curFringeBenefit := curFringeBenefit + fnCalcFringeBenefit;
+                            end;
+                        end
+                    until prEmployeeTransactions.Next = 0;
+                end;
+                if curFringeBenefit > 0 then begin
+                    curTransAmount := Round(curFringeBenefit, 1, '<');
+                    strTransDescription := 'Fringe Benefit';
+                    TGroup := 'TAX CALCULATIONS';
+                    TGroupOrder := 6;
+                    TSubGroupOrder := 1;
+                    fnUpdatePeriodTrans(strEmpCode, 'FRBEN', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+                    curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+                end;
             //Add HOSP and MORTGAGE KIM{}
             // MESSAGE(FORMAT(curPensionStaff));
             if not blnsIsSecondaryEmployee then begin
@@ -772,16 +786,15 @@ codeunit 52203476 "Payroll Processing"
                                    + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curFringeBenefit;//GR
             end else
                 curTaxablePay := curGrossPay + NonCashBenefits;
-            curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) -curPensionStaff;
+            curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) -(curPensionStaff + curFringeBenefit);
 
             curTaxablePay := Round(curTaxablePay, 1, '>');
-            //Gr
             HREmp2.Reset;
             if HREmp2.Get(strEmpCode) then begin
                 if HREmp2.Disabled = true then
-                    curTransAmount -= 150000;
+                    curTaxablePay := curTaxablePay - curDisabledLimit;
+                    // curTransAmount -= 150000;
             end;
-
             curTransAmount := curTaxablePay;
             strTransDescription := 'Taxable Pay';
             TGroup := 'TAX CALCULATIONS';
@@ -2423,7 +2436,7 @@ codeunit 52203476 "Payroll Processing"
                     end;
                     PayrollEmployeeTransactionb.Amount := PayrollRounding(PayrollEmployeeTransactionb.Amount) * -1;
                     PayrollEmployeeTransactionb.Insert();
-                    fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransactionb."Transaction Code", 'STATUTORY', 7, 1, PayrollEmployeeTransactionb."Transaction Name", PayrollEmployeeTransactionb.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
+                    fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransactionb."Transaction Code", 'STATUTORIES', 7, 1, PayrollEmployeeTransactionb."Transaction Name", PayrollEmployeeTransactionb.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
                         '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
                 end;
             until PayrollTransactionCodes.Next() = 0;
@@ -2786,6 +2799,21 @@ codeunit 52203476 "Payroll Processing"
         Rec."Payroll Grade" := Rec.Grade + '.' + Rec.Pointer;
         Rec."Payroll Scale" := Rec.Grade + '.' + Rec.Pointer;
         Rec.modify();
+    end;
+
+    Procedure ProrateOnSickLeave(EmpNo: Code[20]; PayrollPeriod: Date; TransCode: Code[20]; AllowanceAmount: Decimal): Decimal
+    var
+        LeaveLedgerEntries: Record "Leave Ledger Entries";
+        LeaveType: Record "Leave Types";
+        HrLeaveJournalManagement: Codeunit "HR Leave Jnl Management";
+        LeaveGeneralSetup: Record "Leave Setup";
+        SickLeaveBalance: Decimal;
+    begin
+        LeaveGeneralSetup.Get();
+        LeaveLedgerEntries.Reset();
+        LeaveLedgerEntries.SetRange("Employee No.", EmpNo);
+        LeaveLedgerEntries.SetRange("Leave Type", HrLeaveJournalManagement.GetSickLeave());
+        // LeaveLedgerEntries.SetRange(leav);
     end;
 
 }

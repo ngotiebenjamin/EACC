@@ -23,7 +23,7 @@ codeunit 52203472 IanSoftFactory
         LeaveJournal.Validate("Staff No.", EmployeeCode);
         LeaveJournal."Posting Date" := PostingDate;
         LeaveJournal."Leave Type" := LeaveType;
-        LeaveJournal.Validate("Leave Action",LeaveAction);
+        
         LeaveJournal."Document No." := DocNo;
         LeaveJournal."No. of Days" := NoDays;
         LeaveJournal.Description := DescriptionPar;
@@ -34,6 +34,7 @@ codeunit 52203472 IanSoftFactory
         LeaveJournal."Start Date" := StartDate;
         LeaveJournal."End Date" := EndDate;
         LeaveJournal."Leave Application No." := ApplicationNo;
+        LeaveJournal.Validate("Leave Action",LeaveAction);
         if LeaveJournal."No. of Days" <> 0 then
             LeaveJournal.Insert;
     end;

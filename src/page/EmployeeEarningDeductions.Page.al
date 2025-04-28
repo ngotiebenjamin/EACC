@@ -79,6 +79,10 @@ page 52203530 "Employee Earning & Deductions"
                 {
                     Applicationarea = all;
                 }
+                field("Original Amount";Rec."Original Amount")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

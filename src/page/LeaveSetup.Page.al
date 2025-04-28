@@ -60,6 +60,14 @@ page 52203691 "Leave Setup"
                 {
                     Applicationarea = all;
                 }
+                field("Maximum Half Pay Sick Leave";Rec."Maximum Half Pay Sick Leave")
+                {
+                    Applicationarea = all;
+                }
+                field("Maximum Payable Sick Leave"; Rec."Maximum Payable Sick Leave")
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }

@@ -8,18 +8,15 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem("Salary Scale Pointers";"Salary Scale Pointers")
+        dataitem(Employee;Employee)
         {
             trigger OnAfterGetRecord()
             begin
-                Mystep:= Step;
-          Mystep :=  Mystep.Replace('SALARY STEP ','SS');
-            Rename(Scale,Mystep,"Employee Posting group");
-
+          
             end;
             trigger OnPreDataItem()
             begin
-                Setfilter(Step,'SALARY STEP *')
+                SetRange("Employment Date", 0D);
             end;
         }
        
