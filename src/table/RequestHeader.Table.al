@@ -644,6 +644,16 @@ table 52203678 "Request Header"
             OptionCaption = 'Amortised,Straight Line,Reducing Balance';
             OptionMembers = Amortised,"Straight Line","Reducing Balance";
         }
+         field(73; "AHL Amount"; Decimal)
+        {
+            CalcFormula = sum("Request Lines"."AHL Amount" where("Request No" = field("No.")));
+            FieldClass = FlowField;
+        }
+         field(74; "Net Allowance"; Decimal)
+        {
+            CalcFormula = Sum("Request Lines"."Net Allowance Amount" WHERE("Request No" = FIELD("No.")));
+            FieldClass = FlowField;
+        }
     }
 
     keys
@@ -687,6 +697,12 @@ table 52203678 "Request Header"
                         HumanResourcesSetup.Get;
                         HumanResourcesSetup.TestField("Car Loan Nos");
                         "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Car Loan Nos", Today, true);
+                    end;
+                    "Request Type"::"Staff_Board Allowance":
+                    begin
+                        HumanResourcesSetup.Get;
+                        HumanResourcesSetup.TestField("Staff Board Allowance Nos");
+                        "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Staff Board Allowance Nos", Today, true);
                     end;
             end;
 

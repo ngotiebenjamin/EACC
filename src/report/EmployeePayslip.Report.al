@@ -761,7 +761,7 @@ report 52203466 "Employee Payslip"
                     if PREmployerContr.Find('-') then begin
                         repeat
                             Index += 1;
-                            Trans[ColumnNo, Index] := PREmployerContr."Transaction Code" + ': ';
+                            Trans[ColumnNo, Index] := PREmployerContr."Transaction Name" + ': ';
                             Evaluate(TransAmt[ColumnNo, Index], Format(PREmployerContr.Amount));
                         until PREmployerContr.Next = 0;
                     end;

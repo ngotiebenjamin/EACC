@@ -587,11 +587,11 @@ codeunit 52203433 "Change Request Management"
             ContractEndDate := ContractChangeLines."Contract End Date";
         end;
 
-        NewEmployeeDonors.Reset();
-        NewEmployeeDonors.SetRange("Employee No", EmpChangeReq."Employee No");
-        NewEmployeeDonors.SetRange("Contract Code", ContractChangeLines."Contract Code");
-        if not NewEmployeeDonors.FindFirst() then
-            Error('You have to specify atleast one grant');
+        // NewEmployeeDonors.Reset();
+        // NewEmployeeDonors.SetRange("Employee No", EmpChangeReq."Employee No");
+        // NewEmployeeDonors.SetRange("Contract Code", ContractChangeLines."Contract Code");
+        // if not NewEmployeeDonors.FindFirst() then
+        //     Error('You have to specify atleast one grant');
 
 
         NewEmployeeDonors.Reset();
@@ -648,12 +648,12 @@ codeunit 52203433 "Change Request Management"
             ContractChangeLines.TestField("Contract Start Date");
             ContractChangeLines.TestField("Contract End Date");
 
-            NewEmployeeDonors.Reset();
-            NewEmployeeDonors.SetRange("Employee No", EmpChangeReq."Employee No");
-            NewEmployeeDonors.SetRange("Contract Code", ContractChangeLines."Contract Code");
-            NewEmployeeDonors.SetRange("Change No", ContractChangeLines."Change No");
-            if not NewEmployeeDonors.FindFirst() then
-                Error('You have to specify atleast one grant');
+            // NewEmployeeDonors.Reset();
+            // NewEmployeeDonors.SetRange("Employee No", EmpChangeReq."Employee No");
+            // NewEmployeeDonors.SetRange("Contract Code", ContractChangeLines."Contract Code");
+            // NewEmployeeDonors.SetRange("Change No", ContractChangeLines."Change No");
+            // if not NewEmployeeDonors.FindFirst() then
+            //     Error('You have to specify atleast one grant');
 
 
             NewEmployeeDonors.Reset();

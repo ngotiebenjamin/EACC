@@ -111,10 +111,10 @@ page 52203727 "New Contract Card"
 
     local procedure IanControlPageAppearance()
     begin
-        if Rec.Status in [Rec.Status::New] then
+       // if Rec.Status in [Rec.Status::New] then
             PageEditable := true
-        else
-            PageEditable := false
+       /// else
+        //    PageEditable := false
     end;
 }
 

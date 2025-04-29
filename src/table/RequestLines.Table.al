@@ -5,11 +5,11 @@ table 52203679 "Request Lines"
     {
         field(1; "Request No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Account No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "G/L Account"."No." WHERE("Account Type" = CONST(Posting),
                                                        "Direct Posting" = CONST(true));
 
@@ -79,15 +79,15 @@ table 52203679 "Request Lines"
         }
         field(3; "Account Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; Description; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(5; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -128,7 +128,7 @@ table 52203679 "Request Lines"
         }
         field(6; "Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -150,60 +150,60 @@ table 52203679 "Request Lines"
         }
         field(7; "Exchange Rate"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; Surrender; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; "Line No"; Integer)
         {
             AutoIncrement = false;
-            DataClassification = CustomerContent;
+            
         }
         field(10; "Budget Code"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Available Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "Budgeted Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; "Commited Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; "Total Expenditure"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(15; Unbudgeted; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(16; "From Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; "To Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(18; "Imprest Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(19; "From Imprest"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(20; "Transaction Type"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -211,7 +211,7 @@ table 52203679 "Request Lines"
         }
         field(21; "Tax Code"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -223,19 +223,19 @@ table 52203679 "Request Lines"
         }
         field(22; "Tax Percentage"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(23; "Net Allowance Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(24; "Tax Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(25; "Employee No"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = Employee."No.";
 
             trigger OnValidate()
@@ -251,31 +251,31 @@ table 52203679 "Request Lines"
         }
         field(26; "Employee Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(27; "PD Transaction Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            TableRelation = "Per Diem Rates"."Transaction Code" where("Job Group"=field("Payroll Scale"));
         }
         field(28; Taxable; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(29; "Taxable Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(30; "Payroll Scale"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(31; "Tax Relief"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(32; "No of Children"; Integer)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -289,7 +289,7 @@ table 52203679 "Request Lines"
         }
         field(33; "Child Rate"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -298,33 +298,33 @@ table 52203679 "Request Lines"
         }
         field(34; "Relief Days"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(35; "Daily Tax Relief"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(36; "CBS Processed"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(37; "CBS Member Id"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(38; "Board Member"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Contract,Permanent,Board';
             OptionMembers = " ",Contract,Permanent,Board;
         }
         field(39; "Allow Edit"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(40; "Balance Less Entry"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
 
             trigger OnValidate()
@@ -351,14 +351,14 @@ table 52203679 "Request Lines"
         }
         field(41; "Budget Depletion"; Option)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
             OptionCaption = ' ,75,90,100';
             OptionMembers = " ","75","90","100";
         }
         field(42; "Balance Before Entry"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
 
             trigger OnValidate()
@@ -387,7 +387,7 @@ table 52203679 "Request Lines"
         }
         field(43; "Budget G/L Account"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "G/L Account"."No.";
 
             trigger OnValidate()
@@ -397,8 +397,54 @@ table 52203679 "Request Lines"
         }
         field(44; Additional; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
+        field(45; "No Days"; Integer)
+        {
+            
+
+            trigger OnValidate()
+            begin
+                if PerDiemRates.Get("Payroll Scale", "PD Transaction Code") and not PerDiemRates."Is Overseas" then begin
+                    Validate(Amount, ("No Days" * "Daily Rate"));
+                    Validate("Tax Relief", ("Daily Tax Relief" * "No Days"));
+                    Validate("Taxable Amount", ("Amount (LCY)" - "Tax Relief"));
+                    Validate("Tax Code");
+                end;
+
+                VATSetuP.GET;
+
+                If PerDiemRates."AHL Deductable" then
+                    "AHL Amount" := Amount * VATSetuP."AHL Rate";
+                "Net Allowance Amount" := Amount - "Tax Amount" - "AHL Amount";
+
+            end;
+        }
+        field(46; "Daily Rate"; Decimal)
+        {
+            
+
+            trigger OnValidate()
+            begin
+                if PerDiemRates.get("Payroll Scale", "PD Transaction Code") then begin
+                    Validate("Tax Code");
+                    Validate("No Days");
+                end;
+                if PerDiemRates.Get("Payroll Scale", "PD Transaction Code") and PerDiemRates."Is Overseas" then begin
+                    Validate(Amount, (("No Days" * "Daily Rate") + ("Daily Tax Relief" * "No Days") + (("No Days" * "Daily Rate") * 100 / 100 - "Tax Percentage")));
+                    Validate("Tax Relief", ("Daily Tax Relief" * "No Days"));
+                    Validate("Taxable Amount", (Amount - "Tax Relief") + (("No Days" * "Daily Rate") * 100 / 100 - "Tax Percentage"));
+                    Validate("Tax Code");
+                end;
+            end;
+        }
+         field(47; "AHL Amount"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+
+        }
+        
+
     }
 
     keys
@@ -416,14 +462,14 @@ table 52203679 "Request Lines"
     begin
         if RequestHeader.Get("Request No") then
             if RequestHeader.Status <> RequestHeader.Status::New then
-                Error('You can only delete Lines for an Open Imprest');
+                Error('You can only delete Lines for an Open Item');
     end;
 
     trigger OnInsert()
     begin
         if RequestHeader.Get("Request No") then begin
-            RequestHeader.TestField("Global Dimension 1 Code");
-            RequestHeader.TestField("Budget Code");
+            // RequestHeader.TestField("Global Dimension 1 Code");
+            // RequestHeader.TestField("Budget Code");
             "Budget Code" := RequestHeader."Budget Code";
             Description := RequestHeader.Purpose;
         end;
@@ -450,6 +496,7 @@ table 52203679 "Request Lines"
         AlmDEp: Decimal;
         Bless: Decimal;
         RequestLines: Record "Request Lines";
+        VATSetuP: Record "VAT Setup";
 
     local procedure IanGetAmountFromPreviousLines(AccountNo: Code[20]; ReqNo: Code[20]; LineN: Integer): Decimal
     var

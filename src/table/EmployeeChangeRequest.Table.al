@@ -210,7 +210,7 @@ table 52203490 "Employee Change Request"
         field(3; "Employee No"; Code[20])
         {
             
-            TableRelation = IF ("Nature of Change" = CONST("New Contract")) Employee."No." WHERE("Employee Status" = CONST(New))
+            TableRelation = IF ("Nature of Change" = CONST("New Contract")) Employee."No." WHERE("Employee Status" = filter(New|Active))
             ELSE
             IF ("Nature of Change" = FILTER(<> "New Contract")) Employee."No." WHERE("Employee Status" = CONST(Active));
 
@@ -400,7 +400,7 @@ table 52203490 "Employee Change Request"
                         Employee.TestField(Grade);
                         Employee.TestField(Pointer);
                         Employee.TestField("Manager No.");
-                        Employee.TestField("Global Dimension 1 Code");
+                      //  Employee.TestField("Global Dimension 1 Code");
                         //Employee.TESTFIELD("Job Title");
                     end;
                 end;

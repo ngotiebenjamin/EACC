@@ -299,18 +299,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Editable = false;
 
                 }
-                field("Grant Approver"; Rec."Grant Approver")
-                {
-                    Applicationarea = all;
-
-                }
-                field("Grant Approver Name"; Rec."Grant Approver Name")
-                {
-                    Applicationarea = all;
-                    Editable = false;
-
-                }
-                field(Budy; Rec.Budy) { Applicationarea = all; }
+            
                 field("Long Term"; Rec."Long Term")
                 {
                     Applicationarea = all;

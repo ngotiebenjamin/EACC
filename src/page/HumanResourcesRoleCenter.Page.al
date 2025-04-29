@@ -1251,6 +1251,37 @@ page 52203621 "HR Role Center"
                         RunObject = page "Payroll List";
                         
                     }
+                    group("Staff & Board Allowances")
+                    {
+                        action("Allowances List")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Staff & Commissioners  Allowance List';
+                            RunObject = Page "Allowance Request List";
+                            RunPageView = where(Status = const(New), "Request Type" = const("Staff_Board Allowance"));
+                        }
+                        action("Allowances Pending Approval")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Allowance List Pending Approval';
+                            RunObject = Page "Allowance Request Pending App";
+                            RunPageView = where(Status = const("Pending Approval"), "Request Type" = const("Staff_Board Allowance"));
+                        }
+                        action("Approved Allowances List")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Approved Allowance Request';
+                            RunObject = Page "Approved Allowance Request";
+                            RunPageView = where(Status = const(Approved), Posted = const(False), "Request Type" = const("Staff_Board Allowance"));
+                        }
+                        action("Posted Allowances List")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Posted Allowance List';
+                            RunObject = Page "Posted Allowance Request";
+                            RunPageView = where(Status = const(Approved), Posted = const(True), "Request Type" = const("Staff_Board Allowance"));
+                        }
+                    }
                 }
                 group("Payroll Setups")
                 {
@@ -1304,6 +1335,13 @@ page 52203621 "HR Role Center"
 
 
                         RunObject = page "Employee Payroll Scales";
+                        
+                    }
+                    action("Per Diem Scales")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Per Diem Scales';
+                        RunObject = page "Per Diem Scales";
                         
                     }
                     action("Posting Groups")

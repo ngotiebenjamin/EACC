@@ -146,6 +146,10 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = all;
                 }
+                field("Gratuity Code";Rec."Gratuity Code")
+                {
+                    Applicationarea =all;
+                }
             }
         }
     }

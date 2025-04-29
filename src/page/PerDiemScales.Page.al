@@ -39,6 +39,19 @@ page 52203772 "Per Diem Scales"
                 {
                     Applicationarea = all;
                 }
+                field("AHL Deductable"; Rec."AHL Deductable")
+                {
+                    ApplicationArea = All;
+                }
+                field("Tax Code"; Rec."Tax Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("Is Overseas"; Rec."Is Overseas")
+                {
+                    ApplicationArea = all;
+                }
+
             }
         }
     }

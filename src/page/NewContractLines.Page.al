@@ -98,6 +98,7 @@ page 52203729 "New Contract Lines"
             {
                 action("Contract Grants")
                 {
+                    Visible =false;
                     Enabled = GrantEnabled;
                     Image = Bank;
                     ApplicationArea = all;

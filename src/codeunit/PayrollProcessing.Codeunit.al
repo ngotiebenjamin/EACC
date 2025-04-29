@@ -294,15 +294,17 @@ codeunit 52203476 "Payroll Processing"
             CurGratuityAMount := 0;
             CurGratuityAMount := GratuityCalculation.IanCalculateGratuityAmount(strEmpCode, SelectedPeriod, curBasicPay);
             curTransAmount := CurGratuityAMount;
-            strTransDescription := 'Gratuity';
-            TGroup := 'GRATUITY';
-            TGroupOrder := 10;
-            TSubGroupOrder := 1;
-            fnUpdatePeriodTrans(strEmpCode, 'GRAT', TGroup, TGroupOrder,
-                               TSubGroupOrder, strTransDescription, curTransAmount, CurGratuityAMount,
-                               intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept,
-                               GratuityAccount, JournalPostAs::Debit, JournalPostingType::"G/L Account", ''
-                               , CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true);
+            if CurGratuityAMount > 0 then
+            GratuityCalculation.InsertGratuityCodetoEmployeeTransaction(strEmpCode, SelectedPeriod,GratuityCalculation.GetGratuityCode(), curTransAmount);
+            // strTransDescription := 'Gratuity';
+            // TGroup := 'GRATUITY';
+            // TGroupOrder := 10;
+            // TSubGroupOrder := 1;
+            // fnUpdatePeriodTrans(strEmpCode, 'GRAT', TGroup, TGroupOrder,
+            //                    TSubGroupOrder, strTransDescription, curTransAmount, CurGratuityAMount,
+            //                    intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept,
+            //                    GratuityAccount, JournalPostAs::Debit, JournalPostingType::"G/L Account", ''
+            //                    , CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true);
 
             ProcessEmployeeOvertime(strEmpCode, SelectedPeriod);
             curTransAmount := curBasicPay;
@@ -1370,6 +1372,8 @@ codeunit 52203476 "Payroll Processing"
             PRPeriodTransactions."Show in Summary" := PRTransCode."Show on Payroll Summary";
         end;
         IF PRPeriodTransactionsB.Get(EmpCode, Tcode, Month, Year, '', '') then begin
+            
+            PRPeriodTransactionsB.Balance := curBalance;
             PRPeriodTransactionsB.Amount := curAmount;
             PRPeriodTransactionsB.modify
         end
@@ -2281,6 +2285,8 @@ codeunit 52203476 "Payroll Processing"
         Emp.SetRange("No.", EmpNo);
         Emp.SetRange("Pay Period Filter", PayPeriod);
         Emp.findfirst();
+        IF Emp."Type of Employee" = Emp."Type of Employee"::Seconded THEN
+        exit;
         Emp.CalcFields("Basic Pay", "Gross Pay", "Taxable Pay", "Regular Pay");
         payrollTransactionCodes.Reset();
         PayrollTransactionCodes.SetRange(Statutory, true);
@@ -2352,7 +2358,7 @@ codeunit 52203476 "Payroll Processing"
                                 if PayrollTransactionCodes."Include Employer Deduction" or PayrollTransactionCodes."Employer Deduction" then
                                     PayrollEmployeeTransaction.Validate("Employer Amount", PayrollEmployeeTransaction.Amount);
                                 PayrollEmployeeTransaction.Modify();
-                                fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORY', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
+                                fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORIES', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
                                 '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
                             end;
                         PayrollTransactionCodes."Transaction Type"::"Company Deduction":
@@ -2360,7 +2366,7 @@ codeunit 52203476 "Payroll Processing"
                                 //PayrollEmployeeTransaction.Amount := PayrollRounding(PayrollEmployeeTransaction.Amount)*-1;
                                 PayrollEmployeeTransaction.Validate("Employer Amount", PayrollEmployeeTransaction.Amount);
                                 PayrollEmployeeTransaction.Modify();
-                                fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORY', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
+                                fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORIES', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
                                 '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
                             end;
                     end;

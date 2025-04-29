@@ -87,6 +87,7 @@ page 52203526 "Employee Contract Details"
         {
             action("Grant Details")
             {
+                Visible =false;
                 Image = Hierarchy;
                 Promoted = true;
                 PromotedCategory = New;

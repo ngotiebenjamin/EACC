@@ -58,6 +58,7 @@ codeunit 52203452 "Gratuity Calculation"
         MonthsBefore2020: Decimal;
         First3Months: Decimal;
         Last9Months: Decimal;
+        MonthsForCurrentPeriod: Decimal;
     begin
         if not IanCheckIfEmployementContractExpires(EmpNo, PayrollPeriod) then
             exit;
@@ -79,10 +80,11 @@ codeunit 52203452 "Gratuity Calculation"
             Last9Months := IanCountMonthsWithin2020Last9Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
             First3Months := IanCountMonthsWithin2020Last3Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
         end;
+        MonthsForCurrentPeriod := IanCountMonthsForCurrentYear(PayrollPeriod, EmployeeContractDetails."Contract End Date");
         TotalBasicPayAmount := IanCalculateGratuity(
                                 CurrentBasicPayAmount, MonthsBefore2020,
                                 Last9Months, 0,
-                                IanCountMonthsForCurrentYear(PayrollPeriod, EmployeeContractDetails."Contract End Date"),
+                                MonthsForCurrentPeriod,
                                 First3Months,
                                 Last9Months);
 
@@ -808,6 +810,40 @@ codeunit 52203452 "Gratuity Calculation"
             exit(true)
         else
             exit(false)
+    end;
+
+    procedure GetGratuityCode(): Code[20]
+    var
+    PayrollVitalSetup: Record "Payroll Vital Setup";
+    begin
+        PayrollVitalSetup.Get;
+        PayrollVitalSetup.TestField("Gratuity %");
+        if PayrollVitalSetup."Gratuity Code" = '' then
+            ERROR('Gratuity Code is not set in Payroll Vital Setup. Please set it up before proceeding.');
+        exit(PayrollVitalSetup."Gratuity Code");
+    end;
+
+    Procedure InsertGratuityCodetoEmployeeTransaction(EmpNo: Code[20]; PayrollPeriod: Date; GratuityCode: Code[20]; GratuityAmount: Decimal)
+    var
+    PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+    begin
+        PayrollEmployeeTransaction.Reset();
+        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+        PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+        PayrollEmployeeTransaction.SetRange("Transaction Code", GratuityCode);
+        if PayrollEmployeeTransaction.FindFirst() then begin
+            PayrollEmployeeTransaction."Amount" := GratuityAmount;
+            PayrollEmployeeTransaction.Balance := GratuityAmount;
+            PayrollEmployeeTransaction.Modify(true);
+        end else begin
+            PayrollEmployeeTransaction.Init();
+            PayrollEmployeeTransaction.Validate("Employee Code",EmpNo);
+            PayrollEmployeeTransaction.Validate("Payroll Period",PayrollPeriod);
+            PayrollEmployeeTransaction.Validate("Transaction Code",GratuityCode);
+            PayrollEmployeeTransaction."Amount" := GratuityAmount;
+            PayrollEmployeeTransaction.Balance := GratuityAmount;
+            PayrollEmployeeTransaction.Insert(true);
+        end;
     end;
 }
 

@@ -11,6 +11,136 @@ codeunit 52203472 IanSoftFactory
         GlSetUp: Record "General Ledger Setup";
         GenPostingSetup: Record "General Posting Setup";
         GenProdGroup: Record "Gen. Product Posting Group";
+     [Scope('Cloud')]
+    procedure FnCreateGnlJournalLine(TemplateName: Text; BatchName: Text; DocumentNo: Code[30]; LineNo: Integer; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[50]; TransactionDate: Date; TransactionAmount: Decimal; Dimension1: Code[40]; Dimension2: Code[40]; ExternalDocumentNo: Code[50]; TransactionDescription: Text; PaymentMethod: Code[50]; Currency: Code[10]; AppliesToDocType: Enum "Gen. Journal Document Type"; AppliesToDocNo: Code[50]; CurrencyFactor: Decimal; SourceNo: Code[100])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+        Employee: Record Employee;
+    begin
+        GenJournalLine.INIT;
+        GenJournalLine."Journal Template Name" := TemplateName;
+        GenJournalLine."Journal Batch Name" := BatchName;
+        GenJournalLine."Document No." := DocumentNo;
+        GenJournalLine."Line No." := LineNo;
+        GenJournalLine."Account Type" := AccountType;
+        GenJournalLine."Account No." := AccountNo;
+        GenJournalLine.VALIDATE(GenJournalLine."Account No.");
+        GenJournalLine."Posting Date" := TransactionDate;
+        GenJournalLine."Currency Code" := Currency;
+        GenJournalLine."Currency Factor" := CurrencyFactor;
+        GenJournalLine.VALIDATE(GenJournalLine."Currency Code");
+        GenJournalLine.Description := COPYSTR(TransactionDescription, 1, 50);
+        GenJournalLine.Amount := TransactionAmount;
+        GenJournalLine.VALIDATE(Amount);
+        GenJournalLine."External Document No." := ExternalDocumentNo;
+        GenJournalLine.VALIDATE(GenJournalLine.Amount);
+        GenJournalLine."Applies-to Doc. Type" := AppliesToDocType;
+        GenJournalLine."Applies-to Doc. No." := AppliesToDocNo;
+        GenJournalLine."Payment Method Code" := PaymentMethod;
+        GenJournalLine."Source No." := SourceNo;
+        if Employee.GET(SourceNo) then
+            GenJournalLine."Source Type" := GenJournalLine."Source Type"::Employee;
+        GenJournalLine."Shortcut Dimension 1 Code" := Dimension1;
+        GenJournalLine."Shortcut Dimension 2 Code" := Dimension2;
+        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 1 Code");
+        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 2 Code");
+        if GenJournalLine.Amount <> 0 then
+            GenJournalLine.INSERT;
+    end;
+
+    [Scope('Cloud')]
+    procedure FnCreateGnlJournalLineBalanced(TemplateName: Text; BatchName: Text; DocumentNo: Code[30]; LineNo: Integer; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[50]; TransactionDate: Date; TransactionDescription: Text; BalancingAccountType: Enum "Gen. Journal Account Type"; BalancingAccountNo: Code[50]; TransactionAmount: Decimal; Dimension1: Code[40]; Dimension2: Code[40]; ExtDocNo: Code[20]; AppliesToDocType: Enum "Gen. Journal Document Type"; AppliesToDocNo: Code[50]; CurrencyFactor: Decimal; SourceNo: Code[100])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+        Employee: Record Employee;
+    begin
+        GenJournalLine.INIT;
+        GenJournalLine."Journal Template Name" := TemplateName;
+        GenJournalLine."Journal Batch Name" := BatchName;
+        GenJournalLine."Document No." := DocumentNo;
+        GenJournalLine."Line No." := LineNo;
+        GenJournalLine."Account Type" := AccountType;
+        GenJournalLine."Account No." := AccountNo;
+        GenJournalLine.VALIDATE(GenJournalLine."Account No.");
+        GenJournalLine."Posting Date" := TransactionDate;
+        GenJournalLine.Description := TransactionDescription;
+        GenJournalLine."Currency Factor" := CurrencyFactor;
+        GenJournalLine.Amount := TransactionAmount;
+        GenJournalLine.VALIDATE(GenJournalLine.Amount);
+        GenJournalLine."Bal. Account Type" := BalancingAccountType;
+        GenJournalLine."Bal. Account No." := BalancingAccountNo;
+        GenJournalLine."External Document No." := ExtDocNo;
+        GenJournalLine.VALIDATE(GenJournalLine."Bal. Account No.");
+        GenJournalLine."Shortcut Dimension 1 Code" := Dimension1;
+        GenJournalLine."Shortcut Dimension 2 Code" := Dimension2;
+        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 1 Code");
+        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 2 Code");
+        GenJournalLine."Applies-to Doc. Type" := AppliesToDocType;
+        GenJournalLine."Applies-to Doc. No." := AppliesToDocNo;
+        GenJournalLine."Source No." := SourceNo;
+        if Employee.GET(SourceNo) then
+            GenJournalLine."Source Type" := GenJournalLine."Source Type"::Employee;
+        if GenJournalLine.Amount <> 0 then
+            GenJournalLine.INSERT;
+    end;
+
+    [Scope('Cloud')]
+    procedure IanDeleteGeneralJournalLines(JournalTemplate: Code[20]; JournalBatch: Code[20])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+    begin
+
+        GenJournalLine.RESET;
+        GenJournalLine.SETRANGE("Journal Template Name", JournalTemplate);
+        GenJournalLine.SETRANGE("Journal Batch Name", JournalBatch);
+        if GenJournalLine.FINDSET then
+            GenJournalLine.DELETEALL;
+    end;
+
+    [Scope('Cloud')]
+    procedure IanPostGeneralJournalLines(JournalTemplate: Code[20]; JournalBatch: Code[20])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+    begin
+        GenJournalLine.RESET;
+        GenJournalLine.SETRANGE("Journal Template Name", JournalTemplate);
+        GenJournalLine.SETRANGE("Journal Batch Name", JournalBatch);
+        if GenJournalLine.FINDSET then
+            CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post", GenJournalLine);
+    end;
+
+    [Scope('Cloud')]
+    procedure IanPreviewPostGeneralJournalLines(JournalTemplate: Code[20]; JournalBatch: Code[20])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+        GenJnlPost: Codeunit "Gen. Jnl.-Post";
+    begin
+        GenJournalLine.RESET;
+        GenJournalLine.SETRANGE("Journal Template Name", JournalTemplate);
+        GenJournalLine.SETRANGE("Journal Batch Name", JournalBatch);
+        if GenJournalLine.FINDSET then
+            GenJnlPost.Preview(GenJournalLine);
+    end;
+
+    [Scope('Cloud')]
+    procedure IanCreateGeneralJournalBatch(JournalTemplate: Code[20]; JournalBatch: Code[20])
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+        GenJournalBatch: Record "Gen. Journal Batch";
+    begin
+        GenJournalBatch.RESET;
+        GenJournalBatch.SETRANGE("Journal Template Name", JournalTemplate);
+        GenJournalBatch.SETRANGE(Name, JournalBatch);
+        if GenJournalBatch.FINDFIRST then
+            exit
+        else begin
+            GenJournalBatch."Journal Template Name" := JournalTemplate;
+            GenJournalBatch.Name := JournalBatch;
+            GenJournalBatch."Copy VAT Setup to Jnl. Lines" := false;
+            GenJournalBatch.Description := 'Batch For ' + FORMAT(JournalBatch);
+            GenJournalBatch.INSERT;
+        end;
+    end;
 
     procedure IanBuildLeaveJournal(JournalTemplate: Code[50]; JournalBatch: Code[50]; LineNo: Integer; LeaveCalenderCode: Code[20]; EmployeeCode: Code[20]; PostingDate: Date; LeaveAction: Enum "Leave Action"; DocNo: Code[20]; NoDays: Decimal; DescriptionPar: Text; Dim1: Code[70]; Dim2: Code[70]; LeaveType: Code[20]; StartDate: Date; EndDate: Date; ApplicationNo: Code[20])
     var
@@ -613,62 +743,6 @@ codeunit 52203472 IanSoftFactory
         if GenJournalLine.Amount <> 0 then
             GenJournalLine.Insert;
     end;
-
-    procedure IanDeleteGeneralJournalLines(JournalTemplate: Code[20]; JournalBatch: Code[20])
-    var
-        GenJournalLine: Record "Gen. Journal Line";
-    begin
-
-        GenJournalLine.Reset();
-        GenJournalLine.SetRange("Journal Template Name", JournalTemplate);
-        GenJournalLine.SetRange("Journal Batch Name", JournalBatch);
-        if GenJournalLine.FindSet then
-            GenJournalLine.DeleteAll;
-    end;
-
-    procedure IanPostGeneralJournalLines(JournalTemplate: Code[20]; JournalBatch: Code[20])
-    var
-        GenJournalLine: Record "Gen. Journal Line";
-    begin
-        GenJournalLine.Reset();
-        GenJournalLine.SetRange("Journal Template Name", JournalTemplate);
-        GenJournalLine.SetRange("Journal Batch Name", JournalBatch);
-        if GenJournalLine.FindSet then
-            CODEUNIT.Run(CODEUNIT::"Gen. Jnl.-Post", GenJournalLine);
-    end;
-
-    procedure IanPreviewPostGeneralJournalLines(JournalTemplate: Code[20]; JournalBatch: Code[20])
-    var
-        GenJournalLine: Record "Gen. Journal Line";
-        GenJnlPost: Codeunit "Gen. Jnl.-Post";
-    begin
-        GenJournalLine.Reset();
-        GenJournalLine.SetRange("Journal Template Name", JournalTemplate);
-        GenJournalLine.SetRange("Journal Batch Name", JournalBatch);
-        if GenJournalLine.FindSet then
-            GenJnlPost.Preview(GenJournalLine);
-    end;
-
-    procedure IanCreateGeneralJournalBatch(JournalTemplate: Code[20]; JournalBatch: Code[20])
-    var
-        GenJournalLine: Record "Gen. Journal Line";
-        GenJournalBatch: Record "Gen. Journal Batch";
-    begin
-        GenJournalBatch.Reset();
-        GenJournalBatch.SetRange("Journal Template Name", JournalTemplate);
-        GenJournalBatch.SetRange(Name, JournalBatch);
-        if GenJournalBatch.FindFirst() then
-            exit
-        else begin
-            GenJournalBatch."Journal Template Name" := JournalTemplate;
-            GenJournalBatch.Name := JournalBatch;
-            GenJournalBatch.Description := 'Batch For ' + Format(JournalBatch);
-
-            GenJournalBatch.Insert;
-        end;
-    end;
-
-
     procedure IanCreateEmailEntries(Recipient: Text; Subject: Text; Body: Text; DateToSend: Date; Regards: Text; CC: Text; SenderName: Text; SenderAddress: Text; EmailType: Option)
     var
         EmailEntries: Record "Email Entries";
@@ -1999,41 +2073,6 @@ codeunit 52203472 IanSoftFactory
     begin
         Emp.Get(EmpNo);
         exit(Emp."Manager No.");
-    end;
-
-    procedure FnCreateGnlJournalLineBalanced(TemplateName: Text; BatchName: Text; DocumentNo: Code[30]; LineNo: Integer; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[50]; TransactionDate: Date; TransactionDescription: Text; BalancingAccountType: Enum "Gen. Journal Account Type"; BalancingAccountNo: Code[50]; TransactionAmount: Decimal; Dimension1: Code[40]; Dimension2: Code[40]; ExtDocNo: Code[20]; AppliesToDocType: Enum "Gen. Journal Document Type"; AppliesToDocNo: Code[50]; CurrencyFactor: Decimal; SourceNo: Code[100])
-    var
-        GenJournalLine: Record "Gen. Journal Line";
-        Employee: Record Employee;
-    begin
-        GenJournalLine.INIT;
-        GenJournalLine."Journal Template Name" := TemplateName;
-        GenJournalLine."Journal Batch Name" := BatchName;
-        GenJournalLine."Document No." := DocumentNo;
-        GenJournalLine."Line No." := LineNo;
-        GenJournalLine."Account Type" := AccountType;
-        GenJournalLine."Account No." := AccountNo;
-        GenJournalLine.VALIDATE(GenJournalLine."Account No.");
-        GenJournalLine."Posting Date" := TransactionDate;
-        GenJournalLine.Description := TransactionDescription;
-        GenJournalLine."Currency Factor" := CurrencyFactor;
-        GenJournalLine.Amount := TransactionAmount;
-        GenJournalLine.VALIDATE(GenJournalLine.Amount);
-        GenJournalLine."Bal. Account Type" := BalancingAccountType;
-        GenJournalLine."Bal. Account No." := BalancingAccountNo;
-        GenJournalLine."External Document No." := ExtDocNo;
-        GenJournalLine.VALIDATE(GenJournalLine."Bal. Account No.");
-        GenJournalLine."Shortcut Dimension 1 Code" := Dimension1;
-        GenJournalLine."Shortcut Dimension 2 Code" := Dimension2;
-        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 1 Code");
-        GenJournalLine.VALIDATE(GenJournalLine."Shortcut Dimension 2 Code");
-        GenJournalLine."Applies-to Doc. Type" := AppliesToDocType;
-        GenJournalLine."Applies-to Doc. No." := AppliesToDocNo;
-        GenJournalLine."Source No." := SourceNo;
-        if Employee.GET(SourceNo) then
-            GenJournalLine."Source Type" := GenJournalLine."Source Type"::Employee;
-        if GenJournalLine.Amount <> 0 then
-            GenJournalLine.INSERT;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::GenJnlManagement, 'OnBeforeRunTemplateJournalPage', '', false, false)]

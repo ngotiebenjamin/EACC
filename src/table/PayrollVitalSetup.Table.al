@@ -257,6 +257,10 @@ table 52203666 "Payroll Vital Setup"
         {
             
         }
+        field(50136;"Gratuity Code";Code[50])
+        {
+            TableRelation = "Payroll Transaction Code"."Transaction Code";
+        }
 
     }
 

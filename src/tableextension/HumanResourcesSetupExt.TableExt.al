@@ -478,6 +478,10 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
                 end;
             end;
         }
+        FIELD(500145;"Staff Board Allowance Nos";Code[20])
+        {
+            TableRelation = "No. Series".Code;
+        }
        
         
 
