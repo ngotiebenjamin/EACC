@@ -2,8 +2,7 @@ page 52203431 "Applicant Prof Qualifications"
 {
     PageType = listPart;
     Applicationarea = all;
-    SourceTable = "Job Applicant Qualification";
-    SourceTableView = WHERE(Nature = CONST(Professional));
+    SourceTable = "Applicant Prof Qualification";
 
     layout
     {
@@ -11,8 +10,13 @@ page 52203431 "Applicant Prof Qualifications"
         {
             repeater(Group)
             {
-                field("Employee No."; Rec."Employee No.")
+                field("Job Applicant No"; Rec."Job Applicant No")
                 {
+                    Applicationarea = all;
+                }
+                field("Qualification"; Rec.Qualification)
+                {
+                    Caption = 'Qualification';
                     Applicationarea = all;
                 }
                 field("Professional Examiner"; Rec."Professional Examiner")
@@ -28,9 +32,10 @@ page 52203431 "Applicant Prof Qualifications"
                 {
                     Applicationarea = all;
                 }
-                field(Specialization; rec.Description)
+                field(Specialization; Rec.Specialization)
                 {
                     Caption = 'Specialization';
+                    Applicationarea = all;
                 }
                 field("Attachement path"; Rec."Attachement path")
                 {
@@ -48,9 +53,6 @@ page 52203431 "Applicant Prof Qualifications"
     {
     }
 
-    trigger OnNewRecord(BelowxRec: Boolean)
-    begin
-        Rec.Nature := rec.Nature::Professional;
-    end;
+   
 }
 

@@ -11,7 +11,7 @@ page 52203654 "Job Applicant Qualifications"
         {
             repeater(Group)
             {
-                field("Employee No."; Rec."Employee No.")
+                field("Job Applicant No"; Rec."Job Applicant No")
                 {
                     Applicationarea = all;
                 }

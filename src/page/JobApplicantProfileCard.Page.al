@@ -156,11 +156,11 @@ page 52203653 "Job Applicant Profile Card"
             }
             part(Control33; "Job Applicant Qualifications")
             {
-                SubPageLink = "Employee No." = FIELD("No.");
+                SubPageLink = "Job Applicant No" = FIELD("No.");
             }
             part(Control35; "Applicant Prof Qualifications")
             {
-                SubPageLink = "Employee No." = FIELD("No.");
+                SubPageLink = "Job Applicant No" = FIELD("No.");
             }
             part(Control37; "Job Applicant Relatives")
             {

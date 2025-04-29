@@ -1340,7 +1340,7 @@ page 52203621 "HR Role Center"
                     action("Per Diem Scales")
                     {
                         ApplicationArea = all;
-                        Caption = 'Per Diem Scales';
+                        Caption = 'Staff & Commissioner Allowances Setup';
                         RunObject = page "Per Diem Scales";
                         
                     }
@@ -2077,6 +2077,7 @@ page 52203621 "HR Role Center"
                     }
                     action("Training Applications")
                     {
+                        Visible =false;
                         ApplicationArea = all;
                         Caption = 'Training Applications';
                         Image = PostedOrder;

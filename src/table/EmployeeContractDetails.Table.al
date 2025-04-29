@@ -84,21 +84,25 @@ table 52203492 "Employee Contract Details"
         }
         field(17; "Contract Status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Active,Inactive';
             OptionMembers = Active,Inactive;
         }
         field(18; Pointer; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(19; "Employee Title"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(20; "Probation Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(21;"Half Gratuity Paid"; Boolean)
+        {
+            
         }
     }
 

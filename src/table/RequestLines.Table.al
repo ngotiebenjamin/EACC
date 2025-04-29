@@ -36,44 +36,44 @@ table 52203679 "Request Lines"
                 if RequestHeader.Get("Request No") then begin
                     "Budget Code" := RequestHeader."Budget Code";
 
-                    "Available Amount" := "Budgeted Amount" - ("Total Expenditure" + "Commited Amount");
+                   // "Available Amount" := "Budgeted Amount" - ("Total Expenditure" + "Commited Amount");
                     //Calculate the Other Lines Amount.
                     AmountFromPreviousLines := 0;
-                    RequestLines.Reset();
-                    RequestLines.SetRange("Request No", "Request No");
-                    RequestLines.SetRange("Account No", "Account No");
-                    RequestLines.SetFilter("Line No", '<>%1', "Line No");
-                    if RequestLines.FindSet then begin
-                        RequestLines.CalcSums("Amount (LCY)");
-                        AmountFromPreviousLines := RequestLines."Amount (LCY)";
-                        //MESSAGE('%1',AmountFromPreviousLines);
+                    // RequestLines.Reset();
+                    // RequestLines.SetRange("Request No", "Request No");
+                    // RequestLines.SetRange("Account No", "Account No");
+                    // RequestLines.SetFilter("Line No", '<>%1', "Line No");
+                    // if RequestLines.FindSet then begin
+                    //     RequestLines.CalcSums("Amount (LCY)");
+                    //     AmountFromPreviousLines := RequestLines."Amount (LCY)";
+                    //     //MESSAGE('%1',AmountFromPreviousLines);
 
-                    end;
+                    // end;
                     "Balance Before Entry" := "Budgeted Amount" - ("Total Expenditure" + AmountFromPreviousLines);
                     //MESSAGE('%1,%2,%3,%4,%5',"Budget G/L Account","Budgeted Amount","Total Expenditure",AmountFromPreviousLines,"Balance Before Entry");
 
                     if "Available Amount" < 0 then
                         "Available Amount" := 0;
                 end else begin
-                    "Account Name" := '';
-                    Unbudgeted := false;
-                    //Description:='';
-                    Amount := 0;
-                    "Amount (LCY)" := 0;
-                    "Available Amount" := 0;
-                    "Budgeted Amount" := 0;
-                    "Total Expenditure" := 0;
-                    "Commited Amount" := 0;
+                    // "Account Name" := '';
+                    // Unbudgeted := false;
+                    // //Description:='';
+                    // Amount := 0;
+                    // "Amount (LCY)" := 0;
+                    // "Available Amount" := 0;
+                    // "Budgeted Amount" := 0;
+                    // "Total Expenditure" := 0;
+                    // "Commited Amount" := 0;
                 end;
-                AmountFromPreviousLines := 0;
-                RequestLines.Reset();
-                RequestLines.SetRange("Request No", "Request No");
-                RequestLines.SetRange("Account No", "Budget G/L Account");
-                RequestLines.SetFilter("Line No", '<>%1', "Line No");
-                if RequestLines.FindFirst() then begin
-                    RequestLines.CalcSums("Amount (LCY)");
-                    AmountFromPreviousLines := RequestLines."Amount (LCY)";
-                end;
+                // AmountFromPreviousLines := 0;
+                // RequestLines.Reset();
+                // RequestLines.SetRange("Request No", "Request No");
+                // RequestLines.SetRange("Account No", "Budget G/L Account");
+                // RequestLines.SetFilter("Line No", '<>%1', "Line No");
+                // if RequestLines.FindFirst() then begin
+                //     RequestLines.CalcSums("Amount (LCY)");
+                //     AmountFromPreviousLines := RequestLines."Amount (LCY)";
+                // end;
 
             end;
         }
@@ -102,8 +102,8 @@ table 52203679 "Request Lines"
                         "Account Name" := GLAccount.Name;
                         if RequestHeader.Get("Request No") then begin
                             if RequestHeader."Request Type" <> RequestHeader."Request Type"::Surrender then
-                                RequestHeader.TestField("Global Dimension 1 Code");
-                            RequestHeader.TestField("Budget Code");
+                            //     RequestHeader.TestField("Global Dimension 1 Code");
+                            // RequestHeader.TestField("Budget Code");
                             "Budget Code" := RequestHeader."Budget Code";
                         end;
                         "Account Name" := GLAccount.Name;
@@ -211,8 +211,7 @@ table 52203679 "Request Lines"
         }
         field(21; "Tax Code"; Code[30])
         {
-            
-
+             TableRelation = "Allowance Tax Set Up";
             trigger OnValidate()
             begin
                 if "Tax Code" <> '' then
@@ -255,7 +254,19 @@ table 52203679 "Request Lines"
         }
         field(27; "PD Transaction Code"; Code[20])
         {
-            TableRelation = "Per Diem Rates"."Transaction Code" where("Job Group"=field("Payroll Scale"));
+            TableRelation = "Per Diem Rates"."Transaction Code";
+            trigger OnValidate()
+            begin
+                 if PerDiemRates.Get("Payroll Scale", "PD Transaction Code") and not PerDiemRates."Is Overseas" then begin
+                    Validate("Account No",PerDiemRates."Account No");
+                    Rec."Daily Rate" := PerDiemRates."Daily Rate";
+                    Rec.Validate(Taxable, PerDiemRates.Taxable);
+                    Validate(Amount, ("No Days" * "Daily Rate"));
+                    Validate("Tax Relief", ("Daily Tax Relief" * "No Days"));
+                    Validate("Taxable Amount", ("Amount (LCY)" - "Tax Relief"));
+                    Validate("Tax Code",PerDiemRates."Tax Code");
+                end;
+            end;
         }
         field(28; Taxable; Boolean)
         {
@@ -442,6 +453,11 @@ table 52203679 "Request Lines"
         {
             DataClassification = ToBeClassified;
 
+        }
+        field(48;"Total Deductions";Decimal)
+        {
+            FieldClass =FlowField;
+            CalcFormula = sum("Allowance Matrix".Amount where("Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No")));
         }
         
 

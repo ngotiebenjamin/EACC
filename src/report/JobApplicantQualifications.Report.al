@@ -50,8 +50,8 @@ report 52203501 "Job Applicant Qualifications"
             }
             dataitem("Job Applicant Qualification"; "Job Applicant Qualification")
             {
-                DataItemLink = "Employee No." = FIELD("No.");
-                column(EmployeeNo_JobApplicantQualification; "Job Applicant Qualification"."Employee No.")
+                DataItemLink = "Job Applicant No" = FIELD("No.");
+                column(EmployeeNo_JobApplicantQualification; "Job Applicant Qualification"."Job Applicant No")
                 {
                 }
                 column(LineNo_JobApplicantQualification; "Job Applicant Qualification"."Line No.")

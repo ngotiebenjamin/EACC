@@ -81,6 +81,9 @@ codeunit 52203452 "Gratuity Calculation"
             First3Months := IanCountMonthsWithin2020Last3Month(EmployeeContractDetails, CurrentBasicPayAmount, PayrollPeriod);
         end;
         MonthsForCurrentPeriod := IanCountMonthsForCurrentYear(PayrollPeriod, EmployeeContractDetails."Contract End Date");
+        MonthsForCurrentPeriod := GetCurrentContractMonths(EmployeeContractDetails."Contract Start Date", EmployeeContractDetails."Contract End Date");
+        if EmployeeContractDetails."Half Gratuity Paid" then
+        MonthsForCurrentPeriod := MonthsForCurrentPeriod/2;
         TotalBasicPayAmount := IanCalculateGratuity(
                                 CurrentBasicPayAmount, MonthsBefore2020,
                                 Last9Months, 0,
@@ -93,6 +96,30 @@ codeunit 52203452 "Gratuity Calculation"
         PayrollVitalSetup.TestField("Gratuity %");
         exit((PayrollVitalSetup."Gratuity %" / 100) * TotalBasicPayAmount);
     end;
+    Procedure GetCurrentContractMonths(ContractStartDate: Date; ContractEndDate: Date): Decimal
+    var
+        ContractStartMonth: Integer;
+        ContractStartYear: Integer;
+        FirstMonthProrated: Decimal;
+        LastMonthProrated: Decimal;
+        TheYearToday: Integer;
+        FirstMonthDays: Integer;
+        GratuityAmount: Decimal;
+        TheMonthToday: Integer;
+        CovidPeriodAmount: Decimal;
+        CovidPeriodTaxablePay: Decimal;
+        IsMonthOneFull: Boolean;
+        IsLastMonthFull: Boolean;
+        FirstMonth: Integer;
+        HalfMonth: Decimal;
+        NoofMonths: Integer;
+        Months: Decimal;
+        begin
+      Months := 0;
+      Months := ((DATE2DMY(ContractEndDate, 3) - DATE2DMY(ContractStartDate, 3))*12)+
+                (DATE2DMY(ContractEndDate, 2) - DATE2DMY(ContractStartDate, 2));
+                EXIT(Months);
+        end;
 
     procedure IanGratuityAmountOnExit(EmployeeExit: Record "Employee Exit"): Decimal
     var

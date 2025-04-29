@@ -5,6 +5,7 @@ page 52203773 "Per Diem Scales LookUp"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Per Diem Rates";
+    Caption = 'Staff & Commissioner Allowance Rates';
 
     layout
     {
@@ -21,6 +22,14 @@ page 52203773 "Per Diem Scales LookUp"
                     Applicationarea = all;
                 }
                 field("Account No"; Rec."Account No")
+                {
+                    Applicationarea = all;
+                }
+                field("Daily Rate";Rec."Daily Rate")
+                {
+                    Applicationarea = all;
+                }
+                field("Tax Code";Rec."Tax Code")
                 {
                     Applicationarea = all;
                 }

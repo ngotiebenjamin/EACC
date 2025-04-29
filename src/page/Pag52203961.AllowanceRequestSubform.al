@@ -46,10 +46,7 @@ page 52203961 "Allowance Request Subform"
                         FnEditRate(Rec."Request No", Rec."Line No");
                     end;
                 }
-                field("CBS Member Id"; Rec."CBS Member Id")
-                {
-                    ApplicationArea = All;
-                }
+               
                 field("Daily Rate"; Rec."Daily Rate")
                 {
                     Editable = EditableRate;
@@ -147,6 +144,19 @@ page 52203961 "Allowance Request Subform"
                     ApplicationArea = All;
                     Editable = false;
                 }
+            }
+        }
+    }
+    actions{
+        area(processing)
+        {
+            action("Allowance Related Transactions")
+            {
+                ApplicationArea = All;
+                Caption = 'Allowance Related Transactions';
+                
+                RunObject = Page "Allowance Matrix";
+                RunPageLink = "Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No");
             }
         }
     }

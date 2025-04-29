@@ -94,8 +94,8 @@ codeunit 52203471 "Hr Training Management"
         Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(Trainingpplication."HRO Name") +
               ' has rejected your recomendations on training application belonging to ' + Format(Trainingpplication."Employee Name") +
               '.<br>Their rejction comments are as follows<br>'
-              + Format(RejectionComment) + ' <br>Kindly follow the Link below to rectify: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              + Format(RejectionComment) + ' <br>Kindly follow the Link below to rectify: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -180,8 +180,8 @@ codeunit 52203471 "Hr Training Management"
         Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
               ' has sent a training attendance belonging to ' +
               Format(TrainingApplication."Employee Name") + ' for closure.' +
-              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -211,8 +211,8 @@ codeunit 52203471 "Hr Training Management"
         Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
               ' has sent a training attendance belonging to ' +
               Format(TrainingApplication."Employee Name") + ' for closure.' +
-              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
     //[Scope('Personalization')]
@@ -247,8 +247,8 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(Employee."Company E-Mail");
         Subject := 'Training Attendance Approval';
         Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(TrainingApplication."Employee Name") +
-              ' has sent their training attendance for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' has sent their training attendance for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -280,8 +280,8 @@ codeunit 52203471 "Hr Training Management"
         Subject := 'Training Attendance Rejection';
         Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(Trainingpplication."Manager Name") +
               ' has rejected your training attendance submission.<br>Their rejction comments are as follows<br>'
-              + Format(RejectionComment) + ' <br>Kindly follow the Link below to rectify: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              + Format(RejectionComment) + ' <br>Kindly follow the Link below to rectify: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -310,8 +310,8 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(Employee."Company E-Mail");
         Subject := 'Training Approval';
         Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
-              ' has approved your induction. <br>Kindly follow the Link below to send to the next section: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' has approved your induction. <br>Kindly follow the Link below to send to the next section: <br><a>' +
+              Format(UrLToSend) + ' </a> <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -974,8 +974,8 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(Sup."Company E-Mail");
         Subject := 'Training Need Approval';
         Body := 'Dear ' + Format(Sup.FullName()) + ', <br><br>' + Format(Emp.FullName()) + '<b> (' + Emp."No." + ')<b>' +
-              ' has sent their training need for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' has sent their training need for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br><a>' +
+              Format(UrLToSend) + '<\a> <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -1026,8 +1026,8 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(Emp."Company E-Mail");
         Subject := 'Training Need Approval';
         Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(Sup.FullName()) +
-              ' has approved your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' + ' and has been forwarded to Human Resources Department for Approval.' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' has approved your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' + ' and has been forwarded to Human Resources Department for Approval.<a>' +
+              Format(UrLToSend) + '</a> <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -1156,10 +1156,10 @@ codeunit 52203471 "Hr Training Management"
         Subject := 'Training Need Approval';
         Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(HR.FullName()) +
               ' has approved your training need ' + TrainingNeed.Description + ' (' + TrainingNeed."Document No" + ')' +
-              ' and is now included in the Annual Training Plan.';
+              ' and is now included in the Annual Training Plan.<a>';
         // Body := Body + 'with the following comments:';
         // Body := Body + '<br><br>' + Format(TrainingNeed."HR Comment") + '<br><br>';
-        Body := Body + Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        Body := Body + Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -1328,8 +1328,8 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(Sup."Company E-Mail");
         Subject := 'Group Training Need Approval';
         Body := 'Dear ' + Format(Sup.FullName()) + ', <br><br>' + Format(Emp.FullName()) + '<b> (' + Emp."No." + ')<b>' +
-              ' has sent their group training need for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br>' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' has sent their group training need for approval. <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -1391,8 +1391,8 @@ codeunit 52203471 "Hr Training Management"
         Recepient.Add(Emp."Company E-Mail");
         Subject := 'Group Training Need Approval';
         Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(Sup.FullName()) +
-              ' has approved your group training need ' + TrainingNeed."Training Need" + ' (' + TrainingNeed."Group Training No" + ')' + ' and has been forwarded to Human Resources Department for Approval.' +
-              Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+              ' has approved your group training need ' + TrainingNeed."Training Need" + ' (' + TrainingNeed."Group Training No" + ')' + ' and has been forwarded to Human Resources Department for Approval.<a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 
@@ -1522,10 +1522,10 @@ codeunit 52203471 "Hr Training Management"
         Subject := 'Group Training Need Approval';
         Body := 'Dear ' + Format(Emp.FullName()) + ', <br><br>' + Format(HR.FullName()) +
               ' has approved your group training need ' + TrainingNeed."Training Need" + ' (' + TrainingNeed."Group Training No" + ')' +
-              ' and is now included in the Annual Training Plan.';
+              ' and is now included in the Annual Training Plan.<a>';
         // Body := Body + 'with the following comments:';
         // Body := Body + '<br><br>' + Format(TrainingNeed."HR Comment") + '<br><br>';
-        Body := Body + Format(UrLToSend) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        Body := Body + Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
 

@@ -394,8 +394,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70014; Disabled; Boolean)
         {
-
-
+            Caption = 'Enabled Differently(PWD)';
             trigger OnValidate()
             begin
                 if not Disabled then
@@ -404,7 +403,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70015; "Describe Disability"; Text[250])
         {
-
+            Caption ='Describe PWD';
         }
         field(70017; "Surrendered Imprest"; Integer)
         {

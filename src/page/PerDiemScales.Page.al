@@ -4,7 +4,7 @@ page 52203772 "Per Diem Scales"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Per Diem Rates";
-
+    Caption = 'Staff & Commissioner Allowance Rates';
     layout
     {
         area(content)
@@ -52,12 +52,24 @@ page 52203772 "Per Diem Scales"
                     ApplicationArea = all;
                 }
 
+
             }
         }
     }
 
     actions
     {
+        area(Processing)
+        {
+            action("Allowance Related Transactions")
+            {
+                ApplicationArea = All;
+                Caption = 'Allowance Related Transactions';
+                Image = Action;
+                RunObject = Page "Allowance Related Transactions";
+                RunPageLink = Allowance = field("Transaction Code");
+            }
+        }
     }
 }
 

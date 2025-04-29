@@ -194,7 +194,7 @@ codeunit 52203473 "Job Application Management"
             if JobReqSpecifications.FindSet then begin
                 repeat
                     JobApplicantQualification.Reset();
-                    JobApplicantQualification.SetRange("Employee No.", ApplicantNo);
+                    JobApplicantQualification.SetRange("Job Applicant No", ApplicantNo);
                     if (QualificationCriteria.Level <> '') then
                         JobApplicantQualification.SetRange(Level, JobReqSpecifications."Level/Examiner");
                     JobApplicantQualification.SetRange(Nature, JobApplicantQualification.Nature::Academic);
@@ -787,7 +787,7 @@ codeunit 52203473 "Job Application Management"
 
 
         JobApplicantQualification.Reset();
-        JobApplicantQualification.SetRange("Employee No.", HrJobApplication."Profile No");
+        JobApplicantQualification.SetRange("Job Applicant No", HrJobApplication."Profile No");
         JobApplicantQualification.SetRange(Nature, JobApplicantQualification.Nature::Academic);
         if JobApplicantQualification.FindSet(true) then begin
             repeat

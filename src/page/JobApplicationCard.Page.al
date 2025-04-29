@@ -175,31 +175,37 @@ page 52203658 "Job Application Card"
                     Applicationarea = all;
                 }
             }
+             part(Control33; "Job Applicant Qualifications")
+            {
+               ApplicationArea = All;
+                SubPageLink = "Job Applicant No" = FIELD("Profile No");
+            }
+             part(Control30; "Job Applicant Work Exp.")
+            {
+              ApplicationArea = All;
+                SubPageLink = "Job Application No" = FIELD("Profile No");
+            }
+             part(Control35; "Applicant Prof Qualifications")
+            {
+                SubPageLink = "Job Applicant No" = FIELD("No.");
+            }
             part(Control27; "Job Applicant Referees")
             {
-               // Editable = false;
+               ApplicationArea = All;
                 SubPageLink = "Application No" = FIELD("Profile No");
             }
-            part(Control30; "Job Applicant Work Exp.")
-            {
-              //  Editable = false;
-                SubPageLink = "Job Application No" = FIELD("Profile No");
-            }
+           
             part(Control32; "Job Applicant Hobbies")
             {
-              //  Editable = false;
+             ApplicationArea = All;
                 SubPageLink = "Job Application No" = FIELD("Profile No");
             }
-            part(Control33; "Job Applicant Qualifications")
-            {
-               // Editable = false;
-                SubPageLink = "Employee No." = FIELD("Profile No");
-            }
+           
             part(Control34;"Application Sychometric Quiz")
             {
                 SubPageLink = "Job Application No." = FIELD("No.");
                 ApplicationArea = All;
-               // Editable = false;
+
             }
         }
     }

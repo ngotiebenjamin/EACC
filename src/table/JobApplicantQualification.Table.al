@@ -1,13 +1,13 @@
 table 52203577 "Job Applicant Qualification"
 {
     Caption = 'Employee Qualification';
-    DataCaptionFields = "Employee No.";
+    DataCaptionFields = "Job Applicant No";
     DrillDownPageID = "Qualified Employees";
     LookupPageID = "Employee Qualifications";
 
     fields
     {
-        field(1; "Employee No."; Code[20])
+        field(1; "Job Applicant No"; Code[20])
         {
             Caption = 'Employee No.';
             NotBlank = true;
@@ -68,7 +68,7 @@ table 52203577 "Job Applicant Qualification"
         field(12; Comment; Boolean)
         {
             CalcFormula = Exist("Human Resource Comment Line" WHERE("Table Name" = CONST("Employee Qualification"),
-                                                                     "No." = FIELD("Employee No."),
+                                                                     "No." = FIELD("Job Applicant No"),
                                                                      "Table Line No." = FIELD("Line No.")));
             Caption = 'Comment';
             Editable = false;
@@ -80,38 +80,38 @@ table 52203577 "Job Applicant Qualification"
         }
         field(14; "Attachement path"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(15; Nature; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Academic,Professional';
             OptionMembers = Academic,Professional;
         }
         field(16; "Currently Working Here"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; "Academic Qualification"; Text[150])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD(Level));
         }
         field(18; "Professional Examiner"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Professional Examiners"."Professional Examiner";
         }
         field(19; Sector; Text[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Academic Sectors".Sector;
         }
     }
 
     keys
     {
-        key(Key1; "Employee No.", "Line No.", Level)
+        key(Key1;"Job Applicant No", "Line No.")
         {
         }
         key(Key2; Level)

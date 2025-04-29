@@ -1265,7 +1265,7 @@ table 52203580 "Job Applications"
         QualificationString: Integer;
     begin
         JobApplicantQualification.Reset();
-        JobApplicantQualification.SetRange("Employee No.", Rec."Profile No");
+        JobApplicantQualification.SetRange("Job Applicant No", Rec."Profile No");
         if JobApplicantQualification.FindFirst() then begin
             Details := '';
             repeat

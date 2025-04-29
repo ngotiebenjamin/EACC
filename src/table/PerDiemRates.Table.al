@@ -6,7 +6,8 @@ table 52203667 "Per Diem Rates"
     {
         field(1; "Job Group"; Code[30])
         {
-            
+            Caption = 'Grade';
+            TableRelation = "Employee Payroll Scales".Scale;
         }
         field(2; "Transaction Code"; Code[50])
         {

@@ -111,7 +111,7 @@ report 52203440 "Curriculum Vitae"
             }
             dataitem("Job Applicant Qualification"; "Job Applicant Qualification")
             {
-                DataItemLink = "Employee No." = FIELD("No.");
+                DataItemLink = "Job Applicant No" = FIELD("No.");
                 column(QualificationCode_JobApplicantQualification; "Job Applicant Qualification".Level)
                 {
                 }
