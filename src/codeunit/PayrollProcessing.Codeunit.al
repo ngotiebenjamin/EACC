@@ -25,6 +25,7 @@ codeunit 52203476 "Payroll Processing"
         curReliefPersonal: Decimal;
         curReliefInsurance: Decimal;
         curReliefMorgage: Decimal;
+        MaxMorgageRelief: Decimal;
         curMaximumRelief: Decimal;
         currMinRelief: Decimal;
         curNssfEmployee: Decimal;
@@ -45,6 +46,7 @@ codeunit 52203476 "Payroll Processing"
         curLoanCorpRate: Decimal;
         curReliefPension: Decimal;
         curFringeBenefit: Decimal;
+        CurMaxFringeBenefit: Decimal;
         FringeInterestRate: Decimal;
 
         "curshifRel%": Decimal;
@@ -85,6 +87,7 @@ codeunit 52203476 "Payroll Processing"
         "NHF Account": Code[30];
         PostInGlobal: Option " ",ERP,CBS;
         prVitalSetup: Record "Payroll Vital Setup";
+        MaxInsuranceRelief: Decimal;
 
     [Scope('Onprem')]
     procedure fnInitialize()
@@ -161,6 +164,7 @@ codeunit 52203476 "Payroll Processing"
         if NHF_Enabled then
             VitalSetup.TestField("NHF %");
         NHFPercentage := VitalSetup."NHF %";
+        MaxMorgageRelief := VitalSetup."Max Mortgage Relief";
         curshifrelenabled := VitalSetup."Enable SHIF Relief";
         "curshifRel%" := VitalSetup."SHIF Relief %";
         curMaxPensionContrib := VitalSetup."Max Pension Contribution";
@@ -172,6 +176,7 @@ codeunit 52203476 "Payroll Processing"
         currMinRelief := VitalSetup."Minimum Relief Amount";
         curDisabledLimit := VitalSetup."Disbled Tax Limit";
         CurSalaryRecoveryAmount := 0;
+        MaxInsuranceRelief := VitalSetup."Max Insurance Relief";
     end;
 
     [Scope('Onprem')]
@@ -241,6 +246,7 @@ codeunit 52203476 "Payroll Processing"
         curNssf_Base_Amount: Decimal;
         PRPeriodTrans: Record "Payroll Period Transaction";
         CurGratuityAMount: Decimal;
+        CurGratuityBalance: Decimal;
         NSSFIAmount: Decimal;
         NSSFIIAmount: Decimal;
         HumanResourceSetup: Record "Human Resources Setup";
@@ -252,6 +258,7 @@ codeunit 52203476 "Payroll Processing"
         NonregularPay: Decimal;
         SHIFAmount: Decimal;
         HousingLevyAmount: Decimal;
+         GratuityAmount: Decimal;  GratuityPaye: Decimal;
     begin
         if HREmp2.Get(strEmpCode) then
             HREmp2.TestField("Employee Posting Group");
@@ -292,19 +299,21 @@ codeunit 52203476 "Payroll Processing"
 
 
             CurGratuityAMount := 0;
-            CurGratuityAMount := GratuityCalculation.IanCalculateGratuityAmount(strEmpCode, SelectedPeriod, curBasicPay);
+            //CurGratuityAMount := GratuityCalculation.IanCalculateGratuityAmount(strEmpCode, SelectedPeriod, curBasicPay);
+            CurGratuityAMount := GratuityCalculation.GetMonthlyGratuityAmount(strEmpCode, SelectedPeriod, curBasicPay);
+            CurGratuityBalance := 0;
+            strTransDescription :='Gratuity';
+            TGroupOrder := 10;
+            TSubGroupOrder := 1;
+            CurGratuityBalance := GratuityCalculation.GetGratuityBalance(strEmpCode,SelectedPeriod);
+            if CurGratuityBalance > 0 then
+            GratuityCalculation.IanCalculateGratuityAmount(strEmpCode, SelectedPeriod);
             curTransAmount := CurGratuityAMount;
-            if CurGratuityAMount > 0 then
-            GratuityCalculation.InsertGratuityCodetoEmployeeTransaction(strEmpCode, SelectedPeriod,GratuityCalculation.GetGratuityCode(), curTransAmount);
-            // strTransDescription := 'Gratuity';
-            // TGroup := 'GRATUITY';
-            // TGroupOrder := 10;
-            // TSubGroupOrder := 1;
-            // fnUpdatePeriodTrans(strEmpCode, 'GRAT', TGroup, TGroupOrder,
-            //                    TSubGroupOrder, strTransDescription, curTransAmount, CurGratuityAMount,
-            //                    intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept,
-            //                    GratuityAccount, JournalPostAs::Debit, JournalPostingType::"G/L Account", ''
-            //                    , CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true);
+            fnUpdatePeriodTrans(strEmpCode, 'GRAT', TGroup, TGroupOrder,
+                    TSubGroupOrder, strTransDescription, curTransAmount, CurGratuityBalance,
+                    intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+
+
 
             ProcessEmployeeOvertime(strEmpCode, SelectedPeriod);
             curTransAmount := curBasicPay;
@@ -623,13 +632,29 @@ codeunit 52203476 "Payroll Processing"
                 curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
                 '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false)
             end;
+            curMorgageRelief := fnGetSpecialTransAmount(strEmpCode, intMonth, intYear,
+               SpecialTransType::Mortgage, false);
+            if curMorgageRelief > MaxMorgageRelief then
+                curMorgageRelief := MaxMorgageRelief;
+            if curMorgageRelief > 0 then begin
+                curTransAmount := curMorgageRelief;
+                strTransDescription := 'Mortgage Relief';
+                TGroup := 'TAX CALCULATIONS';
+                TGroupOrder := 6;
+                TSubGroupOrder := 9;
+                fnUpdatePeriodTrans(strEmpCode, 'MORG-RL', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+                curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+            end;
+
 
             //if he PAYS paye only*******************I
             if blnPaysPaye and blnGetsPAYERelief then begin
                 //Get Insurance Relief
                 curInsuranceReliefAmount := fnGetSpecialTransAmount(strEmpCode, intMonth, intYear,
                     SpecialTransType::"Life Insurance", false); //Insurance is 3 on [Special Transaction]
-
+                    if curInsuranceReliefAmount > MaxInsuranceRelief then
+                        curInsuranceReliefAmount := MaxInsuranceRelief;
                 //********************************************************************************************************************************************************
                 //Added DW - for employees who have brought the Insurance certificate, they are entitled to Insurance relief, Otherwise NO
                 //Place a check mark on the Salary Card to YES
@@ -699,22 +724,11 @@ codeunit 52203476 "Payroll Processing"
 
                 //Dann
                 //Mortage Relief
-                curMorgageRelief := fnGetSpecialTransAmount(strEmpCode, intMonth, intYear,
-                SpecialTransType::"Mortgage Relief", false);
-                if curMorgageRelief > 0 then begin
-                    curTransAmount := curMorgageRelief;
-                    strTransDescription := 'Mortgage Relief';
-                    TGroup := 'TAX CALCULATIONS';
-                    TGroupOrder := 6;
-                    TSubGroupOrder := 9;
-                    fnUpdatePeriodTrans(strEmpCode, 'MORG-RL', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
-                    curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
-                end;
+
 
 
                 //Fringe Benefits and Low interest Benefits
-               
+
             end;
 
             BenifitAmount := 0;
@@ -763,32 +777,37 @@ codeunit 52203476 "Payroll Processing"
                                 // ((curLoanMarketRate - prTransactionCodes."Interest Rate")* prEmployeeTransactions.Balance)/12;
                                 // curFringeBenefit := (30/100) * fnCalcFringeBenefit;
                                 curFringeBenefit := curFringeBenefit + fnCalcFringeBenefit;
+                                IF curFringeBenefit > 30000 then
+                                    curFringeBenefit := 30000;
                             end;
                         end
                     until prEmployeeTransactions.Next = 0;
                 end;
-                if curFringeBenefit > 0 then begin
-                    curTransAmount := Round(curFringeBenefit, 1, '<');
-                    strTransDescription := 'Fringe Benefit';
-                    TGroup := 'TAX CALCULATIONS';
-                    TGroupOrder := 6;
-                    TSubGroupOrder := 1;
-                    fnUpdatePeriodTrans(strEmpCode, 'FRBEN', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
-                    curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
-                end;
+            // if curFringeBenefit > 0 then begin
+            //     curTransAmount := Round(curFringeBenefit, 1, '<');
+            //     strTransDescription := 'Fringe Benefit';
+            //     TGroup := 'TAX CALCULATIONS';
+            //     TGroupOrder := 6;
+            //     TSubGroupOrder := 1;
+            //     fnUpdatePeriodTrans(strEmpCode, 'FRBEN', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+            //     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+            //     '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+            // end;
             //Add HOSP and MORTGAGE KIM{}
             // MESSAGE(FORMAT(curPensionStaff));
             if not blnsIsSecondaryEmployee then begin
                 if curPensionStaff > curMaxPensionContrib then
-                    curTaxablePay := (curGrossTaxable + NonCashBenefits) - (curSalaryArrears + curDefinedContrib + curMaxPensionContrib + curOOI + curHOSP + curNonTaxable
-                                     + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curFringeBenefit
-                else
-                    curTaxablePay := (curGrossTaxable + NonCashBenefits) - (curSalaryArrears + curDefinedContrib + curPensionStaff + curOOI + curHOSP + curNonTaxable
-                                   + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curFringeBenefit;//GR
+                curPensionStaff := curMaxPensionContrib;
+                //     curTaxablePay := (curGrossTaxable + NonCashBenefits) - (curSalaryArrears + curDefinedContrib + curMaxPensionContrib + curOOI + curHOSP + curNonTaxable
+                //                      + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curMorgageRelief
+                // else
+                //     curTaxablePay := (curGrossTaxable + NonCashBenefits) - (curSalaryArrears + curDefinedContrib + curPensionStaff + curOOI + curHOSP + curNonTaxable
+            
+                //                    + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curMorgageRelief;//GR
+            curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) - (curPensionStaff + curMorgageRelief);
             end else
-                curTaxablePay := curGrossPay + NonCashBenefits;
-            curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) -(curPensionStaff + curFringeBenefit);
+                curTaxablePay := curGrossPay + NonCashBenefits-curMorgageRelief;
+            
 
             curTaxablePay := Round(curTaxablePay, 1, '>');
             HREmp2.Reset;
@@ -888,9 +907,9 @@ codeunit 52203476 "Payroll Processing"
                     //Added DW: Only for Employees who have brought their insurance Certificate are entitled to Insurance Relief Otherwise NO
                     //Place a check mark on the Salary Card to YES
                     if (blnInsuranceCertificate) then begin
-                        curPAYE := curTaxCharged - (curReliefPersonal + curInsuranceReliefAmount + curMorgageRelief + curNhifRel);
+                        curPAYE := curTaxCharged - (curReliefPersonal + curInsuranceReliefAmount  + curNhifRel);
                     end else begin
-                        curPAYE := curTaxCharged - (curReliefPersonal + curMorgageRelief + curNhifRel);
+                        curPAYE := curTaxCharged - (curReliefPersonal  + curNhifRel);
                     end;
                     //******************************************************************************************************************************************
                 end;
@@ -1011,14 +1030,12 @@ codeunit 52203476 "Payroll Processing"
                         prEmployeeTransactions.TestField("Imprest No");
 
                     //**************************If "deduct Premium" is not ticked and the type is insurance- Dennis*****
-                    if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::"Life Insurance")
-                      and (prTransactionCodes."Deduct Premium" = false) then begin
-                        curTransAmount := 0;
-                    end;
+                    // if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::"Life Insurance") then begin
+                    //     curTransAmount := 0;
+                    // end;
 
                     //**************************If "deduct Premium" is not ticked and the type is mortgage- Dennis*****
-                    if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::Mortgage)
-                     and (prTransactionCodes."Deduct Mortgage" = false) then begin
+                    if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::Mortgage) then begin
                         curTransAmount := 0;
                     end;
 
@@ -1396,7 +1413,7 @@ codeunit 52203476 "Payroll Processing"
         SpecialTransAmount := 0;
         prTransactionCodes.Reset;
         prTransactionCodes.SetRange(prTransactionCodes."Special Transactions", intSpecTransID);
-        if prTransactionCodes.Find('-') then begin
+        if prTransactionCodes.FindSet() then begin
             repeat
                 prEmployeeTransactions.Reset;
                 prEmployeeTransactions.SetRange(prEmployeeTransactions."Employee Code", strEmpCode);
@@ -1404,7 +1421,6 @@ codeunit 52203476 "Payroll Processing"
                 prEmployeeTransactions.SetRange(prEmployeeTransactions."Period Month", intMonth);
                 prEmployeeTransactions.SetRange(prEmployeeTransactions."Period Year", intYear); //Added DW to not process Stopped Transactions
                 if prEmployeeTransactions.Find('-') then begin
-
                     //Ignore,Defined Contribution,Home Ownership Savings Plan,Life Insurance,
                     //Owner Occupier Interest,Prescribed Benefit,Salary Arrears,Staff Loan,Value of Quarters
                     case intSpecTransID of
@@ -1414,7 +1430,7 @@ codeunit 52203476 "Payroll Processing"
                                 strExtractedFrml := fnPureFormula(strEmpCode, intMonth, intYear, prTransactionCodes.Formula);
                                 SpecialTransAmount := SpecialTransAmount + (fnFormulaResult(strExtractedFrml)); //Get the calculated amount for the Special Transaction
                             end else
-                                SpecialTransAmount := SpecialTransAmount + prEmployeeTransactions.Balance;
+                                SpecialTransAmount := SpecialTransAmount + prEmployeeTransactions.Amount;
 
                         intSpecTransID::"Life Insurance":
                             begin
@@ -1445,27 +1461,23 @@ codeunit 52203476 "Payroll Processing"
 
                         intSpecTransID::Mortgage:
                             begin
-                                SpecialTransAmount := SpecialTransAmount + curReliefMorgage;
+                                // SpecialTransAmount := SpecialTransAmount + curReliefMorgage;
 
-                                if SpecialTransAmount > curReliefMorgage then begin
-                                    SpecialTransAmount := curReliefMorgage
-                                end;
+                                // if SpecialTransAmount > curReliefMorgage then begin
+                                //     SpecialTransAmount := curReliefMorgage
+                                // end;
+                                   MortgageInterest := (prTransactionCodes."Interest Rate" / 100);
+                                MortgageRelief := ((prTransactionCodes."Interest Rate" / 100) * prEmployeeTransactions.Balance) / 12;
+                                SpecialTransAmount := MortgageRelief;
                             end;
 
                         //Dann
                         intSpecTransID::"Mortgage Relief":
                             begin
                                 //Intrest = 6%/12 * Curr Balance
-                                MortgageInterest := (0.06 / 12) * prEmployeeTransactions."Original Amount";
 
-                                if MortgageInterest < curReliefMorgage then begin
-                                    MortgageRelief := 0.3 * MortgageInterest;
-                                end;
-
-                                if MortgageInterest > curReliefMorgage then begin
-                                    MortgageRelief := 0.3 * curReliefMorgage;
-                                end;
-
+                                MortgageInterest := (prTransactionCodes."Interest Rate" / 100);
+                                MortgageRelief := ((prTransactionCodes."Interest Rate" / 100) * prEmployeeTransactions.Balance) / 12;
                                 SpecialTransAmount := MortgageRelief;
                             end;
                     //Dann

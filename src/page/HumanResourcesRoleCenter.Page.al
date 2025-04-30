@@ -1377,8 +1377,6 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Payroll Periods';
-
-
                         RunObject = page "Payroll Periods";
                         
                     }
@@ -1386,8 +1384,6 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'p10 File';
-
-
                         RunObject = report "Generate P10 File";
                         
                     }
@@ -1418,8 +1414,16 @@ page 52203621 "HR Role Center"
                         RunObject = page "Payroll period trans list";
                         ToolTip = 'View or edit the codes for item charges that yo ';
                     }
+                    action("Gratuity Payments")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Gratuity Payments';
+                        RunObject = page "Gratuity Payments";
+                        
+                    }
                     action("Salary increment")
                     {
+                        Visible =false;
                         ApplicationArea = all;
                         Caption = 'Salary increment';
                         RunObject = report "Salary Increment";

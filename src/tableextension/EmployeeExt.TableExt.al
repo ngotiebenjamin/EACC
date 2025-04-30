@@ -213,7 +213,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70005; "Nature Of Employment"; Option)
         {
-
+            Caption = 'Terms of Employment';
             OptionCaption = ' ,Contract,Permanent,Commissioner,Attachment';
             OptionMembers = " ",Contract,Permanent,Board,Secondary;
             trigger OnValidate()
@@ -1292,6 +1292,15 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
            
         }
+        field(71056;"Parent Employer Basic Pay"; Decimal)
+        {
+
+        }
+        field(71057;"Last Gratuity Payment Date";Date)
+        {
+            
+        }
+           
 
     }
 

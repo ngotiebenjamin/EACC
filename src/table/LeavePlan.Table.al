@@ -12,7 +12,7 @@ table 52203610 "Leave Plan"
         field(2; "Employee No."; Code[20])
         {
             
-
+            TableRelation = Employee."No." where(Status =const(Active));
             trigger OnValidate()
             begin
 

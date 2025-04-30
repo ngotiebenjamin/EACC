@@ -27,6 +27,14 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = all;
                 }
+                field("Max Mortgage Relief"; Rec."Max Mortgage Relief")
+                {
+                    Applicationarea = all;
+                }
+                field("Max Insurance Relief"; Rec."Max Insurance Relief")
+                {
+                    Applicationarea = all;
+                }
                 field("OOI Deduction"; Rec."OOI Deduction")
                 {
                     Applicationarea = all;
@@ -149,6 +157,10 @@ page 52203769 "Payroll Rates & Ceillings"
                 field("Gratuity Code";Rec."Gratuity Code")
                 {
                     Applicationarea =all;
+                }
+                field("Gratuity PAYE Code";Rec."Gratuity PAYE Code")
+                {
+                    Applicationarea = All;
                 }
             }
         }

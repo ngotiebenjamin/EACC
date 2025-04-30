@@ -2237,6 +2237,7 @@ codeunit 52203472 IanSoftFactory
         end;
         Error('There is no Chairperson in your committee');
     end;
+    
 
 }
 

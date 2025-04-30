@@ -102,6 +102,10 @@ table 52203663 "Payroll Salary Card"
         {
             DataClassification = CustomerContent;
         }
+        field(20;"Attachment Basic Pay";Decimal)
+        {
+            
+        }
     }
 
     keys

@@ -66,7 +66,7 @@ codeunit 52203496 "Organisation Management"
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 3 Code", GlobalDimension3Code);
             Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 3 Code", DimensionValue.Code);
             Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 2 Code",DimensionValue."Dimension 2 Link Code");
-            if Supervisors[1] = EmpNo then begin
+            if Supervisors[1] = GetUserId(EmpNo) then begin
                 Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 2 Code", DimensionValue."Dimension 2 Link Code");
                 DimensionValueb.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", DimensionValue."Dimension 2 Link Code");
                 Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValueb."Dimension 1 Link Code");
@@ -77,7 +77,7 @@ codeunit 52203496 "Organisation Management"
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
             Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 2 Code", DimensionValue.Code);
             Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
-            if Supervisors[1] = EmpNo then begin
+            if Supervisors[1] = GetUserId(EmpNo) then begin
                 Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
                 DimensionValueb.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
                 Supervisors[2]:= GetDimensionHead(GlobalDimension1Code, DimensionValueb.Code);
@@ -88,7 +88,7 @@ codeunit 52203496 "Organisation Management"
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 2 Code", GlobalDimension2Code);
             Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue.Code);
             Supervisors[2]:= GetExecutiveHead();
-            if Supervisors[1] = EmpNo then begin
+            if Supervisors[1] = GetUserId(EmpNo) then begin
                 Supervisors[1] := GetExecutiveHead();
                 Supervisors[2]:= '';
             end;
@@ -103,7 +103,7 @@ codeunit 52203496 "Organisation Management"
         if GlobalDimension1Code = '' then begin
             Supervisors[1] := GetExecutiveHead();
             Supervisors[2]:= '';
-            if Supervisors[1] = EmpNo then begin
+            if Supervisors[1] = GetUserId(EmpNo) then begin
                 Supervisors[1] := GetBoardChair();
                 Supervisors[2]:= '';
             end;
@@ -111,6 +111,15 @@ codeunit 52203496 "Organisation Management"
         exit(Supervisors);
     end;
 
+    Procedure GetUserId(EmpNo: Code[20]):Code[50]
+    var
+    UserSetup: Record "User Setup";
+    begin
+        UserSetup.Reset();
+        UserSetup.SetRange("Employee No.",EmpNo);
+        if UserSetup.FindFirst() then
+        exit(UserSetup."User ID");
+    end;
     local Procedure GetBoardChair(): Code[50]
     var
         HumanResourcesSetup: Record "Human Resources Setup";

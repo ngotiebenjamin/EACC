@@ -48,6 +48,10 @@ tableextension 52203431 "Employment Contract Ext" extends "Employment Contract"
         {
             DataClassification = CustomerContent;
         }
+        field(50011;"Half Way Gratuity"; Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
     }
 }
 

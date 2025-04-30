@@ -9,7 +9,6 @@ table 52203577 "Job Applicant Qualification"
     {
         field(1; "Job Applicant No"; Code[20])
         {
-            Caption = 'Employee No.';
             NotBlank = true;
         }
         field(2; "Line No."; Integer)

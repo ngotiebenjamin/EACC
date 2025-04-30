@@ -33,6 +33,10 @@ pageextension 52203429 "Employment Contracts Ext" extends "Employment Contracts"
             {
                 ApplicationArea = all;
             }
+            field("Half Way Gratuity";Rec."Half Way Gratuity")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 }

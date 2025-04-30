@@ -261,6 +261,18 @@ table 52203666 "Payroll Vital Setup"
         {
             TableRelation = "Payroll Transaction Code"."Transaction Code";
         }
+        field(50137;"Max Mortgage Relief";Decimal)
+        {
+            
+        }
+        field(50138;"Max Insurance Relief";Decimal)
+        {
+            
+        }
+        field(50139;"Gratuity PAYE Code";Code[50])
+        {
+            TableRelation = "Payroll Transaction Code"."Transaction Code";
+        }
 
     }
 

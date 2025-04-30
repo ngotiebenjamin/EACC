@@ -7,6 +7,10 @@ table 52203645 "P9 Years"
         {
             DataClassification = CustomerContent;
         }
+        field(2;"Tax Table";Code[10])
+        {
+            TableRelation = "Bracket Table"."Table Code";
+        }
     }
 
     keys

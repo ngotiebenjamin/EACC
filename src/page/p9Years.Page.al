@@ -15,6 +15,11 @@ page 52203755 "p9 Years"
                 {
                     Applicationarea = all;
                 }
+                field("Tax Table"; Rec."Tax Table")
+                {
+                    Applicationarea = all;
+                    TableRelation = "Bracket Table"."Table Code";
+                }
             }
         }
     }

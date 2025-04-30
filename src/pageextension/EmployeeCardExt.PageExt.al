@@ -13,10 +13,10 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
         {
             Visible = false;
         }
-        modify("No.")
-        {
-            Editable = false;
-        }
+        // modify("No.")
+        // {
+        //     // Editable = false;
+        // }
         addafter("Salespers./Purch. Code")
         {
             field("Serving Notice";Rec."Serving Notice")
@@ -172,6 +172,22 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 field("Nature Of Employment"; Rec."Nature Of Employment")
                 {
                     Applicationarea = all;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
+                }
+                field("Dont Pay Gratuity";Rec."Dont Pay Gratuity")
+                {
+                    Visible = (Rec."Nature Of Employment" <> Rec."Nature Of Employment"::Permanent);
+                    Applicationarea = all;
+                    Caption = 'Gratuity Payable';
+                }
+                field("Parent Employer Basic Pay";Rec."Parent Employer Basic Pay")
+                {
+                    Visible = (Rec."Nature Of Employment" = Rec."Nature Of Employment"::Secondary);
+                    Applicationarea = all;
+                    Caption = 'Parent Employer Basic Pay';
                 }
                 field("Global Dimension 6 Code"; Rec."Global Dimension 6 Code")
                 {

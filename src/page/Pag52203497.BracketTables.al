@@ -31,4 +31,24 @@ page 52203497 "Bracket Tables"
             }
         }
     }
+    actions{
+        area(processing)
+        {
+            action(Copy)
+            {
+                ApplicationArea = All;
+                Caption = 'Copy';
+                Image = Select;
+                trigger OnAction()
+                var
+                    CopyBraketTable: Report "Copy Bracket Table";
+                    BracketTable: Record "Bracket Table";
+                begin
+                    BracketTable.Reset();
+                    BracketTable.SetRange("Table Code",Rec."Table Code");
+                    Report.Run(Report::"Copy Bracket Table",true,false,BracketTable);
+                end;
+            }
+        }
+    }
 }

@@ -6838,6 +6838,86 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Ledger Entries - Field Period Start Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3872536548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity Payments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 1522027813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Basic Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Attachment Basic Pay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 4011166248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Gratuity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Attachment Gratuity Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 773010534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Basic Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Basic Pay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 2971546435 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract End Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Contract End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 1286979917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Contract Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 3609111399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Contract No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 446829322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Start Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Contract Start Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 1964419135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Employee No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 300898967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Gratuity Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 789473408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Paid</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Paid - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 2485928540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Payroll Period - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3872536548 - Field 901333115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Payments - Field Transaction Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3919673099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity Per Year</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Per Year - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3919673099 - Field 636392376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Per Year - Field Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3919673099 - Field 2832340769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Year</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gratuity Per Year - Field Year - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1905381603 - Field 1480804031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9188,6 +9268,71 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Interviewing Members - Field Status - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 2324172416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job App Prof Qualification</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 1025054742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attached</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Attached - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 3133698667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachement path</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Attachement path - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 4267449622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date Attained</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Date Attained - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 2110632758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>From Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field From Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 1999375254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Application No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Job Applicant No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 785594776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Application No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Job Application No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 3746620401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level Attained/Achieved</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Level Achieved - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 3514929846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Professional Examiner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Professional Examiner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 2251411675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qualification</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Qualification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 1039960465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specialization</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field Specialization - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2324172416 - Field 2565971985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job App Prof Qualification - Field To Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 299268709 - Field 3426045341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hobby Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9974,7 +10119,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Institution/Company - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2937000126 - Field 1999375254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee No.</source>
+          <source>Job Applicant No</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Job Applicant No - Property Caption</note>
         </trans-unit>
@@ -10127,6 +10272,131 @@
           <source>Start Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Work Experience - Field Start Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Application Qualification</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot delete employee qualification information if there are comments associated with it.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - NamedType Text000</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3995012008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Academic Qualification</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Academic Qualification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3133698667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachement path</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Attachement path - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 4231510117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 1571897604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Course Grade</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Course Grade - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 949483513 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currently Working Here</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Currently Working Here - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 631928282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Employee Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 631928282 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active,Inactive,Terminated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Employee Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 1579714849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expiration Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Expiration Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 2110632758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>From Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field From Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3647888328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Institution/Company</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Institution/Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 1999375254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Applicant No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Job Applicant No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 785594776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Application No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Job Application No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qualification Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Level - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3915798899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nature</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Nature - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3915798899 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Academic,Professional</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Nature - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 3514929846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Professional Examiner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Professional Examiner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 2662995888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sector</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Sector - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 2565971985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field To Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3046918320 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,Internal,External,Previous Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 1540052202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Applicant Profile</source>
@@ -15568,6 +15838,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table P9 Years - Field Period Year - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 664444159 - Field 2606048261 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax Table</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table P9 Years - Field Tax Table - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2386498509 - Field 2730530445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee no</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17033,6 +17308,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Status - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 4264116663 - Field 1522027813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Basic Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Salary Card - Field Attachment Basic Pay - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4264116663 - Field 773010534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Basic Pay</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17658,6 +17938,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Gratuity Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1797935936 - Field 3492998203 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity PAYE Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Gratuity PAYE Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1797935936 - Field 3141089021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Graturity Percentage</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17697,6 +17982,16 @@
           <source>Market Rate</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Market Rate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1797935936 - Field 3862736377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Max Insurance Relief</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Max Insurance Relief - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1797935936 - Field 3388489351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Max Mortgage Relief</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Max Mortgage Relief - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1797935936 - Field 832217030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Max Pension Contribution</source>
@@ -23638,6 +23933,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Prof Qualifications - Control Specialization - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 472440388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Application Prof Qualification</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Application Prof Qualification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 472440388 - Control 3514929846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Professional Examiner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Application Prof Qualification - Control Professional Examiner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 472440388 - Control 2251411675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qualification</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Application Prof Qualification - Control Qualification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 472440388 - Control 1039960465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specialization</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Application Prof Qualification - Control Specialization - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 706083468 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Application Qualifications</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Application Qualifications - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 918445425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Application Sychometric Quiz</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23912,6 +24232,11 @@
           <source>Specifies the value of the Table Code field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Tables - Control Table Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1149166639 - Action 4254856415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bracket Tables - Action Copy - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3566435452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Car Loan Card</source>
@@ -25412,6 +25737,56 @@
           <source>Grant List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grant List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity PaymentS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 1522027813 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Attachment Basic Pay field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Attachment Basic Pay - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 4011166248 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Attachment Gratuity field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Attachment Gratuity Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 773010534 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Basic Pay field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Basic Pay - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 2971546435 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Contract End Date field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Contract End Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 446829322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Contract Start Date field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Contract Start Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 1964419135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Employee No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 300898967 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Gratuity Amount field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Gratuity Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 789473408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Paid field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Paid - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3872536548 - Control 2485928540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Payroll Period field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gratuity Payments - Control Payroll Period - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 362894294 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>New,Process,Report,Approve,History</source>
@@ -27297,6 +27672,11 @@
           <source>EFT File</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action EFT File - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3872536548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity Payments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Gratuity Payments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3734644368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View or edit the codes for item charges that yo </source>
@@ -31658,6 +32038,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Bonus Report - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2839598589 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy Bracket Table</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Copy Bracket Table - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2839598589 - Control 2115752182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the new Bracket Table Code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Copy Bracket Table - Control NewBracketTable - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Report 524522282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Payroll EFT</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32518,6 +32908,11 @@
           <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 2.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Change Category_Report - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 735251833 - Control 3674071964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
+          <source>Gratuity Payable</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Dont Pay Gratuity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 735251833 - Control 3684128069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
           <source>Location</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32527,6 +32922,11 @@
           <source>Payroll Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Global Dimension 6 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 735251833 - Control 700455965 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
+          <source>Parent Employer Basic Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Parent Employer Basic Pay - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 735251833 - Control 1915851633 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
           <source>Employee Category</source>
@@ -33103,6 +33503,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field KRA Number - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 1377491599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Last Gratuity Payment Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Last Gratuity Payment Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 309767694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Line Manager Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33159,7 +33564,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field National ID - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 1317749308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
-          <source>Nature Of Employment</source>
+          <source>Terms of Employment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Nature Of Employment - Property Caption</note>
         </trans-unit>
@@ -33192,6 +33597,11 @@
           <source>Overview Manager Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Overview Manager Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 700455965 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Parent Employer Basic Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Parent Employer Basic Pay - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 2513197447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Partenity Leave Balance</source>
@@ -33552,6 +33962,11 @@
           <source>Gratuity</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employment Contract Ext - Field Gratuity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1751189989 - Field 939967991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 463950854">
+          <source>Half Way Gratuity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employment Contract Ext - Field Half Way Gratuity - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1751189989 - Field 2675918573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 463950854">
           <source>Leave Allowance</source>

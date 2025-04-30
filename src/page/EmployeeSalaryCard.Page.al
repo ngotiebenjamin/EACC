@@ -39,6 +39,10 @@ page 52203558 "Employee Salary Card"
                 {
                     Applicationarea = all;
                 }
+                field("Attachment Basic Pay";Rec."Attachment Basic Pay")
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }
