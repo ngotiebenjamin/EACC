@@ -5,15 +5,19 @@ table 52203464 Counties
 
     fields
     {
-        field(1; County; Text[100])
+        field(1;"County Code"; Code[10])
+        {  
+            Caption = 'County Code';
+        }
+        field(2; County; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 
     keys
     {
-        key(Key1; County)
+        key(Key1; "County Code")
         {
         }
     }

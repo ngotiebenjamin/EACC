@@ -72,6 +72,11 @@ page 52203681 "Leave Plan Card"
                     Applicationarea = all;
                     Editable = false;
                 }
+                 field("Approval Entries"; Rec."Approval Entries")
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
             }
             part(Leave_Plan_Subform; "Leave Plan Subform")
             {
@@ -201,6 +206,7 @@ page 52203681 "Leave Plan Card"
                     ApprovalsMgmt.GetApprovalComment(Rec);
                 end;
             }
+
         }
     }
 

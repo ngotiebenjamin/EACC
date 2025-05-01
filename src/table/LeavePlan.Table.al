@@ -112,6 +112,11 @@ table 52203610 "Leave Plan"
            FieldClass = FlowField;
             CalcFormula = Count("Leave Plan Lines" where("Plan No." = field("Plan No.")));
         }
+         field(20; "Approval Entries"; Integer)
+        {
+            CalcFormula = Count("Approval Entry" WHERE("Document No." = FIELD("Plan No.")));
+            FieldClass = FlowField;
+        }
     }
 
     keys

@@ -133,12 +133,12 @@ table 52203679 "Request Lines"
             trigger OnValidate()
             begin
 
-                if not Surrender then begin
-                    if "Amount (LCY)" > "Available Amount" then begin
-                        Unbudgeted := true;
-                        Message('Amount exceeds the budget by %1', Abs("Balance Less Entry"));
-                    end;
-                end;
+                // if not Surrender then begin
+                //     if "Amount (LCY)" > "Available Amount" then begin
+                //         Unbudgeted := true;
+                //         Message('Amount exceeds the budget by %1', Abs("Balance Less Entry"));
+                //     end;
+                // end;
 
                 if "PD Transaction Code" <> '' then begin
                     if not Taxable then begin
@@ -230,7 +230,8 @@ table 52203679 "Request Lines"
         }
         field(24; "Tax Amount"; Decimal)
         {
-            
+            // fieldclass = FlowField;
+            // CalcFormula = sum("Allowance Deduction".Amount where("Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No"),Tax=const(true)));
         }
         field(25; "Employee No"; Code[50])
         {
@@ -275,6 +276,7 @@ table 52203679 "Request Lines"
         field(29; "Taxable Amount"; Decimal)
         {
             
+
         }
         field(30; "Payroll Scale"; Code[20])
         {
@@ -457,7 +459,7 @@ table 52203679 "Request Lines"
         field(48;"Total Deductions";Decimal)
         {
             FieldClass =FlowField;
-            CalcFormula = sum("Allowance Matrix".Amount where("Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No")));
+            CalcFormula = sum("Allowance Deduction".Amount where("Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No")));
         }
         
 

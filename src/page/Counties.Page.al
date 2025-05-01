@@ -11,6 +11,10 @@ page 52203496 Counties
         {
             repeater(Group)
             {
+                field(CountyCode; Rec."County Code")
+                {
+                    ApplicationArea = all;
+                }
                 field(County; Rec.County)
                 {
                     ApplicationArea = all;

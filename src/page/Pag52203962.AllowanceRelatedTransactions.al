@@ -1,9 +1,9 @@
-page 52203962 "Allowance Related Transactions"
+page 52203962 "Allowance Deduction Setup"
 {
     ApplicationArea = All;
-    Caption = 'Allowance Related Transactions';
+    Caption = 'Allowance Deduction Setup';
     PageType = List;
-    SourceTable = "Allowance Related Transaction";
+    SourceTable = "Allowance Deduction Setup";
     
     layout
     {
@@ -19,7 +19,15 @@ page 52203962 "Allowance Related Transactions"
                 {
                     ApplicationArea = All;
                 }
+                field("Calculation Method";Rec."Calculation Method")
+                {
+                    ApplicationArea = All;
+                }
                 field(Rate;Rec.Rate)
+                {
+                    ApplicationArea = All;
+                }
+                field("Bracket Table";Rec."Bracket Table")
                 {
                     ApplicationArea = All;
                 }

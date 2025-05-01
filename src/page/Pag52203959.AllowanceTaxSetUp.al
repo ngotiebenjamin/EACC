@@ -29,6 +29,22 @@ page 52203959 "Allowance Tax Set Up"
                 {
                     ApplicationArea = All;
                 }
+                field("Calculation Method"; Rec."Calculation Method")
+                {
+                    ApplicationArea = All;
+                }
+                field("Bracket Table"; Rec."Bracket Table")
+                {
+                    ApplicationArea = All;
+                }
+                field("Tax"; Rec."Tax")
+                {
+                    ApplicationArea = All;
+                }
+                field("Reduces Tax"; Rec."Reduces Tax")
+                {
+                    ApplicationArea = All;
+                }
 
             }
         }

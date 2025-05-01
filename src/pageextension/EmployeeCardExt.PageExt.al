@@ -934,21 +934,21 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-      //  EmployeeTypeOption := StrMenu(Text0002, 1, 'Which Type do you wish to create?');
-        // if EmployeeTypeOption in [1] then
-        //     Rec."Type of Employee" := Rec."Type of Employee"::Contract;
-        // if EmployeeTypeOption in [2] then
-        //     Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
-        // if EmployeeTypeOption in [3] then
-        //     Rec."Type of Employee" := Rec."Type of Employee"::Arch;
-        // if EmployeeTypeOption in [4] then
-        //     Rec."Type of Employee" := Rec."Type of Employee"::"Part Time";
-        // if EmployeeTypeOption in [5] then
-        //     Rec."Type of Employee" := Rec."Type of Employee"::"Expertriate-Non-Payable";
-        // if EmployeeTypeOption in [6] then
-        //     Rec."Type of Employee" := Rec."Type of Employee"::Casual;
-        // if EmployeeTypeOption in [7] then
-        //     currPage.close;
+       EmployeeTypeOption := StrMenu(Text0002, 1, 'Which Type do you wish to create?');
+        if EmployeeTypeOption in [1] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Permanent;
+        if EmployeeTypeOption in [2] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Contract;
+        if EmployeeTypeOption in [3] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
+        if EmployeeTypeOption in [4] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Casual;
+        if EmployeeTypeOption in [5] then
+            Rec."Type of Employee" := Rec."Type of Employee"::Intern;
+        if EmployeeTypeOption in [6] then
+            Rec."Type of Employee" := Rec."Type of Employee"::"Short Term";
+        if EmployeeTypeOption in [7] then
+            currPage.close;
         Rec."Employee Status" := Rec."Employee Status"::New;
     end;
 
@@ -1090,7 +1090,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
         EmployeeExit: Record "Employee Exit";
         GeneratedExitNo: Code[10];
         EmployeeTypeOption: Integer;
-        Text0002: Label 'Contract,Seconded,Arch,Part-Time,Expertriate,Casual,Cancel';
+        Text0002: Label 'Permanent,Contract,Attached,Intern,Casual,Short Term';
 
         DisabledVisible: boolean;
         NoSeriesManagement: Codeunit "No. Series";

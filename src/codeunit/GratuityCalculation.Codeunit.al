@@ -78,8 +78,10 @@ codeunit 52203452 "Gratuity Calculation"
         GratuityAmount: Decimal;
         GratuityPaye: Decimal;
     begin
+
         if not IanCheckIfEmployementContractExpires(EmpNo, PayrollPeriod) then
             exit;
+
         GratuityAmount := 0;
         GratuityPaye := 0;
         GetGratuityPerYear(EmpNo, PayrollPeriod, GratuityAmount, GratuityPaye);
@@ -318,6 +320,11 @@ codeunit 52203452 "Gratuity Calculation"
         EmployeeContractDetails: Record "Employee Contract Details";
         GetMonths: Boolean;
         PayrollPeriods: Record "Payroll Periods";
+        EmployementContracts: Record "Employment Contract";
+        ContractHalfwayDate: Date;
+        ContractDays: Integer;
+        ContractDays2: Integer;
+        ContractDaysDec: Decimal;
     begin
         if Employee.Get(EmpNo) then begin
             PayrollPeriods.Get(PayrollDate);
@@ -329,8 +336,32 @@ codeunit 52203452 "Gratuity Calculation"
             EmployeeContractDetails.SetFilter("Contract End Date", '%1..%2', CalcDate('-1M', PayrollPeriods."Start Date"), PayrollPeriods."End Date");
             if EmployeeContractDetails.FindFirst() then
                 exit(true)
-            else
+            else begin
+                EmployeeContractDetails.Reset();
+                EmployeeContractDetails.SetRange("Employee No", Employee."No.");
+                EmployeeContractDetails.SetRange("Contract Status", EmployeeContractDetails."Contract Status"::Active);
+                if EmployeeContractDetails.FindFirst() then begin
+                    EmployementContracts.Reset();
+                    EmployementContracts.SetRange(Code, EmployeeContractDetails."Contract Code");
+                    EmployementContracts.SetRange("Half Way Gratuity", true);
+                    if EmployementContracts.FindFirst() then begin
+                        ContractDays := EmployeeContractDetails."Contract End Date" - EmployeeContractDetails."Contract Start Date";
+                        ContractDaysDec := ROUND(ContractDays/2,1,'>');
+
+                        ContractHalfwayDate := EmployeeContractDetails."Contract Start Date" + ContractDaysDec;
+                        if (ContractHalfwayDate >= PayrollPeriods."Start Date") and (ContractHalfwayDate <= PayrollPeriods."End Date") then begin
+                            exit(true)
+                        end else begin
+                            exit(false);
+                        end;
+                    end
+                    else
                 exit(false);
+                END;
+
+            end;
+            exit(false);
+
         end;
         //      BEGIN
         //        REPEAT

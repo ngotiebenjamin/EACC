@@ -45,11 +45,28 @@ codeunit 52203496 "Organisation Management"
         Emp: Record Employee;
         UserSetup: Record "User Setup";
         JobPosition: Record "HR Jobs";
-        
+        Supervisor: array[3] of Code[50];
+        Supervisor1: array[3] of Code[50];
         GeneralLedgerSetup: Record "General Ledger Setup";
+        i: Integer;
+        Reliever: Code[50];
     begin
         Emp.Get(EmployeeID);
-        exit(GetSupervisors(EmployeeID, Emp."Global Dimension 1 Code", Emp."Global Dimension 2 Code", Emp."Global Dimension 3 Code"));
+        Clear(Supervisor);
+        Clear(Supervisor1);
+
+        for i := 1 to 3 do begin
+            Supervisor[i] := GetSupervisors(Emp."No.", Emp."Global Dimension 1 Code", Emp."Global Dimension 2 Code", Emp."Global Dimension 3 Code") [i];
+            if Supervisor[i] <> '' then begin
+                if CheckIfUserIsOnLeave(Supervisor[i], WorkDate, Reliever) then begin
+                    Supervisor1[i] := Reliever;
+                end else begin
+                    Supervisor1[i] := Supervisor[i];
+                end;
+            end;
+
+        end;
+        exit(Supervisor1);
     end;
 
     Procedure GetSupervisors(EmpNo: Code[20]; GlobalDimension1Code: Code[20]; GlobalDimension2Code: Code[20]; GlobalDimension3Code: Code[20]): array[3] of Code[50]
@@ -263,10 +280,15 @@ codeunit 52203496 "Organisation Management"
         i : Integer;
         HRO: Code[50];
         HumanResourcesSetup: Record "Human Resources Setup";
+        LeavePlan: Record "Leave Plan";
+        LeaveRecall: Record "Leave Recall";
     begin
-        // RecRef := ApprovalEntryArgument."Record ID to Approve".GetRecord();
-        // Recref.SetTable(LeaveApplication);
-        LeaveApplication.Reset();
+        RecRef := ApprovalEntryArgument."Record ID to Approve".GetRecord();
+        Case RecRef.Number of
+            Database::"Leave Application":
+                begin
+                    RecRef.SetTable(LeaveApplication);
+                    LeaveApplication.Reset();
         LeaveApplication.SetRange("Application No", ApprovalEntryArgument."Document No.");
         LeaveApplication.FindFirst();
         LeaveApplication.TestField("Application No");
@@ -284,6 +306,55 @@ codeunit 52203496 "Organisation Management"
         if HumanResourcesSetup."Leave HRO" <> '' then begin
             ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 3, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
         end;
+                end;
+            Database::"Leave Recall":
+                begin
+                    RecRef.SetTable(LeaveRecall);
+                    LeaveRecall.Reset();
+                    LeaveRecall.SetRange("Recall No", ApprovalEntryArgument."Document No.");
+                    LeaveRecall.FindFirst();
+                    LeaveRecall.TestField("Recall No");
+                    Clear(Supervisor);
+                    //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                    for i := 1 to 3 do begin
+                        Supervisor[i] := GetEmployeeSupervisors(LeaveRecall."Employee No") [i];
+                    end;
+                    if Supervisor[1] <> '' then begin
+                        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
+                    end;
+                    HumanResourcesSetup.Get();
+                    if HumanResourcesSetup."Leave HRO" <> '' then begin
+                        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
+                    end;
+                end;
+            Database::"Leave Plan":
+                begin
+                    RecRef.SetTable(LeavePlan);
+                    LeavePlan.Reset();
+                    LeavePlan.SetRange("Plan No.", ApprovalEntryArgument."Document No.");
+                    LeavePlan.FindFirst();
+                    LeavePlan.TestField("Plan No.");
+                    LeavePlan.TestField("Employee No.");
+                    Clear(Supervisor);
+                    //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                    for i := 1 to 3 do begin
+                        Supervisor[i] := GetEmployeeSupervisors(LeavePlan."Employee No.") [i];
+                    end;
+                    if Supervisor[1] <> '' then begin
+                        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
+                    end;
+                    HumanResourcesSetup.Get();
+                    if HumanResourcesSetup."Leave HRO" <> '' then begin
+                        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
+                    end;
+
+                end;
+            else begin
+                exit;
+            end;
+        end;
+        // Recref.SetTable(LeaveApplication);
+
 
     end;
 
@@ -463,6 +534,29 @@ codeunit 52203496 "Organisation Management"
     begin
         UserSetup.Get(UserID);
         exit(UserSetup."Employee No.");
+    end;
+
+    Procedure CheckIfUserIsOnLeave(UserID: Code[50]; DateToCheck: Date; var Reliever: Code[50]): Boolean
+    var
+        LeaveApplication: Record "Leave Application";
+        UserSetup: Record "User Setup";
+        Employee: Record Employee;
+    begin
+        UserSetup.Get(UserID);
+        Employee.Get(UserSetup."Employee No.");
+        LeaveApplication.Reset();
+        LeaveApplication.SetRange("Employee No", Employee."No.");
+        LeaveApplication.SetRange("Leave Status", LeaveApplication."Leave Status"::Approved);
+        LeaveApplication.SetFilter("End Date", '>=%1', DateToCheck);
+        LeaveApplication.SetFilter("Start Date", '<=%1', DateToCheck);
+        if LeaveApplication.FindFirst() then begin
+            Reliever := LeaveApplication."Reliever";
+            exit(true);
+        end
+        else begin
+            Reliever := '';
+            exit(false);
+        end;
     end;
 
 }

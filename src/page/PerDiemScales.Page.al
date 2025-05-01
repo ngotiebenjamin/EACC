@@ -30,6 +30,7 @@ page 52203772 "Per Diem Scales"
                 field("Tax Relief"; Rec."Tax Relief")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Daily Rate"; Rec."Daily Rate")
                 {
@@ -42,14 +43,17 @@ page 52203772 "Per Diem Scales"
                 field("AHL Deductable"; Rec."AHL Deductable")
                 {
                     ApplicationArea = All;
+                    Visible = false;
                 }
                 field("Tax Code"; Rec."Tax Code")
                 {
                     ApplicationArea = All;
+                    Visible = false;
                 }
                 field("Is Overseas"; Rec."Is Overseas")
                 {
                     ApplicationArea = all;
+                    Visible = false;
                 }
 
 
@@ -61,12 +65,12 @@ page 52203772 "Per Diem Scales"
     {
         area(Processing)
         {
-            action("Allowance Related Transactions")
+            action("Allowance Deduction Setup")
             {
                 ApplicationArea = All;
-                Caption = 'Allowance Related Transactions';
+                Caption = 'Allowance Deduction Setup';
                 Image = Action;
-                RunObject = Page "Allowance Related Transactions";
+                RunObject = Page "Allowance Deduction Setup";
                 RunPageLink = Allowance = field("Transaction Code");
             }
         }

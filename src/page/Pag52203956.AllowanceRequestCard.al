@@ -1,6 +1,6 @@
 page 52203956 "Allowance Request Card"
 {
-   PageType = Card;
+    PageType = Card;
     SourceTable = "Request Header";
 
     layout
@@ -163,13 +163,13 @@ page 52203956 "Allowance Request Card"
         area(factboxes)
         {
             
-            part(Attachments; "Document Attachment Factbox")
-            {
-                ApplicationArea = All;
-                Caption = 'Attachments';
-                SubPageLink = "Table ID" = CONST(52203649),
-                              "No." = FIELD("No.");
-            }
+            // part(Attachments; "Document Attachment Factbox")
+            // {
+            //     ApplicationArea = All;
+            //     Caption = 'Attachments';
+            //     SubPageLink = "Table ID" = CONST(52203649),
+            //                   "No." = FIELD("No.");
+            // }
         }
     }
 
@@ -263,6 +263,7 @@ page 52203956 "Allowance Request Card"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 //Visible = PostVisible;
+                Visible =false;
 
                 trigger OnAction()
                 begin
@@ -288,6 +289,25 @@ page 52203956 "Allowance Request Card"
                     Board_StaffAllowanceMgmt.IanOnPostBoard_Staff(Rec);
                     CurrPage.Close();
 
+                end;
+            }
+            action("Process Payroll")
+            {
+                ApplicationArea = All;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+
+                trigger OnAction()
+                begin
+                
+
+                    if not Confirm('Are you sure you want to process the Allowance?') then
+                        exit;
+
+                    Board_StaffAllowanceMgmt.ProcessPayroll(Rec);
+                   
                 end;
             }
             action(Approve)

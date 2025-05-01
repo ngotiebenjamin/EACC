@@ -15,7 +15,7 @@ page 52203598 "Hr Jobs Card"
             {
                 field("Job ID"; Rec."Job ID")
                 {
-                    Editable = false;
+                    //Editable = false;
                     Applicationarea = all;
                 }
                 field("Job Title"; Rec."Job Description")

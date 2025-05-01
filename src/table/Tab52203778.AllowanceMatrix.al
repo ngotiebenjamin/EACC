@@ -1,7 +1,8 @@
-table 52203778 "Allowance Matrix"
+table 52203778 "Allowance Deduction"
 {
-    Caption = 'Allowance Matrix';
-    DataClassification = ToBeClassified;
+    Caption = 'Allowance Deduction';
+    LookupPageId ="Allowance Deductions";
+    DrillDownPageId = "Allowance Deductions";
     
     fields
     {
@@ -20,6 +21,22 @@ table 52203778 "Allowance Matrix"
         field(4; "Transaction Code"; Code[20])
         {
             Caption = 'Transaction Code';
+            TableRelation = "Allowance Deduction Setup"."Transaction Code" where(Allowance = field("PD Transaction Code"));
+            trigger OnValidate()
+            var
+            AllowanceTaxSetUp: Record "Allowance Tax Set Up";
+            begin
+                if AllowanceTaxSetUp.Get("Transaction Code") then begin
+                    Rate := AllowanceTaxSetUp."Tax Percentage";
+                    "Reduces Tax" := AllowanceTaxSetUp."Reduces Tax";
+                    Tax := AllowanceTaxSetUp.Tax;
+                end else begin
+                    Rate := 0;
+                    Amount := 0;
+                    "Reduces Tax" := false;
+                    Tax := false;
+                end;
+            end;
         }
         field(5; Rate; Decimal)
         {
@@ -28,6 +45,14 @@ table 52203778 "Allowance Matrix"
         field(6; Amount; Decimal)
         {
             Caption = 'Amount';
+        }
+        field(7;"Reduces Tax";Boolean)
+        {
+            Caption = 'Reduces Tax';
+        }
+        field(8;Tax;Boolean)
+        {
+            Caption = 'Tax';
         }
     }
     keys

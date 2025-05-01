@@ -1,9 +1,9 @@
-page 52203963 "Allowance Matrix"
+page 52203963 "Allowance Deductions"
 {
     ApplicationArea = All;
-    Caption = 'Allowance Matrix';
+    Caption = 'Allowance Deductions';
     PageType = List;
-    SourceTable = "Allowance Matrix";
+    SourceTable = "Allowance Deduction";
     
     layout
     {
@@ -40,6 +40,18 @@ page 52203963 "Allowance Matrix"
                 {
                     ToolTip = 'Specifies the value of the Amount field.', Comment = '%';
                     ApplicationArea = All;
+                }
+                field("Reduces Tax"; Rec."Reduces Tax")
+                {
+                    ToolTip = 'Specifies the value of the Reduces Tax field.', Comment = '%';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field(Tax; Rec.Tax)
+                {
+                    ToolTip = 'Specifies the value of the Tax field.', Comment = '%';
+                    ApplicationArea = All;
+                    Editable = false;
                 }
             }
         }

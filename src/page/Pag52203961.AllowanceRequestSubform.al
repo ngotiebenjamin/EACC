@@ -70,11 +70,13 @@ page 52203961 "Allowance Request Subform"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
                 field("Tax Relief"; Rec."Tax Relief")
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
                 field(Amount; Rec.Amount)
                 {
@@ -95,21 +97,20 @@ page 52203961 "Allowance Request Subform"
                 {
                     ApplicationArea = All;
                     //Editable = false;
+                    Visible = false;
                 }
                 field("Tax Percentage"; Rec."Tax Percentage")
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
-                field("Tax Amount"; Rec."Tax Amount")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
+                
                 field("AHL Amount"; Rec."AHL Amount")
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
                 field("Net Allowance Amount"; Rec."Net Allowance Amount")
                 {
@@ -143,6 +144,7 @@ page 52203961 "Allowance Request Subform"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
             }
         }
@@ -155,7 +157,7 @@ page 52203961 "Allowance Request Subform"
                 ApplicationArea = All;
                 Caption = 'Allowance Related Transactions';
                 
-                RunObject = Page "Allowance Matrix";
+                RunObject = Page "Allowance Deductions";
                 RunPageLink = "Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No");
             }
         }

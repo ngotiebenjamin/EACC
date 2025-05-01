@@ -7,27 +7,59 @@ table 52203776 "Allowance Tax Set Up"
     {
         field(1; "Tax Code"; Code[20])
         {
-            DataClassification = ToBeClassified;
+
         }
         field(2; "Tax Percentage"; Decimal)
         {
-            DataClassification = ToBeClassified;
+
         }
         field(3; "Tax Account"; Code[30])
         {
-            DataClassification = ToBeClassified;
+
             TableRelation = "G/L Account"."No.";
         }
         field(4; "AHL Expense Account"; Code[20])
         {
-            DataClassification = ToBeClassified;
+
             TableRelation = "G/L Account"."No.";
         }
         field(5; "AHL Liability"; Code[20])
         {
-            DataClassification = ToBeClassified;
+
             TableRelation = "G/L Account"."No.";
 
+        }
+        field(6; "Calculation Method"; Option)
+        {
+            OptionMembers = "Flat Amount",Percentage,"Bracket Table";
+        }
+        field(7; "Bracket Table"; Code[10])
+        {
+            TableRelation = "Bracket Table"."Table Code";
+        }
+        field(8; Tax; Boolean)
+        {
+            trigger OnValidate()
+            begin
+                if "Reduces Tax" then begin
+                    "Tax" := false;
+                end;
+                if "Tax" then begin
+                    "Reduces Tax" := false;
+                end;
+            end;
+        }
+        field(9; "Reduces Tax"; Boolean)
+        {
+            trigger OnValidate()
+            begin
+                if "Reduces Tax" then begin
+                    "Tax" := false;
+                end;
+                if "Tax" then begin
+                    "Reduces Tax" := false;
+                end;
+            end;
         }
 
     }

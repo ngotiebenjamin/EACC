@@ -202,7 +202,7 @@ trigger OnRun()
                 RequestLinesCopy.SETRANGE("Request No", RequestHeader."No.");
                 RequestLinesCopy.SETRANGE("Employee No", AllowanceCBSBuffer."Employee No");
                 IF RequestLinesCopy.FINDSET THEN BEGIN
-                    RequestLinesCopy.CALCSUMS("Tax Amount", "Net Allowance Amount", "Taxable Amount", "Amount (LCY)", "Tax Relief");
+                   // RequestLinesCopy.CALCSUMS("Tax Amount", "Net Allowance Amount", "Taxable Amount", "Amount (LCY)", "Tax Relief");
                     TaxableAmount := RequestLinesCopy."Taxable Amount";
                     TaxAmount := RequestLinesCopy."Tax Amount";
                     TotalAmount := RequestLinesCopy."Amount (LCY)";
@@ -220,5 +220,93 @@ trigger OnRun()
 
         AllowanceCBSBuffer.DELETEALL;
     end;
+
+    procedure ProcessPayroll(var RequestHeader: Record "Request Header")
+    var
+        RequestLines: Record "Request Lines";
+        RequestLinesCopy: Record "Request Lines";
+        NetAmount: Decimal;
+        TaxAmount: Decimal;
+        TotalAmount: Decimal;
+        TotalRelief: Decimal;
+        TaxableAmount: Decimal;
+        AllowanceDeductionSetup: Record "Allowance Deduction Setup";
+        AllowanceDeductions: Record "Allowance Deduction";
+        AllowanceDeductionsb: Record "Allowance Deduction";
+    begin
+        RequestLines.RESET;
+        RequestLines.SETRANGE("Request No", RequestHeader."No.");
+        IF RequestLines.FINDSET THEN BEGIN
+            REPEAT
+                AllowanceDeductions.Reset();
+                AllowanceDeductions.SETRANGE("Request No.", RequestHeader."No.");
+                AllowanceDeductions.SETRANGE("Employee No", RequestLines."Employee No");
+                AllowanceDeductions.SetRange("PD Transaction Code", RequestLines."PD Transaction Code");
+                if AllowanceDeductions.FINDSET then
+                    AllowanceDeductions.DELETEALL;
+
+                AllowanceDeductionSetup.RESET;
+                AllowanceDeductionSetup.SetCurrentKey("Reduces Tax");
+                AllowanceDeductionSetup.SETRANGE("Reduces Tax", true);
+                AllowanceDeductionSetup.SETRANGE(Allowance, RequestLines."PD Transaction Code");
+                IF AllowanceDeductionSetup.FindSet() THEN BEGIN
+                TotalRelief := 0;
+                    repeat
+                        AllowanceDeductionsb.Init();
+                        AllowanceDeductionsb."Request No." := RequestHeader."No.";
+                        AllowanceDeductionsb."Employee No" := RequestLines."Employee No";
+                        AllowanceDeductionsb."PD Transaction Code" := RequestLines."PD Transaction Code";
+                        AllowanceDeductionsb.Rate := AllowanceDeductionSetup.Rate;
+                        AllowanceDeductionsb.Tax := AllowanceDeductionSetup.Tax;
+                        AllowanceDeductionsb."Reduces Tax" := AllowanceDeductionSetup."Reduces Tax";
+                        AllowanceDeductionsb."Transaction Code" := AllowanceDeductionSetup."Transaction Code";
+                        AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines.Amount, AllowanceDeductionSetup);
+                        AllowanceDeductionsb.Insert(true);
+                      TotalRelief += AllowanceDeductionsb."Amount";
+                    until AllowanceDeductionSetup.NEXT() = 0;
+                END;
+                RequestLines."Taxable Amount" := RequestLines.Amount - TotalRelief;
+                  Commit();
+                AllowanceDeductionSetup.RESET;
+                AllowanceDeductionSetup.SetCurrentKey(Tax);
+                AllowanceDeductionSetup.SETRANGE(Tax, true);
+                AllowanceDeductionSetup.SETRANGE(Allowance, RequestLines."PD Transaction Code");
+                IF AllowanceDeductionSetup.FindSet() THEN BEGIN
+                    repeat
+                        AllowanceDeductionsb.Init();
+                        AllowanceDeductionsb."Request No." := RequestHeader."No.";
+                        AllowanceDeductionsb."Employee No" := RequestLines."Employee No";
+                        AllowanceDeductionsb."PD Transaction Code" := RequestLines."PD Transaction Code";
+                        AllowanceDeductionsb.Rate := AllowanceDeductionSetup.Rate;
+                        AllowanceDeductionsb.Tax := AllowanceDeductionSetup.Tax;
+                        AllowanceDeductionsb."Reduces Tax" := AllowanceDeductionSetup."Reduces Tax";
+                        AllowanceDeductionsb."Transaction Code" := AllowanceDeductionSetup."Transaction Code";
+                        AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines."Taxable Amount", AllowanceDeductionSetup);
+                        AllowanceDeductionsb.Amount := AllowanceDeductionsb."Amount" -2400 ;
+                        AllowanceDeductionsb.Insert(true);
+                        Commit();
+                    until AllowanceDeductionSetup.NEXT() = 0;
+                END;
+            UNTIL RequestLines.NEXT = 0;
+        END;
+    end;
+
+    local Procedure GetDeductionAmount(BaseAmount:Decimal;AllowanceDeductionSetup: Record "Allowance Deduction Setup"):Decimal
+    var
+    PayrollProcessing: Codeunit "Payroll Processing";
+    begin
+        case AllowanceDeductionSetup."Calculation Method" of
+            AllowanceDeductionSetup."Calculation Method"::"Flat Amount":
+                exit(AllowanceDeductionSetup.Rate);
+            AllowanceDeductionSetup."Calculation Method"::Percentage:
+                exit(BaseAmount * (AllowanceDeductionSetup.Rate / 100));
+            AllowanceDeductionSetup."Calculation Method"::"Bracket Table":
+                begin
+                   exit(PayrollProcessing.GetBracketTable(AllowanceDeductionSetup."Bracket Table", BaseAmount));
+                end;
+        end;
+        exit(0); 
+    end;
+
 }
 
