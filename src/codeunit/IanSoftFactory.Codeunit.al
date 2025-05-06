@@ -800,7 +800,7 @@ codeunit 52203472 IanSoftFactory
         if BankAccount.Get(BankN) then begin
             BankAccount.CalcFields(Balance);
             if BankAccount.Balance < BalanceN then
-                Error('The System can not allow overdrwaing of cash book %1 by %2', BankAccount.Name, BankAccount.Balance - BalanceN);
+                Error('The System can not allow overdrawing of cash book %1 by %2', BankAccount.Name, BankAccount.Balance - BalanceN);
         end;
     end;
 
@@ -845,7 +845,7 @@ codeunit 52203472 IanSoftFactory
                 begin
                     if EmployeeChangeRequest.Get(PrimaryKeyField) then begin
                         if EmployeeChangeRequest."Nature of Change" in [EmployeeChangeRequest."Nature of Change"::"Contract Renewal", EmployeeChangeRequest."Nature of Change"::"Asset Assignment"] then
-                            exit(EmployeeChangeRequest."Craeted By")
+                            exit(EmployeeChangeRequest."Created By")
                         else
                             exit(EmployeeChangeRequest."Employee No");
                     end;
@@ -917,7 +917,7 @@ codeunit 52203472 IanSoftFactory
                 begin
                     if EmployeeChangeRequest.Get(PrimaryKeyField) then begin
                         if EmployeeChangeRequest."Nature of Change" in [EmployeeChangeRequest."Nature of Change"::"Contract Renewal", EmployeeChangeRequest."Nature of Change"::"Asset Assignment"] then
-                            exit(EmployeeChangeRequest."Craeted By")
+                            exit(EmployeeChangeRequest."Created By")
                         else
                             exit(EmployeeChangeRequest."Employee No");
                     end;
@@ -1394,7 +1394,7 @@ codeunit 52203472 IanSoftFactory
                 Body := StrSubstNo(Body, MailLines."First Name");
                 if RecepientText <> '' then begin
                     Mail.Create(RecepientText, MailHeader.Subject, Body, true);
-                    //IanSendEmailWithoutAttachement(Recipient, MailHeader.Subject, Body);
+                    //IanSendEmailWithoutAttachment(Recipient, MailHeader.Subject, Body);
                     if Email.Send(Mail) then begin
                         MailLines.Sent := true;
                         MailLines.Modify;
@@ -1678,7 +1678,7 @@ codeunit 52203472 IanSoftFactory
                 begin
                     if EmployeeChange.Get("DocumentNo.") then begin
                         if EmployeeChange."Nature of Change" in [EmployeeChange."Nature of Change"::"Contract Renewal", EmployeeChange."Nature of Change"::"Asset Assignment"] then
-                            exit(EmployeeChange."Craeted By")
+                            exit(EmployeeChange."Created By")
                         else
                             exit(EmployeeChange."Employee No");
                     end;

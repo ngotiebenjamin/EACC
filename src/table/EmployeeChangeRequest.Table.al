@@ -588,7 +588,7 @@ table 52203490 "Employee Change Request"
             OptionCaption = 'New,Executed';
             OptionMembers = New,Executed;
         }
-        field(15; "Craeted By"; Code[70])
+        field(15; "Created By"; Code[70])
         {
             
         }
@@ -715,7 +715,7 @@ table 52203490 "Employee Change Request"
 
         Rec."Created On" := Today;
         if not IanSoftFactory.IanIsWebServiceUser(UserId) then
-            Rec."Craeted By" := UserId;
+            Rec."Created By" := UserId;
 
         if Rec."Nature of Change" in ["Nature of Change"::Qualifications] then
             if UserSetup.Get(UserId) then

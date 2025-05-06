@@ -33,7 +33,7 @@ page 52203486 "Contract Change Condition List"
                 {
                     Applicationarea = all;
                 }
-                field("Craeted By"; Rec."Craeted By")
+                field("Created By"; Rec."Created By")
                 {
                     Applicationarea = all;
                 }
@@ -62,7 +62,7 @@ page 52203486 "Contract Change Condition List"
                     CoCDelegationDialog.LookupMode(true);
                     CoCDelegationDialog.RunModal;
                     if CoCDelegationDialog.IanGetEmployeeNo() <> '' then begin
-                        Rec."Craeted By" := CoCDelegationDialog.IanGetEmployeeNo();
+                        Rec."Created By" := CoCDelegationDialog.IanGetEmployeeNo();
                         Rec.Modify(true);
                     end else
                         Message('you selected no employee');

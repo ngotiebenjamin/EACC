@@ -32,7 +32,7 @@ page 52203485 "Contract Change Condition Card"
                 {
                     Applicationarea = all;
                 }
-                field("Craeted By"; Rec."Craeted By")
+                field("Created By"; Rec."Created By")
                 {
                     Applicationarea = all;
                 }
