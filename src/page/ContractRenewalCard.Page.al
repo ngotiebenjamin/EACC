@@ -31,7 +31,7 @@ page 52203494 "Contract Renewal Card"
                 {
                     Applicationarea = all;
                 }
-                field("Craeted By"; Rec."Craeted By")
+                field("Created By"; Rec."Created By")
                 {
                     Applicationarea = all;
                 }
