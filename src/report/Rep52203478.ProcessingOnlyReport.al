@@ -8,15 +8,17 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem(Employee;Employee)
+        dataitem("Payroll Employee Transaction";"Payroll Employer Transaction")
         {
             trigger OnAfterGetRecord()
             begin
-          
+                if not Emp.Get("Payroll Employee Transaction"."Employee Code") then begin
+                    "Payroll Employee Transaction".Delete();
+                end;
             end;
             trigger OnPreDataItem()
             begin
-                SetRange("Employment Date", 0D);
+
             end;
         }
        
@@ -41,6 +43,7 @@ report 52203478 "Processing Only Report"
     }
     var
     Mystep: Text[20];
+        Emp: Record Employee;
      local Procedure GetEmployeeNo("User Id": Code[50]):code[20]
     var
     UserSetup: Record "User Setup";

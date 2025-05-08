@@ -1064,11 +1064,11 @@ codeunit 52203452 "Gratuity Calculation"
             exit;
         if Emp."Nature Of Employment" = Emp."Nature Of Employment"::Permanent then
             exit;
-        if Emp."Nature Of Employment" = Emp."Nature Of Employment"::Secondary then begin
+        //if Emp."Nature Of Employment" = Emp."Nature Of Employment"::Secondary then begin
             AttachmentBasicPay := GetAttachmentBasicPay(EmpNo);
             if AttachmentBasicPay > 0 then
                 AttachmentGratuityAmount := (PayrollVitalSetup."Gratuity %" / 100) * AttachmentBasicPay;
-        end;
+        //end;
         GratuityAmount := GratuityAmount - AttachmentGratuityAmount;
         if GratuityAmount <= 0 then
             exit;

@@ -50,6 +50,10 @@ page 52203744 "Objective Setting  List"
                 {
                     Applicationarea = all;
                 }
+                field("Goal Setting Status"; Rec."Goal Setting Status")
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }

@@ -273,6 +273,43 @@ table 52203666 "Payroll Vital Setup"
         {
             TableRelation = "Payroll Transaction Code"."Transaction Code";
         }
+        field(50140;"Payroll Journal";Code[10])
+        {
+           TableRelation = "Gen. Journal Template".Name;
+           ValidateTableRelation =false;
+        }
+        field(50141;"Payroll Journal Batch";Code[10])
+        {
+           TableRelation = "Gen. Journal Batch".Name where("Journal Template Name"= field("Payroll Journal"));
+           ValidateTableRelation =false;
+        }
+        field(50142;"Basic Salary Account";Code[20])
+        {
+            TableRelation = "G/L Account"."No.";
+        }
+        field(50143;"Payroll Dimension 1 Code";Code[50])
+        {
+            TableRelation = "Dimension Value".Code where("Global Dimension No." =const(1));
+            CaptionClass = '1,1,1';
+        }
+        field(50144;"Payroll Dimension 2 Code";Code[50])
+        {
+            TableRelation = "Dimension Value".Code where("Global Dimension No." =const(2));
+            CaptionClass ='1,2,1';
+        }
+        field(50145;"Payroll Dimension 3 Code";Code[50])
+        {
+            TableRelation = "Dimension Value".Code where("Global Dimension No." =const(3));
+            CaptionClass ='1,1,2';
+        }
+        field(50146;"Net Pay Account";Code[20])
+        {
+            TableRelation = "G/L Account"."No.";
+        }
+        field(50147;"Payroll Account";Code[20])
+        {
+            TableRelation = "G/L Account"."No.";
+        }
 
     }
 

@@ -559,4 +559,51 @@ codeunit 52203496 "Organisation Management"
         end;
     end;
 
+
+    procedure CreateCalendar(LeaveLedgerEntries: Record "Leave Ledger Entries")
+    var
+        CalendarEntries: Record "Calendar Entries";
+        Emp: Record Employee;
+        CalendarDate: Date;
+        Factory: Codeunit IanSoftFactory;
+        LeaveType: Record "Leave Types";
+        IncludeNonWorkingDays: Boolean;
+    begin
+        LeaveType.Get(LeaveLedgerEntries."Leave Type");
+        IncludeNonWorkingDays := LeaveType."Inclusive of Non Working Days";
+        CalendarDate := LeaveLedgerEntries."Start Date";
+        while CalendarDate <= LeaveLedgerEntries."End Date" do begin
+            if Factory.IsNonWorkingDay(CalendarDate, IncludeNonWorkingDays, IncludeNonWorkingDays, IncludeNonWorkingDays) then
+                break;
+            CalendarEntries.Reset();
+            CalendarEntries.SetRange("Emp No.", LeaveLedgerEntries."Employee No.");
+            CalendarEntries.SetRange("Date", CalendarDate);
+            if not CalendarEntries.FindFirst() then begin
+                CalendarEntries.Init();
+                CalendarEntries."Emp No." := LeaveLedgerEntries."Employee No.";
+                CalendarEntries."Date" := CalendarDate;
+                CalendarEntries.Insert(true);
+            end;
+            CalendarDate := CalendarDate + 1;
+        end;
+    end;
+
+    procedure IsLeaveRecalled(EmpNo: Code[20]; LeaveDate: Date; LeaveType: Code[20]): Boolean
+    var
+        LeaveRecall: Record "Leave Ledger Entries";
+    begin
+        LeaveRecall.Reset();
+        LeaveRecall.SetRange("Employee No.", EmpNo);
+        LeaveRecall.SetRange("Leave Type", LeaveType);
+        LeaveRecall.SetFilter("Start Date", '<=%1', LeaveDate);
+        LeaveRecall.SetFilter("End Date", '=%1', LeaveDate);
+        LeaveRecall.setrange("Leave Action", LeaveRecall."Leave Action"::Recall);
+        if LeaveRecall.FindFirst() then begin
+            exit(true);
+        end else begin
+            exit(false);
+        end;
+    end;
+
+
 }

@@ -1,0 +1,251 @@
+codeunit 52203502 "Post Payroll"
+{
+    trigger OnRun()
+    begin
+
+    end;
+
+    Procedure PostPayroll(PayrollPeriod:Date)
+    var
+    PayrollVitalSetup: Record "Payroll Vital Setup";
+    JournalBatch: Code[10];
+    JournalTemplate: Code[10];
+    IanSoftFactory: Codeunit IanSoftFactory;
+    PayrollTransactions: Record "Payroll Transaction Code";
+    EmployeePostingGroup: Record "Employee Posting Group";
+    PayrollPeriodTransaction: Record "Payroll Period Transaction";
+    DocNo: Code[20];
+    LineNo: Integer;
+    PostingDate: Date;
+    Dim1: Code[20];
+    Dim2: Code[20];
+    Dim3: Code[20];
+    GenJnlLine: Record "Gen. Journal Line";
+    GenJnlTemplate: Record "Gen. Journal Template";
+    ConfirmManagement: Codeunit "Confirm Management";
+    IDENTIFIER: Code[50];
+    begin
+        PostingDate := CalcDate('CM',PayrollPeriod);
+        IDENTIFIER := Format(Date2DMY(PayrollPeriod,3)) +'-' + Format(Date2DMY(PayrollPeriod,2));
+        InitPayrollHeader(IDENTIFIER,PayrollPeriod);
+        ClearPayrollDetails(IDENTIFIER);
+        PayrollVitalSetup.Get();
+        PayrollVitalSetup.TestField("Payroll Journal");
+        PayrollVitalSetup.TestField("Payroll Journal Batch");
+        JournalBatch := PayrollVitalSetup."Payroll Journal Batch";
+        JournalTemplate := PayrollVitalSetup."Payroll Journal";
+        Dim1 := PayrollVitalSetup."Payroll Dimension 1 Code";
+        Dim2 := PayrollVitalSetup."Payroll Dimension 2 Code";
+        IanSoftFactory.IanCreateGeneralJournalBatch(JournalTemplate, JournalBatch);
+        IanSoftFactory.IanDeleteGeneralJournalLines(JournalTemplate, JournalBatch);
+        LineNo := 1;
+        DocNo := FORMAT(PayrollPeriod);
+        PostBasicSalary(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
+        PostEarnings(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
+        PostDeductions(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
+        // PostEmployerAmounts(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo);
+        PostNetPay(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
+
+
+        GenJnlLine.RESET();
+        GenJnlLine.SETRANGE("Journal Template Name",JournalTemplate);
+        GenJnlLine.SETRANGE("Journal Batch Name",JournalBatch);
+        if GenJnlLine.FindSet() then begin
+            if ConfirmManagement.GetResponseOrDefault('Payroll journal for the period ' + format(PayrollPeriod, 0, '<month text> <year4>') + ' has been created. Do you want to open it?', true) then begin
+            GenJnlTemplate.RESET();
+            GenJnlTemplate.SETRANGE(Name,JournalTemplate);
+            GenJnlTemplate.FindFirst();
+            RunTemplateJournalPage(GenJnlTemplate,GenJnlLine);
+            end;
+        end;
+    end;
+
+    Procedure ClearPayrollDetails(IDENTIFIER:Code[50])
+    Var
+    PayrollDetails: Record "Payroll Details";
+    begin
+        PayrollDetails.RESET();
+        PayrollDetails.SETRANGE(IDENTIFIER,IDENTIFIER);
+        if PayrollDetails.FindSet() then
+        PayrollDetails.DeleteAll();
+    end;
+
+    Procedure InitPayrollHeader(IDENTIFIER:Code[50];PayrollPeriod:Date)
+    var
+    PayrollHeader: Record "Payroll Header";
+    begin
+        PayrollHeader.RESET();
+        PayrollHeader.SETRANGE(IDENTIFIER,IDENTIFIER);
+        if not PayrollHeader.FindFirst() then begin
+            PayrollHeader.INIT;
+            PayrollHeader."HDATE" := Today;
+            PayrollHeader."PMONTH" := Date2DMY(PayrollPeriod,2);
+            PayrollHeader."PYEAR" := Date2DMY(PayrollPeriod,3);
+            PayrollHeader." DESCRIPTION" := 'Payroll for the month of ' + format(PayrollPeriod, 0, '<month text> <year4>');
+            PayrollHeader."HTYPE" := 1;
+            PayrollHeader."IDENTIFIER" := IDENTIFIER;
+            PayrollHeader.INSERT(TRUE);
+        end;
+    end;
+
+    Procedure InsertPayrollDetails(IDENTIFIER:Code[50];PayrollPeriod:Date;AccountNo:Code[20];Amount:Decimal;Payee:Text[150])
+    var
+    PayrollDetails: Record "Payroll Details";
+    begin
+        PayrollDetails.Init();
+        PayrollDetails."IDENTIFIER" := IDENTIFIER;
+        PayrollDetails."ACCOUNTNUMBER" := AccountNo;
+        PayrollDetails."AMOUNT" := Amount;
+        PayrollDetails."PAYEE" := Payee;
+        PayrollDetails.INSERT(TRUE);
+    end;
+
+   local  Procedure PostEarnings(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer;IDENTIFIER:Code[50]);
+    var
+    PayrollTransactions: Record "Payroll Transaction Code";
+    PayrollPeriodTransaction: Record "Payroll Period Transaction";
+    IansoftFactory: Codeunit IanSoftFactory;
+    AccountType: Enum "Gen. Journal Account Type";
+    begin
+        PayrollTransactions.RESET();
+        PayrollTransactions.SETRANGE("Transaction Type",PayrollTransactions."Transaction Type"::Income);
+        PayrollTransactions.SETRANGE("Non-Cash Benefit",false);
+        if PayrollTransactions.FindSet() then begin
+            repeat
+                PayrollPeriodTransaction.RESET();
+                PayrollPeriodTransaction.SETRANGE("Payroll Period",PayrollPeriod);
+                PayrollPeriodTransaction.SETRANGE("Transaction Code",PayrollTransactions."Transaction Code");
+                IF PayrollPeriodTransaction.FindSet() then begin
+                    PayrollPeriodTransaction.CalcSums(Amount);
+                    if  PayrollPeriodTransaction.Amount <> 0 then begin
+                    LineNo := LineNo + 1;
+                    IansoftFactory.FnCreateGnlJournalLine(JournalTemplate,JournalBatch,format(PayrollPeriod),LineNo,AccountType::"G/L Account",PayrollTransactions."GL Account",PostingDate,PayrollPeriodTransaction.Amount,Dim1,Dim2,'',PayrollTransactions."Transaction Name"+ '-' +format(PayrollPeriod, 0, '<month text> <year4>'),'','');
+                    InsertPayrollDetails(IDENTIFIER,PayrollPeriod,PayrollTransactions."GL Account",PayrollPeriodTransaction.Amount,PayrollTransactions."Transaction Name"+ '-' +format(PayrollPeriod, 0, '<month text> <year4>'));
+                    end;
+                end;
+            until PayrollTransactions.Next() = 0;
+        end;
+    end;
+
+    local Procedure PostDeductions(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer;IDENTIFIER:Code[50]);
+    var
+    PayrollTransactions: Record "Payroll Transaction Code";
+    PayrollPeriodTransaction: Record "Payroll Period Transaction";
+    IansoftFactory: Codeunit IanSoftFactory;
+    AccountType: Enum "Gen. Journal Account Type";
+    begin
+        PayrollTransactions.RESET();
+        PayrollTransactions.SETRANGE("Transaction Type",PayrollTransactions."Transaction Type"::Deduction);
+        if PayrollTransactions.FindSet() then begin
+            repeat
+                PayrollPeriodTransaction.RESET();
+                PayrollPeriodTransaction.SETRANGE("Payroll Period",PayrollPeriod);
+                PayrollPeriodTransaction.SETRANGE("Transaction Code",PayrollTransactions."Transaction Code");
+                
+                IF PayrollPeriodTransaction.FindSet() then begin
+                    PayrollPeriodTransaction.CalcSums(Amount);
+                    if  PayrollPeriodTransaction.Amount <> 0 then begin
+                    LineNo := LineNo + 1;
+                    IansoftFactory.FnCreateGnlJournalLine(JournalTemplate,JournalBatch,format(PayrollPeriod),LineNo,AccountType::"G/L Account",PayrollTransactions."GL Account",PostingDate,PayrollPeriodTransaction.Amount*-1,Dim1,Dim2,'',PayrollTransactions."Transaction Name"+ '-' +format(PayrollPeriod, 0, '<month text> <year4>'),'','');
+                    InsertPayrollDetails(IDENTIFIER,PayrollPeriod,PayrollTransactions."GL Account",PayrollPeriodTransaction.Amount*-1,PayrollTransactions."Transaction Name"+ '-' +format(PayrollPeriod, 0, '<month text> <year4>'));
+                    end;
+                end;
+            until PayrollTransactions.Next() = 0;
+        end;
+    end;
+
+    Procedure PostEmployerAmounts(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer);
+    var
+    PayrollTransactions: Record "Payroll Transaction Code";
+    PayrollEmployerTransaction: Record "Payroll Employer Transaction";
+    AccountType: Enum "Gen. Journal Account Type";
+    PayrollVitalSetup: Record "Payroll Vital Setup";
+    IansoftFactory: Codeunit IanSoftFactory;
+    begin
+        PayrollTransactions.RESET();
+        PayrollTransactions.SetFilter("Transaction Type",'=%1|=%2',PayrollTransactions."Transaction Type"::"Company Deduction",PayrollTransactions."Transaction Type"::Deduction);
+        if PayrollTransactions.FindSet() then begin
+            repeat
+                PayrollEmployerTransaction.RESET();
+                PayrollEmployerTransaction.SETRANGE("Payroll Period",PayrollPeriod);
+                PayrollEmployerTransaction.SETRANGE("Transaction Code",PayrollTransactions."Transaction Code");
+                IF PayrollEmployerTransaction.FindSet() then begin
+                    PayrollEmployerTransaction.CalcSums(Amount);
+                    if  PayrollEmployerTransaction.Amount <> 0 then begin
+                    LineNo := LineNo + 1;
+                    IansoftFactory.FnCreateGnlJournalLine(JournalTemplate,JournalBatch,format(PayrollPeriod),LineNo,AccountType::"G/L Account",PayrollTransactions."GL Account",PostingDate,PayrollEmployerTransaction.Amount*-1,Dim1,Dim2,'',PayrollTransactions."Transaction Name"+ '-' +format(PayrollPeriod, 0, '<month text> <year4>'),'','');
+                    end;
+                end;
+            until PayrollTransactions.Next() = 0;
+        end;
+    end;
+
+    local Procedure PostBasicSalary(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer;IDENTIFIER:Code[50]);
+    var
+    PayrollPeriodTransaction: Record "Payroll Period Transaction";
+    IansoftFactory: Codeunit IanSoftFactory;
+    AccountType: Enum "Gen. Journal Account Type";
+    PayrollVitalSetup: Record "Payroll Vital Setup";
+    AccountNo: Code[20];
+    begin
+        PayrollVitalSetup.Get();
+        PayrollVitalSetup.TestField("Basic Salary Account");
+        AccountNo := PayrollVitalSetup."Basic Salary Account";
+        PayrollPeriodTransaction.RESET();
+        PayrollPeriodTransaction.SETRANGE("Payroll Period",PayrollPeriod);
+        PayrollPeriodTransaction.SETRANGE("Transaction Code",'BPAY');
+        IF PayrollPeriodTransaction.FindSet() then begin
+            PayrollPeriodTransaction.CalcSums(Amount);
+            LineNo := LineNo + 1;
+            IansoftFactory.FnCreateGnlJournalLine(JournalTemplate,JournalBatch,format(PayrollPeriod),LineNo,AccountType::"G/L Account",AccountNo,PostingDate,PayrollPeriodTransaction.Amount,Dim1,Dim2,'','Basic Salaries '+format(PayrollPeriod, 0, '<month text> <year4>'),'','');
+            InsertPayrollDetails(IDENTIFIER,PayrollPeriod,AccountNo,PayrollPeriodTransaction.Amount,'Basic Salaries '+format(PayrollPeriod, 0, '<month text> <year4>'));
+        end;
+        
+    end;
+
+    local procedure PostNetPay(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer;IDENTIFIER:Code[50]);
+    var
+    PayrollPeriodTransaction: Record "Payroll Period Transaction";
+    IansoftFactory: Codeunit IanSoftFactory;
+    AccountType: Enum "Gen. Journal Account Type";
+    PayrollVitalSetup: Record "Payroll Vital Setup";
+    AccountNo: Code[20];
+    begin
+        PayrollVitalSetup.Get();
+        PayrollVitalSetup.TestField("Net Pay Account");
+        AccountNo := PayrollVitalSetup."Net Pay Account";
+        PayrollPeriodTransaction.RESET();
+        PayrollPeriodTransaction.SETRANGE("Payroll Period",PayrollPeriod);
+        PayrollPeriodTransaction.SETRANGE("Transaction Code",'NPAY');
+        IF PayrollPeriodTransaction.FindSet() then begin
+            LineNo := LineNo + 1;
+            PayrollPeriodTransaction.CalcSums(Amount);
+            IansoftFactory.FnCreateGnlJournalLine(JournalTemplate,JournalBatch,format(PayrollPeriod),LineNo,AccountType::"G/L Account",AccountNo,PostingDate,PayrollPeriodTransaction.Amount*-1,Dim1,Dim2,'','Net Pay '+format(PayrollPeriod, 0, '<month text> <year4>'),'','');
+            InsertPayrollDetails(IDENTIFIER,PayrollPeriod,AccountNo,PayrollPeriodTransaction.Amount*-1,'Net Pay '+format(PayrollPeriod, 0, '<month text> <year4>'));
+        end;
+        
+    end;
+
+     local procedure RunTemplateJournalPage(var GenJnlTemplate: Record "Gen. Journal Template"; var GenJnlLine: Record "Gen. Journal Line")
+    var
+        IsHandled: Boolean;
+        OpenFromBatch : Boolean;
+    begin
+        IsHandled := false;
+        if IsHandled then
+            exit;
+            OpenFromBatch := true;
+        GenJnlLine.FilterGroup := 2;
+        GenJnlLine.SetRange("Journal Template Name", GenJnlTemplate.Name);
+        GenJnlLine.FilterGroup := 0;
+        if OpenFromBatch then begin
+            GenJnlLine."Journal Template Name" := '';
+            PAGE.Run(GenJnlTemplate."Page ID", GenJnlLine);
+        end;
+    end;
+
+    local Procedure SendToSage(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer);
+    var
+    begin
+    end;
+}

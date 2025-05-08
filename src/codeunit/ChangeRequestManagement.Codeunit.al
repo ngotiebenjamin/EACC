@@ -510,11 +510,11 @@ codeunit 52203433 "Change Request Management"
         ContractChangeLines: Record "Contract Change Lines";
         PayrollSalaryCard: Record "Payroll Salary Card";
     begin
-        if not (EmpChangeReq."Nature of Change" in [EmpChangeReq."Nature of Change"::"salary Increment"]) then
+        if not (EmpChangeReq."Nature of Change" in [EmpChangeReq."Nature of Change"::"Employment Terms"]) then
             exit;
         Employee.Get(EmpChangeReq."Employee No");
         Employee.Grade := EmpChangeReq."New Grade";
-        Employee.Pointer := EmpChangeReq."New Pointer";
+        Employee.Pointer := EmpChangeReq."New Step";
         Employee."Payroll Grade" := EmpChangeReq."New Salary Grade";
         Employee.Modify(true);
 
@@ -530,7 +530,7 @@ codeunit 52203433 "Change Request Management"
             EmployeeContractDetails.SetRange("Contract Status", EmployeeContractDetails."Contract Status"::Active);
             if EmployeeContractDetails.FindFirst() then begin
                 EmployeeContractDetails.Grade := EmpChangeReq."New Grade";
-                EmployeeContractDetails.Pointer := EmpChangeReq."New Pointer";
+                EmployeeContractDetails.Pointer := EmpChangeReq."New Step";
                 EmployeeContractDetails.Salary := ContractChangeLines."New Salary";
                 EmployeeContractDetails.Modify(true);
             end;

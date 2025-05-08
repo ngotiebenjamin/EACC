@@ -61,7 +61,7 @@ report 52203571 "Promotions Report"
             column(PreviousPointer_EmployeeChangeRequest; "Employee Change Request"."Approval Entries")
             {
             }
-            column(NewPointer_EmployeeChangeRequest; "Employee Change Request"."Current Pointer")
+            column(NewPointer_EmployeeChangeRequest; "Employee Change Request"."Current Step")
             {
             }
 

@@ -162,6 +162,41 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = All;
                 }
+                field("Payroll Journal"; Rec."Payroll Journal")
+                {
+                    Applicationarea = All;
+                }
+                field("Payroll Journal Batch"; Rec."Payroll Journal Batch")
+                {
+                    Applicationarea = All;
+                }
+                field("Basic Salary Account";Rec."Basic Salary Account")
+                {
+                    Applicationarea =All;
+                }
+                field("Net Pay Account";Rec."Net Pay Account")
+                {
+                    Applicationarea = All;
+                }
+                field("Payroll Account";Rec."Payroll Account")
+                {
+                    Applicationarea = All;
+                }
+                group("Payroll Dimension")
+                {
+                    Caption = 'Payroll Posting Dimension';
+                    field("Payroll Dimension 1 Code";Rec."Payroll Dimension 1 Code")
+                    {
+                        Applicationarea = All;
+                    }
+                    
+                    field("Payroll Dimension 2 Code";Rec."Payroll Dimension 2 Code")
+                    {
+                        Applicationarea = All;
+                    }
+                   
+                }
+             
             }
         }
     }

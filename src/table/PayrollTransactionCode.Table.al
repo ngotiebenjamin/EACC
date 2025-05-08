@@ -373,6 +373,10 @@ table 52203664 "Payroll Transaction Code"
         {
             Description = 'Reduces Taxable Pay';
         }
+        field(39003971;"Exempt Interest";Boolean)
+        {
+            Description = 'Exempt Interest';
+        }
         
     }
 

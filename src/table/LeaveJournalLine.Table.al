@@ -75,6 +75,21 @@ table 52203607 "Leave Journal Line"
             Editable = true;
             // OptionCaption = 'Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned';
             // OptionMembers = Positive,Negative,Reimbursement,OpeinigBalance,Accrued,Advance,Earned;
+            trigger OnValidate()
+            begin
+                case Rec."Leave Entry Type" of
+                    "Leave Entry Type"::Negative:
+                        begin
+                            if Rec."No. of Days" > 0 then
+                                Rec."No. of Days" := Rec."No. of Days" * -1;
+                        end;
+                    "Leave Entry Type"::Positive:
+                        begin
+                            if Rec."No. of Days" < 0 then
+                                Rec."No. of Days" := Rec."No. of Days" * -1;
+                        end;
+                end;
+            end;
         }
         field(10; "Leave Approval Date"; Date)
         {

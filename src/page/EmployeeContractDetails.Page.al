@@ -1,9 +1,9 @@
 page 52203526 "Employee Contract Details"
 {
     DeleteAllowed = true;
-    Editable = true;
+    Editable = false;
     InsertAllowed = false;
-    ModifyAllowed = true;
+    ModifyAllowed = false;
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
@@ -16,7 +16,7 @@ page 52203526 "Employee Contract Details"
         {
             repeater(Group)
             {
-               // Editable = false;
+               Editable = false;
                 field("Employee No"; Rec."Employee No")
                 {
                     Applicationarea = all;

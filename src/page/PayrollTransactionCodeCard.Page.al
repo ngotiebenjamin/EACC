@@ -4,7 +4,7 @@ page 52203770 "Payroll Transaction Code Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "Payroll Transaction Code";
-
+    DataCaptionFields = "Transaction Name";
     layout
     {
         area(content)
@@ -223,8 +223,13 @@ page 52203770 "Payroll Transaction Code Card"
                 field("Interest Code"; Rec."Interest Code")
                 {
                     ApplicationArea = All;
+                    TableRelation = "Payroll Transaction Code"."Transaction Code";
                 }
                 field("Interest Percentage"; Rec."Interest Percentage")
+                {
+                    ApplicationArea = All;
+                }
+                field("Exempt Interest";Rec."Exempt Interest")
                 {
                     ApplicationArea = All;
                 }

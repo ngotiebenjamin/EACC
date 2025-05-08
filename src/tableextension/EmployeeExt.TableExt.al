@@ -136,10 +136,10 @@ tableextension 52203427 "Employee Ext" extends Employee
             begin
                 if "National ID" = '' then
                     exit;
-                // Employee.Reset();
-                // Employee.SetRange("National ID", Rec."National ID");
-                // if Employee.FindFirst() then
-                //     Error('%1 has this ID number', Employee."Full Name");
+                Employee.Reset();
+                Employee.SetRange("National ID", Rec."National ID");
+                if Employee.FindFirst() then
+                    Error('%1 has this ID number', Employee."Full Name");
 
                 if "National ID" = '' then
                     exit;
@@ -166,8 +166,8 @@ tableextension 52203427 "Employee Ext" extends Employee
                 if (HasUpper) or (HasLower) then
                     Error('National ID must be numeric');
 
-                // if KeyLen < 6 then
-                //     Error('Length cannot be less than six characters');
+                if KeyLen < 6 then
+                    Error('Length cannot be less than six characters');
             end;
         }
         field(70002; Age; Text[50])
@@ -250,13 +250,13 @@ tableextension 52203427 "Employee Ext" extends Employee
                 if "SHIF Number" = '' then
                     exit;
 
-                // Employee.Reset();
-                // Employee.SetRange("SHIF Number", Rec."SHIF Number");
-                // if Employee.FindFirst() then
-                //     Error('%1 has this SHIF number', Employee."Full Name");
+                Employee.Reset();
+                Employee.SetRange("SHIF Number", Rec."SHIF Number");
+                if Employee.FindFirst() then
+                    Error('%1 has this SHIF number', Employee."Full Name");
 
-                // if "SHIF Number" = Format(0) then
-                //     Error('SHIF No. cannot be 0');
+                if "SHIF Number" = Format(0) then
+                    Error('SHIF No. cannot be 0');
 
                 "SHIF Number" := UpperCase("SHIF Number");
 
@@ -344,10 +344,10 @@ tableextension 52203427 "Employee Ext" extends Employee
                     exit;
 
 
-                // Employee.Reset();
-                // Employee.SetRange("KRA Number", Rec."KRA Number");
-                // if Employee.FindFirst() then
-                //     Error('%1 has this kra number', Employee."Full Name");
+                Employee.Reset();
+                Employee.SetRange("KRA Number", Rec."KRA Number");
+                if Employee.FindFirst() then
+                    Error('%1 has this kra number', Employee."Full Name");
 
                 "KRA Number" := UpperCase("KRA Number");
 
@@ -368,10 +368,10 @@ tableextension 52203427 "Employee Ext" extends Employee
                     end;
                 end;
 
-                // if (not HasUpper) or (not HasNumeric) then
-                //     Error('KRA No. Must be alphanumeric');
-                // if KeyLen <> 11 then
-                //     Error('KRA No. Must be 11 Characters');
+                if (not HasUpper) or (not HasNumeric) then
+                    Error('KRA No. Must be alphanumeric');
+                if KeyLen <> 11 then
+                    Error('KRA No. Must be 11 Characters');
             end;
         }
         field(70010; "Marital Status"; Option)

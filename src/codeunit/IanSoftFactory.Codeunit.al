@@ -705,7 +705,49 @@ codeunit 52203472 IanSoftFactory
         if GenJournalLine.Amount <> 0 then
             GenJournalLine.Insert;
     end;
+    procedure FnCreateGnlJournalLine(TemplateName: Text; BatchName: Text; DocumentNo: Code[30]; LineNo: Integer; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[50]; TransactionDate: Date; TransactionAmount: Decimal; Dimension1: Code[40]; Dimension2: Code[40]; ExternalDocumentNo: Code[50]; TransactionDescription: Text; PaymentMethod: Code[50]; Currency: Code[10] )
+    var
+        GenJournalLine: Record "Gen. Journal Line";
+        Employee: Record Employee;
+        RequestHeader: Record "Request Header";
+        FAsset: Record "Fixed Asset";
+        FADepreciationBook: Record "FA Depreciation Book";
+    begin
+        GenJournalLine.Init;
+        GenJournalLine."Journal Template Name" := TemplateName;
+        GenJournalLine."Journal Batch Name" := BatchName;
+        GenJournalLine."Document No." := DocumentNo;
+        GenJournalLine."Line No." := LineNo;
+        GenJournalLine."Account Type" := AccountType;
+        GenJournalLine."Account No." := AccountNo;
+        GenJournalLine.Validate(GenJournalLine."Account No.");
+        if FAsset.Get(AccountNo) then
+            GenJournalLine."FA Posting Type" := GenJournalLine."FA Posting Type"::"Acquisition Cost";
+        FADepreciationBook.Reset();
+        FADepreciationBook.SetRange("FA No.", AccountNo);
+        if FADepreciationBook.FindFirst() then
+            GenJournalLine."Depreciation Book Code" := FADepreciationBook."Depreciation Book Code";
 
+        GenJournalLine."Posting Date" := TransactionDate;
+        GenJournalLine."Currency Code" := Currency;
+
+        GenJournalLine.Validate(GenJournalLine."Currency Code");
+        GenJournalLine.Description := TransactionDescription;
+        GenJournalLine.Amount := TransactionAmount;
+        GenJournalLine.Validate(Amount);
+        GenJournalLine."External Document No." := ExternalDocumentNo;
+        GenJournalLine.Validate(GenJournalLine.Amount);
+        GenJournalLine."Shortcut Dimension 1 Code" := Dimension1;
+        GenJournalLine."Shortcut Dimension 2 Code" := Dimension2;
+        GenJournalLine.Validate(GenJournalLine."Shortcut Dimension 1 Code");
+        GenJournalLine.Validate(GenJournalLine."Shortcut Dimension 2 Code");
+        // GenJournalLine."Applies-to Doc. Type" := AppliesToDocType;
+        // GenJournalLine."Applies-to Doc. No." := AppliesToDocNo;
+        GenJournalLine."Payment Method Code" := PaymentMethod;
+        // GenJournalLine."Source No." := SourceNo;      
+        if GenJournalLine.Amount <> 0 then
+            GenJournalLine.Insert;
+    end;
     procedure FnCreateGnlJournalLineBalanced(TemplateName: Text; BatchName: Text; DocumentNo: Code[30]; LineNo: Integer; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[50]; TransactionDate: Date; TransactionDescription: Text; BalancingAccountType: Enum "Gen. Journal Account Type"; BalancingAccountNo: Code[50]; TransactionAmount: Decimal; Dimension1: Code[40]; Dimension2: Code[40]; ExtDocNo: Code[20]; AppliesToDocType: Enum "Gen. Journal Document Type"; AppliesToDocNo: Code[50]; CurrencyCode: Code[20]; CurrencyFactor: Decimal; SourceNo: Code[100])
     var
         GenJournalLine: Record "Gen. Journal Line";

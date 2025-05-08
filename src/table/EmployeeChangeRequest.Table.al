@@ -12,8 +12,8 @@ table 52203490 "Employee Change Request"
         field(2; "Nature of Change"; Option)
         {
             
-            OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,salary Increment,Contract Change Condition';
-            OptionMembers = " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","salary Increment","Contract Change Condition";
+            OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,salary Increment,Contract Change Condition,Employment Terms';
+            OptionMembers = " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","Payment Terms","Contract Change Condition","Employment Terms";
 
             trigger OnValidate()
             begin
@@ -218,9 +218,9 @@ table 52203490 "Employee Change Request"
             begin
                 if Employee.Get("Employee No") then begin
                     "Employee Name" := Employee.FullName();
-                    if "Nature of Change" in ["Nature of Change"::"salary Increment"] then begin
+                    if "Nature of Change" in ["Nature of Change"::"Employment Terms"] then begin
                         "Current Grade" := Employee.Grade;
-                        "Current Pointer" := Employee.Pointer;
+                        "Current Step" := Employee.Pointer;
                         "Current Salary Grade" := Employee.Grade + '.' + Employee.Pointer;
                     end;
                 end else
@@ -419,7 +419,7 @@ table 52203490 "Employee Change Request"
                     end;
                 end;
 
-                if "Nature of Change" in ["Nature of Change"::"Contract Renewal", "Nature of Change"::"salary Increment"] then begin
+                if "Nature of Change" in ["Nature of Change"::"Contract Renewal", "Nature of Change"::"Employment Terms"] then begin
 
                     EmployeeChangeRequest.Reset();
                     EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::"Contract Renewal");
@@ -639,24 +639,24 @@ table 52203490 "Employee Change Request"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(25; "Current Pointer"; Code[20])
+        field(25; "Current Step"; Code[20])
         {
             
             Editable = false;
             TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD("New Grade"));
         }
-        field(26; "New Pointer"; Code[20])
+        field(26; "New Step"; Code[20])
         {
             
             TableRelation = "Salary Scale Pointers".Step WHERE(Scale = FIELD("New Grade"));
 
             trigger OnValidate()
             begin
-                "New Salary Grade" := "New Grade" + '.' + "New Pointer";
+                "New Salary Grade" := "New Grade" + '.' + "New Step";
                 ContractChangeLines.Reset();
                 ContractChangeLines.SetRange("Change No", "No.");
                 if ContractChangeLines.FindFirst() then begin
-                    if SalaryScalePointers.Get("New Grade", "New Pointer") then begin
+                    if SalaryScalePointers.Get("New Grade", "New Step") then begin
                         ContractChangeLines."New Salary" := SalaryScalePointers."Basic Pay";
                         ContractChangeLines.Modify(true);
                     end;
@@ -690,6 +690,15 @@ table 52203490 "Employee Change Request"
             CalcFormula = Lookup("Approval Entry"."Approver Name" WHERE("Document No." = FIELD("No."),
                                                                          Status = CONST(Open)));
             FieldClass = FlowField;
+        }
+        field(33;"Effective Date"; Date)
+        {
+            
+            // trigger OnValidate()
+            // begin
+            //     if "Effective Date" < Today then
+            //         Error('Effective date cannot be less than today.');
+            // end;
         }
     }
 

@@ -34,9 +34,12 @@ table 52203652 "Payroll Employee Transaction"
 
                 PRTransactionCodes.Reset();
                 PRTransactionCodes.SetRange(PRTransactionCodes."Transaction Code", "Transaction Code");
-                if PRTransactionCodes.Find('-') then
-                    "Transaction Name" := PRTransactionCodes."Transaction Name";
+                if PRTransactionCodes.Find('-') then begin
+                        "Transaction Name" := PRTransactionCodes."Transaction Name";
                 "Sacco loan" := PRTransactionCodes."IsCoop/LnRep";
+                "Exempt from Interest" := PRTransactionCodes."Exempt Interest";
+                end;
+                
 
                 objPeriod.Reset();
                 objPeriod.SetRange(Closed, false);
@@ -72,7 +75,7 @@ table 52203652 "Payroll Employee Transaction"
         }
         field(5; Balance; Decimal)
         {
-
+            DecimalPlaces = 2;
             trigger OnValidate()
             begin
                 "Original Amount" := Balance;

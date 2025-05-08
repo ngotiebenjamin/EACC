@@ -4,6 +4,7 @@ page 52203675 "Leave Application Header"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "leave Application";
+    PromotedActionCategories = 'New,Process,Reports,Approve';
 
 
     layout

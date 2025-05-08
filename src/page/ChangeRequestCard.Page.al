@@ -31,6 +31,39 @@ page 52203468 "Change Request Card"
                 field("Employee Name"; Rec."Employee Name")
                 {
                     Editable = false;
+                    ApplicationArea = all;
+                }
+                field("Current Grade"; Rec."Current Grade")
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+                field("Current Step"; Rec."Current Step")
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                }
+            
+                field("New Grade"; Rec."New Grade")
+                {
+                 Visible = IncrementVisible;
+                    ApplicationArea = all;
+                }
+                field("New Step"; Rec."New Step")
+                {
+                 Visible = IncrementVisible;
+                    ApplicationArea = all;
+                }
+                field("Effective Date"; Rec."Effective Date")
+                {
+                Visible = IncrementVisible;
+                    ApplicationArea = all;
+                }
+                field("Current Job"; Rec."Current Job")
+                {
+                    Editable = false;
+                    ApplicationArea = all;
+                    Visible = false;
                 }
                 field("Approval Status"; Rec."Approval Status")
                 {
@@ -173,6 +206,7 @@ page 52203468 "Change Request Card"
         ProffesionalBodiesVisible: Boolean;
         EmployeeChangeRequest: Codeunit "Change Request Management";
         ApprovalsMgmtCust: Codeunit "Approvals Mgmt. Ext";
+        IncrementVisible: Boolean;
 
     local procedure IanControlAppearance()
     begin
@@ -218,6 +252,10 @@ page 52203468 "Change Request Card"
             AssetVisible := true
         else
             AssetVisible := false;
+        if Rec."Nature of Change" in [Rec."Nature of Change"::"Employment Terms"] then
+            IncrementVisible := true
+        else
+            IncrementVisible := false;
     end;
 }
 

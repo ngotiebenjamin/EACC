@@ -349,14 +349,16 @@ codeunit 52203476 "Payroll Processing"
                         curIncludeinNet := 0;
                         if prTransactionCodes."Is Formula" then begin
                             strExtractedFrml := fnPureFormula(strEmpCode, intMonth, intYear, prTransactionCodes.Formula);
-                            curTransAmount := Round(fnFormulaResult(strExtractedFrml), 1, '<');
+                            curTransAmount := (fnFormulaResult(strExtractedFrml));
+                            curTransAmount := PayrollRounding(curTransAmount);
                             prEmployeeTransactions.Amount := curTransAmount;
                             prEmployeeTransactions.Modify(true);
                         end else begin
                             curTransAmount := prEmployeeTransactions.Amount;
                         end;
                         if GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code") > 0 then begin
-                            curTransAmount := Round(GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code"), 1, '<');
+                            curTransAmount := (GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code"));
+                            curTransAmount := PayrollRounding(curTransAmount);
                             prEmployeeTransactions.Amount := curTransAmount;
                             prEmployeeTransactions.Modify(true);
                         end;
@@ -456,9 +458,11 @@ codeunit 52203476 "Payroll Processing"
                     end;
                 until prEmployeeTransactions.Next = 0;
             end;
+            if IsIncrementMonth(SelectedPeriod,strEmpCode) then
+            EffectNewEmploymentTerms(SelectedPeriod,strEmpCode);
 
-            curGrossPay := (curBasicPay + curTotAllowances + curSalaryArrears + curIncludeGross + CurGratuityAMount) - (CurSalaryRecoveryAmount + NonCashBenefits);
-            curTransAmount := Round(curGrossPay, 0.01, '>');
+            curGrossPay := (curBasicPay + curTotAllowances + curSalaryArrears + curIncludeGross) - (CurSalaryRecoveryAmount + NonCashBenefits);
+            curTransAmount := PayrollRounding(curGrossPay);
             RegularGrossPay := curTransAmount - NonregularPay;
             strTransDescription := 'Gross Pay';
             TGroup := 'GROSS PAY';
@@ -466,7 +470,8 @@ codeunit 52203476 "Payroll Processing"
             TSubGroupOrder := 0;
             fnUpdatePeriodTrans(strEmpCode, 'GPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
              intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, true);
-
+            
+            curTransAmount := PayrollRounding(RegularGrossPay);
             strTransDescription := 'Regular Pay';
             TGroup := 'Regular PAY';
             TGroupOrder := 4;
@@ -620,11 +625,12 @@ codeunit 52203476 "Payroll Processing"
             SpecialTransType::"Defined Contribution", false);//Self contrib Pension is 1 on [Special Transaction]
             if curPensionStaff > 0 then begin
                 if curPensionStaff > curMaxPensionContrib then
-                    curTransAmount := Round(curMaxPensionContrib, 1, '<')
+                    curTransAmount := PayrollRounding(curMaxPensionContrib)
                 else
-                    curTransAmount := Round(curPensionStaff, 1, '<');
+                    curTransAmount := PayrollRounding(curPensionStaff);
 
-                strTransDescription := 'Pension Relief';
+                // strTransDescription := 'Pension Relief';
+                strTransDescription := 'Defined Contribution';
                 TGroup := 'TAX CALCULATIONS';
                 TGroupOrder := 6;
                 TSubGroupOrder := 2;
@@ -806,16 +812,18 @@ codeunit 52203476 "Payroll Processing"
                 //                    + curPensionReliefAmount + SHIFAmount + HousingLevyAmount) + BenifitAmount + curMorgageRelief;//GR
             curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) - (curPensionStaff + curMorgageRelief);
             end else
-                curTaxablePay := curGrossPay + NonCashBenefits-curMorgageRelief;
-            
+                curTaxablePay := GetTaxablePay(SelectedPeriod, strEmpCode) - (curPensionStaff + curMorgageRelief);
+            // curTaxablePay := curGrossPay + NonCashBenefits-curMorgageRelief;
 
-            curTaxablePay := Round(curTaxablePay, 1, '>');
+
+            curTaxablePay := PayrollRounding(curTaxablePay);
             HREmp2.Reset;
             if HREmp2.Get(strEmpCode) then begin
                 if HREmp2.Disabled = true then
                     curTaxablePay := curTaxablePay - curDisabledLimit;
                     // curTransAmount -= 150000;
             end;
+            curTaxablePay := PayrollRounding(curTaxablePay);
             curTransAmount := curTaxablePay;
             strTransDescription := 'Taxable Pay';
             TGroup := 'TAX CALCULATIONS';
@@ -843,10 +851,10 @@ codeunit 52203476 "Payroll Processing"
                         //  blnPaysPaye:=FALSE;
                         //gr
                         if blnsIsSecondaryEmployee then
-                            curTaxCharged := fnGetEmployeePaye(curTaxablePay - curDisabledLimit, true)
+                            curTaxCharged := fnGetEmployeePaye(curTaxablePay, true)
                         else
-                            curTaxCharged := fnGetEmployeePaye(curTaxablePay - curDisabledLimit, false);
-                        curTaxCharged := Round(curTaxCharged,1,'>');
+                            curTaxCharged := fnGetEmployeePaye(curTaxablePay, false);
+                        curTaxCharged := PayrollRounding(curTaxCharged);
                         if curTaxCharged < 0 then
                             curTaxCharged := 0;
                         curTransAmount := curTaxCharged;
@@ -932,7 +940,7 @@ codeunit 52203476 "Payroll Processing"
                 curPAYE := curBasicPay * 0.3
             else
                 // MESSAGE(FORMAT(curBasicPay));
-                curPAYE := Round(curPAYE,1,'>');
+                curPAYE := PayrollRounding(curPAYE);
                 if not blnPaysPaye then curPAYE := 0; //Get statutory Exemption for the staff. If exempted from tax, set PAYE=0
             curTransAmount := curPAYE;
             PAYETransaction.Reset();
@@ -1083,28 +1091,27 @@ codeunit 52203476 "Payroll Processing"
                     end;
 
                     //End posting Details
-
-
+                    ProcessInterest(prEmployeeTransactions);
                     //Loan Calculation is Amortized do Calculations here -Monthly Principal and Interest Keeps on Changing
-                    if (prTransactionCodes."coop parameters" = prTransactionCodes."coop parameters"::loan) then begin
-                        curloanInt := 0;
-                        curloanInt := prEmployeeTransactions."Interest Amount";
-                        if curloanInt <> 0 then begin
-                            PREmpTrans_2.reset;
-                            PREmpTrans_2.setrange("Employee Code", strEmpCode);
-                            PREmpTrans_2.setrange("Transaction Code", prEmployeeTransactions."Transaction Code" + '-INT');
-                            if PREmpTrans_2.findfirst then begin
-                                PREmpTrans_2.amount := curloanint;
-                                PREmpTrans_2.modify;
-                            end else begin
-                                PREmpTrans_2.init;
-                                PREmpTrans_2.validate("Employee Code", strEmpCode);
-                                PREmpTrans_2.validate("transaction code", prEmployeeTransactions."Transaction Code" + '-INT');
-                                PREmpTrans_2.amount := curloanInt;
-                                PREmpTrans_2.insert(true);
-                            end;
-                        end;
-                    end;
+                    /*  if (prTransactionCodes."coop parameters" = prTransactionCodes."coop parameters"::loan) then begin
+                          curloanInt := 0;
+                          curloanInt := prEmployeeTransactions."Interest Amount";
+                          if curloanInt <> 0 then begin
+                              PREmpTrans_2.reset;
+                              PREmpTrans_2.setrange("Employee Code", strEmpCode);
+                              PREmpTrans_2.setrange("Transaction Code", prEmployeeTransactions."Transaction Code" + '-INT');
+                              if PREmpTrans_2.findfirst then begin
+                                  PREmpTrans_2.amount := curloanint;
+                                  PREmpTrans_2.modify;
+                              end else begin
+                                  PREmpTrans_2.init;
+                                  PREmpTrans_2.validate("Employee Code", strEmpCode);
+                                  PREmpTrans_2.validate("transaction code", prEmployeeTransactions."Transaction Code" + '-INT');
+                                  PREmpTrans_2.amount := curloanInt;
+                                  PREmpTrans_2.insert(true);
+                              end;
+                          end;
+                      end;*/
                     //Loan Calculation Amortized
 
                     case prTransactionCodes."Balance Type" of //[0=None, 1=Increasing, 2=Reducing]
@@ -1222,8 +1229,8 @@ codeunit 52203476 "Payroll Processing"
         //...Employer Deductions are used for reporting as cost to company BUT dont affect Net pay
         curNetPay := curNetPay - curTotCompanyDed; //******Get Company Deduction*****
 
-        curNetRnd_Effect := curNetPay - Round(curNetPay);
-        curNetPay := Round(curNetPay, 1, '<'); //Check here
+        //curNetRnd_Effect := curNetPay - PayrollRounding(curNetPay);
+        curNetPay := PayrollRounding(curNetPay); //Check here
         curTransAmount := curNetPay;
         strTransDescription := 'Net Pay';
         TGroup := 'NET PAY';
@@ -1243,7 +1250,8 @@ codeunit 52203476 "Payroll Processing"
     [Scope('Onprem')]
     procedure fnBasicPayProrated(strEmpCode: Code[20]; Month: Integer; Year: Integer; BasicSalary: Decimal; DaysWorked: Integer; DaysInMonth: Integer) ProratedAmt: Decimal
     begin
-        ProratedAmt := Round((DaysWorked / DaysInMonth) * BasicSalary, 1, '<');
+        ProratedAmt := ((DaysWorked / DaysInMonth) * BasicSalary);
+        ProratedAmt := PayrollRounding(ProratedAmt);
     end;
 
     Procedure ProratePay(PayPeriod: Date; AllowanceAmount: Decimal; StartDate: Date; EndDate: Date) ProratedAmt: Decimal
@@ -1262,18 +1270,22 @@ codeunit 52203476 "Payroll Processing"
             exit(allowanceAmount);
         if (StartDate > PayPeriod) and (EndDate < PayPeriod) then begin
             EligibleDays := (EndDate - StartDate) + 1;
-            ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+            ProratedAmt := (EligibleDays / DaysInMonth) * AllowanceAmount;
+            ProratedAmt := PayrollRounding(ProratedAmt);
             exit(ProratedAmt);
         end;
         if (StartDate <= PayPeriod) and (EndDate < EndMonth) then begin
             EligibleDays := (EndDate - PayPeriod) + 1;
-            ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+            ProratedAmt := ((EligibleDays / DaysInMonth) * AllowanceAmount);
+            ProratedAmt := PayrollRounding(ProratedAmt);
         end;
         if (StartDate > PayPeriod) and (EndDate >= EndMonth) then begin
             EligibleDays := (EndMonth - StartDate) + 1;
-            ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+            ProratedAmt := ((EligibleDays / DaysInMonth) * AllowanceAmount);
+            ProratedAmt := PayrollRounding(ProratedAmt);
         end;
-        ProratedAmt := Round((EligibleDays / DaysInMonth) * AllowanceAmount, 1, '<');
+        ProratedAmt := ((EligibleDays / DaysInMonth) * AllowanceAmount);
+        ProratedAmt := PayrollRounding(ProratedAmt);
         exit(ProratedAmt);
     end;
 
@@ -1354,9 +1366,9 @@ codeunit 52203476 "Payroll Processing"
         PRPeriodTransactions."Transaction Code" := TCode;
         PRPeriodTransactions."Group Text" := TGroup;
         PRPeriodTransactions."Transaction Name" := Description;
-        PRPeriodTransactions.Amount := Round(curAmount);
+        PRPeriodTransactions.Amount :=PayrollRounding(curAmount);
         PRPeriodTransactions.Balance := curBalance;
-        PRPeriodTransactions."Original Amount" := Round(PRPeriodTransactions.Balance);
+        PRPeriodTransactions."Original Amount" := PayrollRounding(PRPeriodTransactions.Balance);
         PRPeriodTransactions."Group Order" := GroupOrder;
         PRPeriodTransactions."Sub Group Order" := SubGroupOrder;
         PRPeriodTransactions.Membership := mMembership;
@@ -1470,23 +1482,19 @@ codeunit 52203476 "Payroll Processing"
                                 MortgageRelief := ((prTransactionCodes."Interest Rate" / 100) * prEmployeeTransactions.Balance) / 12;
                                 SpecialTransAmount := MortgageRelief;
                             end;
-
-                        //Dann
                         intSpecTransID::"Mortgage Relief":
                             begin
                                 //Intrest = 6%/12 * Curr Balance
-
                                 MortgageInterest := (prTransactionCodes."Interest Rate" / 100);
                                 MortgageRelief := ((prTransactionCodes."Interest Rate" / 100) * prEmployeeTransactions.Balance) / 12;
+                                MortgageRelief := Round(MortgageRelief,1,'<');
                                 SpecialTransAmount := MortgageRelief;
                             end;
-                    //Dann
-
                     end;
                 end;
             until prTransactionCodes.Next = 0;
         end;
-
+        SpecialTransAmount := PayrollRounding(SpecialTransAmount);
     end;
 
     [Scope('Onprem')]
@@ -1947,7 +1955,7 @@ codeunit 52203476 "Payroll Processing"
     begin
         pureformula := fnPureFormula(EmpCode, intMonth, intYear, Formula);
         curTransAmount := fnFormulaResult(pureformula); //Get the calculated amount
-        curTransAmount := Round(curTransAmount, 0.01, '>');
+        curTransAmount := PayrollRounding(curTransAmount);
     end;
 
     [Scope('Onprem')]
@@ -2088,7 +2096,7 @@ codeunit 52203476 "Payroll Processing"
             curLoanInt := 0;
 
         //Return the Amount
-        LnInterest := Round(curLoanInt, 1);
+        LnInterest := PayrollRounding(curLoanInt);
     end;
 
 
@@ -2833,6 +2841,200 @@ codeunit 52203476 "Payroll Processing"
         LeaveLedgerEntries.SetRange("Leave Type", HrLeaveJournalManagement.GetSickLeave());
         // LeaveLedgerEntries.SetRange(leav);
     end;
+
+
+    local Procedure ProcessInterest(PayrollEmployeeTransaction: Record "Payroll Employee Transaction")
+    var
+        PayrollTransactionCodes: Record "Payroll Transaction Code";
+        PayrollEmployeeTransactionb: Record "Payroll Employee Transaction";
+        PayrollEmployeeTransactionc: Record "Payroll Employee Transaction";
+    begin
+        PayrollTransactionCodes.Reset();
+        PayrollTransactionCodes.SetRange("Transaction Code", PayrollEmployeeTransaction."Transaction Code");
+        PayrollTransactionCodes.SetRange("Transaction Type", PayrollTransactionCodes."Transaction Type"::Deduction);
+        if PayrollTransactionCodes.FindFirst() then begin
+            ///PayrollEmployeeTransaction.Validate("Transaction Code");
+            PayrollEmployeeTransaction."Interest Amount" := PayrollEmployeeTransaction.Balance * (PayrollTransactionCodes."Interest Percentage" / 100);
+            IF PayrollEmployeeTransaction."Exempt from Interest" then
+                PayrollEmployeeTransaction."Interest Amount" := 0;
+            PayrollEmployeeTransaction.Modify();
+            PayrollEmployeeTransactionb.Reset();
+            PayrollEmployeeTransactionb.SetRange("Employee Code", PayrollEmployeeTransaction."Employee Code");
+            PayrollEmployeeTransactionb.SetRange("Payroll Period", PayrollEmployeeTransaction."Payroll Period");
+            PayrollEmployeeTransactionb.SetRange("Transaction Code", PayrollTransactionCodes."Interest Code");
+            if PayrollEmployeeTransactionb.FindFirst() then begin
+                PayrollEmployeeTransactionb.Validate("Amount", PayrollEmployeeTransaction."Interest Amount");
+                PayrollEmployeeTransactionb.Modify();
+            end else begin
+                if PayrollEmployeeTransaction."Interest Amount" <= 0 then
+                    exit;
+                PayrollEmployeeTransactionC.Init();
+                PayrollEmployeeTransactionC.Validate("Employee Code", PayrollEmployeeTransaction."Employee Code");
+                PayrollEmployeeTransactionC.Validate("Payroll Period", PayrollEmployeeTransaction."Payroll Period");
+                PayrollEmployeeTransactionC.Validate("Transaction Code", PayrollTransactionCodes."Interest Code");
+                PayrollEmployeeTransactionC.Validate("Amount", PayrollEmployeeTransaction."Interest Amount");
+                PayrollEmployeeTransactionC.Insert(true);
+            end;
+        end;
+    end;
+
+
+    Procedure EffectNewEmploymentTerms(PayPeriod: Date; EmpNo: Code[20])
+    var
+        EmployeeChangeRequest: Record "Employee Change Request";
+        EmployeeChangeRequestb: Record "Employee Change Request";
+        PayrollScale: Record "Employee Payroll Scales";
+        ScaleSteps: Record "Salary Scale Pointers";
+        IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollPeriodTransaction: Record "Payroll Period Transaction";
+        Emp: Record Employee;
+        PrevBasic: Decimal;
+        NewBasic: Decimal;
+        EndMonth: Date;
+        EffectiveDate: Date;
+        BasicPay: Decimal;
+        PrevTransAmount: Decimal;
+        CurrTransAmount: Decimal;
+        TransAmount: Decimal;
+        Earnings: Record "Payroll Transaction Code";
+
+    begin
+        EndMonth := CalcDate('<CM>', PayPeriod);
+        EmployeeChangeRequest.Reset();
+        EmployeeChangeRequest.SetCurrentKey("Effective Date");
+        EmployeeChangeRequest.SetAscending("Effective Date", false);
+        EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::"Employment Terms");
+        EmployeeChangeRequest.SetRange("Employee No", EmpNo);
+        EmployeeChangeRequest.SetRange("Approval Status", EmployeeChangeRequest."Approval Status"::Approved);
+        if EmployeeChangeRequest.Findlast then begin
+            EffectiveDate := EmployeeChangeRequest."Effective Date";
+            Emp.Get(EmployeeChangeRequest."Employee No");
+            //Effect Basic Pay
+            PrevBasic := GetBasicSalary(EmployeeChangeRequest."Current Grade", EmployeeChangeRequest."Current Step", Emp."Employee Posting Group");
+            NewBasic := GetBasicSalary(EmployeeChangeRequest."New Grade", EmployeeChangeRequest."Current Step", Emp."Employee Posting Group");
+            //Prorate Current & previous Basic
+            BasicPay := ProratePay(PayPeriod, NewBasic, EffectiveDate, EndMonth) + ProratePay(PayPeriod, PrevBasic, PayPeriod, EffectiveDate);
+            PayrollPeriodTransaction.Reset();
+            PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
+            PayrollPeriodTransaction.SetRange("Employee Code", EmpNo);
+            PayrollPeriodTransaction.SetRange("Transaction Code", 'BPAY');
+            if PayrollPeriodTransaction.FindFirst() then begin
+                PayrollPeriodTransaction.Validate(Amount, BasicPay);
+                PayrollPeriodTransaction.Modify();
+            end else begin
+                PayrollPeriodTransaction.Init();
+                PayrollPeriodTransaction.Validate("Employee Code", EmpNo);
+                PayrollPeriodTransaction.Validate("Transaction Code", 'BPAY');
+                PayrollPeriodTransaction.Validate(Amount, BasicPay);
+                PayrollPeriodTransaction.Validate("Payroll Period", PayPeriod);
+                PayrollPeriodTransaction.Insert(true);
+            end;
+
+            PayrollEmployeeTransaction.Reset();
+            PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+            PayrollEmployeeTransaction.SetRange("Payroll Period", PayPeriod);
+            if PayrollEmployeeTransaction.FindSet() then begin
+                repeat
+                    Earnings.Reset();
+                    Earnings.SetRange("Transaction Code", PayrollEmployeeTransaction."Transaction Code");
+                    Earnings.SetRange("Transaction Type", Earnings."Transaction Type"::Income);
+                    if Earnings.FindFirst() then begin
+                        IncomeDeductionConfiguration.Reset();
+                        IncomeDeductionConfiguration.SetRange(Scale, EmployeeChangeRequest."New Grade");
+                        IncomeDeductionConfiguration.SetRange("Employee Posting Group", Emp."Employee Posting Group");
+                        IncomeDeductionConfiguration.SetRange("Transaction Code", PayrollEmployeeTransaction."Transaction Code");
+                        if IncomeDeductionConfiguration.FindFirst() then begin
+                            CurrTransAmount := IncomeDeductionConfiguration.Amount;
+                        end;
+                        IncomeDeductionConfiguration.Reset();
+                        IncomeDeductionConfiguration.SetRange(Scale, EmployeeChangeRequest."Current Grade");
+                        IncomeDeductionConfiguration.SetRange("Employee Posting Group", Emp."Employee Posting Group");
+                        IncomeDeductionConfiguration.SetRange("Transaction Code", PayrollEmployeeTransaction."Transaction Code");
+                        if IncomeDeductionConfiguration.FindFirst() then begin
+                            PrevTransAmount := IncomeDeductionConfiguration.Amount;
+                        end;
+
+                        TransAmount := ProratePay(PayPeriod, CurrTransAmount, EffectiveDate, EndMonth) + ProratePay(PayPeriod, PrevTransAmount, PayPeriod, EffectiveDate);
+                        PayrollEmployeeTransaction.Amount := TransAmount;
+                        PayrollEmployeeTransaction.Modify();
+                    end;
+                until PayrollEmployeeTransaction.Next() = 0;
+            end;
+
+        end;
+    end;
+
+    Procedure GetTransactionAmount(Grade: Code[20]; EmpPostingGroup: Code[20]; TransCode: Code[20]): Decimal
+    var
+        IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+    begin
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetRange(Scale, Grade);
+        IncomeDeductionConfiguration.SetRange("Employee Posting Group", EmpPostingGroup);
+        IncomeDeductionConfiguration.SetRange("Transaction Code", TransCode);
+        if IncomeDeductionConfiguration.FindFirst() then begin
+            exit(IncomeDeductionConfiguration.Amount);
+        end else begin
+            exit;
+        end;
+    end;
+
+    Procedure GetBasicSalary(Grade: Code[20]; Step: Code[20]; EmpPostingGroup: Code[20]): Decimal
+    var
+        SalaryScalePointers: Record "Salary Scale Pointers";
+    begin
+        SalaryScalePointers.Reset();
+        SalaryScalePointers.SetRange(Scale, Grade);
+        SalaryScalePointers.SetRange(Step, Step);
+        SalaryScalePointers.SetRange("Employee Posting Group", EmpPostingGroup);
+        if SalaryScalePointers.FindFirst() then begin
+            exit(SalaryScalePointers."Basic Pay");
+        end else begin
+            exit;
+        end;
+    end;
+
+    procedure IsIncrementMonth(PayPeriod: Date; EmpNo: Code[20]): Boolean
+    var
+        EmployeeChangeRequest: Record "Employee Change Request";
+        EmployeeChangeRequestb: Record "Employee Change Request";
+    begin
+        EmployeeChangeRequest.Reset();
+        EmployeeChangeRequest.SetCurrentKey("Effective Date");
+        EmployeeChangeRequest.SetAscending("Effective Date", false);
+        EmployeeChangeRequest.SetRange("Employee No", EmpNo);
+        EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::"Employment Terms");
+        EmployeeChangeRequest.SetRange("Effective Date", PayPeriod);
+        EmployeeChangeRequest.SetRange("Approval Status", EmployeeChangeRequest."Approval Status"::Approved);
+        if EmployeeChangeRequest.FindLast() then begin
+            if (Date2DMY(EmployeeChangeRequest."Effective Date", 2) = Date2DMY(PayPeriod, 2)) and (Date2DMY(EmployeeChangeRequest."Effective Date", 3) = Date2DMY(PayPeriod, 3)) then begin
+                exit(true);
+            end else begin
+                exit(false);
+            end;
+        end else
+            exit(false);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", OnBeforesendEmployeeChangeRequestForApproval, '', false, false)]
+    procedure OnBeforesendEmployeeChangeRequestForApproval(var EmployeeChangeRequest: Record "Employee Change Request")
+    var
+        UserSetup: Record "User Setup";
+    begin
+        Case EmployeeChangeRequest."Nature of Change" of
+            EmployeeChangeRequest."Nature of Change"::"Employment Terms":
+                begin
+                    UserSetup.get(UserId);
+                    if not UserSetup."Is Payroll Admin" then
+                        error('You are not allowed to send this request for approval. Please contact your Payroll Admin.');
+                    EmployeeChangeRequest.Testfield("Effective Date");
+                    EmployeeChangeRequest.TestField("New Step");
+                    EmployeeChangeRequest.TestField("New Grade");
+                end;
+        end;
+    end;
+
 
 }
 

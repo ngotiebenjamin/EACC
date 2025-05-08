@@ -33,6 +33,10 @@ page 52203530 "Employee Earning & Deductions"
                 {
                     Editable = true;
                 }
+                field("Exempt from Interest";Rec."Exempt from Interest")
+                {
+                    Applicationarea = all;
+                }
                 field("Period Month"; Rec."Period Month")
                 {
                     Editable = false;

@@ -144,6 +144,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
     procedure RunWorkflowOnSendEmployeeChangeRequestForApproval(var EmployeeChangeRequest: Record "Employee Change Request")
     begin
+        OnBeforesendEmployeeChangeRequestForApproval(EmployeeChangeRequest);
         WorkflowManagement.HandleEvent(RunWorkflowOnSendEmployeeChangeRequestForApprovalCode, EmployeeChangeRequest);
     end;
 
@@ -163,6 +164,12 @@ codeunit 52203488 "Workflow Event Handling Ext"
     procedure RunWorkflowOnCancelEmployeeChangeRequestApprovalRequestCode(): Code[128]
     begin
         exit(UpperCase('RunWorkflowOnCancelEmployeeChangeRequestApprovalRequest'));
+    end;
+    
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforesendEmployeeChangeRequestForApproval(var EmployeeChangeRequest: Record "Employee Change Request")
+    begin
+
     end;
 
     local procedure "*******************Leave Application****************"()

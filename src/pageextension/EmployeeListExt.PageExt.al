@@ -1,5 +1,6 @@
 pageextension 52203426 "Employee List Ext" extends "Employee List"
 {
+    //DeleteAllowed = false;
     PromotedActionCategories = 'New,Process,Report,Employee,Navigate,Request Approval,Workflow,Attachments';
 
     layout

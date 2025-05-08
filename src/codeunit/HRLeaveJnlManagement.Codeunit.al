@@ -382,5 +382,24 @@ codeunit 52203458 "HR Leave Jnl Management"
             exit(LeaveType.Code);
         Error('Sick Leave Type not found'); 
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", OnbeforesendLeaveAppForApproval, '', false, false)]
+    Procedure CheckIsReleivingSomeoneOnLeave(LeaveApp: Record "Leave Application")
+    var
+        LeaveApplicationb: Record "Leave Application";
+        LeaveType: Record "Leave Types";
+        Emp: Record Employee;
+    begin
+        LeaveApplicationb.Reset();
+        LeaveApplicationb.SetRange(Reliever, LeaveApp."Employee No");
+        LeaveApplicationb.SetFilter(Status, '%1|%2', LeaveApplicationb.Status::Approved, LeaveApplicationb.Status::"Pending Approval");
+        LeaveApplicationb.SetFilter("Start Date", '<=%1', LeaveApp."Start Date");
+        LeaveApplicationb.SetFilter("end Date", '>=%1', LeaveApp."End Date");
+        if LeaveApplicationb.FindFirst() then begin
+            if Emp.Get(LeaveApp."Employee No") then begin
+                Error('You have relieved %1 between %2 and %3 for %4 ', Emp.FullName(), LeaveApplicationb."Start Date", LeaveApplicationb."End Date", LeaveApplicationb."Leave Code");
+            end;
+        end;
+    end;
 }
 

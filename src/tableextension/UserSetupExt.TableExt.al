@@ -12,6 +12,8 @@ tableextension 52203435 "User Setup Ext" extends "User Setup"
                 Employee: Record Employee;
                 UserSetUp: Record "User Setup";
             begin
+                if Rec."Employee No." = '' then
+                exit;
                 UserSetUp.Reset();
                 UserSetUp.SetRange("Employee No.",Rec."Employee No.");
                 UserSetUp.SetFilter("User ID", '<>%1', Rec."User ID");

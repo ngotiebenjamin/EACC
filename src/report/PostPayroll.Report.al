@@ -33,13 +33,16 @@ report 52203566 "Post Payroll"
     }
 
     trigger OnPreReport()
+    var
+    PostPayroll: Codeunit "Post Payroll";
     begin
         if SelectedPeriod = 0D then
             Error('You must specify the date');
 
         if PostingDate = 0D then
             Error('You must specify the posting date');
-
+            PostPayroll.PostPayroll(SelectedPeriod);
+            exit;
         JournalTemplate := 'GENERAL';
         JournalBatch := 'PAYROLL';
         IanSoftFactory.IanCreateGeneralJournalBatch(JournalTemplate, JournalBatch);

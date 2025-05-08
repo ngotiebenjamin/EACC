@@ -157,9 +157,9 @@ page 52203621 "HR Role Center"
                 action("Inactive Employees List")
                 {
                     ApplicationArea = all;
-                    Caption = 'Inactive Contract Employees';
+                    Caption = 'Inactive Employees';
                     RunObject = Page "Employee List";
-                    RunPageLink = "Employee Status" = const(Inactive), "Nature Of Employment" = const(contract);
+                    RunPageLink = "Employee Status" = const(Inactive);//, "Nature Of Employment" = const(contract);
                 }
                 action("Terminated Employees List")
                 {
