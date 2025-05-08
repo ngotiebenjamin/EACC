@@ -33,7 +33,7 @@ page 52203458 "Asset Asignment List"
                 {
                     Applicationarea = all;
                 }
-                field("Craeted By"; Rec."Craeted By")
+                field("Created By"; Rec."Created By")
                 {
                     Applicationarea = all;
                 }
