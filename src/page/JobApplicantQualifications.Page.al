@@ -27,6 +27,15 @@ page 52203654 "Job Applicant Qualifications"
                 {
                     Applicationarea = all;
                 }
+                field(Attainment; Rec.Attainment)
+                {
+                    Caption = 'Attainment';
+                    Applicationarea = all;
+                }
+                field(Specialization;Rec.Specialization)
+                {
+                    Applicationarea = all;
+                }
                 field("From Date"; Rec."From Date")
                 {
                     Applicationarea = all;

@@ -93,7 +93,7 @@ table 52203577 "Job Applicant Qualification"
         }
         field(17; "Academic Qualification"; Text[150])
         {
-            
+            Caption = 'Course/Program';
             TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD(Level));
         }
         field(18; "Professional Examiner"; Text[100])
@@ -105,6 +105,14 @@ table 52203577 "Job Applicant Qualification"
         {
             
             TableRelation = "Academic Sectors".Sector;
+        }
+        field(20;Attainment; Text[50])
+        {
+            TableRelation = "Academic Grade".Grade where(Level = FIELD(Level));
+        }
+        field(21;Specialization; Text[150])
+        {
+
         }
     }
 

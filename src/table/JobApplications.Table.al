@@ -933,7 +933,7 @@ table 52203580 "Job Applications"
         field(70057; "Job Application status"; Option)
         {
             DataClassification = CustomerContent;
-            OptionCaption = 'Application,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited';
+            OptionCaption = 'Draft,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited';
             OptionMembers = Application,"Long Listed",Shortlisted,Interview,"Offer Letter","Regret Letter",Employed,Unsuccessful,Submited;
         }
         field(70058; "Requisition No"; Code[20])
@@ -943,8 +943,17 @@ table 52203580 "Job Applications"
             trigger OnValidate()
             var
             JobApplicationManagement: Codeunit "Job Application Management";
+            JobRequisition: Record "Job Requisition";
             begin
+                JobRequisition.Reset();
+                JobRequisition.SetRange("Requisition No", "Requisition No");
+                if JobRequisition.FindFirst() then begin
+                    Rec."Reference No" := JobRequisition."Reference No";
+                    Rec."Job Applying For" := JobRequisition."Job Description";
+                end;
+                JobApplicationManagement.ValidateApplicationNo(Rec);
                 JobApplicationManagement.InitsychometricQuestions(Rec);
+
             end;
         }
         field(70059; "Profile No"; Code[20])
@@ -1033,6 +1042,10 @@ table 52203580 "Job Applications"
          field(90020;"Sub County";Text[30])
         {
             TableRelation = "Sub-Counties"."Sub-County" where(County = field(County));
+        }
+        field(90021;"Reference No";Text[50])
+        {
+    
         }
     }
 

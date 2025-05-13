@@ -12,7 +12,7 @@ table 52203490 "Employee Change Request"
         field(2; "Nature of Change"; Option)
         {
             
-            OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,salary Increment,Contract Change Condition,Employment Terms';
+            OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,Payment Terms,Contract Change Condition,Employment Terms';
             OptionMembers = " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","Payment Terms","Contract Change Condition","Employment Terms";
 
             trigger OnValidate()

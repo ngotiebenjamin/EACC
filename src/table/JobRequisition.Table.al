@@ -325,6 +325,11 @@ table 52203584 "Job Requisition"
                 Validate("Requisition Period",Factory.DaysToDateFormula(Rec."Requisition Days"));
             end;
         }
+        field(92;"Reference No";Text[50])
+        {
+            
+        }
+       
     }
 
     keys

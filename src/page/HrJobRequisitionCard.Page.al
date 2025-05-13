@@ -16,6 +16,10 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Applicationarea = all;
                 }
+                field("Reference No";Rec."Reference No")
+                {
+                    Applicationarea = all;
+                }
                 field("Job Id"; Rec."Job Id")
                 {
                     Applicationarea = all;

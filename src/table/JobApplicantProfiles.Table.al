@@ -143,6 +143,7 @@ table 52203576 "Job Applicant Profiles"
                 MailManagement: Codeunit "Mail Management";
             begin
                 MailManagement.ValidateEmailAddressField("E-Mail");
+                JobApplicationManagement.ValidateApplicantEmailAddress(Rec);
             end;
         }
         field(16; "Alt. Address Code"; Code[10])
@@ -469,13 +470,13 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70000; "Full Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70001; "National ID"; Code[10])
         {
-            DataClassification = CustomerContent;
-
             trigger OnValidate()
+            var
+
             begin
                 if "National ID" = '' then
                     exit;
@@ -501,19 +502,20 @@ table 52203576 "Job Applicant Profiles"
 
                 if (HasUpper) or (HasLower) then
                     Error('National ID must be numeric');
+                JobApplicationManagement.ValidateApplicantID(Rec);
             end;
         }
         field(70002; Age; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70003; "Physical Address"; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70004; Grade; Code[10])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Employee Payroll Scales".Scale;
 
             trigger OnValidate()
@@ -610,17 +612,17 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70005; "Nature Of Employment"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,Contract,Permanent,Board,Secondary';
             OptionMembers = " ",Contract,Permanent,Board,Secondary;
         }
         field(70006; "Global Dimension 1 Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70007; "SHIF Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             begin
@@ -655,7 +657,7 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70008; "NSSF Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             begin
@@ -687,7 +689,7 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70009; "KRA Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+
 
             trigger OnValidate()
             begin
@@ -719,29 +721,29 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70010; "Marital Status"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,Single,Married,Separated,Divorced,Widow(er),Other';
             OptionMembers = " ",Single,Married,Separated,Divorced,"Widow(er)",Other;
         }
         field(70011; "Suspend Leave Application"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70012; "Suspend Pay"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70013; "Date of Leaving"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70014; Disabled; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70015; "Describe Disability"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70017; "Surrendered Imprest"; Integer)
         {
@@ -771,11 +773,11 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70020; "End of Probation Period"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70021; "End of Contract Date"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70022; "Annual Leave Balance"; Decimal)
         {
@@ -843,72 +845,72 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70030; "Max Imprest Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70031; "Global Dimension 3 Code"; Code[50])
         {
             CaptionClass = '1,1,3';
-            DataClassification = CustomerContent;
+
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(3),
                                                           Blocked = CONST(false));
         }
         field(70032; "Period To Retirement"; Text[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70033; "Job Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70034; "Service Period"; Text[40])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70035; "Payroll Scale"; Code[10])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Employee Payroll Scales".Scale;
         }
         field(70036; "Notice Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70037; "Maximum Applicable Trainings"; Integer)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70038; "FOSA Account No"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70039; "Reason For Pay Suspension"; Text[200])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70040; "Percentage To Hold"; Decimal)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70041; "Probabtion Extended By"; DateFormula)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70042; "New Probation Period End Date"; Date)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70043; "Reasons For Extension"; Text[250])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70044; "Bosa Account No"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70045; "User ID"; Code[50])
         {
             Caption = 'User ID';
-            DataClassification = CustomerContent;
+
             TableRelation = User."User Name";
 
             trigger OnLookup()
@@ -925,42 +927,42 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70046; "Probation Status"; Option)
         {
-            DataClassification = CustomerContent;
+
             OptionCaption = ' ,On Probation,Terminated,Confirmed,Extended';
             OptionMembers = " ","On Probation",Terminated,Confirmed,Extended;
         }
         field(70047; "Probation Period Extended"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70048; "Payroll Number"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(70049; "Board Member"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(70056; "Payment Methods"; Code[30])
         {
-            DataClassification = CustomerContent;
+
             TableRelation = "Payment Method".Code;
         }
         field(90000; Verified; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(90001; EmployeeNo; Code[20])
         {
-            DataClassification = CustomerContent;
+
         }
         field(90002; PortalId; Integer)
         {
-            DataClassification = CustomerContent;
+
         }
         field(90003; "Accepted Data Protec Terms"; Boolean)
         {
-            DataClassification = CustomerContent;
+
         }
         field(90004;"Sub County";Text[30])
         {
@@ -1068,6 +1070,7 @@ table 52203576 "Job Applicant Profiles"
     end;
 
     var
+        JobApplicationManagement: Codeunit "Job Application Management";
         HumanResSetup: Record "Human Resources Setup";
         Res: Record Resource;
         PostCode: Record "Post Code";

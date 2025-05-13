@@ -22,6 +22,7 @@ page 52203468 "Change Request Card"
                     trigger OnValidate()
                     begin
                         IanControlAppearance;
+                        CurrPage.Update();
                     end;
                 }
                 field("Employee No"; Rec."Employee No")
@@ -33,6 +34,7 @@ page 52203468 "Change Request Card"
                     Editable = false;
                     ApplicationArea = all;
                 }
+
                 field("Current Grade"; Rec."Current Grade")
                 {
                     Editable = false;
@@ -43,21 +45,25 @@ page 52203468 "Change Request Card"
                     Editable = false;
                     ApplicationArea = all;
                 }
-            
+                group("New Terms")
+                {
+                    ShowCaption = false;
+                    Visible = IncrementVisible;
                 field("New Grade"; Rec."New Grade")
                 {
-                 Visible = IncrementVisible;
+                    //  Visible = IncrementVisible;
                     ApplicationArea = all;
                 }
                 field("New Step"; Rec."New Step")
                 {
-                 Visible = IncrementVisible;
+                    //  Visible = IncrementVisible;
                     ApplicationArea = all;
                 }
                 field("Effective Date"; Rec."Effective Date")
                 {
-                Visible = IncrementVisible;
+                    // Visible = IncrementVisible;
                     ApplicationArea = all;
+                }
                 }
                 field("Current Job"; Rec."Current Job")
                 {

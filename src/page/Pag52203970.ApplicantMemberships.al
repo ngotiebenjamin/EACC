@@ -1,0 +1,55 @@
+page 52203970 "Applicant Memberships"
+{
+    ApplicationArea = All;
+    Caption = 'Applicant Memberships';
+    PageType = ListPart;
+    SourceTable = "Applicant Membership";
+  
+    layout
+    {
+        area(content)
+        {
+            repeater(General)
+            {
+                field("Applicant No."; Rec."Applicant No.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Membership Body"; Rec."Membership Body")
+                {
+                    ApplicationArea = All;
+                }
+                field("Membership Category";Rec."Membership Category")
+                {
+                    ApplicationArea = All;
+                }
+                field("Membership No";Rec."Membership No")
+                {
+                    ApplicationArea = All;
+                }
+                field("Renewal Frequency";Rec."Renewal Frequency")
+                {
+                    ApplicationArea = All;
+                }
+                field("Renewal Cost";Rec."Renewal Cost")
+                {
+                    ApplicationArea = All;
+                }
+                field("Other Membership";Rec."Other Membership")
+                {
+                    ApplicationArea=All;
+                }
+                  field("Document Link";Rec."Document Link")
+                {
+                    ApplicationArea = All;
+                  
+                }
+                field(Attached;Rec.Attached)
+                {
+                    ApplicationArea = All;
+                   
+                }
+            }
+        }
+    }
+}

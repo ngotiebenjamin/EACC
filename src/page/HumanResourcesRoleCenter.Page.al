@@ -528,7 +528,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Job Applicant Profile";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Shortlisting Committee")
                 {
@@ -538,17 +538,24 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Shortlisting Commitee";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Job Applications")
                 {
                     ApplicationArea = all;
-                    Caption = 'Job Applications';
+                    Caption = 'Draft Job Applications';
                     Image = Item;
-
-
                     RunObject = Page "Job Application List";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                    RunPageLink = "Job Application status" = filter(Application);
+                   
+                }
+                 action("Submitted Job Applications")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Submitted Job Applications';
+                    Image = Item;
+                    RunObject = Page "Job Application List";
+                    RunPageLink = "Job Application status" = filter(Submited);
                 }
                 action("Long Listed Applicants")
                 {
@@ -558,7 +565,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Long List Job Applicants";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Unsuccessful Applicants")
                 {
@@ -568,7 +575,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Unsuccessful Job Applicants";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Shortlisted Applicants")
                 {
@@ -578,7 +585,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "ShortListed Job Applicants";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Interview List")
                 {
@@ -588,7 +595,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Interview List";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Interviewing Commitee")
                 {
@@ -598,7 +605,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Interviewing Commitee";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Applicants Invited for Interview")
                 {
@@ -608,7 +615,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Aplcts Invited For Interview";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Applicants Sent Regret Letter")
                 {
@@ -618,7 +625,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Applicants Sent Regret Letter";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Applicants Offer Regret Letter")
                 {
@@ -628,7 +635,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Applicants Sent Offer Letter";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                     action("Applicants Reserved")
                 {
@@ -638,7 +645,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Reserved Applicants";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action("Job Applicants Employeed")
                 {
@@ -648,7 +655,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Employed Job Applicants";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 group(RecruitmentSetup)
                 {
@@ -671,7 +678,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Leave Application List";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action(Action100)
                 {
@@ -681,7 +688,7 @@ page 52203621 "HR Role Center"
 
 
                     RunObject = Page "Leave Recall List";
-                    ToolTip = 'View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.';
+                   
                 }
                 action(Action96)
                 {

@@ -3,6 +3,21 @@
   <file datatype="xml" source-language="en-US" target-language="en-US" original="EACC_HRMIS">
     <body>
       <group id="body">
+        <trans-unit id="Table 820675796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Academic Grade</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Academic Grade - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 820675796 - Field 2817493743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grade</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Academic Grade - Field Grade - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 820675796 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Academic Grade - Field Level - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3995012008 - Field 1794513243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Academic Sector</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -363,6 +378,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Allowance Tax Set Up - Field Tax Percentage - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 1384561781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applicant No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Applicant No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 1025054742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attached</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Attached - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 1255757841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Link</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Document Link - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 2204978838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership Body</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Membership Body - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 71893414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Membership Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 1304980429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Membership No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 3264180834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Other Membership</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Other Membership - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 313572916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renewal Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Reenewal Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1214728874 - Field 2501515902 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renewal Frequency</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Membership - Field Renewal Frequency - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2081930538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicant Professional Qualification</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -378,6 +443,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Prof Qualification - Field Attachement path - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2081930538 - Field 2045668856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Prof Qualification - Field Certificate No - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2081930538 - Field 4267449622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Attained</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -387,6 +457,11 @@
           <source>From Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Prof Qualification - Field From Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2081930538 - Field 2418789808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Institution/Company</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Prof Qualification - Field Institution - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2081930538 - Field 1999375254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Application No.</source>
@@ -402,6 +477,11 @@
           <source>Line No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Prof Qualification - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2081930538 - Field 729782515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ongoing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Prof Qualification - Field Ongoing - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2081930538 - Field 3514929846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Professional Examiner</source>
@@ -4103,10 +4183,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Approval Status - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="Table 2983019831 - Field 3586225669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Craeted By</source>
+        <trans-unit id="Table 2983019831 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created By</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Craeted By - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Created By - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2983019831 - Field 2389018819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created On</source>
@@ -4194,7 +4274,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Nature of Change - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2983019831 - Field 3741327130 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,salary Increment,Contract Change Condition,Employment Terms</source>
+          <source> ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,Payment Terms,Contract Change Condition,Employment Terms</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Nature of Change - Property OptionCaption</note>
         </trans-unit>
@@ -10139,7 +10219,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - NamedType Text000</note>
         </trans-unit>
         <trans-unit id="Table 2937000126 - Field 3995012008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Academic Qualification</source>
+          <source>Course/Program</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Academic Qualification - Property Caption</note>
         </trans-unit>
@@ -10147,6 +10227,11 @@
           <source>Attachement path</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Attachement path - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2937000126 - Field 81364991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attainment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Attainment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2937000126 - Field 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comment</source>
@@ -10232,6 +10317,11 @@
           <source>Sector</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Sector - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2937000126 - Field 1039960465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specialization</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Specialization - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2937000126 - Field 2565971985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>To Date</source>
@@ -10819,7 +10909,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applications - Field Job Application status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1540052202 - Field 2316623035 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Application,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited</source>
+          <source>Draft,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applications - Field Job Application status - Property OptionCaption</note>
         </trans-unit>
@@ -11057,6 +11147,11 @@
           <source> ,Positive,Negative,Conservative</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applications - Field Referee Response - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 1540052202 - Field 2928663782 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reference No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applications - Field Reference No - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1540052202 - Field 2948122607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition No</source>
@@ -11552,6 +11647,11 @@
           <source>Reasons For Requisition</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Reasons For Requisition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2197010885 - Field 2928663782 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reference No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Reference No - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2197010885 - Field 749305985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rejection Comments</source>
@@ -15267,6 +15367,26 @@
           <source>Profile No</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Member Applicant Entries - Field Profile No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2204978838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership Body</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Membership Body - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2204978838 - Field 633175764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Body</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Membership Body - Field Body - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 71893414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Membership Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 71893414 - Field 3702373668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Membership Category - Field Category - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2947380025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Microsoft Graph Setup</source>
@@ -23868,6 +23988,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Workflow Response Handling Ext - Method OnBeforeCreateMailAndDispatch - NamedType NoEmailAccountsErr</note>
         </trans-unit>
+        <trans-unit id="Page 2159248405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Academic Grades</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Academic Grades - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 218207903 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>New,Process,Report,Grants,Cost,Import,Notify</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24152,6 +24277,26 @@
           <source>Send Via Mail,Preview,Cancel</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Aplcts Invited For Interview - Action Send Offer Letter - Method OnAction - NamedType Text00001</note>
+        </trans-unit>
+        <trans-unit id="Page 2444796567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applicant Memberships</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Memberships - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3232274711 - Control 2045668856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Prof Qualifications - Control Certificate No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3232274711 - Control 2418789808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Institution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Prof Qualifications - Control Institution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3232274711 - Control 729782515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ongoing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Prof Qualifications - Control Ongoing - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3232274711 - Control 3514929846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Professional Examiner</source>
@@ -26498,100 +26643,50 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action150 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 973180276 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Invited for Interview - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 973180276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicants Invited for Interview</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Invited for Interview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 547339086 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Offer Regret Letter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 547339086 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicants Offer Letter</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Offer Regret Letter - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 444169853 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Reserved - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 444169853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicants Reserved</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Reserved - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 4181191706 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Sent Regret Letter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 4181191706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicants Sent Regret Letter</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Applicants Sent Regret Letter - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1413988261 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Interview List - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1413988261 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Interview List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Interview List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 147803412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Interviewing Commitee - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 147803412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Interviewing Commitee</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Interviewing Commitee - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 4009698765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Job Applicant Profiles - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 4009698765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Applicant Profiles</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Job Applicant Profiles - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1127856938 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Job Applicants Employeed - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1127856938 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Applicants Employeed</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Job Applicants Employeed - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1540052202 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Job Applications - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1540052202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Applications</source>
+          <source>Draft Job Applications</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Job Applications - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1260184594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Long Listed Applicants - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1260184594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Long Listed Applicants</source>
@@ -26603,30 +26698,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action RecruitmentSetup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 489927610 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Shortlisted Applicants - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 489927610 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shortlisted Applicants</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Shortlisted Applicants - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 1780150423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Shortlisting Committee - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 1780150423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shortlisting Committee</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Shortlisting Committee - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 4017120452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
+        <trans-unit id="Page 2066736455 - Action 1915546161 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Submitted Job Applications</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Unsuccessful Applicants - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Submitted Job Applications - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 4017120452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unsuccessful Job Applicants</source>
@@ -26643,20 +26728,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action62 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 604304905 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action100 - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 604304905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Recall Applications</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action100 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2066736455 - Action 598289752 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Action93 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 598289752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Applications</source>
@@ -29013,6 +29088,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Interviewing Committee Card - Action SendApprovalRequest - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1690770347 - Control 81364991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attainment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Qualifications - Control Attainment - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1690770347 - Control 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -29422,6 +29502,26 @@
           <source>You do not have required permissions to access this Page.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Medical Types Setup - NamedType Text000</note>
+        </trans-unit>
+        <trans-unit id="Page 1192065192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership Bodies</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Membership Bodies - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1192065192 - Control 633175764 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Body field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Membership Bodies - Control Body - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3983791288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Membership Categories</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Membership Categories - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3983791288 - Control 3702373668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Category field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Membership Categories - Control Category - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2093253928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mortgage Card</source>

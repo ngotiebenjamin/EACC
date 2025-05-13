@@ -1585,6 +1585,39 @@ codeunit 52203473 "Job Application Management"
             exit(Company.Name);
         end;
 
+        Procedure ValidateApplicantID(ApplicantProfile: Record "Job Applicant Profiles")
+        var
+        ApplicantProfileB: Record "Job Applicant Profiles";
+        begin
+            ApplicantProfileB.Reset();
+            ApplicantProfileB.SetRange("National ID", ApplicantProfile."National ID");
+            ApplicantProfileB.SetFilter("No.",'<>%1', ApplicantProfile."No.");
+            if ApplicantProfileB.FindFirst() then
+                Error('Applicant with ID [%1] already exists', ApplicantProfile."National ID");
+        end;
+
+    procedure ValidateApplicantEmailAddress(ApplicantProfile: Record "Job Applicant Profiles")
+    var
+        ApplicantProfileB: Record "Job Applicant Profiles";
+    begin
+        ApplicantProfileB.Reset();
+        ApplicantProfileB.SetRange("E-Mail", ApplicantProfile."E-Mail");
+        ApplicantProfileB.SetFilter("No.",'<>%1', ApplicantProfile."No.");
+        if ApplicantProfileB.FindFirst() then
+            Error('Applicant with email [%1] already exists', ApplicantProfile."E-Mail");
+    end;
+
+    procedure ValidateApplicationNo(JobApplication: Record "Job Applications")
+    var
+        JobApplicationB: Record "Job Applications";
+    begin
+        JobApplicationB.Reset();
+        JobApplicationB.SetRange("Requisition No", JobApplication."Requisition No");
+        JobApplicationB.SetRange("National ID", JobApplication."National ID");
+        JobApplicationB.SetFilter("No.",'<>%1', JobApplication."No.");
+        if JobApplicationB.FindFirst() then
+            Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
+    end;
 
 }
 

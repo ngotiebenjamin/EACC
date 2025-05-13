@@ -64,6 +64,21 @@ table 52203779 "Applicant Prof Qualification"
             Caption = 'Specialization';
             
         }
+        field(12;Institution; Text[250])
+        {
+            Caption = 'Institution/Company';
+            
+        }
+        field(13;"Certificate No"; Text[50])
+        {
+            Caption = 'Certificate No.';
+            
+        }
+        field(14;Ongoing; Boolean)
+        {
+            Caption = 'Ongoing';
+            
+        }
     }
     keys
     {
