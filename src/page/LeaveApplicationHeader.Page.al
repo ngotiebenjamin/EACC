@@ -13,6 +13,10 @@ page 52203675 "Leave Application Header"
         {
             group(General)
             {
+                 field("Reference No.";Rec."Reference No.")
+                {
+                    Applicationarea = all;
+                }
                 field("Employee No"; Rec."Employee No")
                 {
                     Applicationarea = all;

@@ -15,7 +15,7 @@ table 52203781 "Job Application Qualification"
         }
         field(3; Level; Text[50])
         {
-            Caption = 'Qualification Code';
+            Caption = 'Level';
             TableRelation = "Education Level".Level;
 
             trigger OnValidate()
@@ -104,10 +104,19 @@ table 52203781 "Job Application Qualification"
             
             TableRelation = "Academic Sectors".Sector;
         }
-          field(20; "Job Application No"; Code[20])
+         field(20;Attainment; Text[50])
+        {
+            TableRelation = "Academic Grade".Grade where(Level = FIELD(Level));
+        }
+        field(21;Specialization; Text[150])
+        {
+
+        }
+          field(22; "Job Application No"; Code[20])
         {
          
         }
+        
     }
 
     keys

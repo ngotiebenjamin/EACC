@@ -933,7 +933,7 @@ table 52203580 "Job Applications"
         field(70057; "Job Application status"; Option)
         {
             DataClassification = CustomerContent;
-            OptionCaption = 'Draft,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited';
+            OptionCaption = 'Application,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited';
             OptionMembers = Application,"Long Listed",Shortlisted,Interview,"Offer Letter","Regret Letter",Employed,Unsuccessful,Submited;
         }
         field(70058; "Requisition No"; Code[20])

@@ -401,5 +401,21 @@ codeunit 52203458 "HR Leave Jnl Management"
             end;
         end;
     end;
+
+    procedure GetNextLeaveApplicationNo(ApplicationNo: Code[20]; Calendar: Code[30]; EmpNo: Code[20]) ReferenceNo: Text
+    var
+        LeaveApplication: Record "Leave Application";
+        LeaveCount: Integer;
+    begin
+        LeaveApplication.Reset();
+        LeaveApplication.SetRange("Employee No", EmpNo);
+        LeaveApplication.SetFilter("Application No", '<>%1', ApplicationNo);
+        LeaveApplication.SetFilter("Leave Calender Code", Calendar);
+        if LeaveApplication.FindSet() then begin
+            LeaveCount := LeaveApplication.Count();
+        end;
+        ReferenceNo := Calendar  + '-' + EmpNo + '-' + Format(LeaveCount + 1);
+
+    end;
 }
 

@@ -13,6 +13,8 @@ table 52203602 "leave Application"
             TableRelation = Employee;
 
             trigger OnValidate()
+            var
+                HrLeaveJournalManagement: Codeunit "HR Leave Jnl Management";
             begin
 
                 if Employee.Get("Employee No") then begin
@@ -37,8 +39,7 @@ table 52203602 "leave Application"
                 UserSetup.SetRange("Employee No.", Rec."Employee No");
                 if UserSetup.FindFirst() then
                     "User ID" := UserSetup."User ID";
-
-
+                Rec."Reference No." := HrLeaveJournalManagement.GetNextLeaveApplicationNo(Rec."Application No", Rec."Leave Calender Code", Rec."Employee No");
                 EmployeeLeaveApplication.Reset();
                 EmployeeLeaveApplication.SetRange("Employee No", Rec."Employee No");
                 EmployeeLeaveApplication.SetFilter(Status, '%1|%2', EmployeeLeaveApplication.Status::New, EmployeeLeaveApplication.Status::"Pending Approval");
@@ -677,7 +678,11 @@ table 52203602 "leave Application"
         }
         field(70009; "Global Dimension 4 Code"; Code[50])
         {
-            
+
+        }
+        field(70010; "Reference No."; Code[50])
+        {
+
         }
     }
 
@@ -690,6 +695,14 @@ table 52203602 "leave Application"
 
     fieldgroups
     {
+        fieldgroup(Brick;"Reference No.","Employee No", "Employee Name","Leave Code", "Application No", "Days Applied", "Application Date", Status, "Start Date", "End Date" )
+        {
+        }
+        fieldgroup(DropDown;"Reference No.","Employee No", "Employee Name","Leave Code", "Application No", "Days Applied", "Application Date", Status, "Start Date", "End Date")
+        {
+            
+        }
+       
     }
 
     trigger OnDelete()

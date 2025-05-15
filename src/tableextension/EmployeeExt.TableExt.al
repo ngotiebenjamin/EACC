@@ -1005,7 +1005,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
 
         }
-        field(71022; "Overview Manager"; Code[20])
+        field(71022; "Supervisor [2]"; Code[20])
         {
 
             TableRelation = Employee;

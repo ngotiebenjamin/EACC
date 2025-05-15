@@ -13,8 +13,9 @@ table 52203612 "leave Recall"
 
             trigger OnValidate()
             begin
-
                 if Employee.Get("Employee No") then begin
+                    if Employee."No." = Rec."Supervisor Code" then
+                        Error('You cannot recall yourself');
                     Employee.TestField(Status, Employee.Status::Active);
                     Employee.TestField("Suspend Leave Application", false);
                     HumanResourcesSetup.Get;
@@ -85,10 +86,10 @@ table 52203612 "leave Recall"
         field(47; "Supervisor Code"; Code[100])
         {
             Editable = false;
+            Caption = 'Supervisor Staff No.';
 
             trigger OnValidate()
             begin
-                //TBL LM 1.0 VKP 26/08/2016 START
                 if UserSetup.Get("Supervisor Code") then begin
 
                     if Employee.Get(UserSetup."Employee No.") then
@@ -174,7 +175,7 @@ table 52203612 "leave Recall"
         }
         field(57; "Leave Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             InitValue = 'ANNUAL';
             TableRelation = "Leave Types".Code;
 
@@ -234,7 +235,7 @@ table 52203612 "leave Recall"
         }
         field(58; "Days Applied"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = true;
 
             trigger OnValidate()
@@ -323,7 +324,7 @@ table 52203612 "leave Recall"
         }
         field(59; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
@@ -425,7 +426,7 @@ table 52203612 "leave Recall"
         }
         field(60; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
@@ -515,28 +516,28 @@ table 52203612 "leave Recall"
         }
         field(70; "Application Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(71; "Leave balance"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(73; "User ID"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(74; "Half Day on Start Date"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(75; "Half Day on End Date"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(76; "Total No Of Days"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = true;
 
             trigger OnValidate()
@@ -604,17 +605,17 @@ table 52203612 "leave Recall"
         }
         field(77; Holidays; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(78; "Weekend Days"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(79; Days; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
@@ -686,7 +687,7 @@ table 52203612 "leave Recall"
         }
         field(80; "Balance After"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
 
             trigger OnValidate()
@@ -746,44 +747,44 @@ table 52203612 "leave Recall"
         field(90; "Global Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,1,2';
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
         }
         field(91; "System Entry"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(92; "Leave Type Decription"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(93; "Appointment Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(94; "Phone No."; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(95; "E-Mail Address"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(96; Grade; Code[10])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(97; "Exceeds Complement"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(98; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(99; "Leave No.To Recall"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "leave Application"."Application No" WHERE(Status = CONST(Approved),
                                                                         Posted = CONST(true),
                                                                         "Employee No" = FIELD("Employee No"),
@@ -826,11 +827,11 @@ table 52203612 "leave Recall"
         }
         field(100; "Recall as from"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(101; "Days To Recall"; Integer)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -848,8 +849,9 @@ table 52203612 "leave Recall"
         }
         field(102; "Balance To recall"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
+        
     }
 
     keys
@@ -870,13 +872,6 @@ table 52203612 "leave Recall"
 
     trigger OnInsert()
     begin
-        //  leaveRecalls.Reset();
-        //  leaveRecalls.SETRANGE("Created By",USERID);
-        //  leaveRecalls.SETRANGE(Status,EmployeeLeaveApplication.Status::New);
-        //  IF leaveRecalls.FindFirst() then
-        //    ERROR('You cannot create another leave recall until leave No. %1 has been approved',leaveRecalls."Recall No");
-
-
         LeaveSetup.Get;
         LeaveSetup.TestField("Leave Recall");
         if "Recall No" = '' then begin
@@ -887,7 +882,7 @@ table 52203612 "leave Recall"
         if not IanSoftFactory.IanIsWebServiceUser(UserId) then begin
             UserSetup.Get(UserId);
             UserSetup.TestField("Employee No.");
-            "Employee No" := UserSetup."Employee No.";
+            "Supervisor Code" := UserSetup."Employee No.";
         end;
         Validate("Employee No");
         "User ID" := UserId;

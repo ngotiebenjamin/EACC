@@ -15,6 +15,10 @@ page 52203676 "Leave Application List"
         {
             repeater(Group)
             {
+                field("Reference No.";Rec."Reference No.")
+                {
+                    Applicationarea = all;
+                }
                 field("Employee No"; Rec."Employee No")
                 {
                     Applicationarea = all;

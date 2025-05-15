@@ -1619,5 +1619,21 @@ codeunit 52203473 "Job Application Management"
             Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
     end;
 
+    procedure CopyProfileToJobApplication(JobApplication: Record "Job Applications")
+    var
+        JobApplicantProfile: Record "Job Applicant Profiles";
+        JobApplicantQualification: Record "Job Applicant Qualification";
+        JobApplicantReferees: Record "Job Applicant Referees";
+        JobApplicantCertificates: Record "Applicant Prof Qualification";
+        JobApplicantExperience: Record "Job Applicant Work Experience";
+        JobApplicantMembership: Record "Applicant Membership";
+        JobApplicationQualification: Record "Job Application Qualification";
+        //JobApplicationReferees: Record "Job Application Referees";
+
+        begin
+
+        end;
+
+
 }
 

@@ -175,7 +175,7 @@ page 52203658 "Job Application Card"
                     Applicationarea = all;
                 }
             }
-             part(Control33; "Application Prof Qualification")
+             part(Control33; "Application Qualifications")
             {
                ApplicationArea = All;
                 SubPageLink ="Job Application No" =field("No."), "Job Applicant No" = FIELD("Profile No");
@@ -188,6 +188,10 @@ page 52203658 "Job Application Card"
              part(Control35; "Applicant Prof Qualifications")
             {
                 SubPageLink = "Job Applicant No" = FIELD("No.");
+            }
+            part(Control31; "Job Applicant Membership")
+            {
+                SubPageLink = "Application No." = FIELD("No.");
             }
             part(Control27; "Job Applicant Referees")
             {

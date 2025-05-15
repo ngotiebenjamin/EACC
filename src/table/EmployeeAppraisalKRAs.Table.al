@@ -130,6 +130,10 @@ table 52203482 "Employee Appraisal KRAs"
                                                                                 "Appraisal No" = FIELD("Appraisal No")));
             FieldClass = FlowField;
         }
+        field(23;"Not Applicable"; Boolean)
+        {
+           
+        }
     }
 
     keys

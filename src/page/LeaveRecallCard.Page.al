@@ -15,6 +15,14 @@ page 52203685 "Leave Recall Card"
                 {
                     Applicationarea = all;
                 }
+                field("Supervisor Code"; Rec."Supervisor Code")
+                {
+                    Applicationarea = all;
+                }
+                field("Supervisor Name"; Rec."Supervisor Name")
+                {
+                    Applicationarea = all;
+                }
                 field("Employee No"; Rec."Employee No")
                 {
                     Applicationarea = all;
@@ -34,6 +42,7 @@ page 52203685 "Leave Recall Card"
                 field("Application Date"; Rec."Application Date")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field("User ID"; Rec."User ID")
                 {
@@ -42,18 +51,22 @@ page 52203685 "Leave Recall Card"
                 field("Leave Code"; Rec."Leave Code")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field("End Date"; Rec."End Date")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field("Days Applied"; Rec."Days Applied")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field("Days To Recall"; Rec."Days To Recall")
                 {
@@ -66,6 +79,7 @@ page 52203685 "Leave Recall Card"
                 field("Total No Of Days"; Rec."Total No Of Days")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field(Holidays; Rec.Holidays)
                 {
@@ -94,15 +108,13 @@ page 52203685 "Leave Recall Card"
                 field("Leave Status"; Rec."Leave Status")
                 {
                     Editable = false;
+                    Applicationarea = all;
                 }
                 field(Comments; Rec.Comments)
                 {
                     Applicationarea = all;
                 }
-                field("Supervisor Code"; Rec."Supervisor Code")
-                {
-                    Applicationarea = all;
-                }
+
                 field(Reliever; Rec.Reliever)
                 {
                     Editable = false;
@@ -136,19 +148,6 @@ page 52203685 "Leave Recall Card"
 
                 trigger OnAction()
                 begin
-                    // //TESTFIELD("Approval Status","Approval Status"::New);
-                    // LeaveAppplicationLines.Reset();
-                    // LeaveAppplicationLines.SETRANGE("Leave Code",'');
-                    // IF LeaveAppplicationLines.FindFirst() then
-                    //  LeaveAppplicationLines.DELETEALL;
-                    // TESTFIELD("Days Applied");
-                    // IF CONFIRM('Do you want to Submit %1 days for approval?',TRUE,"Days Applied") THEN BEGIN
-                    //  Workflow.Submit(DocumentApprovals."Document Type"::Leave,"Application No","Current Level",USERID,9999999);
-                    //  CurrPage.CLOSE;
-                    // END;
-                    //
-                    // TESTFIELD("Approval Status","Approval Status"::New);
-                    // TESTFIELD(Posted,FALSE);
                     Rec.TestField("Days To Recall");
                     Rec.TestField(Status, Rec.Status::New);
                     if not Confirm('Are you sure you want to send leave application for approval?') then

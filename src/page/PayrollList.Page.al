@@ -149,7 +149,7 @@ page 52203765 "Payroll List"
                                 if PRSalaryCard.Get(Employee."No.") then begin
                                     ProcessPayroll.fnProcesspayroll(Employee."No.", Employee."Employment Date"
                                     , PRSalaryCard."Basic Pay", PRSalaryCard."Pays PAYE", PRSalaryCard."Pays NSSF", PRSalaryCard."Pays SHIF"
-                                    , SelectedPeriod, SelectedPeriod, '', '', Employee."Date of Leaving", true,
+                                    , SelectedPeriod, SelectedPeriod, '', '', Employee."Termination Date", true,
                                     Employee."Global Dimension 1 Code", PRSalaryCard."Insurance Certificate?", IsSecondary);
                                 end else begin
 
@@ -186,6 +186,23 @@ page 52203765 "Payroll List"
                     Emp.Reset();
                     Emp.SetFilter("No.", Rec."No.");
                     REPORT.Run(Report::"Employee Payslip", true, false, Emp);
+                end;
+            }
+             action(PPayslip)
+            {
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Caption ='Payroll Payslip';
+
+                trigger OnAction()
+                var
+                Emp: Record "Payroll Salary Card";
+                begin
+                    Emp.Reset();
+                    Emp.SetFilter("Employee Code", Rec."No.");
+                    REPORT.Run(Report::"Payroll Payslip", true, false, Emp);
                 end;
             }
             action("Process Current")
@@ -236,7 +253,7 @@ page 52203765 "Payroll List"
                                 if PRSalaryCard.Get(Employee."No.") then begin
                                     ProcessPayroll.fnProcesspayroll(Employee."No.", Employee."Employment Date"
                                     , PRSalaryCard."Basic Pay", PRSalaryCard."Pays PAYE", PRSalaryCard."Pays NSSF", PRSalaryCard."Pays SHIF"
-                                    , SelectedPeriod, SelectedPeriod, '', '', Employee."Date of Leaving", true,
+                                    , SelectedPeriod, SelectedPeriod, '', '', Employee."Termination Date", true,
                                     Employee."Global Dimension 1 Code", PRSalaryCard."Insurance Certificate?", IsSecondary);
                                 end else begin
 

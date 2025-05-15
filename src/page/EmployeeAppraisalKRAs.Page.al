@@ -51,6 +51,10 @@ page 52203516 "Employee Appraisal KRAs"
                 {
                     Applicationarea = all;
                 }
+                field("Not Applicable";Rec."Not Applicable")
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }

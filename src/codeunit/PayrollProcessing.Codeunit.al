@@ -356,8 +356,8 @@ codeunit 52203476 "Payroll Processing"
                         end else begin
                             curTransAmount := prEmployeeTransactions.Amount;
                         end;
-                        if GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code") > 0 then begin
-                            curTransAmount := (GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code"));
+                        if GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code", SelectedPeriod) > 0 then begin
+                            curTransAmount := (GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code", SelectedPeriod));
                             curTransAmount := PayrollRounding(curTransAmount);
                             prEmployeeTransactions.Amount := curTransAmount;
                             prEmployeeTransactions.Modify(true);
@@ -2500,7 +2500,7 @@ codeunit 52203476 "Payroll Processing"
                 end;
             until Earnings.Next() = 0;
         end;
-        TaxableEarnings += GetEmployeeBasicPay(EmpNo);
+        TaxableEarnings += GetTaxableBasicPay(PayPeriod,EmpNo);
         Deductions.Reset();
         Deductions.SetRange("Transaction Type", Deductions."Transaction Type"::Deduction);
         Deductions.SetRange("Reduces Taxable Pay", true);
@@ -2516,6 +2516,20 @@ codeunit 52203476 "Payroll Processing"
             until Deductions.Next() = 0;
         end;
         TaxableAmount := TaxableEarnings - NonTaxableDeductions;
+    end;
+
+    Procedure GetTaxableBasicPay(PayPeriod: Date; EmpNo: Code[20]) TaxableAmount: Decimal
+    var
+    PayrollPeriodTransaction: Record "Payroll Period Transaction";
+    begin
+        TaxableAmount := 0;
+        PayrollPeriodTransaction.Reset();
+                PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
+                PayrollPeriodTransaction.SetRange("Employee Code", EmpNo);
+                PayrollPeriodTransaction.SetRange("Transaction Code", 'BPAY');
+                if PayrollPeriodTransaction.FindFirst() then begin
+                    TaxableAmount := TaxableAmount + PayrollPeriodTransaction.Amount;
+                end;
     end;
     Procedure GetBracketTable(TableCode: Code[10]; BaseAmount: Decimal) TableAmount: Decimal
     var
@@ -2716,11 +2730,14 @@ codeunit 52203476 "Payroll Processing"
         exit(DaysWorked);
     end;
 
-    Procedure GetEmployeeAmountFromGrade(EmpNo:Code[20];TransCode:Code[20]) Amount:Decimal
+    Procedure GetEmployeeAmountFromGrade(EmpNo: Code[20]; TransCode: Code[20]; PayPeriod: Date) Amount: Decimal
     var
     IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
     Emp: Record Employee;
+        EndMonth: Date;
     begin
+        EndMonth := 0D;
+        EndMonth := CalcDate('<CM>', PayPeriod);
         Emp.Get(EmpNo);
         IncomeDeductionConfiguration.Reset();
         IncomeDeductionConfiguration.SetRange(Scale, Emp.Grade);
@@ -2732,6 +2749,14 @@ codeunit 52203476 "Payroll Processing"
                 Amount := IncomeDeductionConfiguration.Amount;
             end else
                 Amount := 0;
+        if Emp."Termination Date" <> 0D then begin
+            IF (Date2DMY(PayPeriod, 2) = Date2DMY(Emp."Termination Date", 2)) and (Date2DMY(PayPeriod, 3) = Date2DMY(Emp."Termination Date", 3)) then
+                Amount := ProratePay(PayPeriod, Amount, Payperiod, Emp."Termination Date");
+        end;
+        if Emp."Employment Date" <> 0D then begin
+            IF (Date2DMY(PayPeriod, 2) = Date2DMY(Emp."Employment Date", 2)) and (Date2DMY(PayPeriod, 3) = Date2DMY(Emp."Employment Date", 3)) then
+                Amount := ProratePay(PayPeriod, Amount, Emp."Employment Date", EndMonth);
+        end;
     end;
 
     Procedure ChangeEmployeePointer(Rec: Record Employee; xRec: Record Employee)
