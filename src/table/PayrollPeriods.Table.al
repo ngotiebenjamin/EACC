@@ -1,6 +1,7 @@
 table 52203661 "Payroll Periods"
 {
-
+    LookupPageId = "Payroll Periods";
+    DrillDownPageId = "Payroll Periods";
     fields
     {
         field(1; "Period Name"; Code[50])

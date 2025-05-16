@@ -522,6 +522,41 @@ codeunit 52203458 "HR Leave Jnl Management"
         Email.Send(Mail);
     end;
 
+    Procedure ApplyLeaveFromLeavePlan(LeavePlanLine: Record "Leave Plan Lines"): Text
+    var
+        LeaveApplication: Record "Leave Application";
+        LeaveApplicationb: Record "Leave Application";
+        LeavePlan: Record "Leave Plan";
+        LeavePlanLines2: Record "Leave Plan Lines";
+        LeaveType: Record "Leave Types";
+        Employee: Record Employee;
+        LeavePlanSubform: Page "Leave Plan Subform";
+        ConfirmManagement: Codeunit "Confirm Management";
+    begin
+        if LeavePlanLine.Applied then
+            if LeaveApplication.Get(LeavePlanLine."Leave Application No") then
+                Error('Leave Plan  has already been applied for with leave', LeaveApplication."Reference No.");
+        LeaveApplicationb.Init();
+        LeaveApplicationb.Validate("Leave Calender Code", LeavePlanLine."Leave Calender");
+        LeaveApplicationb.Validate("Employee No", LeavePlanLine."Employee Code.");
+        LeaveApplicationb.Validate("Leave Code", LeavePlanLine."Leave Code");
+        LeaveApplicationb.Validate("Start Date", LeavePlanLine."Start Date");
+        LeaveApplicationb.Validate("Days Applied", LeavePlanLine."Days Planned");
+        if LeaveApplicationb.Insert(true) then begin
+            LeavePlanLine.Applied := true;
+            LeavePlanLine."Leave Application No" := LeaveApplicationb."Application No";
+            LeavePlanLine.Modify(true);
+            if GuiAllowed then begin
+                if ConfirmManagement.GetResponseOrDefault(StrSubstNo('Leave Application %1 has been created. Do you want to open it?', LeaveApplicationb."Reference No."), false) then begin
+                    Page.Run(page::"Leave Application Header", LeaveApplicationb);
+                end;
+            end
+            else
+                exit(StrSubstNo('Leave Application %1 has been created', LeaveApplicationb."Reference No."));
 
+        end
+        else
+            Error('Leave Application %1 could not be created', LeaveApplicationb."Reference No.");
+    end;
 }
 

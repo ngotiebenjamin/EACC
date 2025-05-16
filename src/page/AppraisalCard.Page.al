@@ -208,7 +208,7 @@ page 52203439 "Appraisal Card"
     {
         area(Navigation)
         {
-            action("Send To Line Manager")
+            action("Send To Supervisor")
             {
                 Image = SendConfirmation;
                 Promoted = true;
@@ -225,13 +225,13 @@ page 52203439 "Appraisal Card"
                     end;
 
                     if (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Appraisee Level"]) then begin
-                        if not Confirm('Are you sure you want to send it to Line Manager?') then
+                        if not Confirm('Are you sure you want to send it to Supervisor?') then
                             exit;
                         AppraisalStatusChange.IanSendMYAppraisalForApproval(Rec."Appraisal No", Rec."Employee No", true, '');
                     end;
 
                     if (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Appraisee Level"]) then begin
-                        if not Confirm('Are you sure you want to send it to line manager?') then
+                        if not Confirm('Are you sure you want to send it to Supervisor?') then
                             exit;
                         AppraisalStatusChange.IanSendEYAppraisalForApproval(Rec."Appraisal No", Rec."Employee No", true, '');
                     end;
@@ -267,7 +267,7 @@ page 52203439 "Appraisal Card"
                     end;
                 end;
             }
-            action("Send To Overview Manager")
+            action("Send To Supervisor Two")
             {
                 Image = SendConfirmation;
                 Promoted = true;
@@ -278,25 +278,25 @@ page 52203439 "Appraisal Card"
                 trigger OnAction()
                 begin
                     if Rec."Goal Setting Status" in [Rec."Goal Setting Status"::"Supervisor Level"] then begin
-                        if not Confirm('Are you sure you want to send it back to overview manager?') then
+                        if not Confirm('Are you sure you want to send it back to Supervisor Two?') then
                             exit;
                         AppraisalStatusChange.IanSendGoalSettingToOverview(Rec."Appraisal No", Rec."Employee No", true, '');
                     end;
 
                     if (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Supervisor Level"]) then begin
-                        if not Confirm('Are you sure you want to send it back to overview manager?') then
+                        if not Confirm('Are you sure you want to send it back to Supervisor Two?') then
                             exit;
                         AppraisalStatusChange.IanSendMYAppraisalToOverViewManager(Rec."Appraisal No", Rec."Employee No", true, '');
                     end;
 
                     if (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Supervisor Level"]) then begin
-                        if not Confirm('Are you sure you want to send it back to overview manager?') then
+                        if not Confirm('Are you sure you want to send it back to Supervisor Two?') then
                             exit;
                         AppraisalStatusChange.IanSendEYAppraisalToOverview(Rec."Appraisal No", Rec."Employee No", true, '');
                     end;
                 end;
             }
-            action("Send Back To Line Manager")
+            action("Send Back To Supervisor")
             {
                 Image = Return;
                 Promoted = true;
@@ -309,19 +309,19 @@ page 52203439 "Appraisal Card"
                 begin
 
                     if Rec."Goal Setting Status" in [Rec."Goal Setting Status"::"Supervisor Two"] then begin
-                        if not Confirm('Are you sure you want to send it back Line manager?') then
+                        if not Confirm('Are you sure you want to send it back Supervisor?') then
                             exit;
                         AppraisalStatusChange.IanSendGoalSettingBackToLineManager(Rec."Appraisal No", Rec."Employee No", true, '', '');
                     end;
 
                     if (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Supervisor Two"]) then begin
-                        if not Confirm('Are you sure you want to send it back Line manager?') then
+                        if not Confirm('Are you sure you want to send it back Supervisor?') then
                             exit;
                         AppraisalStatusChange.IanSendMYAppraisaBackLineManager(Rec."Appraisal No", Rec."Employee No", true, '', '');
                     end;
 
                     if (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Supervisor Two", Rec."EY Appraisal Status"::"Agreement Level"]) then begin
-                        if not Confirm('Are you sure you want to send it back Line manager?') then
+                        if not Confirm('Are you sure you want to send it back Supervisor?') then
                             exit;
                         AppraisalStatusChange.IanSendEYAppraisaBackToLineManager(Rec."Appraisal No", Rec."Employee No", true, '', '');
                     end;

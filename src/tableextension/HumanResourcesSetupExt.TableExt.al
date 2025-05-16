@@ -482,6 +482,10 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
             TableRelation = "No. Series".Code;
         }
+        field(500146;"PWD Retirement Age";DateFormula)
+        {
+           
+        }
        
         
 

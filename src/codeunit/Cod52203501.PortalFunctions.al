@@ -543,4 +543,19 @@ var
         ResponseMessage.AddText(']}');
     end;
 
+    Procedure ApplyLeavePlan(PlanNo: Code[20]; EmployeeNo: Code[20]; LineNo: Integer): Text
+    Var
+        LeavePlan: Record "Leave Plan Lines";
+        HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
+    begin
+        LeavePlan.Reset();
+        LeavePlan.SetRange("Plan No.", PlanNo);
+        LeavePlan.SetRange("Employee Code.", EmployeeNo);
+        LeavePlan.SetRange("Line No", LineNo);
+        if not LeavePlan.FindFirst() then
+            Error('Leave Plan Not Found');
+        HRLeaveJnlManagement.ApplyLeaveFromLeavePlan(LeavePlan);
+        exit('success*The Leave Plan has been applied successfully');
+    end;
+
 }

@@ -1300,6 +1300,10 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             
         }
+        field(71058;"NHIF No.";Code[50])
+        {
+            
+        }
            
 
     }

@@ -21,6 +21,10 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
             {
                 ApplicationArea = All;
             }
+            field("PWD Retirement Age";Rec."PWD Retirement Age")
+            {
+                ApplicationArea = All;
+            }
             field("Working Hours in a Day"; Rec."Working Hours in a Day")
             {
                 ApplicationArea = All;

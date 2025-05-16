@@ -982,6 +982,9 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 HumanResSetup.Get();
                 HumanResSetup.TestField("Retirement Age");
                 if Rec."Birth Date" <> 0D then
+                if Rec.Disabled then
+                    Rec."Period To Retirement" := HRDates.DetermineAge(Today, CalcDate(HumanResSetup."PWD Retirement Age", Rec."Birth Date"))
+                    else
                     Rec."Period To Retirement" := HRDates.DetermineAge(Today, CalcDate(HumanResSetup."Retirement Age", Rec."Birth Date"));
                 if Rec."Employment Date" <> 0D then
                     Rec."Service Period" := HRDates.DetermineAge(Rec."Employment Date", Today);

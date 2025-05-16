@@ -73,6 +73,23 @@ page 52203684 "Leave Plan Subform"
 
     actions
     {
+        area(Processing)
+        {
+            action(Apply)
+            {
+                ApplicationArea = all;
+                Caption = 'Apply';
+                Image = Apply;
+                
+
+                trigger OnAction()
+                var
+                    HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
+                begin
+                    HRLeaveJnlManagement.ApplyLeaveFromLeavePlan(Rec);
+                end;
+            }
+        }
     }
 }
 

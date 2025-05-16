@@ -8,7 +8,7 @@ page 52203767 "Payroll Periods"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Payroll Periods";
-
+    SourceTableView = Sorting("Start Date") order(descending);
 
     layout
     {

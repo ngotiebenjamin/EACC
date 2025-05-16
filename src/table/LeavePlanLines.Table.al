@@ -202,6 +202,14 @@ table 52203611 "Leave Plan Lines"
             CalcFormula = Lookup("Leave Plan"."Employee Name" WHERE("Plan No." = FIELD("Plan No.")));
             FieldClass = FlowField;
         }
+        field(19; Applied; Boolean)
+        {
+         
+        }
+        field(20;"Leave Application No"; Code[20])
+        {
+           
+        }
     }
 
     keys
