@@ -296,7 +296,7 @@ table 52203481 "Employee Appraisal KPIs"
         {
            
         }
-        field(24; "Overview Manager Comments"; Text[250])
+        field(24; "Supervisor[2] Comments"; Text[250])
         {
            
         }

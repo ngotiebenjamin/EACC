@@ -36,11 +36,11 @@ page 52203840 "Short Term App. Status List"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager Name"; Rec."Overview Manager Name")
+                field("Supervisor[2] Name"; Rec."Supervisor[2] Name")
                 {
                     Applicationarea = all;
                 }

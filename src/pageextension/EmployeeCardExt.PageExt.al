@@ -296,20 +296,21 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 field("Manager No."; Rec."Manager No.")
                 {
                     Applicationarea = all;
+                    Caption = 'Supervisor One';
 
                 }
-                field("Line Manager Name"; Rec."Line Manager Name")
+                field("Supervisor One Name"; Rec."Supervisor One Name")
                 {
                     Applicationarea = all;
                     Editable = false;
 
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
 
                 }
-                field("Overview Manager Name"; Rec."Overview Manager Name")
+                field("Supervisor[2] Name"; Rec."Supervisor[2] Name")
                 {
                     Applicationarea = all;
                     Editable = false;

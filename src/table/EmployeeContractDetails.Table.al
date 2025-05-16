@@ -64,7 +64,7 @@ table 52203492 "Employee Contract Details"
         {
             FieldClass = Normal;
         }
-        field(14; "Line Manager"; Code[50])
+        field(14; "Supervisor One"; Code[50])
         {
 
             trigger OnValidate()

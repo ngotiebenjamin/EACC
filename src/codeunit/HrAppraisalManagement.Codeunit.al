@@ -114,7 +114,7 @@ codeunit 52203454 "Hr Appraisal Management"
                 AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::" ";
                 AppraisalHeader."Is Long Term" := true;
                 AppraisalHeader.Validate("Supervisor No", Employee."Manager No.");
-                AppraisalHeader.Validate("Overview Manager", Employee."Overview Manager");
+                AppraisalHeader.Validate("Supervisor Two", Employee."Supervisor Two");
                 AppraisalHeader."Level/Grade" := Employee.Grade;
                 if AppraisalHeader.Insert then
                     exit(NextAppraisalNo);
@@ -458,7 +458,7 @@ codeunit 52203454 "Hr Appraisal Management"
         NewAppraisalHeader.TransferFields(AppraisalHeader);
         NextProbationNo := "No. Series".GetNextNo(HumanResourcesSetup."Appraisal Nos", 0D, true);
         NewAppraisalHeader."Appraisal No" := NextProbationNo;
-        NewAppraisalHeader."Over View Manager Comments" := '';
+        NewAppraisalHeader."Supervisor Two Comments" := '';
         NewAppraisalHeader."Supervisor Rejection Comments" := '';
         NewAppraisalHeader."Overview Rejection Comments" := '';
         NewAppraisalHeader."Supervisor Overall Comments" := '';
@@ -752,7 +752,7 @@ codeunit 52203454 "Hr Appraisal Management"
 
         NewAppraisalHeader.Init;
         NewAppraisalHeader.TransferFields(AppraisalHeader);
-        NewAppraisalHeader."Over View Manager Comments" := '';
+        NewAppraisalHeader."Supervisor Two Comments" := '';
         NewAppraisalHeader."Supervisor Rejection Comments" := '';
         NewAppraisalHeader."Overview Rejection Comments" := '';
         NewAppraisalHeader."Supervisor Overall Comments" := '';
@@ -855,7 +855,7 @@ codeunit 52203454 "Hr Appraisal Management"
         HumanResourcesSetup.Get;
         NewAppraisalHeader.Init;
         NewAppraisalHeader.TransferFields(AppraisalHeader);
-        NewAppraisalHeader."Over View Manager Comments" := '';
+        NewAppraisalHeader."Supervisor Two Comments" := '';
         NewAppraisalHeader."Supervisor Rejection Comments" := '';
         NewAppraisalHeader."Overview Rejection Comments" := '';
         NewAppraisalHeader."Supervisor Overall Comments" := '';
@@ -864,7 +864,7 @@ codeunit 52203454 "Hr Appraisal Management"
         NewAppraisalHeader."Overview Rejection Comments" := '';
         NewAppraisalHeader."Mid Year Employee Comment" := '';
         NewAppraisalHeader."Overview Mid Year Comments" := '';
-        NewAppraisalHeader."Line Manager Mid Year Comments" := '';
+        NewAppraisalHeader."SupervisorOne MidYear Comments" := '';
         NewAppraisalHeader."Mid Year Overrall rating" := '';
         NewAppraisalHeader."Probation Recomended Action" := NewAppraisalHeader."Probation Recomended Action"::" ";
         NextProbationNo := "No. Series".GetNextNo(HumanResourcesSetup."Appraisal Nos", 0D, true);

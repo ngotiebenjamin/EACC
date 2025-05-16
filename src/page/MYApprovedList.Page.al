@@ -9,7 +9,7 @@ page 52203713 "MY Approved List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Appraisal Header";
-    SourceTableView = WHERE("MY Appraisal Status" = CONST("Overview Manager"),
+    SourceTableView = WHERE("MY Appraisal Status" = CONST("Supervisor Two"),
                             "New Employee" = CONST(false),
                             "Is Short Term" = CONST(false),
                             "Is Perfomance Improvement" = CONST(false));

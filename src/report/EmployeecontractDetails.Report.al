@@ -77,7 +77,7 @@ report 52203448 "Employee contract Details"
             column(Salary_EmployeeContractDetails; "Employee Contract Details".Salary)
             {
             }
-            column(LineManager_EmployeeContractDetails; "Employee Contract Details"."Line Manager")
+            column(LineManager_EmployeeContractDetails; "Employee Contract Details"."Supervisor One")
             {
             }
             column(ManagerName_EmployeeContractDetails; "Employee Contract Details"."Manager Name")

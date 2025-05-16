@@ -24,9 +24,9 @@ table 52203610 "Leave Plan"
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     "Global Dimension 1 Name" := Employee."Global Dimension 1 Name";
-                    "Line Manager" := Employee."Manager No.";
-                    "Overview Manager" := Employee."Overview Manager";
-                    "Grant Approver" := Employee."Overview Manager";
+                    "Supervisor One" := Employee."Manager No.";
+                    "Supervisor Two" := Employee."Supervisor Two";
+                    "Grant Approver" := Employee."Supervisor Two";
                 end;
             end;
         }
@@ -95,11 +95,11 @@ table 52203610 "Leave Plan"
         {
             
         }
-        field(16; "Line Manager"; Code[20])
+        field(16; "Supervisor One"; Code[20])
         {
             
         }
-        field(17; "Overview Manager"; Code[20])
+        field(17; "Supervisor Two"; Code[20])
         {
             
         }

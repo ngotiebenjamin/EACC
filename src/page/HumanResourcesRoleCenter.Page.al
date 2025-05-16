@@ -900,13 +900,13 @@ page 52203621 "HR Role Center"
                         RunObject = page "Objective Setting  List";
                         
                     }
-                    action("Line Manager Objective List")
+                    action("Supervisor One Objective List")
                     {
                         ApplicationArea = all;
                         Caption = 'Line Manager Objective List';
 
 
-                        RunObject = page "Line Manager obj. List";
+                        RunObject = page "Supervisor One obj. List";
                         
                     }
                     action("Overview Objective Approval List")
@@ -915,7 +915,7 @@ page 52203621 "HR Role Center"
                         Caption = 'Overview Objective Approval List';
 
 
-                        RunObject = page "Overview Manager obj. List";
+                        RunObject = page "Supervisor[2] obj. List";
                         
                     }
                     action("Mid Year Appraisee List")
@@ -1018,7 +1018,7 @@ page 52203621 "HR Role Center"
                         RunObject = page "Sh Objective Setting  List";
                         
                     }
-                    action("Line Manager Objective Approval List")
+                    action("Supervisor One Objective Approval List")
                     {
                         ApplicationArea = all;
                         Caption = 'Line Manager Objective Approval List';
@@ -1027,7 +1027,7 @@ page 52203621 "HR Role Center"
                         RunObject = page "Sh Line Manager obj. List";
                         
                     }
-                    action("Overview Manager Objective Approval List")
+                    action("Supervisor[2] Objective Approval List")
                     {
                         ApplicationArea = all;
                         Caption = 'Overview Manager Objective Approval List';
@@ -1094,7 +1094,7 @@ page 52203621 "HR Role Center"
                         RunObject = page "NE Objective Setting  List";
                         
                     }
-                    action("Line Manager Objective Approval")
+                    action("Supervisor One Objective Approval")
                     {
                         ApplicationArea = all;
                         Caption = 'Line Manager Objective Approval';
@@ -1103,7 +1103,7 @@ page 52203621 "HR Role Center"
                         RunObject = page "NE Line Manager obj. List";
                         
                     }
-                    action("Overview Manager Objective Approval")
+                    action("Supervisor[2] Objective Approval")
                     {
                         ApplicationArea = all;
                         Caption = 'Overview Manager Objective Approval';
@@ -1121,7 +1121,7 @@ page 52203621 "HR Role Center"
                         RunObject = page "NE Appraisee List";
                         
                     }
-                    action("Line Manager Appraisal")
+                    action("Supervisor One Appraisal")
                     {
                         ApplicationArea = all;
                         Caption = 'Line Manager Appraisal List';
@@ -2143,7 +2143,7 @@ page 52203621 "HR Role Center"
                         ToolTip = 'Open the list of posted sales credit memos.';
                         Visible =false;
                     }
-                    action("Line Manager Training Applications")
+                    action("Supervisor One Training Applications")
                     {
                         ApplicationArea = all;
                         Caption = 'Line Manager Training Applications';

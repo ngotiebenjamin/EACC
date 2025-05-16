@@ -270,7 +270,7 @@ codeunit 52203482 "Release Custom Documents"
     procedure IanReopenAppraisalGoals(var AppraisalHeader: Record "Appraisal Header")
     begin
         IanOnBeforeReopenAppraisalGoals(AppraisalHeader);
-        if AppraisalHeader."Goal Setting Status" = AppraisalHeader."Goal Setting Status"::"Overview Manager" then
+        if AppraisalHeader."Goal Setting Status" = AppraisalHeader."Goal Setting Status"::"Supervisor Two" then
             exit;
         AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::New;
         AppraisalHeader.Modify(true);
@@ -283,7 +283,7 @@ codeunit 52203482 "Release Custom Documents"
         PrepaymentMgt: Codeunit "Prepayment Mgt.";
     begin
         IanOnBeforeReleaseAppraisalGoals(AppraisalHeader);
-        AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::"Overview Manager";
+        AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::"Supervisor Two";
         AppraisalHeader.Modify(true);
         IanOnAfterReleaseAppraisalGoals(AppraisalHeader);
     end;
@@ -291,7 +291,7 @@ codeunit 52203482 "Release Custom Documents"
 
     procedure IanPerformManualReopenAppraisalGoals(var AppraisalHeader: Record "Appraisal Header")
     begin
-        if AppraisalHeader."Goal Setting Status" = AppraisalHeader."Goal Setting Status"::"Overview Manager" then
+        if AppraisalHeader."Goal Setting Status" = AppraisalHeader."Goal Setting Status"::"Supervisor Two" then
             Error(Text003);
 
         IanReopenAppraisalGoals(AppraisalHeader);

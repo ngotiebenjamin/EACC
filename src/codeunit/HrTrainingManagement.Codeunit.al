@@ -81,14 +81,14 @@ codeunit 52203471 "Hr Training Management"
         Trainingpplication.Reset();
         Trainingpplication.Get(ApplicationNo);
 
-        Trainingpplication.Status := Trainingpplication.Status::"Line Manager";
+        Trainingpplication.Status := Trainingpplication.Status::"Supervisor One";
         Trainingpplication."Approval rejection Comments" += RejectionComment;
         Trainingpplication.Modify;
 
         IanInsertRejectionComments(Trainingpplication, RejectionComment, 'HRO');
 
 
-        Employee.Get(Trainingpplication."Line Manager");
+        Employee.Get(Trainingpplication."Supervisor One");
         Recepient.Add(Employee."Company E-Mail");
         Subject := 'Training Recomendation Rejection';
         Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(Trainingpplication."HRO Name") +
@@ -135,7 +135,7 @@ codeunit 52203471 "Hr Training Management"
               '<br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
 
         Employee.Reset();
-        Employee.Get(TrainingApplication."Line Manager");
+        Employee.Get(TrainingApplication."Supervisor One");
         if Employee."Company E-Mail" <> '' then
             Recepient.Add(Employee."Company E-Mail");
         UserSetup.Reset();
@@ -166,7 +166,7 @@ codeunit 52203471 "Hr Training Management"
         TrainingApplication.Reset();
         TrainingApplication.Get(ApplicationNo);
         TrainingApplication.TestField("Recomended Action");
-        TrainingApplication.TestField("Line Manager Comments");
+        TrainingApplication.TestField("Supervisor One Comments");
         HumanResourcesSetup.Get;
         TrainingApplication.Validate("HRO No", HumanResourcesSetup."Training HRO");
         TrainingApplication.Status := TrainingApplication.Status::HRO;
@@ -200,7 +200,7 @@ codeunit 52203471 "Hr Training Management"
         TrainingApplication.Reset();
         TrainingApplication.Get(ApplicationNo);
         TrainingApplication.TestField("Recomended Action");
-        TrainingApplication.TestField("Line Manager Comments");
+        TrainingApplication.TestField("Supervisor One Comments");
         TrainingApplication.TestField("HRO Comments");
 
         TrainingApplication.Status := TrainingApplication.Status::Closed;
@@ -233,7 +233,7 @@ codeunit 52203471 "Hr Training Management"
         TrainingApplication.Reset();
         TrainingApplication.Get(ApplicationNo);
 
-        TrainingApplication.Status := TrainingApplication.Status::"Line Manager";
+        TrainingApplication.Status := TrainingApplication.Status::"Supervisor One";
         TrainingApplication.Modify;
 
         // Attachements.Reset();
@@ -243,7 +243,7 @@ codeunit 52203471 "Hr Training Management"
         //     Error('You need to attach supporting documents');
 
 
-        Employee.Get(TrainingApplication."Line Manager");
+        Employee.Get(TrainingApplication."Supervisor One");
         Recepient.Add(Employee."Company E-Mail");
         Subject := 'Training Attendance Approval';
         Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>' + Format(TrainingApplication."Employee Name") +
@@ -269,7 +269,7 @@ codeunit 52203471 "Hr Training Management"
         Trainingpplication.Get(ApplicationNo);
 
         Trainingpplication.Status := Trainingpplication.Status::Approved;
-        Trainingpplication."Line Manager Rejection Comment" := RejectionComment;
+        Trainingpplication."SupervisorOne RejectionComment" := RejectionComment;
         Trainingpplication.Modify;
 
         IanInsertRejectionComments(Trainingpplication, RejectionComment, 'HRO');
@@ -341,8 +341,8 @@ codeunit 52203471 "Hr Training Management"
         TrainingApplication.CalcFields("Total Cost");
         TrainingApplication."Expected Cost" := TrainingNeed."Total Cost";
         Employee.Get(TrainingNeed."Employee No");
-        TrainingApplication."Line Manager" := Employee."Manager No.";
-        TrainingApplication."Manager Name" := Employee."Line Manager Name";
+        TrainingApplication."Supervisor One" := Employee."Manager No.";
+        TrainingApplication."Manager Name" := Employee."Supervisor One Name";
         
         HumanResourcesSetup.Get;
         Employee.Get(HumanResourcesSetup.HRO);

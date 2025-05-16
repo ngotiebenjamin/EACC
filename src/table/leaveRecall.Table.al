@@ -9,7 +9,7 @@ table 52203612 "leave Recall"
         {
             Editable = true;
             NotBlank = false;
-            TableRelation = Employee;
+            TableRelation = Employee where("Manager No." = field("Supervisor Code"));
 
             trigger OnValidate()
             begin
@@ -825,9 +825,24 @@ table 52203612 "leave Recall"
                 end;
             end;
         }
-        field(100; "Recall as from"; Date)
+        field(100; "Recall From"; Date)
         {
-            
+            trigger OnValidate()
+            var
+                LeaveApplication: Record "Leave Application";
+                IncludesNonWorkingDays: Boolean;
+            begin
+                Rec.TestField("Leave No.To Recall");
+                Rec.TestField("Employee No");
+                if Rec."Recall From" < Rec."Start Date" then
+                    Error('Recall From date cannot be less than the start date of the leave application');
+                leaveTypes.Get(Rec."Leave Code");
+                if LeaveCalendarcu.IsNonWorkingDay(Rec."Recall From", leaveTypes."Inclusive of Holidays", leaveTypes."Inclusive of Saturday", leaveTypes."Inclusive of Sunday") then
+                    Error('Recall From date cannot be a non-working day');
+                if Rec."Days To Recall" > 0 then begin
+                    Rec.Validate("Recall To", LeaveCalendarcu.BaseCalendarRemoveNonWorkingDays(Rec."Recall From", Rec."Days To Recall", leaveTypes."Inclusive of Holidays", leaveTypes."Inclusive of Saturday", leaveTypes."Inclusive of Sunday"));
+                end;
+            end;
         }
         field(101; "Days To Recall"; Integer)
         {
@@ -837,11 +852,11 @@ table 52203612 "leave Recall"
             begin
                 if "Days To Recall" > "Days Applied" then
                     Error('Days to recall cannot be higher than %1', "Days Applied");
-
                 if "Days To Recall" > "Balance To recall" then
                     Error('Days to recall cannot be higher than %1', "Balance To recall");
                 "Balance After" := "Leave balance" + "Days To Recall";
-
+                if Rec."Recall From" <> 0D then
+                    Rec.Validate("Recall From");
                 // IF EmployeeLeaveApplication.GET("Leave No.To Recall") THEN
                 //  IF NOT (EmployeeLeaveApplication."Approval Status" IN [EmployeeLeaveApplication."Approval Status"::Approved]) THEN
                 //    EmployeeLeaveApplication.TESTFIELD("Approval Status",EmployeeLeaveApplication."Approval Status"::Approved);
@@ -850,6 +865,14 @@ table 52203612 "leave Recall"
         field(102; "Balance To recall"; Integer)
         {
             
+        }
+        field(103; "Recall To"; Date)
+        {
+            trigger OnValidate()
+            begin
+                if Rec."Recall From" > Rec."End Date" then
+                    Error('Recall To date cannot be greater than the end date of the leave application');
+            end;
         }
         
     }
@@ -948,5 +971,6 @@ table 52203612 "leave Recall"
         NonWorkingDaysDates: Record "Non Working Days & Dates";
         DaysCounted: Integer;
         leaveRecalls: Record "leave Recall";
+        LeaveCalendarcu: Codeunit "Leave Calendar";
 }
 

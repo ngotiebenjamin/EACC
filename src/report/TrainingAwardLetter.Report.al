@@ -114,7 +114,7 @@ report 52203584 "Training Award Letter"
             column(HROName_TrainingApplication; "Training Application"."HRO Name")
             {
             }
-            column(LineManager_TrainingApplication; "Training Application"."Line Manager")
+            column(LineManager_TrainingApplication; "Training Application"."Supervisor One")
             {
             }
             column(ManagerName_TrainingApplication; "Training Application"."Manager Name")
@@ -138,10 +138,10 @@ report 52203584 "Training Award Letter"
             column(HROComments_TrainingApplication; "Training Application"."HRO Comments")
             {
             }
-            column(LineManagerComments_TrainingApplication; "Training Application"."Line Manager Comments")
+            column(LineManagerComments_TrainingApplication; "Training Application"."Supervisor One Comments")
             {
             }
-            column(LineManagerRejectionComment_TrainingApplication; "Training Application"."Line Manager Rejection Comment")
+            column(LineManagerRejectionComment_TrainingApplication; "Training Application"."SupervisorOne RejectionComment")
             {
             }
             column(AllowedToExceedAmount_TrainingApplication; "Training Application"."Allowed To Exceed Amount")

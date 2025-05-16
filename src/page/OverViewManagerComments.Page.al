@@ -1,9 +1,9 @@
-page 52203753 "OverView Manager Comments"
+page 52203753 "Supervisor[2] Comments"
 {
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
-    SourceTable = "Overview Manager Comments";
+    SourceTable = "Supervisor[2] Comments";
 
     layout
     {

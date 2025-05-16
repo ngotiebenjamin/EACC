@@ -42,7 +42,7 @@ page 52203489 "Contract Change Lines"
                 {
                    Editable = false;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Editable = false;
                 }

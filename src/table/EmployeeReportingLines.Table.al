@@ -19,7 +19,7 @@ table 52203517 "Employee Reporting Lines"
         {
             DataClassification = CustomerContent;
             OptionCaption = ' ,Line Manager,Overview Manager';
-            OptionMembers = " ","Line Manager","Overview Manager";
+            OptionMembers = " ","Supervisor One","Supervisor Two";
         }
     }
 

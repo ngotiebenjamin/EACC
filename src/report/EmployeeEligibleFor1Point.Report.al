@@ -65,7 +65,7 @@ report 52203452 "Employee Eligible For 1 Point"
             column(AppraisalStatus_AppraisalHeader; "Appraisal Header"."MY Appraisal Status")
             {
             }
-            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Overview Manager")
+            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Supervisor Two")
             {
             }
             column(SupervisorName_AppraisalHeader; "Appraisal Header"."Supervisor Name")
@@ -77,7 +77,7 @@ report 52203452 "Employee Eligible For 1 Point"
             column(OverallScore_AppraisalHeader; "Appraisal Header"."Overall Score")
             {
             }
-            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Overview Manager Name")
+            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Supervisor[2] Name")
             {
             }
             column(AppraisalPeriod_AppraisalHeader; "Appraisal Header"."Appraisal Period")

@@ -76,7 +76,7 @@ report 52203437 "Contract Change Details"
                 column(Salary_ContractChangeLines; "Contract Change Lines".Salary)
                 {
                 }
-                column(LineManager_ContractChangeLines; "Contract Change Lines"."Line Manager")
+                column(LineManager_ContractChangeLines; "Contract Change Lines"."Supervisor One")
                 {
                 }
                 column(ManagerName_ContractChangeLines; "Contract Change Lines"."Manager Name")

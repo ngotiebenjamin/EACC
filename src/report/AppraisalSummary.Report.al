@@ -173,16 +173,16 @@ report 52203429 "Appraisal Summary"
             column(NewEmployee_AppraisalHeader; "Appraisal Header"."New Employee")
             {
             }
-            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Overview Manager")
+            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Supervisor Two")
             {
             }
             column(ActionToImplement_AppraisalHeader; "Appraisal Header"."Action To Implement")
             {
             }
-            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Overview Manager Name")
+            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Supervisor[2] Name")
             {
             }
-            column(OverviewManagerUserID_AppraisalHeader; "Appraisal Header"."Overview Manager UserID")
+            column(OverviewManagerUserID_AppraisalHeader; "Appraisal Header"."Supervisor[2] UserID")
             {
             }
             column(IsShortTerm_AppraisalHeader; "Appraisal Header"."Is Short Term")
@@ -224,7 +224,7 @@ report 52203429 "Appraisal Summary"
             column(QualitativeObjectiveScore_AppraisalHeader; "Appraisal Header"."Qualitative Objective Score")
             {
             }
-            column(OverViewManagerComments_AppraisalHeader; "Appraisal Header"."Over View Manager Comments")
+            column(OverViewManagerComments_AppraisalHeader; "Appraisal Header"."Supervisor Two Comments")
             {
             }
             column(OverallScore_AppraisalHeader; "Appraisal Header"."Overall Score")
@@ -257,7 +257,7 @@ report 52203429 "Appraisal Summary"
             column(MidYearOverrallrating_AppraisalHeader; "Appraisal Header"."Mid Year Overrall rating")
             {
             }
-            column(LineManagerMidYearComments_AppraisalHeader; "Appraisal Header"."Line Manager Mid Year Comments")
+            column(LineManagerMidYearComments_AppraisalHeader; "Appraisal Header"."SupervisorOne MidYear Comments")
             {
             }
             dataitem(Employee; Employee)
@@ -415,7 +415,7 @@ report 52203429 "Appraisal Summary"
                     column(EndYearSupervisorCommentsE_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."End Year Supervisor Comments E")
                     {
                     }
-                    column(OverviewManagerComments_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."Overview Manager Comments")
+                    column(OverviewManagerComments_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."Supervisor[2] Comments")
                     {
                     }
                     column(KPIScore_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."KPI Score")

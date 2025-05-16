@@ -131,10 +131,10 @@ report 52203463 "Employee Management Report"
             column(GrantApproverName_Employee; Employee."Grant Approver Name")
             {
             }
-            column(LineManagerName_Employee; Employee."Line Manager Name")
+            column(LineManagerName_Employee; Employee."Supervisor One Name")
             {
             }
-            column(OverviewManagerName_Employee; Employee."Overview Manager Name")
+            column(OverviewManagerName_Employee; Employee."Supervisor[2] Name")
             {
             }
             column(GlobalDimension5Code_Employee; Employee."Global Dimension 5 Code")

@@ -195,7 +195,7 @@ codeunit 52203429 "Approval Event Handlers"
         
             ContractChangeConditions.Reset();
             ContractChangeConditions.SETRANGE("Employee No",ContractChangeLines."Employee Name");
-            ContractChangeConditions.SETRANGE("Contract Line No",ContractChangeLines."Line Manager");
+            ContractChangeConditions.SETRANGE("Contract Line No",ContractChangeLines."Supervisor One");
             IF ContractChangeConditions.FINDSET THEN
               BEGIN
                 REPEAT

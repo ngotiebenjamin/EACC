@@ -36,11 +36,11 @@ page 52203454 "Archived Appraisals"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager Name"; Rec."Overview Manager Name")
+                field("Supervisor[2] Name"; Rec."Supervisor[2] Name")
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager Mid Year Comments"; Rec."Line Manager Mid Year Comments")
+                field("Supervisor One Mid Year Comments"; Rec."SupervisorOne MidYear Comments")
                 {
                     Applicationarea = all;
                 }
@@ -56,7 +56,7 @@ page 52203454 "Archived Appraisals"
                 {
                     Applicationarea = all;
                 }
-                field("Over View Manager Comments"; Rec."Over View Manager Comments")
+                field("Supervisor Two Comments"; Rec."Supervisor Two Comments")
                 {
                     Applicationarea = all;
                 }

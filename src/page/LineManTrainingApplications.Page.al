@@ -9,7 +9,7 @@ page 52203698 "Line Man.Training Applications"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Training Application";
-    SourceTableView = WHERE(Status = FILTER("Line Manager"));
+    SourceTableView = WHERE(Status = FILTER("Supervisor One"));
 
     layout
     {
@@ -45,7 +45,7 @@ page 52203698 "Line Man.Training Applications"
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Visible = false;
                 }

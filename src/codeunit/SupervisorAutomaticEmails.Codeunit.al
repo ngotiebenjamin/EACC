@@ -4,14 +4,14 @@ codeunit 52203485 "Supervisor Automatic Emails"
     trigger OnRun()
     begin
         GrantApprovers.Reset();
-        GrantApprovers.SetFilter(Level, '=%1|=%2', GrantApprovers.Level::"Line Manager", GrantApprovers.Level::OverView);
+        GrantApprovers.SetFilter(Level, '=%1|=%2', GrantApprovers.Level::"Supervisor One", GrantApprovers.Level::OverView);
         if GrantApprovers.FindSet then begin
             repeat
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendFirstRemiderForObjectiveSetting(GrantApprovers."Emp No", true, false);
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendFirstRemiderForObjectiveSetting(GrantApprovers."Emp No", false, true);
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendRemiderForObjectivesNotSet(GrantApprovers."Emp No", true, false);
                 if GrantApprovers.Level in [GrantApprovers.Level::OverView] then
                     IanSendRemiderForObjectivesNotSet(GrantApprovers."Emp No", false, true);
@@ -71,7 +71,7 @@ codeunit 52203485 "Supervisor Automatic Emails"
         if IsLine then
             Employee.SetRange("Manager No.", ManagerNo);
         if IsOverView then
-            Employee.SetRange("Overview Manager", ManagerNo);
+            Employee.SetRange("Supervisor Two", ManagerNo);
         Employee.SetRange("Probation Status", Employee."Probation Status"::"On Probation");
         Employee.SetFilter("Employment Date", '<>%1', 0D);
         if Employee.FindFirst() then begin
@@ -110,7 +110,7 @@ codeunit 52203485 "Supervisor Automatic Emails"
         if IsLine then
             Employee.SetRange("Manager No.", ManagerNo);
         if IsOverview then
-            Employee.SetRange("Overview Manager", ManagerNo);
+            Employee.SetRange("Supervisor Two", ManagerNo);
         Employee.SetFilter("Employment Date", '<>%1', 0D);
         if Employee.FindFirst() then begin
             EmployeeCount := 0;
@@ -135,7 +135,7 @@ codeunit 52203485 "Supervisor Automatic Emails"
         AppraisalHeader.SetRange("Employee No", EmpNo);
         AppraisalHeader.SetRange("New Employee", true);
         AppraisalHeader.SetFilter("Goal Setting Status", '=%1|=%2|=%3', AppraisalHeader."Goal Setting Status"::"Supervisor Level"
-                                                                      , AppraisalHeader."Goal Setting Status"::"Overview Manager"
+                                                                      , AppraisalHeader."Goal Setting Status"::"Supervisor Two"
                                                                       , AppraisalHeader."Goal Setting Status"::Closed);
         exit(AppraisalHeader.FindFirst);
     end;

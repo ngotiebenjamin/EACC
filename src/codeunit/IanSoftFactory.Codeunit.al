@@ -1510,7 +1510,7 @@ codeunit 52203472 IanSoftFactory
         Employee.Reset();
         Employee.SetFilter(Status, '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
         Employee.SetFilter("Manager No.", '<>%1', '');
-        Employee.SetFilter("Overview Manager", '<>%1', '');
+        Employee.SetFilter("Supervisor Two", '<>%1', '');
         if Employee.FindFirst() then begin
             ProgressWindow.Open('Processing for Employee : #1##############');
             repeat
@@ -1524,11 +1524,11 @@ codeunit 52203472 IanSoftFactory
                     WorkflowUserGroupMemberESS.Validate("Approver No.", Employee."Manager No.");
                     WorkflowUserGroupMemberESS."Sequence No." := 1;
                     WorkflowUserGroupMemberESS.Insert;
-                    if Employee."Manager No." <> Employee."Overview Manager" then begin
+                    if Employee."Manager No." <> Employee."Supervisor Two" then begin
                         WorkflowUserGroupMemberESS.Init;
                         WorkflowUserGroupMemberESS.Validate("Workflow User Group Code", WorkflowUserGroup.Code);
                         WorkflowUserGroupMemberESS.Validate("Sender No.", Employee."No.");
-                        WorkflowUserGroupMemberESS.Validate("Approver No.", Employee."Overview Manager");
+                        WorkflowUserGroupMemberESS.Validate("Approver No.", Employee."Supervisor Two");
                         WorkflowUserGroupMemberESS."Sequence No." := 2;
                         WorkflowUserGroupMemberESS.Insert;
                     end;

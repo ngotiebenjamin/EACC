@@ -11,7 +11,7 @@ table 52203534 "Grant Approvers"
         {
             DataClassification = CustomerContent;
             OptionCaption = ' ,Grant Approver,OverView,Line Manager';
-            OptionMembers = " ","Grant Approver",OverView,"Line Manager";
+            OptionMembers = " ","Grant Approver",OverView,"Supervisor One";
         }
         field(3; Admin; Code[10])
         {

@@ -59,19 +59,19 @@ page 52203827 "Sh Appraisal Card"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager Name"; Rec."Overview Manager Name")
+                field("Supervisor[2] Name"; Rec."Supervisor[2] Name")
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager UserID"; Rec."Overview Manager UserID")
+                field("Supervisor[2] UserID"; Rec."Supervisor[2] UserID")
                 {
                     Applicationarea = all;
                 }
-                field("Over View Manager Comments"; Rec."Over View Manager Comments")
+                field("Supervisor Two Comments"; Rec."Supervisor Two Comments")
                 {
                     Applicationarea = all;
                 }
@@ -237,19 +237,19 @@ page 52203827 "Sh Appraisal Card"
                 trigger OnAction()
                 begin
 
-                    if rec."Goal Setting Status" in [rec."Goal Setting Status"::"Overview Manager"] then begin
+                    if rec."Goal Setting Status" in [rec."Goal Setting Status"::"Supervisor Two"] then begin
                         if not Confirm('Are you sure you want to send it back Line manager?') then
                             exit;
                         AppraisalStatusChange.IanSendGoalSettingBackToLineManager(Rec."Appraisal No", Rec."Employee No", true, '', '');
                     end;
 
-                    if (rec."MY Appraisal Status" in [rec."MY Appraisal Status"::"Overview Manager"]) then begin
+                    if (rec."MY Appraisal Status" in [rec."MY Appraisal Status"::"Supervisor Two"]) then begin
                         if not Confirm('Are you sure you want to send it back Line manager?') then
                             exit;
                         AppraisalStatusChange.IanSendMYAppraisaBackLineManager(Rec."Appraisal No", Rec."Employee No", true, '', '');
                     end;
 
-                    if (rec."EY Appraisal Status" in [rec."EY Appraisal Status"::"Overview Manager", rec."EY Appraisal Status"::"Agreement Level"]) then begin
+                    if (rec."EY Appraisal Status" in [rec."EY Appraisal Status"::"Supervisor Two", rec."EY Appraisal Status"::"Agreement Level"]) then begin
                         if not Confirm('Are you sure you want to send it back Line manager?') then
                             exit;
                         AppraisalStatusChange.IanSendEYAppraisaBackToLineManager(Rec."Appraisal No", Rec."Employee No", true, '', '');
@@ -280,19 +280,19 @@ page 52203827 "Sh Appraisal Card"
 
                 trigger OnAction()
                 begin
-                    if Rec."Goal Setting Status" in [Rec."Goal Setting Status"::"Overview Manager"] then begin
+                    if Rec."Goal Setting Status" in [Rec."Goal Setting Status"::"Supervisor Two"] then begin
                         if not Confirm('Are you sure you want to approve?') then
                             exit;
                         AppraisalStatusChange.IanApproveGoalSetting(Rec."Appraisal No", Rec."Employee No", true);
                     end;
 
-                    if (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Overview Manager"]) then begin
+                    if (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Supervisor Two"]) then begin
                         if not Confirm('Are you sure you want to approve?') then
                             exit;
                         AppraisalStatusChange.IanApproveMYAppraisal(Rec."Appraisal No", Rec."Employee No", true, '');
                     end;
 
-                    if (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Overview Manager"]) then begin
+                    if (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Supervisor Two"]) then begin
                         if not Confirm('Are you sure you want to approve?') then
                             exit;
                         AppraisalStatusChange.IanApproveEYAppraisal(Rec."Appraisal No", Rec."Employee No", true, '');
@@ -423,8 +423,8 @@ page 52203827 "Sh Appraisal Card"
             SendToAgreementVisible := false;
 
 
-        if (Rec."Goal Setting Status" in [Rec."Goal Setting Status"::"Overview Manager"]) or (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Overview Manager"])
-          or (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Overview Manager"]) then begin
+        if (Rec."Goal Setting Status" in [Rec."Goal Setting Status"::"Supervisor Two"]) or (Rec."MY Appraisal Status" in [Rec."MY Appraisal Status"::"Supervisor Two"])
+          or (Rec."EY Appraisal Status" in [Rec."EY Appraisal Status"::"Supervisor Two"]) then begin
             SendBackToLineVisible := true;
             ApproveVisible := true;
             ActionVisible := true;

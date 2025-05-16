@@ -68,7 +68,15 @@ page 52203685 "Leave Recall Card"
                     Editable = false;
                     Applicationarea = all;
                 }
+                field("Recall From";Rec."Recall From")
+                {
+                    Applicationarea = all;
+                }
                 field("Days To Recall"; Rec."Days To Recall")
+                {
+                    Applicationarea = all;
+                }
+                field("Recall To";Rec."Recall To")
                 {
                     Applicationarea = all;
                 }

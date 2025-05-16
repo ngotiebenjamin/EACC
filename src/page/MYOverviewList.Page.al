@@ -9,7 +9,7 @@ page 52203714 "MY Overview List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Appraisal Header";
-    SourceTableView = WHERE("MY Appraisal Status" = CONST("Overview Manager"),
+    SourceTableView = WHERE("MY Appraisal Status" = CONST("Supervisor Two"),
                             "New Employee" = CONST(false),
                             "Is Short Term" = CONST(false),
                             "Is Perfomance Improvement" = CONST(false));
@@ -52,7 +52,7 @@ page 52203714 "MY Overview List"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }

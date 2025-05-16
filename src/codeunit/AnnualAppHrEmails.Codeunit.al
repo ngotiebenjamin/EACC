@@ -125,7 +125,7 @@ codeunit 52203425 "Annual App Hr Emails"
         AppraisalHeader.SetRange("Employee No", EmpNo);
         AppraisalHeader.SetRange("New Employee", true);
         AppraisalHeader.SetFilter("Goal Setting Status", '=%1|=%2|=%3', AppraisalHeader."Goal Setting Status"::"Supervisor Level"
-                                                                      , AppraisalHeader."Goal Setting Status"::"Overview Manager"
+                                                                      , AppraisalHeader."Goal Setting Status"::"Supervisor Two"
                                                                       , AppraisalHeader."Goal Setting Status"::Closed);
         exit(AppraisalHeader.FindFirst);
     end;

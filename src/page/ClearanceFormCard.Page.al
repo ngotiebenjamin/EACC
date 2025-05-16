@@ -103,11 +103,11 @@ page 52203469 "Clearance Form Card"
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }

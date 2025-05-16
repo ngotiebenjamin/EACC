@@ -71,7 +71,7 @@ report 52203493 "Leavers and Joiners"
             column(JobTitle; "Job Title")
             {
             }
-            column(LineManager; "Line Manager")
+            column(LineManager; "Supervisor One")
             {
             }
             column(ManagerName; "Manager Name")

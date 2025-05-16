@@ -49,7 +49,7 @@ page 52203480 "Closed Training Applications"
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Applicationarea = all;
                 }

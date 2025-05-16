@@ -220,7 +220,7 @@ codeunit 52203431 "Automatic Appraisal Reminders"
         AppraisalHeader.SetRange("New Employee", true);
         AppraisalHeader.SetFilter("EY Appraisal Status", '=%1|=%2|=%3|=%4', AppraisalHeader."EY Appraisal Status"::"Supervisor Level",
                                                                           AppraisalHeader."EY Appraisal Status"::"Agreement Level",
-                                                                          AppraisalHeader."EY Appraisal Status"::"Overview Manager",
+                                                                          AppraisalHeader."EY Appraisal Status"::"Supervisor Two",
                                                                           AppraisalHeader."EY Appraisal Status"::Closed);
         exit(AppraisalHeader.FindFirst);
     end;

@@ -7,7 +7,7 @@ page 52203841 "Sh Overview List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Appraisal Header";
-    SourceTableView = WHERE("EY Appraisal Status" = CONST("Overview Manager"),
+    SourceTableView = WHERE("EY Appraisal Status" = CONST("Supervisor Two"),
                             "New Employee" = CONST(false),
                             "Is Short Term" = CONST(true),
                             "Is Perfomance Improvement" = CONST(false));
@@ -50,7 +50,7 @@ page 52203841 "Sh Overview List"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }
@@ -71,7 +71,7 @@ page 52203841 "Sh Overview List"
         // UserSetup.GET(USERID);
         // IF NOT UserSetup."Is HR Admin" THEN BEGIN
         //  FILTERGROUP(2);
-        //  SETRANGE("Overview Manager UserID",USERID);
+        //  SETRANGE("Supervisor[2] UserID",USERID);
         //  FILTERGROUP(0);
         // END;
     end;

@@ -79,10 +79,10 @@ report 52203513 "Leave Plan Schedule"
             column(NoSeries_LeavePlan; "Leave Plan"."No. Series")
             {
             }
-            column(LineManager_LeavePlan; "Leave Plan"."Line Manager")
+            column(LineManager_LeavePlan; "Leave Plan"."Supervisor One")
             {
             }
-            column(OverviewManager_LeavePlan; "Leave Plan"."Overview Manager")
+            column(OverviewManager_LeavePlan; "Leave Plan"."Supervisor Two")
             {
             }
             column(GrantApprover_LeavePlan; "Leave Plan"."Grant Approver")

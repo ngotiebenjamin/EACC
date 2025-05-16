@@ -84,7 +84,7 @@ page 52203515 "Employee Appraisal KPI's NE"
                     Applicationarea = all;
                     Visible = isSoap;
                 }
-                field("Overview Manager Comments"; Rec."Overview Manager Comments")
+                field("Supervisor[2] Comments"; Rec."Supervisor[2] Comments")
                 {
                     Applicationarea = all;
                 }
@@ -150,7 +150,7 @@ page 52203515 "Employee Appraisal KPI's NE"
             else
                 MYUserEditable := false;
 
-            if AppraisalHeader."MY Appraisal Status" in [AppraisalHeader."MY Appraisal Status"::"Supervisor Level", AppraisalHeader."MY Appraisal Status"::"Overview Manager"] then
+            if AppraisalHeader."MY Appraisal Status" in [AppraisalHeader."MY Appraisal Status"::"Supervisor Level", AppraisalHeader."MY Appraisal Status"::"Supervisor Two"] then
                 MySupEditable := true
             else
                 MySupEditable := false;
@@ -160,7 +160,7 @@ page 52203515 "Employee Appraisal KPI's NE"
             else
                 EyUserEditable := false;
 
-            if AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Supervisor Level", AppraisalHeader."EY Appraisal Status"::"Overview Manager"] then
+            if AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Supervisor Level", AppraisalHeader."EY Appraisal Status"::"Supervisor Two"] then
                 EySupEditable := true
             else
                 EySupEditable := false;
@@ -185,7 +185,7 @@ page 52203515 "Employee Appraisal KPI's NE"
             end;
 
             if not (AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Agreement Level", AppraisalHeader."EY Appraisal Status"::Closed,
-                                                                AppraisalHeader."EY Appraisal Status"::"Supervisor Level", AppraisalHeader."EY Appraisal Status"::"Overview Manager"]) then begin
+                                                                AppraisalHeader."EY Appraisal Status"::"Supervisor Level", AppraisalHeader."EY Appraisal Status"::"Supervisor Two"]) then begin
                 AgreementVisible := false;
             end;
         end;

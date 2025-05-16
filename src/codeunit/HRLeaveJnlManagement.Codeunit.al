@@ -417,5 +417,111 @@ codeunit 52203458 "HR Leave Jnl Management"
         ReferenceNo := Calendar  + '-' + EmpNo + '-' + Format(LeaveCount + 1);
 
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", IanOnAfterReleaseLeaveRecall, '', false, false)]
+
+    local procedure IanOnAfterReleaseLeaveRecall(var LeaveRecall: Record "leave Recall")
+    begin
+        NotifyEmployeeOnLeaveRecall(LeaveRecall);
+        NotifyRelieverOnLeaveRecall(LeaveRecall);
+    end;
+
+    procedure NotifyEmployeeOnLeaveRecall(LeaveRecall: Record "leave Recall")
+    var
+        RecRef: RecordRef;
+        CCRecipients: List of [Text];
+        BCCRecipients: List of [Text];
+        ToRecipients: List of [Text];
+        UserSetup: Record "User Setup";
+        fref: FieldRef;
+        Emp: Record Employee;
+        Mail: Codeunit "Email Message";
+        Email: Codeunit Email;
+        Body: Text;
+        Factory: Codeunit IanSoftFactory;
+        Subject: Text;
+        LeaveApplication: Record "Leave Application";
+        LeaveType: Record "Leave Types";
+        Supervisor: Record Employee;
+        HR: Record Employee;
+        HumanResSetup: Record "Human Resources Setup";
+    begin
+        Clear(CCRecipients);
+        Clear(BCCRecipients);
+        Clear(ToRecipients);
+        LeaveApplication.Get(LeaveRecall."Leave No.To Recall");
+        LeaveType.Get(LeaveApplication."Leave Code");
+        Emp.Get(LeaveApplication."Employee No");
+        Subject := 'Leave Recall Notification';
+        Body := 'Dear ' + Emp.FullName() + ',\n' +
+                'Your leave application for ' + LeaveType.Description + ' has been recalled by your manager.\n';
+        Body += '<b> Leave Details:</b>\n';
+        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '\n' +
+                'Leave Type: ' + LeaveType.Description + '\n' +
+                'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '\n' +
+                'Leave Days: ' + Format(LeaveApplication."Days Applied") + '\n' +
+                'Leave End Date: ' + Format(LeaveApplication."End Date") + '\n' +
+                'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '\n<br>'+
+        Factory.GetHRMailFooter(true);
+        ToRecipients.Add(Emp."Company E-Mail");
+        CCRecipients.Add(Supervisor."Company E-Mail");
+        HumanResSetup.Get();
+        IF hr.Get(HumanResSetup."Leave HRO") THEN BEGIN
+            CCRecipients.Add(HR."Company E-Mail");
+        END;
+        Mail.Create(ToRecipients,Subject,Body,true,CCRecipients,BCCRecipients);
+        Email.Send(Mail);
+    end;
+
+    procedure NotifyRelieverOnLeaveRecall(LeaveRecall: Record "leave Recall")
+    var
+        RecRef: RecordRef;
+        CCRecipients: List of [Text];
+        BCCRecipients: List of [Text];
+        ToRecipients: List of [Text];
+        UserSetup: Record "User Setup";
+        fref: FieldRef;
+        Emp: Record Employee;
+        Emp2: Record Employee;
+        Mail: Codeunit "Email Message";
+        Email: Codeunit Email;
+        Body: Text;
+        Factory: Codeunit IanSoftFactory;
+        Subject: Text;
+        LeaveApplication: Record "Leave Application";
+        LeaveType: Record "Leave Types";
+        Supervisor: Record Employee;
+        HR: Record Employee;
+        HumanResSetup: Record "Human Resources Setup";
+    begin
+        Clear(CCRecipients);
+        Clear(BCCRecipients);
+        Clear(ToRecipients);
+        LeaveApplication.Get(LeaveRecall."Leave No.To Recall");
+        LeaveType.Get(LeaveApplication."Leave Code");
+        Emp.Get(LeaveApplication."Reliever");
+        Emp2.Get(LeaveApplication."Employee No");
+        Subject := 'Leave Recall Notification';
+        Body := 'Dear ' + Emp.FullName() + ',\n' +
+                'leave application  ' + LeaveType.Description + 'for '+ Emp2.FullName() +  ' has been recalled.\n';
+        Body += '<b> Leave Details:</b>\n';
+        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '\n' +
+                'Leave Type: ' + LeaveType.Description + '\n' +
+                'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '\n' +
+                'Leave Days: ' + Format(LeaveApplication."Days Applied") + '\n' +
+                'Leave End Date: ' + Format(LeaveApplication."End Date") + '\n' +
+                'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '\n<br>'+
+        Factory.GetHRMailFooter(true);
+        ToRecipients.Add(Emp."Company E-Mail");
+        // CCRecipients.Add(Supervisor."Company E-Mail");
+        // HumanResSetup.Get();
+        // IF hr.Get(HumanResSetup."Leave HRO") THEN BEGIN
+        //     CCRecipients.Add(HR."Company E-Mail");
+        // END;
+        Mail.Create(ToRecipients,Subject,Body,true,CCRecipients,BCCRecipients);
+        Email.Send(Mail);
+    end;
+
+
 }
 

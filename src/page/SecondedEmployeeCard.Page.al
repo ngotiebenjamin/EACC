@@ -255,7 +255,7 @@ page 52203821 "Seconded Employee Card"
                 {
                     Caption = 'Line manager';
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Caption = 'Overview Manager';
                 }

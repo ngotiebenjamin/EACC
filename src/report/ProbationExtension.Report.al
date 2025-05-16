@@ -157,16 +157,16 @@ report 52203570 "Probation Extension"
             column(NewEmployee_AppraisalHeader; "Appraisal Header"."New Employee")
             {
             }
-            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Overview Manager")
+            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Supervisor Two")
             {
             }
             column(ActionToImplement_AppraisalHeader; "Appraisal Header"."Action To Implement")
             {
             }
-            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Overview Manager Name")
+            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Supervisor[2] Name")
             {
             }
-            column(OverviewManagerUserID_AppraisalHeader; "Appraisal Header"."Overview Manager UserID")
+            column(OverviewManagerUserID_AppraisalHeader; "Appraisal Header"."Supervisor[2] UserID")
             {
             }
             column(IsShortTerm_AppraisalHeader; "Appraisal Header"."Is Short Term")

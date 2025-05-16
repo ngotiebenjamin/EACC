@@ -125,14 +125,14 @@ table 52203524 "Exit Clearance Form"
                                                                                         "Contract Status" = CONST(Active)));
             FieldClass = FlowField;
         }
-        field(27; "Line Manager"; Text[70])
+        field(27; "Supervisor One"; Text[70])
         {
-            CalcFormula = Lookup(Employee."Line Manager Name" WHERE("No." = FIELD("Employee No")));
+            CalcFormula = Lookup(Employee."Supervisor One Name" WHERE("No." = FIELD("Employee No")));
             FieldClass = FlowField;
         }
-        field(28; "Overview Manager"; Text[70])
+        field(28; "Supervisor Two"; Text[70])
         {
-            CalcFormula = Lookup(Employee."Overview Manager Name" WHERE("No." = FIELD("Employee No")));
+            CalcFormula = Lookup(Employee."Supervisor[2] Name" WHERE("No." = FIELD("Employee No")));
             FieldClass = FlowField;
         }
         field(29; Location; Code[50])

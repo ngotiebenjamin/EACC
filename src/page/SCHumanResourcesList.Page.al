@@ -7,7 +7,7 @@ page 52203817 "SC Human Resources List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Succession Appraisal Header";
-    SourceTableView = WHERE("EY Appraisal Status" = CONST("Overview Manager"),
+    SourceTableView = WHERE("EY Appraisal Status" = CONST("Supervisor Two"),
                             "New Employee" = CONST(true),
                             "Is Short Term" = CONST(false),
                             "Is Perfomance Improvement" = CONST(false));
@@ -50,7 +50,7 @@ page 52203817 "SC Human Resources List"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }
@@ -67,7 +67,7 @@ page 52203817 "SC Human Resources List"
         // UserSetup.GET(USERID);
         // IF NOT UserSetup."Is HR Admin" THEN BEGIN
         //  FILTERGROUP(2);
-        //  SETRANGE("Overview Manager UserID",USERID);
+        //  SETRANGE("Supervisor[2] UserID",USERID);
         //  FILTERGROUP(0);
         // END;
     end;

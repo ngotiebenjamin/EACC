@@ -1,4 +1,4 @@
-table 52203644 "Overview Manager Comments"
+table 52203644 "Supervisor[2] Comments"
 {
 
     fields

@@ -46,7 +46,7 @@ page 52203488 "Contract Change Conditions Lin"
                 {
                     Editable = false;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Editable = IsFieldEditable;
                 }

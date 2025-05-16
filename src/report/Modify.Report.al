@@ -15,8 +15,8 @@ report 52203522 Modify
             begin
                 "Appraisal Header"."Mid Year Overrall rating" := '';
                 "Appraisal Header"."Overview Mid Year Comments" := '';
-                "Appraisal Header"."Line Manager Mid Year Comments" := '';
-                "Appraisal Header"."Line Manager Mid Year Comments" := '';
+                "Appraisal Header"."SupervisorOne MidYear Comments" := '';
+                "Appraisal Header"."SupervisorOne MidYear Comments" := '';
                 "Appraisal Header"."Mid Year Employee Comment" := '';
                 "Appraisal Header"."Mid Year Overrall rating" := '';
                 "Appraisal Header".Modify;

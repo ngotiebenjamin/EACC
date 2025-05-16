@@ -50,14 +50,14 @@ table 52203713 "Training Application"
                 if Employee.Get(Rec."Employee No") then begin
                     //  Employee.TestField("Global Dimension 1 Code");
                     "Employee Name" := Employee.FullName();
-                    Validate("Line Manager", Employee."Manager No.");
+                    Validate("Supervisor One", Employee."Manager No.");
                     Division := Employee."Global Dimension 1 Code";
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     "Job Group" := Employee.Grade;
                     "Job Title" := Employee."Job Description";
                     //"Department" := Employee."Department Code";
-                    Rec.Validate("Line Manager", Employee."Manager No.");
+                    Rec.Validate("Supervisor One", Employee."Manager No.");
                 end;
             end;
         }
@@ -69,7 +69,7 @@ table 52203713 "Training Application"
         {
 
             OptionCaption = 'New,Pending Approval,Approved,Rejected,Line Manager,HRO,Closed';
-            OptionMembers = New,"Pending Approval",Approved,Rejected,"Line Manager",HRO,Closed;
+            OptionMembers = New,"Pending Approval",Approved,Rejected,"Supervisor One",HRO,Closed;
         }
         field(13; "Start Date"; Date)
         {
@@ -140,14 +140,14 @@ table 52203713 "Training Application"
         {
 
         }
-        field(28; "Line Manager"; Code[20])
+        field(28; "Supervisor One"; Code[20])
         {
 
             TableRelation = Employee."No.";
 
             trigger OnValidate()
             begin
-                if Employee.Get("Line Manager") then begin
+                if Employee.Get("Supervisor One") then begin
                     "Manager Name" := Employee.FullName();
                 end;
             end;
@@ -195,11 +195,11 @@ table 52203713 "Training Application"
         {
 
         }
-        field(36; "Line Manager Comments"; Text[250])
+        field(36; "Supervisor One Comments"; Text[250])
         {
 
         }
-        field(37; "Line Manager Rejection Comment"; Text[250])
+        field(37; "SupervisorOne RejectionComment";Text[250])
         {
 
         }

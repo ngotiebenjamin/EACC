@@ -63,7 +63,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("New Employee" = const(true),
-                                                      "Goal Setting Status" = filter(New | "Supervisor Level" | "Overview Manager")));
+                                                      "Goal Setting Status" = filter(New | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;
@@ -72,7 +72,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("New Employee" = const(true),
-                                                      "EY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Overview Manager")));
+                                                      "EY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;
@@ -81,7 +81,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("Is Long Term" = const(true),
-                                                      "Goal Setting Status" = filter(New | "Supervisor Level" | "Overview Manager")));
+                                                      "Goal Setting Status" = filter(New | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;
@@ -90,7 +90,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("Is Long Term" = const(true),
-                                                      "MY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Overview Manager")));
+                                                      "MY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;
@@ -99,7 +99,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("Is Long Term" = const(true),
-                                                      "EY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Overview Manager")));
+                                                      "EY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;
@@ -108,7 +108,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("Is Short Term" = const(true),
-                                                      "Goal Setting Status" = filter(New | "Supervisor Level" | "Overview Manager")));
+                                                      "Goal Setting Status" = filter(New | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;
@@ -117,7 +117,7 @@ table 52203541 "Hr Cue"
         {
             //AccessByPermission = TableData "Appraisal Header" = R;
             CalcFormula = Count("Appraisal Header" WHERE("Is Short Term" = const(true),
-                                                      "EY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Overview Manager")));
+                                                      "EY Appraisal Status" = filter("Appraisee Level" | "Supervisor Level" | "Supervisor Two")));
             Caption = 'Probation Goal Setting';
             Editable = false;
             FieldClass = FlowField;

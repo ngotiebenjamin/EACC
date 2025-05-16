@@ -141,16 +141,16 @@ report 52203427 "Appraisal Report Short Term"
             column(NewEmployee_AppraisalHeader; "Appraisal Header"."New Employee")
             {
             }
-            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Overview Manager")
+            column(OverviewManager_AppraisalHeader; "Appraisal Header"."Supervisor Two")
             {
             }
             column(ActionToImplement_AppraisalHeader; "Appraisal Header"."Action To Implement")
             {
             }
-            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Overview Manager Name")
+            column(OverviewManagerName_AppraisalHeader; "Appraisal Header"."Supervisor[2] Name")
             {
             }
-            column(OverviewManagerUserID_AppraisalHeader; "Appraisal Header"."Overview Manager UserID")
+            column(OverviewManagerUserID_AppraisalHeader; "Appraisal Header"."Supervisor[2] UserID")
             {
             }
             column(IsShortTerm_AppraisalHeader; "Appraisal Header"."Is Short Term")
@@ -192,7 +192,7 @@ report 52203427 "Appraisal Report Short Term"
             column(QualitativeObjectiveScore_AppraisalHeader; "Appraisal Header"."Qualitative Objective Score")
             {
             }
-            column(OverViewManagerComments_AppraisalHeader; "Appraisal Header"."Over View Manager Comments")
+            column(OverViewManagerComments_AppraisalHeader; "Appraisal Header"."Supervisor Two Comments")
             {
             }
             column(OverallScore_AppraisalHeader; "Appraisal Header"."Overall Score")
@@ -333,7 +333,7 @@ report 52203427 "Appraisal Report Short Term"
                     column(EndYearSupervisorCommentsE_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."End Year Supervisor Comments E")
                     {
                     }
-                    column(OverviewManagerComments_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."Overview Manager Comments")
+                    column(OverviewManagerComments_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."Supervisor[2] Comments")
                     {
                     }
                     column(KPIScore_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."KPI Score")

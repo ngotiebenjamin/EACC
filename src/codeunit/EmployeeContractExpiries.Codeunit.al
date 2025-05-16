@@ -14,14 +14,14 @@ codeunit 52203447 "Employee Contract Expiries"
         IanCheckForContractsToActivate();
         IanDeactivateExitedEmployees();
         GrantApprovers.Reset();
-        GrantApprovers.SetFilter(Level, '=%1|=%2', GrantApprovers.Level::"Line Manager", GrantApprovers.Level::"Grant Approver");
+        GrantApprovers.SetFilter(Level, '=%1|=%2', GrantApprovers.Level::"Supervisor One", GrantApprovers.Level::"Grant Approver");
         if GrantApprovers.FindSet then begin
             repeat
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendRemiderForShortTemEmployees(GrantApprovers."Emp No", true, false);
                 if GrantApprovers.Level in [GrantApprovers.Level::"Grant Approver"] then
                     IanSendRemiderForShortTemEmployees(GrantApprovers."Emp No", false, true);
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendSendRemiderForLongTerm(GrantApprovers."Emp No", true, false);
                 if GrantApprovers.Level in [GrantApprovers.Level::"Grant Approver"] then
                     IanSendSendRemiderForLongTerm(GrantApprovers."Emp No", false, true);
@@ -29,18 +29,18 @@ codeunit 52203447 "Employee Contract Expiries"
         end;
 
         GrantApprovers.Reset();
-        GrantApprovers.SetFilter(Level, '=%1|=%2', GrantApprovers.Level::"Line Manager", GrantApprovers.Level::"Grant Approver");
+        GrantApprovers.SetFilter(Level, '=%1|=%2', GrantApprovers.Level::"Supervisor One", GrantApprovers.Level::"Grant Approver");
         if GrantApprovers.FindSet then begin
             repeat
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendRemiderForShortTemEmployeesReminder(GrantApprovers."Emp No", true, false);
                 if GrantApprovers.Level in [GrantApprovers.Level::"Grant Approver"] then
                     IanSendRemiderForShortTemEmployeesReminder(GrantApprovers."Emp No", false, true);
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendSendRemiderForLongTermReminder(GrantApprovers."Emp No", true, false);
                 if GrantApprovers.Level in [GrantApprovers.Level::"Grant Approver"] then
                     IanSendSendRemiderForLongTermReminder(GrantApprovers."Emp No", false, true);
-                if GrantApprovers.Level in [GrantApprovers.Level::"Line Manager"] then
+                if GrantApprovers.Level in [GrantApprovers.Level::"Supervisor One"] then
                     IanSendSendRemiderForLongTermPolite(GrantApprovers."Emp No", true, false);
                 if GrantApprovers.Level in [GrantApprovers.Level::"Grant Approver"] then
                     IanSendSendRemiderForLongTermPolite(GrantApprovers."Emp No", false, true);

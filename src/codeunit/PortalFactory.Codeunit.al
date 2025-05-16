@@ -999,8 +999,8 @@ codeunit 52203477 "Portal Factory"
             ResponseMessage.AddText('"Probation_Period_Extended":"' + Format(Employee."Probation Period Extended") + '",');
             ResponseMessage.AddText('"Notice_Period":"' + Format(Employee."Notice Period") + '",');
             ResponseMessage.AddText('"Probation_Status":"' + Format(Employee."Probation Status") + '",');
-            ResponseMessage.AddText('"Line_Manager_Name":"' + Employee."Line Manager Name" + '",');
-            ResponseMessage.AddText('"Overview_Manager_Name":"' + Employee."Overview Manager Name" + '",');
+            ResponseMessage.AddText('"Line_Manager_Name":"' + Employee."Supervisor One Name" + '",');
+            ResponseMessage.AddText('"Overview_Manager_Name":"' + Employee."Supervisor[2] Name" + '",');
             ResponseMessage.AddText('"Grant_Approver_Name":"' + Employee."Grant Approver Name" + '",');
             ResponseMessage.AddText('"Long_Term":"' + Format(Employee."Long Term") + '",');
             ResponseMessage.AddText('"Cause_of_Inactivity_Code":"' + Employee."Cause of Inactivity Code" + '",');
@@ -1009,12 +1009,12 @@ codeunit 52203477 "Portal Factory"
             ResponseMessage.AddText('"Suspend_Leave_Application":"' + Format(Employee."Suspend Leave Application") + '",');
             ResponseMessage.AddText('"Nature_Of_Employment":"' + Format(Employee."Nature Of Employment") + '",');
             ResponseMessage.AddText('"Disabled":"' + Format(Employee.Disabled) + '",');
-            ResponseMessage.AddText('"Line_Manager_Name":"' + Employee."Line Manager Name" + '",');
+            ResponseMessage.AddText('"Line_Manager_Name":"' + Employee."Supervisor One Name" + '",');
             ResponseMessage.AddText('"Grant_Approver_Name":"' + Employee."Grant Approver Name" + '",');
             ResponseMessage.AddText('"Disability_Id":"' + Employee."Disability Id" + '",');
             ResponseMessage.AddText('"Status":"' + Format(Employee.Status) + '",');
             ResponseMessage.AddText('"Covered_Medically":"' + Format(Employee."Covered Medically") + '",');
-            ResponseMessage.AddText('"Overview_Manager_Name":"' + Employee."Overview Manager Name" + '",');
+            ResponseMessage.AddText('"Overview_Manager_Name":"' + Employee."Supervisor[2] Name" + '",');
             ResponseMessage.AddText('"Payment_Methods":"' + Employee."Payment Methods" + '",');
             ResponseMessage.AddText('"Currency":"' + Employee.Currency + '",');
             ResponseMessage.AddText('"KRA_Number":"' + Employee."KRA Number" + '",');

@@ -61,11 +61,11 @@ page 52203517 "Employee Appraisal KRAs NE"
                                   "Appraisal No" = FIELD("Appraisal No"),
                                   "Employee No" = FIELD("Employee No");
                 }
-                action("Overview Manager Comments")
+                action("Supervisor[2] Comments")
                 {
                     Image = Comment;
                     ApplicationArea = all;
-                    RunObject = Page "OverView Manager Comments";
+                    RunObject = Page "Supervisor[2] Comments";
                     RunPageLink = "Employee No" = FIELD("Employee No"),
                                   "Appraisal No" = FIELD("Appraisal No");
                 }

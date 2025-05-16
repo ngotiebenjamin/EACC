@@ -115,7 +115,7 @@ table 52203609 "Leave Ledger Entries"
         field(140; Closed; Boolean)
         {
         }
-        field(141; "Line Manager"; Code[20])
+        field(141; "Supervisor One"; Code[20])
         {
             CalcFormula = Lookup(Employee."Manager No." WHERE("No." = FIELD("Employee No.")));
             FieldClass = FlowField;

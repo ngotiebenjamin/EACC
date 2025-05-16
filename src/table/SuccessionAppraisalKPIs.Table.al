@@ -322,7 +322,7 @@ table 52203703 "Succession Appraisal KPIs"
         {
             DataClassification = CustomerContent;
         }
-        field(24; "Overview Manager Comments"; Text[250])
+        field(24; "Supervisor[2] Comments"; Text[250])
         {
             DataClassification = CustomerContent;
         }

@@ -27,8 +27,8 @@ table 52203702 "Succession Appraisal Header"
                     "Level/Grade" := EmployeesHR."Payroll Scale";
                     Department := EmployeesHR."Global Dimension 1 Code";
                     EmployeesHR.TestField("Manager No.");
-                    EmployeesHR.TestField("Overview Manager");
-                    "Overview Manager" := EmployeesHR."Overview Manager";
+                    EmployeesHR.TestField("Supervisor Two");
+                    "Supervisor Two" := EmployeesHR."Supervisor Two";
                     "Supervisor No" := EmployeesHR."Manager No.";
                     "Appraisal Start Date" := EmployeesHR."Employment Date";
                     "Global Dimension 1 Code" := EmployeesHR."Global Dimension 1 Code";
@@ -49,13 +49,13 @@ table 52203702 "Succession Appraisal Header"
                 if UserSetup.FindFirst() then
                     "Supervisor User Id" := UserSetup."User ID";
 
-                if EmployeesHR.Get("Overview Manager") then
-                    "Overview Manager Name" := EmployeesHR."Full Name";
+                if EmployeesHR.Get("Supervisor Two") then
+                    "Supervisor[2] Name" := EmployeesHR."Full Name";
 
                 UserSetup.Reset();
-                UserSetup.SetRange("Employee No.", "Overview Manager");
+                UserSetup.SetRange("Employee No.", "Supervisor Two");
                 if UserSetup.FindFirst() then
-                    "Overview Manager UserID" := UserSetup."User ID";
+                    "Supervisor[2] UserID" := UserSetup."User ID";
 
 
 
@@ -135,7 +135,7 @@ table 52203702 "Succession Appraisal Header"
         field(10; "Goal Setting Status"; Option)
         {
             OptionCaption = 'New,Supervisor Level,Overview Manager,Closed,Nullified';
-            OptionMembers = New,"Supervisor Level","Overview Manager",Closed,Nullified;
+            OptionMembers = New,"Supervisor Level","Supervisor Two",Closed,Nullified;
         }
         field(11; "Appraisal Start Date"; Date)
         {
@@ -146,7 +146,7 @@ table 52203702 "Succession Appraisal Header"
         field(13; "EY Appraisal Status"; Option)
         {
             OptionCaption = ' ,Appraisee Level,Supervisor Level,Overview Manager,Agreement Level,Closed,Nullified';
-            OptionMembers = " ","Appraisee Level","Supervisor Level","Overview Manager","Agreement Level",Closed,Nullified;
+            OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified;
         }
         field(14; "No. Series"; Code[20])
         {
@@ -190,7 +190,7 @@ table 52203702 "Succession Appraisal Header"
         field(23; "MY Appraisal Status"; Option)
         {
             OptionCaption = ' ,Appraisee Level,Supervisor Level,Overview Manager,Closed,Agreement Level,Nullified';
-            OptionMembers = " ","Appraisee Level","Supervisor Level","Overview Manager",Closed,"Agreement Level",Nullified;
+            OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified;
         }
         field(24; Department; Code[50])
         {
@@ -265,19 +265,19 @@ table 52203702 "Succession Appraisal Header"
         {
             DataClassification = CustomerContent;
         }
-        field(37; "Overview Manager"; Code[20])
+        field(37; "Supervisor Two"; Code[20])
         {
             DataClassification = CustomerContent;
             TableRelation = Employee."No.";
 
             trigger OnValidate()
             begin
-                if EmployeesHR.Get("Overview Manager") then
-                    "Overview Manager Name" := EmployeesHR."Full Name";
+                if EmployeesHR.Get("Supervisor Two") then
+                    "Supervisor[2] Name" := EmployeesHR."Full Name";
                 UserSetup.Reset();
-                UserSetup.SetRange("Employee No.", "Overview Manager");
+                UserSetup.SetRange("Employee No.", "Supervisor Two");
                 if UserSetup.FindFirst() then begin
-                    "Overview Manager UserID" := UserSetup."User ID";
+                    "Supervisor[2] UserID" := UserSetup."User ID";
                 end;
             end;
         }
@@ -287,11 +287,11 @@ table 52203702 "Succession Appraisal Header"
             OptionCaption = ' ,Recomend Employee,Reject Employee';
             OptionMembers = " ","Recomend Employee","Reject Employee";
         }
-        field(39; "Overview Manager Name"; Text[100])
+        field(39; "Supervisor[2] Name"; Text[100])
         {
             DataClassification = CustomerContent;
         }
-        field(40; "Overview Manager UserID"; Code[70])
+        field(40; "Supervisor[2] UserID"; Code[70])
         {
             DataClassification = CustomerContent;
         }
@@ -358,7 +358,7 @@ table 52203702 "Succession Appraisal Header"
         {
             DataClassification = CustomerContent;
         }
-        field(54; "Over View Manager Comments"; Text[140])
+        field(54; "Supervisor Two Comments"; Text[140])
         {
             DataClassification = CustomerContent;
         }
@@ -404,7 +404,7 @@ table 52203702 "Succession Appraisal Header"
         {
             DataClassification = CustomerContent;
         }
-        field(65; "Line Manager Mid Year Comments"; Text[250])
+        field(65; "SupervisorOne MidYear Comments"; Text[250])
         {
             DataClassification = CustomerContent;
         }

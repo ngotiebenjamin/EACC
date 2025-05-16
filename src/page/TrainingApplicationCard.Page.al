@@ -144,7 +144,7 @@ page 52203873 "Training Application Card"
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Applicationarea = all;
                 }
@@ -167,11 +167,11 @@ page 52203873 "Training Application Card"
                     Applicationarea = all;
                    // Visible = false;
                 }
-                field("Line Manager Comments"; Rec."Line Manager Comments")
+                field("Supervisor One Comments"; Rec."Supervisor One Comments")
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager Rejection Comment"; Rec."Line Manager Rejection Comment")
+                field("Supervisor One Rejection Comment"; Rec."SupervisorOne RejectionComment")
                 {
                     Applicationarea = all;
                 }
@@ -239,7 +239,7 @@ page 52203873 "Training Application Card"
                         CurrPage.Close();
                     end;
 
-                    if Rec.Status = Rec.Status::"Line Manager" then begin
+                    if Rec.Status = Rec.Status::"Supervisor One" then begin
                         HrTrainingManagement.IanSendInductionForApprovalHRO(Rec."Application No", '');
                         CurrPage.Close();
                     end;
@@ -578,7 +578,7 @@ page 52203873 "Training Application Card"
             ConfirmVisible := true;
         if rec.Status in [rec.Status::New] then
             SendToLineVisible := true;
-        if rec.Status in [rec.Status::"Line Manager"] then
+        if rec.Status in [rec.Status::"Supervisor One"] then
             SendToHrVisible := true;
         if rec.Status in [rec.Status::HRO] then
             CloseVisible := true;
@@ -600,7 +600,7 @@ page 52203873 "Training Application Card"
             ConfirmVisible := true;
         if Rec.Status in [Rec.Status::Approved] then
             SendToLineVisible := true;
-        if Rec.Status in [Rec.Status::"Line Manager"] then
+        if Rec.Status in [Rec.Status::"Supervisor One"] then
             SendToHrVisible := true;
         if Rec.Status in [Rec.Status::HRO] then
             CloseVisible := true;

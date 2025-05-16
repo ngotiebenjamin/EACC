@@ -56,7 +56,7 @@ page 52203729 "New Contract Lines"
                     Editable = false;
                     ApplicationArea = all;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Editable = false;
                     ApplicationArea = all;

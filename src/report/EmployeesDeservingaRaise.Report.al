@@ -125,7 +125,7 @@ report 52203471 "Employees Deserving a Raise"
             column(TotalEmployeeScore_AppraisalHeader; "Appraisal Header"."New Employee")
             {
             }
-            column(TotalSupervisorScore_AppraisalHeader; "Appraisal Header"."Overview Manager")
+            column(TotalSupervisorScore_AppraisalHeader; "Appraisal Header"."Supervisor Two")
             {
             }
             column(TotalAgreedScore_AppraisalHeader; "Appraisal Header"."Action To Implement")

@@ -9,7 +9,7 @@ page 52203722 "NE Nullified Appraisal"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Appraisal Header";
-    SourceTableView = WHERE("EY Appraisal Status" = CONST("Overview Manager"),
+    SourceTableView = WHERE("EY Appraisal Status" = CONST("Supervisor Two"),
                             "New Employee" = CONST(true),
                             "Is Short Term" = CONST(false),
                             "Is Perfomance Improvement" = CONST(false),

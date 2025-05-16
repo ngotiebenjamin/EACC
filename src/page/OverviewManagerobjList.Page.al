@@ -1,4 +1,4 @@
-page 52203754 "Overview Manager obj. List"
+page 52203754 "Supervisor[2] obj. List"
 {
     CardPageID = "Appraisal Card";
     DeleteAllowed = false;
@@ -9,7 +9,7 @@ page 52203754 "Overview Manager obj. List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Appraisal Header";
-    SourceTableView = WHERE("Goal Setting Status" = CONST("Overview Manager"),
+    SourceTableView = WHERE("Goal Setting Status" = CONST("Supervisor Two"),
                             "New Employee" = CONST(false),
                             "Is Short Term" = CONST(false),
                             "Is Perfomance Improvement" = CONST(false));
@@ -52,7 +52,7 @@ page 52203754 "Overview Manager obj. List"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }
@@ -73,7 +73,7 @@ page 52203754 "Overview Manager obj. List"
         // UserSetup.GET(USERID);
         // IF NOT UserSetup."Is HR Admin" THEN BEGIN
         //  FILTERGROUP(2);
-        //  SETRANGE("Overview Manager UserID",USERID);
+        //  SETRANGE("Supervisor[2] UserID",USERID);
         //  FILTERGROUP(0);
         // END;
 

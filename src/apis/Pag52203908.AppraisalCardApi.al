@@ -81,19 +81,19 @@ page 52203908 "Appraisal Card Api"
                 {
                     Applicationarea = all;
                 }
-                field(OverviewManager; Rec."Overview Manager")
+                field(OverviewManager; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }
-                field(OverviewManagerName; Rec."Overview Manager Name")
+                field(OverviewManagerName; Rec."Supervisor[2] Name")
                 {
                     Applicationarea = all;
                 }
-                field(OverviewManagerUserID; Rec."Overview Manager UserID")
+                field(OverviewManagerUserID; Rec."Supervisor[2] UserID")
                 {
                     Applicationarea = all;
                 }
-                field(OverViewManagerComments; Rec."Over View Manager Comments")
+                field(OverViewManagerComments; Rec."Supervisor Two Comments")
                 {
                     Applicationarea = all;
                 }
@@ -121,7 +121,7 @@ page 52203908 "Appraisal Card Api"
                 {
                     Applicationarea = all;
                 }
-                field(LineManagerMidYearComments; Rec."Line Manager Mid Year Comments")
+                field(LineManagerMidYearComments; Rec."SupervisorOne MidYear Comments")
                 {
                     Applicationarea = all;
                 }

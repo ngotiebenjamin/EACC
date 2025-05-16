@@ -40,7 +40,7 @@ page 52203448 "Approved Leave Plan"
                 {
                     Applicationarea = all;
                 }
-                field("Line Manager"; Rec."Line Manager")
+                field("Supervisor One"; Rec."Supervisor One")
                 {
                     Applicationarea = all;
                 }

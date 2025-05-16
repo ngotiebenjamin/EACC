@@ -150,17 +150,17 @@ codeunit 52203428 "Appraisal Status Change"
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             IanCheckCalenderDates(AppraisalHeader, true, false, false, IanSoftFactory.IanIsWebServiceUser(UserId));
-            AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::"Overview Manager";
+            AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::"Supervisor Two";
             AppraisalHeader."Objective Line Approval" := CreateDateTime(Today, Time);
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
-                    if EmployeesHR.Get(AppraisalHeader."Overview Manager") then begin
+                    if EmployeesHR.Get(AppraisalHeader."Supervisor Two") then begin
 
                         Recepient.Add(EmployeesHR."Company E-Mail");
 
 
                         Subject := 'Goal Setting Approval';
-                        Body := 'Dear ' + Format(AppraisalHeader."Overview Manager Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
+                        Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                               ' has sent appraisal goal setting belonging to ' + Format(AppraisalHeader."Employee Name") + ' for further approval. <br>Kindly follow the Link below to approve: <br>' +
                               Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -204,7 +204,7 @@ codeunit 52203428 "Appraisal Status Change"
 
 
                         Subject := 'Goal Setting Rejection';
-                        Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                        Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                               ' has sent back appraisal goal setting assesment belonging to ' + Format(AppraisalHeader."Employee Name") + ' correction. Their correction comments are as follows :<br>' +
                               Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                               Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
@@ -263,7 +263,7 @@ codeunit 52203428 "Appraisal Status Change"
                             Subject := 'Probation Objective Setting Approval';
                         if AppraisalHeader."Is Perfomance Improvement" then
                             Subject := 'Perfomance Improvement Objective Setting Approval';
-                        Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                        Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                               ' has approved your appraisal goal setting for period : ' + Format(AppraisalHeader."Appraisal Period") +
                               ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -360,20 +360,20 @@ codeunit 52203428 "Appraisal Status Change"
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
-            AppraisalHeader.TestField("Line Manager Mid Year Comments");
+            AppraisalHeader.TestField("SupervisorOne MidYear Comments");
             IanCheckCalenderDates(AppraisalHeader, false, true, false, IanSoftFactory.IanIsWebServiceUser(UserId));
             IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, true);
-            AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::"Overview Manager";
+            AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::"Supervisor Two";
             AppraisalHeader."Mid Year Line Approval" := CreateDateTime(Today, Time);
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
-                    if EmployeesHR.Get(AppraisalHeader."Overview Manager") then begin
+                    if EmployeesHR.Get(AppraisalHeader."Supervisor Two") then begin
 
                         Recepient.Add(EmployeesHR."Company E-Mail");
 
 
                         Subject := 'Mid Year Appraisal Approval';
-                        Body := 'Dear ' + Format(AppraisalHeader."Overview Manager Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
+                        Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                               ' has sent Mid Year appraisal for ' + Format(AppraisalHeader."Employee Name") + ' for further assesment. <br>Kindly follow the Link below to approve: <br>' +
                               Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -406,7 +406,7 @@ codeunit 52203428 "Appraisal Status Change"
 
 
                         Subject := 'Appraisal Rejection';
-                        Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                        Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                               ' has sent back Mid Year appraisal for ' + Format(AppraisalHeader."Employee Name") + ' for further assesment. Their correction comments are as follows :<br>' +
                               Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                               Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
@@ -551,7 +551,7 @@ codeunit 52203428 "Appraisal Status Change"
                             IsFailing := false;
 
                         if not IsFailing then
-                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                   ' has approved your Mid Year appraisal for period : ' + Format(AppraisalHeader."Appraisal Period") +
                                   ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards'
                         else
@@ -732,37 +732,37 @@ codeunit 52203428 "Appraisal Status Change"
             end;
             if AppraisalHeader."Is Long Term" or AppraisalHeader."Is Short Term" then
                 IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, true);
-            AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Overview Manager";
+            AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Supervisor Two";
             AppraisalHeader."End Year Line Approval" := CreateDateTime(Today, Time);
             AppraisalHeader.TestField("Supervisor Overall Comments");
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
-                    if EmployeesHR.Get(AppraisalHeader."Overview Manager") then begin
+                    if EmployeesHR.Get(AppraisalHeader."Supervisor Two") then begin
 
                         Recepient.Add(EmployeesHR."Company E-Mail");
 
 
                         if AppraisalHeader."New Employee" then begin
                             Subject := 'Probation Appraisal';
-                            Body := 'Dear ' + Format(AppraisalHeader."Overview Manager Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                                 ' has sent probation appraisal for ' + Format(AppraisalHeader."Employee Name") + ' for further assesment. <br>Kindly follow the Link below to approve: <br>' +
                                 Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;
                         if AppraisalHeader."Is Perfomance Improvement" then begin
                             Subject := 'Perfomance Improvement Appraisal';
-                            Body := 'Dear ' + Format(AppraisalHeader."Overview Manager Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                                 ' has sent perfomance improvement appraisal for ' + Format(AppraisalHeader."Employee Name") + ' for further assesment. <br>Kindly follow the Link below to approve: <br>' +
                                 Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;
                         if AppraisalHeader."Is Short Term" then begin
                             Subject := 'Short term appraisal';
-                            Body := 'Dear ' + Format(AppraisalHeader."Overview Manager Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                                 ' has sent short term appraisal for ' + Format(AppraisalHeader."Employee Name") + ' for further assesment. <br>Kindly follow the Link below to approve: <br>' +
                                 Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;
                         if AppraisalHeader."Is Long Term" then begin
                             Subject := 'End Year Appraisal Approval';
-                            Body := 'Dear ' + Format(AppraisalHeader."Overview Manager Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                                   ' has sent End Year appraisal for ' + Format(AppraisalHeader."Employee Name") + ' for further assesment. <br>Kindly follow the Link below to approve: <br>' +
                                   Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;
@@ -798,22 +798,22 @@ codeunit 52203428 "Appraisal Status Change"
 
                             Subject := 'Appraisal Rejection';
                             if AppraisalHeader."New Employee" then
-                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                       ' has sent back probation appraisal for ' + Format(AppraisalHeader."Employee Name") + '. Their correction comments are as follows :<br>' +
                                       Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                                       Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                             if AppraisalHeader."Is Perfomance Improvement" then
-                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                       ' has sent back perfomance improvement appraisal for ' + Format(AppraisalHeader."Employee Name") + '. Their correction comments are as follows :<br>' +
                                       Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                                       Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                             if AppraisalHeader."Is Short Term" then
-                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                       ' has sent back short term appraisal for ' + Format(AppraisalHeader."Employee Name") + '. Their correction comments are as follows :<br>' +
                                       Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                                       Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                             if AppraisalHeader."Is Long Term" then
-                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                     ' has sent back end year appraisal for ' + Format(AppraisalHeader."Employee Name") + '. Their correction comments are as follows :<br>' +
                                     Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                                     Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
@@ -834,7 +834,7 @@ codeunit 52203428 "Appraisal Status Change"
 
                             Subject := 'Appraisal Agreement';
                             if AppraisalHeader."New Employee" then
-                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                                Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                       ' has sent back probation appraisal for ' + Format(AppraisalHeader."Employee Name") + '. Their correction comments are as follows :<br>' +
                                       Format(RejectionComments) + ' <br>Kindly follow the Link below to ammend: <br>' +
                                       Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
@@ -938,7 +938,7 @@ codeunit 52203428 "Appraisal Status Change"
             end;
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::Closed;
             AppraisalHeader."End Year Overview Approval" := CreateDateTime(Today, Time);
-            AppraisalHeader.TestField("Over View Manager Comments");
+            AppraisalHeader.TestField("Supervisor Two Comments");
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
@@ -947,13 +947,13 @@ codeunit 52203428 "Appraisal Status Change"
 
                         if AppraisalHeader."Is Long Term" then begin
                             Subject := 'End Year Appraisal Approval';
-                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                   ' has approved your End Year appraisal for period : ' + Format(AppraisalHeader."Appraisal Period") +
                                   ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;
                         if AppraisalHeader."Is Short Term" then begin
                             Subject := ' Appraisal Approval';
-                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Overview Manager Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
                                   ' has approved your short term appraisal for period : ' + Format(AppraisalHeader."Appraisal Period") +
                                   ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;

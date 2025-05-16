@@ -92,14 +92,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         modify("Manager No.")
         {
-            Caption = 'Line Manager';
+            Caption = 'Supervisor One';
             trigger OnAfterValidate()
             var
                 AppraisalHeader: Record "Appraisal Header";
                 Employee1, Employee : Record Employee;
             begin
                 if Employee.Get("Manager No.") then begin
-                    "Line Manager Name" := Employee.FullName();
+                    "Supervisor One Name" := Employee.FullName();
                     AppraisalHeader.Reset();
                     AppraisalHeader.SetRange("Employee No", Rec."No.");
                     if AppraisalHeader.FindSet() then begin
@@ -107,10 +107,10 @@ tableextension 52203427 "Employee Ext" extends Employee
                         if Employee1.Get(Rec."Manager No.") then
                             AppraisalHeader.ModifyAll("Supervisor Name", Employee1."First Name" + ' ' + Employee1."Middle Name" + ' ' + Employee1."Last Name");
                     end;
-                    if not GrantApprovers.Get("Manager No.", GrantApprovers.Level::"Line Manager") then begin
+                    if not GrantApprovers.Get("Manager No.", GrantApprovers.Level::"Supervisor One") then begin
                         GrantApprovers.Init;
                         GrantApprovers."Emp No" := "Manager No.";
-                        GrantApprovers.Level := GrantApprovers.Level::"Line Manager";
+                        GrantApprovers.Level := GrantApprovers.Level::"Supervisor One";
                         GrantApprovers.Insert;
                     end;
                 end;
@@ -1005,7 +1005,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
 
         }
-        field(71022; "Supervisor [2]"; Code[20])
+        field(71022; "Supervisor Two"; Code[20])
         {
 
             TableRelation = Employee;
@@ -1017,45 +1017,45 @@ tableextension 52203427 "Employee Ext" extends Employee
                 AppraisalHeader: record "Appraisal Header";
             begin
 
-                if xRec."Overview Manager" <> Rec."Overview Manager" then begin
-                    if xRec."Overview Manager" <> '' then begin
+                if xRec."Supervisor Two" <> Rec."Supervisor Two" then begin
+                    if xRec."Supervisor Two" <> '' then begin
                         Employee.Reset();
-                        Employee.SetRange("Overview Manager", xRec."Overview Manager");
+                        Employee.SetRange("Supervisor Two", xRec."Supervisor Two");
                         if not Employee.FindFirst() then
-                            if GrantApprovers.Get(xRec."Overview Manager", GrantApprovers.Level::OverView) then
+                            if GrantApprovers.Get(xRec."Supervisor Two", GrantApprovers.Level::OverView) then
                                 GrantApprovers.Delete;
                     end;
 
-                    if (xRec."Overview Manager" = '') and (Rec."Overview Manager" <> '') then begin
-                        if not GrantApprovers.Get("Overview Manager", GrantApprovers.Level::OverView) then begin
+                    if (xRec."Supervisor Two" = '') and (Rec."Supervisor Two" <> '') then begin
+                        if not GrantApprovers.Get("Supervisor Two", GrantApprovers.Level::OverView) then begin
                             GrantApprovers.Init;
-                            GrantApprovers."Emp No" := "Overview Manager";
+                            GrantApprovers."Emp No" := "Supervisor Two";
                             GrantApprovers.Level := GrantApprovers.Level::OverView;
                             GrantApprovers.Insert;
                         end;
                     end;
 
-                    if (xRec."Overview Manager" <> '') and (Rec."Overview Manager" <> '') then begin
-                        if not GrantApprovers.Get("Overview Manager", GrantApprovers.Level::OverView) then begin
+                    if (xRec."Supervisor Two" <> '') and (Rec."Supervisor Two" <> '') then begin
+                        if not GrantApprovers.Get("Supervisor Two", GrantApprovers.Level::OverView) then begin
                             GrantApprovers.Init;
-                            GrantApprovers."Emp No" := "Overview Manager";
+                            GrantApprovers."Emp No" := "Supervisor Two";
                             GrantApprovers.Level := GrantApprovers.Level::OverView;
                             GrantApprovers.Insert;
                         end;
                     end;
                 end;
 
-                if Employee.Get("Overview Manager") then
-                    "Overview Manager Name" := Employee.FullName();
+                if Employee.Get("Supervisor Two") then
+                    "Supervisor[2] Name" := Employee.FullName();
 
-                if Rec."Overview Manager" <> '' then begin
+                if Rec."Supervisor Two" <> '' then begin
                     AppraisalHeader.Reset();
-                    //AppraisalHeader.SETRANGE("Overview Manager",xRec."Overview Manager");
+                    //AppraisalHeader.SETRANGE("Supervisor Two",xRec."Supervisor Two");
                     AppraisalHeader.SetRange("Employee No", Rec."No.");
                     AppraisalHeader.SetFilter("EY Appraisal Status", '<>%1', AppraisalHeader."EY Appraisal Status"::Closed);
                     if AppraisalHeader.FindFirst() then begin
                         repeat
-                            AppraisalHeader.Validate("Overview Manager", Rec."Overview Manager");
+                            AppraisalHeader.Validate("Supervisor Two", Rec."Supervisor Two");
                             AppraisalHeader.Modify(true);
                         until AppraisalHeader.Next = 0;
                     end;
@@ -1162,12 +1162,12 @@ tableextension 52203427 "Employee Ext" extends Employee
             OptionCaption = ' ,General,Semi Private,Private';
             OptionMembers = " ",General,"Semi Private",Private;
         }
-        field(71032; "Line Manager Name"; Text[70])
+        field(71032; "Supervisor One Name"; Text[70])
         {
 
             Editable = false;
         }
-        field(71033; "Overview Manager Name"; Text[70])
+        field(71033; "Supervisor[2] Name"; Text[70])
         {
 
             Editable = false;

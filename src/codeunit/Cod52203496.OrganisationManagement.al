@@ -498,7 +498,7 @@ codeunit 52203496 "Organisation Management"
                 if Supervisor[1] <> '' then
                     Emp.Validate("Manager No.", Supervisor[1]);
                 if Supervisor[2] <> '' then
-                    Emp.Validate("Overview Manager", Supervisor[2]);
+                    Emp.Validate("Supervisor Two", Supervisor[2]);
                 Emp.Modify();
             until Emp.Next() = 0;
         end;

@@ -1,4 +1,4 @@
-page 52203697 "Line Manager obj. List"
+page 52203697 "Supervisor One obj. List"
 {
     CardPageID = "Appraisal Card";
     DeleteAllowed = false;
@@ -52,7 +52,7 @@ page 52203697 "Line Manager obj. List"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Manager"; Rec."Overview Manager")
+                field("Supervisor Two"; Rec."Supervisor Two")
                 {
                     Applicationarea = all;
                 }

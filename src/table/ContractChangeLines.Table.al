@@ -15,7 +15,7 @@ table 52203459 "Contract Change Lines"
                     "Employee Title" := EmployeesHR.Title;
                     Grade := EmployeesHR.Grade;
                     Pointer := EmployeesHR.Pointer;
-                    Validate("Line Manager", EmployeesHR."Manager No.");
+                    Validate("Supervisor One", EmployeesHR."Manager No.");
                     "Employee Title" := EmployeesHR.Title;
                     "Job Code" := EmployeesHR."Job Title";
                     if EmployeePayrollScales.Get(Grade) then begin
@@ -170,14 +170,14 @@ table 52203459 "Contract Change Lines"
         {
             
         }
-        field(14; "Line Manager"; Code[50])
+        field(14; "Supervisor One"; Code[50])
         {
             
             TableRelation = Employee."No.";
 
             trigger OnValidate()
             begin
-                if EmployeesHR.Get("Line Manager") then begin
+                if EmployeesHR.Get("Supervisor One") then begin
                     "Manager Name" := EmployeesHR."Full Name";
                 end;
             end;
