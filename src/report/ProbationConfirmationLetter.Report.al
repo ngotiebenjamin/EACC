@@ -187,7 +187,7 @@ report 52203569 "Probation Confirmation Letter"
             column(GlobalDimension6Code_AppraisalHeader; "Appraisal Header"."Global Dimension 6 Code")
             {
             }
-            column(EndYearOverviewApproval_AppraisalHeader; "Appraisal Header"."End Year Overview Approval")
+            column(EndYearOverviewApproval_AppraisalHeader; "Appraisal Header"."End Year Supersor Two Approval")
             {
             }
             dataitem(Employee; Employee)

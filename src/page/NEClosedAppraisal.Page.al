@@ -50,7 +50,7 @@ page 52203720 "NE Closed Appraisal"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Approval"; Rec."End Year Overview Approval")
+                field("2nd Supervisor End-Year Approval"; Rec."End Year Supersor Two Approval")
                 {
                     Applicationarea = all;
                 }

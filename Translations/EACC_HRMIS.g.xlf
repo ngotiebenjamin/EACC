@@ -804,7 +804,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Appraisal Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 148741643 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Appraisee Level,Supervisor Level,Overview Manager,Agreement Level,Closed,Nullified</source>
+          <source> ,Appraisee Level,Supervisor Level,Supersor Two Manager,Agreement Level,Closed,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Appraisal Status - Property OptionCaption</note>
         </trans-unit>
@@ -863,11 +863,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field End Year Line Approval - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2612061366 - Field 2396280784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>End Year Overview Approval</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field End Year Overview Approval - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 882026764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overall Score</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -878,13 +873,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field End Year Submition - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 346228368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>End Year Supersor Two Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field End Year Supersor Two Approval - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1630641999 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EY Appraisal Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field EY Appraisal Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1630641999 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Appraisee Level,Supervisor Level,Overview Manager,Agreement Level,Closed,Nullified</source>
+          <source> ,Appraisee Level,Supervisor Level,Supersor Two Manager,Agreement Level,Closed,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field EY Appraisal Status - Property OptionCaption</note>
         </trans-unit>
@@ -949,7 +949,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Goal Setting Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1977024553 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Supervisor Level,Overview Manager,Closed,Nullified</source>
+          <source>New,Supervisor Level,Supersor Two Manager,Closed,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Goal Setting Status - Property OptionCaption</note>
         </trans-unit>
@@ -998,11 +998,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Mid Year Overrall rating - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2612061366 - Field 2278314149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mid Year Overview Approval</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Mid Year Overview Approval - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 131361417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mid Year Score</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1013,13 +1008,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Mid Year Submition - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 2311384773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mid Year Supersor Two Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Mid Year Supersor Two Approval - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3508335687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MY Appraisal Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field MY Appraisal Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3508335687 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Appraisee Level,Supervisor Level,Overview Manager,Closed,Agreement Level,Nullified</source>
+          <source> ,Appraisee Level,Supervisor Level,Supersor Two Manager,Closed,Agreement Level,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field MY Appraisal Status - Property OptionCaption</note>
         </trans-unit>
@@ -1058,15 +1058,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Objective Line Approval - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2612061366 - Field 350861533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Objective Overview Approval</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Objective Overview Approval - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1335860437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Objective Submition</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Objective Submition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 2853126021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Objective SupersorTwo Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Objective SupersorTwo Approval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3565679796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Point Done</source>
@@ -1077,16 +1077,6 @@
           <source>Overall Rating</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Overall Score - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2612061366 - Field 342188088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overview Mid Year Comments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Overview Mid Year Comments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2612061366 - Field 3111977024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overview Rejection Comments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Overview Rejection Comments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 339464890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Peer 1 Employee Name</source>
@@ -1148,6 +1138,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Recomended Action - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 2046125816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>2nd Supervisor Mid Year Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supersor Two Mid Year Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 4083608976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>2nd Supervisor End Year Rejection Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupersorTwo Rejection Comments - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 2628957708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supervisor Function/Team</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1164,12 +1164,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor No - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3098675457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Supervisor Overall Comments</source>
+          <source>Supervisor End Year Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor Overall Comments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1610367777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Supervisor Rejection Comments</source>
+          <source>Supervisor End Year Rejection Comment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor Rejection Comments - Property Caption</note>
         </trans-unit>
@@ -1184,7 +1184,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor Two - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1900990248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Supervisor Two Comments</source>
+          <source>2nd Supervisor End Year Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor Two Comments - Property Caption</note>
         </trans-unit>
@@ -1194,7 +1194,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor User Id - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 2231916437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>SupervisorOne MidYear Comments</source>
+          <source>Supervisor Mid Year Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupervisorOne MidYear Comments - Property Caption</note>
         </trans-unit>
@@ -1207,6 +1207,16 @@
           <source>Supervisor[2] UserID</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor[2] UserID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 695336791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supervisor MidYear Rejection Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupMidYearRejection Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 3843614171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>2nd Supervisor MidYear Rejection Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupTwoMidYearRejectionComment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3126786672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Technical Objective Score</source>
@@ -20798,16 +20808,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Succession Appraisal Header - Field Overall Score - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 779560763 - Field 342188088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overview Mid Year Comments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Succession Appraisal Header - Field Overview Mid Year Comments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 779560763 - Field 3111977024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overview Rejection Comments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Succession Appraisal Header - Field Overview Rejection Comments - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 779560763 - Field 339464890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Peer 1 Employee Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20867,6 +20867,16 @@
           <source> ,Recomend,Reject</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Succession Appraisal Header - Field Succession Recomended Action - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 779560763 - Field 2046125816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supersor Two Mid Year Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Succession Appraisal Header - Field Supersor Two Mid Year Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 779560763 - Field 4083608976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>SupersorTwo Rejection Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Succession Appraisal Header - Field SupersorTwo Rejection Comments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 779560763 - Field 2628957708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supervisor Function/Team</source>

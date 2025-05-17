@@ -44,7 +44,7 @@ page 52203454 "Archived Appraisals"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Mid Year Comments"; Rec."Overview Mid Year Comments")
+                field("Supersor Two Mid Year Comments"; Rec."Supersor Two Mid Year Comments")
                 {
                     Applicationarea = all;
                 }

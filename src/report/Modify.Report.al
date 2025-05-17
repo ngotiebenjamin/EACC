@@ -14,7 +14,7 @@ report 52203522 Modify
             trigger OnAfterGetRecord()
             begin
                 "Appraisal Header"."Mid Year Overrall rating" := '';
-                "Appraisal Header"."Overview Mid Year Comments" := '';
+                "Appraisal Header"."Supersor Two Mid Year Comments" := '';
                 "Appraisal Header"."SupervisorOne MidYear Comments" := '';
                 "Appraisal Header"."SupervisorOne MidYear Comments" := '';
                 "Appraisal Header"."Mid Year Employee Comment" := '';

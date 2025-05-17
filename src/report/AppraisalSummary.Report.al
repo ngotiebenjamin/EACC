@@ -44,7 +44,7 @@ report 52203429 "Appraisal Summary"
             column(ObjectiveLineApproval_AppraisalHeader; "Appraisal Header"."Objective Line Approval")
             {
             }
-            column(ObjectiveOverviewApproval_AppraisalHeader; "Appraisal Header"."Objective Overview Approval")
+            column(ObjectiveOverviewApproval_AppraisalHeader; "Appraisal Header"."Objective SupersorTwo Approval")
             {
             }
             column(MidYearSubmition_AppraisalHeader; "Appraisal Header"."Mid Year Submition")
@@ -53,7 +53,7 @@ report 52203429 "Appraisal Summary"
             column(MidYearLineApproval_AppraisalHeader; "Appraisal Header"."Mid Year Line Approval")
             {
             }
-            column(MidYearOverviewApproval_AppraisalHeader; "Appraisal Header"."Mid Year Overview Approval")
+            column(MidYearOverviewApproval_AppraisalHeader; "Appraisal Header"."Mid Year Supersor Two Approval")
             {
             }
             column(EndYearSubmition_AppraisalHeader; "Appraisal Header"."End Year Submition")
@@ -62,7 +62,7 @@ report 52203429 "Appraisal Summary"
             column(EndYearLineApproval_AppraisalHeader; "Appraisal Header"."End Year Line Approval")
             {
             }
-            column(EndYearOverviewApproval_AppraisalHeader; "Appraisal Header"."End Year Overview Approval")
+            column(EndYearOverviewApproval_AppraisalHeader; "Appraisal Header"."End Year Supersor Two Approval")
             {
             }
             column(AppraisalNo_AppraisalHeader; "Appraisal Header"."Appraisal No")
@@ -236,7 +236,7 @@ report 52203429 "Appraisal Summary"
             column(SupervisorOverallComments_AppraisalHeader; "Appraisal Header"."Supervisor Overall Comments")
             {
             }
-            column(OverviewRejectionComments_AppraisalHeader; "Appraisal Header"."Overview Rejection Comments")
+            column(OverviewRejectionComments_AppraisalHeader; "Appraisal Header"."SupersorTwo Rejection Comments")
             {
             }
             column(SupervisorRejectionComments_AppraisalHeader; "Appraisal Header"."Supervisor Rejection Comments")
@@ -251,7 +251,7 @@ report 52203429 "Appraisal Summary"
             column(Eligibleforonepoint_AppraisalHeader; "Appraisal Header"."Eligible for one point")
             {
             }
-            column(OverviewMidYearComments_AppraisalHeader; "Appraisal Header"."Overview Mid Year Comments")
+            column(OverviewMidYearComments_AppraisalHeader; "Appraisal Header"."Supersor Two Mid Year Comments")
             {
             }
             column(MidYearOverrallrating_AppraisalHeader; "Appraisal Header"."Mid Year Overrall rating")

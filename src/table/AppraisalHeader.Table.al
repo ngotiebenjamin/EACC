@@ -145,7 +145,7 @@ table 52203432 "Appraisal Header"
         }
         field(10; "Goal Setting Status"; Option)
         {
-            OptionCaption = 'New,Supervisor Level,Overview Manager,Closed,Nullified';
+            OptionCaption = 'New,Supervisor Level,Supersor Two Manager,Closed,Nullified';
             OptionMembers = New,"Supervisor Level","Supervisor Two",Closed,Nullified;
         }
         field(11; "Appraisal Start Date"; Date)
@@ -156,7 +156,7 @@ table 52203432 "Appraisal Header"
         }
         field(13; "EY Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Overview Manager,Agreement Level,Closed,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two Manager,Agreement Level,Closed,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified;
         }
         field(14; "No. Series"; Code[20])
@@ -200,7 +200,7 @@ table 52203432 "Appraisal Header"
         }
         field(23; "MY Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Overview Manager,Closed,Agreement Level,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two Manager,Closed,Agreement Level,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified;
         }
         field(24; Department; Code[50])
@@ -371,7 +371,7 @@ table 52203432 "Appraisal Header"
         }
         field(54; "Supervisor Two Comments"; Text[140])
         {
-            
+            Caption ='2nd Supervisor End Year Comments';
         }
         field(55; "Overall Score"; Text[50])
         {
@@ -383,15 +383,15 @@ table 52203432 "Appraisal Header"
         }
         field(57; "Supervisor Overall Comments"; Text[250])
         {
-            
+            Caption ='Supervisor End Year Comments';
         }
-        field(58; "Overview Rejection Comments"; Text[250])
+        field(58; "SupersorTwo Rejection Comments"; Text[250])
         {
-            
+            Caption ='2nd Supervisor End Year Rejection Comment';
         }
         field(59; "Supervisor Rejection Comments"; Text[250])
         {
-            
+            Caption ='Supervisor End Year Rejection Comment';
         }
         field(60; "PIP Recomended Action"; Option)
         {
@@ -407,9 +407,9 @@ table 52203432 "Appraisal Header"
         {
             
         }
-        field(63; "Overview Mid Year Comments"; Text[250])
+        field(63; "Supersor Two Mid Year Comments"; Text[250])
         {
-            
+            Caption ='2nd Supervisor Mid Year Comments';
         }
         field(64; "Mid Year Overrall rating"; Text[50])
         {
@@ -417,7 +417,7 @@ table 52203432 "Appraisal Header"
         }
         field(65; "SupervisorOne MidYear Comments"; Text[250])
         {
-            
+            Caption ='Supervisor Mid Year Comments';
         }
         field(66; "Objective Submition"; DateTime)
         {
@@ -427,7 +427,7 @@ table 52203432 "Appraisal Header"
         {
             
         }
-        field(68; "Objective Overview Approval"; DateTime)
+        field(68; "Objective SupersorTwo Approval"; DateTime)
         {
             
         }
@@ -439,7 +439,7 @@ table 52203432 "Appraisal Header"
         {
             
         }
-        field(71; "Mid Year Overview Approval"; DateTime)
+        field(71; "Mid Year Supersor Two Approval"; DateTime)
         {
             
         }
@@ -451,7 +451,7 @@ table 52203432 "Appraisal Header"
         {
             
         }
-        field(74; "End Year Overview Approval"; DateTime)
+        field(74; "End Year Supersor Two Approval"; DateTime)
         {
             
         }
@@ -469,15 +469,15 @@ table 52203432 "Appraisal Header"
         }
         field(77; "Mid Year Employee Comment"; Text[250])
         {
-            
+            Caption ='Mid Year Employee Comment';
         }
         field(78; "End Year Employee Comment"; Text[250])
         {
-            
+            Caption ='End Year Employee Comment';
         }
          field(79; "Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Overview Manager,Agreement Level,Closed,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two Manager,Agreement Level,Closed,Nullified';
              OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified;
         }
         field(80;"Mid Year Score";Decimal)
@@ -487,6 +487,14 @@ table 52203432 "Appraisal Header"
         field(81;"End Year Score";Decimal)
         {
            Caption ='Overall Score'; 
+        }
+           field(82; "SupTwoMidYearRejectionComment"; Text[250])
+        {
+          Caption ='2nd Supervisor MidYear Rejection Comment';  
+        }
+        field(83; "SupMidYearRejection Comment"; Text[250])
+        {
+            Caption ='Supervisor MidYear Rejection Comment';
         }
     }
 

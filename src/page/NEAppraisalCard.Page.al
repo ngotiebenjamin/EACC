@@ -82,7 +82,7 @@ page 52203718 "NE Appraisal Card"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Rejection Comments"; Rec."Overview Rejection Comments")
+                field("SupersorTwo Rejection Comments"; Rec."SupersorTwo Rejection Comments")
                 {
                     Applicationarea = all;
                 }

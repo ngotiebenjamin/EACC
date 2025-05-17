@@ -374,7 +374,7 @@ table 52203702 "Succession Appraisal Header"
         {
             DataClassification = CustomerContent;
         }
-        field(58; "Overview Rejection Comments"; Text[250])
+        field(58; "SupersorTwo Rejection Comments"; Text[250])
         {
             DataClassification = CustomerContent;
         }
@@ -396,7 +396,7 @@ table 52203702 "Succession Appraisal Header"
         {
             DataClassification = CustomerContent;
         }
-        field(63; "Overview Mid Year Comments"; Text[250])
+        field(63; "Supersor Two Mid Year Comments"; Text[250])
         {
             DataClassification = CustomerContent;
         }

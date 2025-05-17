@@ -52,7 +52,7 @@ page 52203712 "MY Appraisee List"
                 {
                     Applicationarea = all;
                 }
-                field("Objective Overview Approval"; Rec."Objective Overview Approval")
+                field("Objective 2nd Supervisor Approval"; Rec."Objective SupersorTwo Approval")
                 {
                     Applicationarea = all;
                 }

@@ -195,7 +195,7 @@ codeunit 52203428 "Appraisal Status Change"
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             IanCheckCalenderDates(AppraisalHeader, true, false, false, IanSoftFactory.IanIsWebServiceUser(UserId));
             AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::"Supervisor Level";
-            AppraisalHeader."Overview Rejection Comments" := RejectionComments;
+            AppraisalHeader."SupersorTwo Rejection Comments" := RejectionComments;
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Supervisor No") then begin
@@ -247,7 +247,7 @@ codeunit 52203428 "Appraisal Status Change"
                 AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::Closed;
                 AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Appraisee Level";
             end;
-            AppraisalHeader."Objective Overview Approval" := CreateDateTime(Today, Time);
+            AppraisalHeader."Objective SupersorTwo Approval" := CreateDateTime(Today, Time);
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
@@ -397,7 +397,7 @@ codeunit 52203428 "Appraisal Status Change"
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             IanCheckCalenderDates(AppraisalHeader, false, true, false, IanSoftFactory.IanIsWebServiceUser(UserId));
             AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::"Supervisor Level";
-            AppraisalHeader."Overview Rejection Comments" := RejectionComments;
+            AppraisalHeader."SupersorTwo Rejection Comments" := RejectionComments;
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Supervisor No") then begin
@@ -524,7 +524,7 @@ codeunit 52203428 "Appraisal Status Change"
             IanCheckCalenderDates(AppraisalHeader, false, true, false, IanSoftFactory.IanIsWebServiceUser(UserId));
             AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::Closed;
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Appraisee Level";
-            AppraisalHeader."Mid Year Overview Approval" := CreateDateTime(Today, Time);
+            AppraisalHeader."Mid Year Supersor Two Approval" := CreateDateTime(Today, Time);
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
@@ -788,7 +788,7 @@ codeunit 52203428 "Appraisal Status Change"
             IanCheckCalenderDates(AppraisalHeader, false, false, true, IanSoftFactory.IanIsWebServiceUser(UserId));
             if not (AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Agreement Level"]) then begin
                 AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Supervisor Level";
-                AppraisalHeader."Overview Rejection Comments" := RejectionComments;
+                AppraisalHeader."SupersorTwo Rejection Comments" := RejectionComments;
                 if AppraisalHeader.Modify(true) then begin
                     if SendEmail then begin
                         if EmployeesHR.Get(AppraisalHeader."Supervisor No") then begin
@@ -824,7 +824,7 @@ codeunit 52203428 "Appraisal Status Change"
             end;
             if AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Agreement Level"] then begin
                 AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Supervisor Level";
-                AppraisalHeader."Overview Rejection Comments" := RejectionComments;
+                AppraisalHeader."SupersorTwo Rejection Comments" := RejectionComments;
                 if AppraisalHeader.Modify(true) then begin
                     if SendEmail then begin
                         if EmployeesHR.Get(AppraisalHeader."Supervisor No") then begin
@@ -937,7 +937,7 @@ codeunit 52203428 "Appraisal Status Change"
                     Error('You have to specify a recommended action');
             end;
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::Closed;
-            AppraisalHeader."End Year Overview Approval" := CreateDateTime(Today, Time);
+            AppraisalHeader."End Year Supersor Two Approval" := CreateDateTime(Today, Time);
             AppraisalHeader.TestField("Supervisor Two Comments");
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin

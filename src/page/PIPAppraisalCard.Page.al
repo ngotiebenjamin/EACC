@@ -95,7 +95,7 @@ page 52203785 "PIP Appraisal Card"
                 {
                     Applicationarea = all;
                 }
-                field("Overview Rejection Comments"; Rec."Overview Rejection Comments")
+                field("SupersorTwo Rejection Comments"; Rec."SupersorTwo Rejection Comments")
                 {
                     Applicationarea = all;
                 }

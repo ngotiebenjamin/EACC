@@ -56,7 +56,7 @@ page 52203474 "Closed Appraisal"
                 {
                     Applicationarea = all;
                 }
-                field("End Year Overview Approval"; Rec."End Year Overview Approval")
+                field("End Year 2nd Supervisor Approval"; Rec."End Year Supersor Two Approval")
                 {
                     Applicationarea = all;
                 }

@@ -216,9 +216,13 @@ report 52203600 Payslip
                 }
 
                 trigger OnAfterGetRecord()
+                var
+                PayrollTransactionCode: Record "Payroll Transaction Code";
                 begin
-                    
-
+                    if PayrollTransactionCode.Get("Transaction Code") then begin
+                      if PayrollTransactionCode."Balance Type" = PayrollTransactionCode."Balance Type"::None then 
+                        Balance := 0
+                    end;
                     MedicalBalance := 0;
 
                 end;

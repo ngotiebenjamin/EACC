@@ -727,7 +727,7 @@ codeunit 52203470 "Hr Succession Planning"
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             if not (AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Agreement Level"]) then begin
                 AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Supervisor Level";
-                AppraisalHeader."Overview Rejection Comments" := RejectionComments;
+                AppraisalHeader."SupersorTwo Rejection Comments" := RejectionComments;
                 if AppraisalHeader.Modify(true) then begin
                     if SendEmail then begin
                         if EmployeesHR.Get(AppraisalHeader."Supervisor No") then begin
@@ -760,7 +760,7 @@ codeunit 52203470 "Hr Succession Planning"
             end;
             if AppraisalHeader."EY Appraisal Status" in [AppraisalHeader."EY Appraisal Status"::"Agreement Level"] then begin
                 AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Supervisor Level";
-                AppraisalHeader."Overview Rejection Comments" := RejectionComments;
+                AppraisalHeader."SupersorTwo Rejection Comments" := RejectionComments;
                 if AppraisalHeader.Modify(true) then begin
                     if SendEmail then begin
                         if EmployeesHR.Get(AppraisalHeader."Supervisor No") then begin

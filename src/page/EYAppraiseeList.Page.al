@@ -52,7 +52,7 @@ page 52203573 "EY Appraisee List"
                 {
                     Applicationarea = all;
                 }
-                field("Mid Year Overview Approval"; Rec."Mid Year Overview Approval")
+                field("Mid Year 2nd Supervisor Approval"; Rec."Mid Year Supersor Two Approval")
                 {
                     Applicationarea = all;
                 }

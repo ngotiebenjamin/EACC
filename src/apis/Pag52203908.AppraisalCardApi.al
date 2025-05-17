@@ -105,11 +105,11 @@ page 52203908 "Appraisal Card Api"
                 {
                     Applicationarea = all;
                 }
-                field(OverviewRejectionComments; Rec."Overview Rejection Comments")
+                field(SupervisorTwoRejectionComments; Rec."SupersorTwo Rejection Comments")
                 {
                     Applicationarea = all;
                 }
-                field(SupervisorRejectionComments; Rec."Supervisor Rejection Comments")
+                field(SupervisorOneRejectionComments; Rec."Supervisor Rejection Comments")
                 {
                     Applicationarea = all;
                 }
@@ -117,7 +117,7 @@ page 52203908 "Appraisal Card Api"
                 {
                     Applicationarea = all;
                 }
-                field(OverviewMidYearComments; Rec."Overview Mid Year Comments")
+                field(OverviewMidYearComments; Rec."Supersor Two Mid Year Comments")
                 {
                     Applicationarea = all;
                 }

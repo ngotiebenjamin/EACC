@@ -49,7 +49,7 @@ page 52203915 "Appraisal List API"
                 {
                     Applicationarea = all;
                 }
-                field(MidYearOverviewApproval; Rec."Mid Year Overview Approval")
+                field(MidYearOverviewApproval; Rec."Mid Year Supersor Two Approval")
                 {
                     Applicationarea = all;
                 }
