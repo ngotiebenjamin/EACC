@@ -80,6 +80,10 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = all;
                 }
+                field("Check Disability Certificate";Rec."Check Disability Certificate")
+                {
+                    Applicationarea = all;
+                }
                 field("Disbled Tax Limit"; Rec."Disbled Tax Limit")
                 {
                     Applicationarea = all;
@@ -136,8 +140,6 @@ page 52203769 "Payroll Rates & Ceillings"
                 {
                     Applicationarea = all;
                 }
-                
-                
                 field("Overtime Payroll Code"; Rec."Overtime Payroll Code")
                 {
                     Applicationarea = all;

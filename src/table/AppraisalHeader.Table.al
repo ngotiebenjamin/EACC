@@ -371,7 +371,7 @@ table 52203432 "Appraisal Header"
         }
         field(54; "Supervisor Two Comments"; Text[140])
         {
-            Caption ='2nd Supervisor End Year Comments';
+            Caption ='Second Supervisor End Year Comments';
         }
         field(55; "Overall Score"; Text[50])
         {
@@ -387,7 +387,7 @@ table 52203432 "Appraisal Header"
         }
         field(58; "SupersorTwo Rejection Comments"; Text[250])
         {
-            Caption ='2nd Supervisor End Year Rejection Comment';
+            Caption ='Second Supervisor End Year Rejection Comment';
         }
         field(59; "Supervisor Rejection Comments"; Text[250])
         {
@@ -409,7 +409,7 @@ table 52203432 "Appraisal Header"
         }
         field(63; "Supersor Two Mid Year Comments"; Text[250])
         {
-            Caption ='2nd Supervisor Mid Year Comments';
+            Caption ='MY Supervisor Two Comments';
         }
         field(64; "Mid Year Overrall rating"; Text[50])
         {
@@ -417,7 +417,7 @@ table 52203432 "Appraisal Header"
         }
         field(65; "SupervisorOne MidYear Comments"; Text[250])
         {
-            Caption ='Supervisor Mid Year Comments';
+            Caption ='MY Supervisor One Comments';
         }
         field(66; "Objective Submition"; DateTime)
         {
@@ -490,11 +490,27 @@ table 52203432 "Appraisal Header"
         }
            field(82; "SupTwoMidYearRejectionComment"; Text[250])
         {
-          Caption ='2nd Supervisor MidYear Rejection Comment';  
+          Caption ='MY Supervisor Two Rejection Comment';  
         }
         field(83; "SupMidYearRejection Comment"; Text[250])
         {
-            Caption ='Supervisor MidYear Rejection Comment';
+            Caption ='MY Supervisor One Rejection Comment';  
+        }
+        field(84;"GS Supervisor One Comments"; Text[250])
+        {
+            Caption ='GS  Supervisor One Comments';
+        }
+        field(85;"GS Supervisor Two Comments"; Text[250])
+        {
+            Caption ='GS Supervisor Two Comments';
+        }
+        field(86;"GS Sup 1 Rejection Comment"; Text[250])
+        {
+            Caption ='GS Supervisor One Rejection Comment';
+        }
+        field(87;"GS Sup 2 Rejection Comment"; Text[250])
+        {
+            Caption ='GS Supervisor Two Rejection Comment';
         }
     }
 

@@ -2,6 +2,7 @@ page 52203881 "Training Cost Breakdown"
 {
     PageType = listPart;
     Applicationarea = all;
+    
     SourceTable = "Training Cost Breakdown";
 
     layout

@@ -953,6 +953,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Goal Setting Status - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 4143860385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GS Supervisor One Rejection Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field GS Sup 1 Rejection Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 722023032 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GS Supervisor Two Rejection Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field GS Sup 2 Rejection Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 587580668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GS  Supervisor One Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field GS Supervisor One Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2612061366 - Field 90190620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GS Supervisor Two Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field GS Supervisor Two Comments - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 2416564530 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hr UserId</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1139,12 +1159,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Recomended Action - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 2046125816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>2nd Supervisor Mid Year Comments</source>
+          <source>MY Supervisor Two Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supersor Two Mid Year Comments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 4083608976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>2nd Supervisor End Year Rejection Comment</source>
+          <source>Second Supervisor End Year Rejection Comment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupersorTwo Rejection Comments - Property Caption</note>
         </trans-unit>
@@ -1184,7 +1204,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor Two - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1900990248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>2nd Supervisor End Year Comments</source>
+          <source>Second Supervisor End Year Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor Two Comments - Property Caption</note>
         </trans-unit>
@@ -1194,7 +1214,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor User Id - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 2231916437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Supervisor Mid Year Comments</source>
+          <source>MY Supervisor One Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupervisorOne MidYear Comments - Property Caption</note>
         </trans-unit>
@@ -1209,12 +1229,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Supervisor[2] UserID - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 695336791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Supervisor MidYear Rejection Comment</source>
+          <source>MY Supervisor One Rejection Comment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupMidYearRejection Comment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3843614171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>2nd Supervisor MidYear Rejection Comment</source>
+          <source>MY Supervisor Two Rejection Comment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field SupTwoMidYearRejectionComment - Property Caption</note>
         </trans-unit>
@@ -18273,6 +18293,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Benefit Threshold - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1797935936 - Field 4171584817 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Disability Certificate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Vital Setup - Field Check Disability Certificate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1797935936 - Field 2280730899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Disbled Tax Limit</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30309,7 +30334,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Action Payroll Process - Method OnAction - NamedType Text000</note>
         </trans-unit>
         <trans-unit id="Page 1438520385 - Action 57590288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Payroll Payslip2</source>
+          <source>Payroll Payslip</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Action Payslip2 - Property Caption</note>
         </trans-unit>
@@ -33178,25 +33203,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 4261578074 - NamedType 186949322" size-unit="char" translate="yes" xml:space="preserve">
-          <source>User Account is not Setup for Payroll Use. Contact System Administrator.</source>
+        <trans-unit id="Report 4261578074 - NamedType 4102208217" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Department:</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType PemissionDenied</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType Department_CaptionLbl</note>
         </trans-unit>
-        <trans-unit id="Report 4261578074 - NamedType 1131161918" size-unit="char" translate="yes" xml:space="preserve">
-          <source>User Setup %1 not found.</source>
+        <trans-unit id="Report 4261578074 - NamedType 2376945931" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee:</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType UserNotFound</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType Employee_CaptionLbl</note>
         </trans-unit>
-        <trans-unit id="Report 4261578074 - Control 364029991 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select the Payroll Period to be used for the Payslip.</source>
+        <trans-unit id="Report 4261578074 - NamedType 689524896" size-unit="char" translate="yes" xml:space="preserve">
+          <source>.......................................................................................................</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - Control PayPeriod - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType EmptyStringCaptionLbl</note>
         </trans-unit>
-        <trans-unit id="Report 4261578074 - Control 364029991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Payroll Period</source>
+        <trans-unit id="Report 4261578074 - NamedType 1820252298" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period:</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - Control PayPeriod - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType Period_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4261578074 - NamedType 2894250762" size-unit="char" translate="yes" xml:space="preserve">
+          <source> - </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - NamedType Spacer</note>
+        </trans-unit>
+        <trans-unit id="Report 4261578074 - Control 209132376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the period for which you want to print the payslip.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - Control SelectedPeriod - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 3757406498 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>
@@ -33217,6 +33252,31 @@
           <source>Payroll Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report SHIF Report - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1378364484 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payslip</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report TablePayslip - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1378364484 - NamedType 186949322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Account is not Setup for Payroll Use. Contact System Administrator.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report TablePayslip - NamedType PemissionDenied</note>
+        </trans-unit>
+        <trans-unit id="Report 1378364484 - NamedType 1131161918" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Setup %1 not found.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report TablePayslip - NamedType UserNotFound</note>
+        </trans-unit>
+        <trans-unit id="Report 1378364484 - Control 364029991 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the Payroll Period to be used for the Payslip.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report TablePayslip - Control PayPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1378364484 - Control 364029991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report TablePayslip - Control PayPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 735251833 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
           <source>New,Process,Report,Employee,Navigate,Request Approval,Workflow,Attachments</source>
@@ -33912,6 +33972,16 @@
           <source>Ethnic Origin</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Ethnic Origin - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 2712765174 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Exemption Certificate Expiry Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Exemption Cert Expiry Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 4054335937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Exemption Certificate Number</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Exemption Certificate Number - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 4033600257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Flout 1/3 Rule</source>

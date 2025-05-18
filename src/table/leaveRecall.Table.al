@@ -85,15 +85,14 @@ table 52203612 "leave Recall"
         }
         field(47; "Supervisor Code"; Code[100])
         {
-            Editable = false;
+            //Editable = false;
             Caption = 'Supervisor Staff No.';
 
             trigger OnValidate()
             begin
                 if UserSetup.Get("Supervisor Code") then begin
-
-                    if Employee.Get(UserSetup."Employee No.") then
-                        "Supervisor Name" := Employee."First Name" + ' ' + Employee."Middle Name" + ' ' + Employee."Last Name";
+                    if Employee.Get(Rec."Supervisor Code") then
+                        "Supervisor Name" := Employee.FullName();
                     //TBL LM 1.0 VKP 26/08/2016 END
                 end;
             end;

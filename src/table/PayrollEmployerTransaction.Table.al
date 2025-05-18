@@ -5,11 +5,11 @@ table 52203653 "Payroll Employer Transaction"
     {
         field(1; "Employee Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Transaction Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -19,34 +19,34 @@ table 52203653 "Payroll Employer Transaction"
         }
         field(3; "Transaction Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Transaction Type"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Earning,Deduction';
             OptionMembers = Earning,Deduction;
         }
         field(5; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; Balance; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Payroll Period"; Date)
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Payroll Periods"."Start Date";
         }
         field(8; "Account To Credit"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; "Account To Debit"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
          field(10;"Show on Payroll Summary";Boolean)
         {

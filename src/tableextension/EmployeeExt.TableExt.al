@@ -1304,6 +1304,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             
         }
+        field(71059; "Exemption Certificate Number"; Code[50])
+        {
+            
+        }
+        field(71060; "Exemption Cert Expiry Date"; Date)
+        {
+            Caption = 'Exemption Certificate Expiry Date';
+        }
            
 
     }

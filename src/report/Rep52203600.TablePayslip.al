@@ -1,7 +1,7 @@
-report 52203600 Payslip
+report 52203600 TablePayslip
 {
     Caption = 'Payslip';
-      RDLCLayout = './ssrs/Payslip.rdl';
+      RDLCLayout = './ssrs/TablePayslip.rdl';
     dataset
     {
            dataitem("Payroll Salary Card"; "Payroll Salary Card")
@@ -222,7 +222,9 @@ report 52203600 Payslip
                     if PayrollTransactionCode.Get("Transaction Code") then begin
                       if PayrollTransactionCode."Balance Type" = PayrollTransactionCode."Balance Type"::None then 
                         Balance := 0
-                    end;
+                    end
+                    else
+                        Balance := 0;
                     MedicalBalance := 0;
 
                 end;
@@ -232,6 +234,31 @@ report 52203600 Payslip
                     
                    SetRange("Payroll Period", PayPeriod);
                 end;
+            }
+            dataitem("Payroll Employer Transaction";"Payroll Employer Transaction")
+            {
+                DataItemLinkReference = "Payroll Salary Card";
+                DataItemLink = "Employee Code" = FIELD("Employee Code"), "Payroll Period" = FIELD("Period Filter");
+                DataItemTableView = sorting("Employee Code", "Transaction Code", "Payroll Period") ORDER(Ascending);
+                column(TCodeEmployer; "Transaction Code")
+                {
+                }
+                column(TNameEmployer; "Transaction Name")
+                {
+                }
+              
+                column(TBalancesEmployer; Balance)
+                {
+                }
+               
+                column(AmountEmployer; Amount)
+                {
+                }
+                trigger OnPreDataItem()
+                begin
+                   SetRange("Payroll Period", PayPeriod);
+                end;
+                
             }
             trigger OnAfterGetRecord()
             begin

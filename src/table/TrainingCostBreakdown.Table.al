@@ -33,13 +33,14 @@ table 52203720 "Training Cost Breakdown"
                     until Breakdown.Next = 0;
                 end;
 
-                TrainingApplication.Get("Application No");
+               if  TrainingApplication.Get("Application No") then begin
                 if (Amounts + Rec.Amount) > ((1.2) * TrainingApplication."Expected Cost") then
                     Error('Amount cannot be in excess of 20% of Expected Cost %1', TrainingApplication."Expected Cost");
                 TrainingApplication."Extra Cost" := (Amounts + Rec.Amount) - TrainingApplication."Expected Cost";
                 if TrainingApplication."Extra Cost" < 0 then
                     TrainingApplication."Extra Cost" := 0;
                 TrainingApplication.Modify();
+               end;
             end;
         }
         field(4; "Line No"; Integer)

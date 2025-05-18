@@ -38,6 +38,7 @@ codeunit 52203476 "Payroll Processing"
         NHF_BaseAmount: Decimal;
         intNSSF_BasedOn: Option Gross,Basic;
         curDisabledLimit: Decimal;
+        CheckDisabilityCertificate : Boolean;
         curMaxPensionContrib: Decimal;
         curRateTaxExPension: Decimal;
         curOOIMaxMonthlyContrb: Decimal;
@@ -175,6 +176,7 @@ codeunit 52203476 "Payroll Processing"
         curLoanCorpRate := VitalSetup."Loan Corporate Rate";
         currMinRelief := VitalSetup."Minimum Relief Amount";
         curDisabledLimit := VitalSetup."Disbled Tax Limit";
+        CheckDisabilityCertificate := VitalSetup."Check Disability Certificate";
         CurSalaryRecoveryAmount := 0;
         MaxInsuranceRelief := VitalSetup."Max Insurance Relief";
     end;
@@ -467,13 +469,13 @@ codeunit 52203476 "Payroll Processing"
             strTransDescription := 'Gross Pay';
             TGroup := 'GROSS PAY';
             TGroupOrder := 4;
-            TSubGroupOrder := 0;
+            TSubGroupOrder := 1;
             fnUpdatePeriodTrans(strEmpCode, 'GPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
              intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, true);
             
             curTransAmount := PayrollRounding(RegularGrossPay);
             strTransDescription := 'Regular Pay';
-            TGroup := 'Regular PAY';
+            TGroup := 'GROSS PAY';
             TGroupOrder := 4;
             TSubGroupOrder := 0;
             fnUpdatePeriodTrans(strEmpCode, 'REGPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
@@ -789,18 +791,7 @@ codeunit 52203476 "Payroll Processing"
                         end
                     until prEmployeeTransactions.Next = 0;
                 end;
-            // if curFringeBenefit > 0 then begin
-            //     curTransAmount := Round(curFringeBenefit, 1, '<');
-            //     strTransDescription := 'Fringe Benefit';
-            //     TGroup := 'TAX CALCULATIONS';
-            //     TGroupOrder := 6;
-            //     TSubGroupOrder := 1;
-            //     fnUpdatePeriodTrans(strEmpCode, 'FRBEN', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
-            //     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-            //     '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
-            // end;
-            //Add HOSP and MORTGAGE KIM{}
-            // MESSAGE(FORMAT(curPensionStaff));
+          
             if not blnsIsSecondaryEmployee then begin
                 if curPensionStaff > curMaxPensionContrib then
                 curPensionStaff := curMaxPensionContrib;
@@ -819,9 +810,20 @@ codeunit 52203476 "Payroll Processing"
             curTaxablePay := PayrollRounding(curTaxablePay);
             HREmp2.Reset;
             if HREmp2.Get(strEmpCode) then begin
-                if HREmp2.Disabled = true then
+                if HREmp2.Disabled = true then begin
+                    if CheckDisabilityCertificate and (HREmp2."Exemption Cert Expiry Date" < SelectedPeriod) then
+                    curDisabledLimit := 0;
                     curTaxablePay := curTaxablePay - curDisabledLimit;
-                    // curTransAmount -= 150000;
+                    curTransAmount := curDisabledLimit;
+
+                    strTransDescription := 'Precalc. PAYE';
+                    TGroup := 'TAX CALCULATIONS';
+                    TGroupOrder := 6;
+                    TSubGroupOrder := 5;
+                    fnUpdatePeriodTrans(strEmpCode, 'PRECALC', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+                    curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, true);
+                end;
             end;
             curTaxablePay := PayrollRounding(curTaxablePay);
             curTransAmount := curTaxablePay;

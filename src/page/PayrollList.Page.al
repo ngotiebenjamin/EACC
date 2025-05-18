@@ -185,7 +185,7 @@ page 52203765 "Payroll List"
                 begin
                     Emp.Reset();
                     Emp.SetFilter("No.", Rec."No.");
-                    REPORT.Run(Report::"Employee Payslip", true, false, Emp);
+                    REPORT.Run(Report::Payslip, true, false, Emp);
                 end;
             }
            
@@ -195,7 +195,7 @@ page 52203765 "Payroll List"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                Caption ='Payroll Payslip2';
+                Caption ='Payroll Payslip';
 
                 trigger OnAction()
                 var
@@ -203,7 +203,7 @@ page 52203765 "Payroll List"
                 begin
                     Emp.Reset();
                     Emp.SetFilter("Employee Code", Rec."No.");
-                    REPORT.Run(Report::Payslip, true, false, Emp);
+                    REPORT.Run(Report::TablePayslip, true, false, Emp);
                 end;
             }
             action("Process Current")

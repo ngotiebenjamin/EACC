@@ -280,6 +280,8 @@ table 52203602 "leave Application"
                     exit;
                     if Rec."Start Date" < Today then
                     Error('You cannot apply for leave in the past');
+                if LeaveCalendarcu.IsNonWorkingDay(Rec."Start Date",false,false,false) then
+                    Error('You cannot start your  leave on a non-working day',Rec."Start Date");
                LeaveTypes.Get("Leave Code");
                 IF Rec."Days Applied" > 0 then
                 Rec.Validate("End Date", LeaveCalendarcu.BaseCalendarRemoveNonWorkingDays(Rec."Start Date", Rec."Days Applied", leaveTypes."Inclusive of Holidays", leaveTypes."Inclusive of Saturday", leaveTypes."Inclusive of Sunday"));

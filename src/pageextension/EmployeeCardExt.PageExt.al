@@ -348,10 +348,23 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Applicationarea = all;
 
                 }
+                field("Exemption Certificate Number";Rec."Exemption Certificate Number")
+                {
+                    Applicationarea = all;
+                    Editable = DisabledEditable;
+
+                }
+                field("Exemption Cert Expiry Date"; Rec."Exemption Cert Expiry Date")
+                {
+                    Applicationarea = all;
+                    Editable = DisabledEditable;
+
+                }
+               
                 field("Disability Id"; Rec."Disability Id")
                 {
                     ApplicationArea = all;
-
+                    Visible = false;
                     Editable = DisabledEditable;
                 }
                 field("Covered Medically"; Rec."Covered Medically")

@@ -310,6 +310,10 @@ table 52203666 "Payroll Vital Setup"
         {
             TableRelation = "G/L Account"."No.";
         }
+        field(50148;"Check Disability Certificate";Boolean)
+        {
+            DataClassification = CustomerContent;
+        }
 
     }
 
