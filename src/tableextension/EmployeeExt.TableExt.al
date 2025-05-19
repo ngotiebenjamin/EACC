@@ -880,7 +880,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                      "Posting Date" = FIELD("Date Filter"),
                                                                      "Leave Type" = CONST('ANNUAL'),
                                                                      Closed = CONST(false),
-                                                                     "Leave Action" = FILTER(Accrual|Entitlement|"Opening Balance")));
+                                                                     "Leave Action" = FILTER(Entitlement|"Opening Balance")));
             FieldClass = FlowField;
         }
         field(71005; "Total Leave Days Taken"; Decimal)
@@ -889,7 +889,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                       "Posting Date" = FIELD("Date Filter"),
                                                                       "Leave Type" = CONST('ANNUAL'),
                                                                       Closed = CONST(false),
-                                                                      "Leave Entry Type" = CONST(Negative)));
+                                                                      "Leave Action" = CONST(Application)));
             FieldClass = FlowField;
         }
         field(71006; "Type of Employee"; Option)
@@ -1311,6 +1311,31 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71060; "Exemption Cert Expiry Date"; Date)
         {
             Caption = 'Exemption Certificate Expiry Date';
+        }
+        field(71061;"Net Pay";Decimal)
+        {
+            CalcFormula = Lookup("Payroll Period Transaction".Amount WHERE("Employee Code" = FIELD("No."),
+                                                                        "Transaction Code" = FILTER('NPAY'),
+                                                                        "Payroll Period" = field("Pay Period Filter")));
+            FieldClass = FlowField;
+        }
+        field(71062; "Leave Balance Brought Forward"; Integer)
+        {
+            FieldClass = FlowField;
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false),
+                                                                     "Leave Action"= FILTER("Balance Brought Forward")));
+        }
+        field(71063; "Leave Commutted"; Decimal)
+        {
+            FieldClass = FlowField;
+            CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
+                                                                     "Posting Date" = FIELD("Date Filter"),
+                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     Closed = CONST(false),
+                                                                     "Leave Action"= FILTER(Commutted)));
         }
            
 

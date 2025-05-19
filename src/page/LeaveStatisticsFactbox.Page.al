@@ -19,11 +19,19 @@ page 52203693 "Leave Statistics Factbox"
             {
                 Applicationarea = all;
             }
+            field(Commutted;Rec."Leave Commutted")
+            {
+                Applicationarea = all;
+            }
             field("Earned Leave Days"; Rec."Earned Leave Days")
             {
                 Applicationarea = all;
             }
             field("Annual Leave Balance"; Rec."Annual Leave Balance")
+            {
+                Applicationarea = all;
+            }
+            field("Balance Brought Forward";Rec."Leave Balance Brought Forward")
             {
                 Applicationarea = all;
             }

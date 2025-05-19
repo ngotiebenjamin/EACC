@@ -18083,6 +18083,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Transaction Code - Field P10 Allowance Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 333681744 - Field 3153656159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>P10 Transaction Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Transaction Code - Field P10 Transaction Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 333681744 - Field 1261616359 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>PAYE</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -34143,6 +34148,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Nature Of Employment - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 2174406897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Net Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Net Pay - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 835098340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>New Probation Period End Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35352,6 +35362,131 @@
           <source>Virtual</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Meeting Type - EnumValue Virtual - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 3227672870 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Basic</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Basic - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 474692903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Directors Fee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Directors Fee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2314996846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Gross Pay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 637543042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Health Insurance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Health Insurance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1020457104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Home Ownership</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Home Ownership - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2256271752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>House</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue House - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2863682209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Housing Levy</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Housing Levy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1668081237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insurance Relief</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Insurance Relief - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 3212359541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Leave</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Leave - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2522085063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lump Sum Payment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Lump Sum Payment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 3407990370 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Meals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Meals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1590167538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mortgage Interest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Mortgage Interest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 4037688816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Non-Cash Benefit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Non-Cash Benefit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1366650568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Other Allowance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Other Allowance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1358165621 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Over Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Over Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 666555895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Owner Occupier</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Owner Occupier - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 1261616359 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PAYE</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue PAYE - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2697675018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pension Contribution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Pension Contribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 3342387907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Personal Relief</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Personal Relief - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2925667259 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Retirement Medical Scheme</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Post Retirement Medical Scheme - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2309648713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Precalc Paye</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Precalc Paye - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 3819746373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax Charged</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Tax Charged - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 3637155313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Taxable Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Taxable Pay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 714498981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transport</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Transport - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1487837757 - EnumValue 207556434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>% of Basic pay</source>

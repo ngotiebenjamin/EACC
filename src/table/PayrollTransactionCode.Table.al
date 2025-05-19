@@ -377,6 +377,12 @@ table 52203664 "Payroll Transaction Code"
         {
             Description = 'Exempt Interest';
         }
+        field(39003972; "P10 Transaction Type"; Enum "P10 Transaction Type")
+        {
+
+        //    OptionMembers = " ",Basic,House,Transport,Leave,"Over Time","Directors Fee","Lump Sum Payment","Other Allowance","Non-Cash Benefit",Meals,"Health Insurance","Pension Contribution","Post Retirement Medical Scheme","Housing Levy","Mortgage Interest","Taxable Pay",PAYE,"Insurance Relief","Precalc Paye";
+        // OptionCaption = ' ,Basic,House,Transport,Leave,Over Time,Directors Fee,Lump Sum Payment,Other Allowance,Non-Cash Benefit,Meals,Health Insurance,Pension Contribution,Post Retirement Medical Scheme,Housing Levy,Mortgage Interest,Taxable Pay,PAYE,Insurance Relief,Precalc Paye';
+        }
         
     }
 

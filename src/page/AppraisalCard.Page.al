@@ -122,14 +122,7 @@ page 52203439 "Appraisal Card"
                 {
                     Applicationarea = all;
                 }
-                field("SupMidYearRejection Comment"; Rec."SupMidYearRejection Comment")
-                {
-                    Applicationarea = all;
-                }
-                field("Second Supervisor MidYear Rejection Comments"; Rec."SupTwoMidYearRejectionComment")
-                {
-                    Applicationarea = all;
-                }
+             
                 field("Supervisor EndYear Rejection Comments"; Rec."Supervisor Rejection Comments")
                 {
                     Applicationarea = all;
@@ -144,11 +137,19 @@ page 52203439 "Appraisal Card"
                     Applicationarea = all;
                 }
                 
-                field("Supervisor Mid Year Comments"; Rec."SupervisorOne MidYear Comments")
+                field("MY Supervisor One Comments"; Rec."SupervisorOne MidYear Comments")
                 {
                     Applicationarea = all;
                 }
-                field("Second Supersor  Mid Year Comments"; Rec."Supersor Two Mid Year Comments")
+                field("MY Supervisor Two Comments"; Rec."Supersor Two Mid Year Comments")
+                {
+                    Applicationarea = all;
+                }
+                   field("MY Supervisor One Rejection Comment"; Rec."SupMidYearRejection Comment")
+                {
+                    Applicationarea = all;
+                }
+                field("MY Supervisor Two Rejection Comment"; Rec."SupTwoMidYearRejectionComment")
                 {
                     Applicationarea = all;
                 }

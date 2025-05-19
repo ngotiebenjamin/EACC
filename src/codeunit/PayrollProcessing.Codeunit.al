@@ -89,6 +89,7 @@ codeunit 52203476 "Payroll Processing"
         PostInGlobal: Option " ",ERP,CBS;
         prVitalSetup: Record "Payroll Vital Setup";
         MaxInsuranceRelief: Decimal;
+        P10TransactionType: Enum "P10 Transaction Type";
 
     [Scope('Onprem')]
     procedure fnInitialize()
@@ -313,7 +314,7 @@ codeunit 52203476 "Payroll Processing"
             curTransAmount := CurGratuityAMount;
             fnUpdatePeriodTrans(strEmpCode, 'GRAT', TGroup, TGroupOrder,
                     TSubGroupOrder, strTransDescription, curTransAmount, CurGratuityBalance,
-                    intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+                    intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::"Lump Sum Payment");
 
 
 
@@ -327,7 +328,7 @@ codeunit 52203476 "Payroll Processing"
                                TSubGroupOrder, strTransDescription, curTransAmount, curBPAYBal,
                                intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept,
                                salariesAcc, JournalPostAs::Debit, JournalPostingType::"G/L Account", ''
-                               , CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true);
+                               , CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true,P10TransactionType::Basic);
 
             //Get Earnings
             prEmployeeTransactions.Reset;
@@ -456,7 +457,7 @@ codeunit 52203476 "Payroll Processing"
                         fnUpdatePeriodTrans(strEmpCode, prTransactionCodes."Transaction Code", TGroup, TGroupOrder, TSubGroupOrder,
                         strTransDescription, curTransAmount, curTransBalance, intMonth, intYear, prEmployeeTransactions.Membership,
                         prEmployeeTransactions."Reference No", SelectedPeriod, Dept, JournalAc, JournalPostAs::Debit, JournalPostingType, '',
-                        prTransactionCodes."coop parameters", false, PostInGlobal::ERP, TransactionType::Income, prTransactionCodes."Show on Payroll Summary");
+                        prTransactionCodes."coop parameters", false, PostInGlobal::ERP, TransactionType::Income, prTransactionCodes."Show on Payroll Summary",prTransactionCodes."P10 Transaction Type");
                     end;
                 until prEmployeeTransactions.Next = 0;
             end;
@@ -471,7 +472,7 @@ codeunit 52203476 "Payroll Processing"
             TGroupOrder := 4;
             TSubGroupOrder := 1;
             fnUpdatePeriodTrans(strEmpCode, 'GPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
-             intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, true);
+             intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, true,P10TransactionType::"Gross Pay");
             
             curTransAmount := PayrollRounding(RegularGrossPay);
             strTransDescription := 'Regular Pay';
@@ -479,7 +480,7 @@ codeunit 52203476 "Payroll Processing"
             TGroupOrder := 4;
             TSubGroupOrder := 0;
             fnUpdatePeriodTrans(strEmpCode, 'REGPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription, curTransAmount, 0, intMonth,
-             intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+             intYear, '', '', SelectedPeriod, Dept, '', JournalPostAs::Debit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::" ");
             ProcessStatutoryDeductions(SelectedPeriod,strEmpCode);
             // NSSFIAmount := 0;
             // prVitalSetup.Get();
@@ -579,7 +580,7 @@ codeunit 52203476 "Payroll Processing"
             TSubGroupOrder := 1;
             fnUpdatePeriodTrans(strEmpCode, 'DEFCON', TGroup, TGroupOrder, TSubGroupOrder,
              strTransDescription, curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-             '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false);
+             '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false,P10TransactionType::"Pension Contribution");
 
             strTransDescription := 'SHIF Contributions';
             curTransAmount := SHIFAmount;
@@ -638,7 +639,7 @@ codeunit 52203476 "Payroll Processing"
                 TSubGroupOrder := 2;
                 fnUpdatePeriodTrans(strEmpCode, 'PNSR', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                 curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false)
+                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::" ")
             end;
             curMorgageRelief := fnGetSpecialTransAmount(strEmpCode, intMonth, intYear,
                SpecialTransType::Mortgage, false);
@@ -652,7 +653,7 @@ codeunit 52203476 "Payroll Processing"
                 TSubGroupOrder := 9;
                 fnUpdatePeriodTrans(strEmpCode, 'MORG-RL', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                 curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::"Mortgage Interest");
             end;
 
 
@@ -674,7 +675,7 @@ codeunit 52203476 "Payroll Processing"
                     TSubGroupOrder := 8;
                     fnUpdatePeriodTrans(strEmpCode, 'INSR', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::"Insurance Relief");
                 end;
                 //********************************************************************************************************************************************************
                 //Get Pension Relief
@@ -688,7 +689,7 @@ codeunit 52203476 "Payroll Processing"
                     TSubGroupOrder := 8;
                     fnUpdatePeriodTrans(strEmpCode, 'IPR', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::"Insurance Relief");
 
                 end;
 
@@ -709,7 +710,7 @@ codeunit 52203476 "Payroll Processing"
                     TSubGroupOrder := 3;
                     fnUpdatePeriodTrans(strEmpCode, 'OOI', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Income, false);
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Income, false,P10TransactionType::"Owner Occupier");
                 end;
 
                 //HOSP
@@ -727,7 +728,7 @@ codeunit 52203476 "Payroll Processing"
                     TSubGroupOrder := 4;
                     fnUpdatePeriodTrans(strEmpCode, 'HOSP', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, true);
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, true,P10TransactionType::"Home Ownership");
                 end;
 
                 //Dann
@@ -822,7 +823,7 @@ codeunit 52203476 "Payroll Processing"
                     TSubGroupOrder := 5;
                     fnUpdatePeriodTrans(strEmpCode, 'PRECALC', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, true);
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, true,P10TransactionType::"Precalc Paye");
                 end;
             end;
             curTaxablePay := PayrollRounding(curTaxablePay);
@@ -833,7 +834,7 @@ codeunit 52203476 "Payroll Processing"
             TSubGroupOrder := 6;
             fnUpdatePeriodTrans(strEmpCode, 'TXBP', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
             curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-            '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, true);
+            '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, true,P10TransactionType::"Taxable Pay");
 
 
 
@@ -866,7 +867,7 @@ codeunit 52203476 "Payroll Processing"
                         TSubGroupOrder := 7;
                         fnUpdatePeriodTrans(strEmpCode, 'TXCHRG', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                         curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, true);
+                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, true,P10TransactionType::"Tax Charged");
                         //-end Gr
                     end else begin
                         if blnsIsSecondaryEmployee then
@@ -880,7 +881,7 @@ codeunit 52203476 "Payroll Processing"
                         TSubGroupOrder := 7;
                         fnUpdatePeriodTrans(strEmpCode, 'TXCHRG', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                         curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, true);
+                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, true,P10TransactionType::"Tax Charged");
                         //MESSAGE(FORMAT('herere'));
                     end;
                 end;
@@ -899,7 +900,7 @@ codeunit 52203476 "Payroll Processing"
                 TSubGroupOrder := 9;
                 fnUpdatePeriodTrans(strEmpCode, 'PSNR', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                  curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                 '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false);
+                 '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Income, false,P10TransactionType::"Personal Relief");
             end
             else
                 curReliefPersonal := 0;
@@ -955,7 +956,7 @@ codeunit 52203476 "Payroll Processing"
             TSubGroupOrder := 3;
             fnUpdatePeriodTrans(strEmpCode, PAYETransaction."Transaction Code", TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
              curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-             TaxAccount, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true);
+             TaxAccount, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true,P10TransactionType::"PAYE");
         end;
 
         //Calculate company deductions
@@ -1001,7 +1002,7 @@ codeunit 52203476 "Payroll Processing"
                      strTransDescription, curTransAmount, curTransBalance, intMonth,
                      intYear, prEmployeeTransactions.Membership, prEmployeeTransactions."Reference No", SelectedPeriod, Dept,
                      JournalAc, JournalPostAs::Credit, JournalPostingType, prEmployeeTransactions."Loan Number",
-                     prTransactionCodes."coop parameters", true, PostInGlobal::ERP, TransactionType::"Company Deduction", prTransactionCodeB."Show on Payroll Summary");
+                     prTransactionCodes."coop parameters", true, PostInGlobal::ERP, TransactionType::"Company Deduction", prTransactionCodeB."Show on Payroll Summary",prTransactionCodeB."P10 Transaction Type");
                 end;
             until prEmployeeTransactions.Next = 0;
         end;
@@ -1162,7 +1163,7 @@ codeunit 52203476 "Payroll Processing"
                      strTransDescription, curTransAmount, curTransBalance, intMonth,
                      intYear, prEmployeeTransactions.Membership, prEmployeeTransactions."Reference No", SelectedPeriod, Dept,
                      JournalAc, JournalPostAs::Credit, JournalPostingType, prEmployeeTransactions."Loan Number",
-                     prTransactionCodes."coop parameters", false, PostInGlobal::CBS, TransactionType::Deduction, prTransactionCodeB."Show on Payroll Summary");
+                     prTransactionCodes."coop parameters", false, PostInGlobal::CBS, TransactionType::Deduction, prTransactionCodeB."Show on Payroll Summary",prTransactionCodeB."P10 Transaction Type");
 
 
                     //Create Employer Deduction
@@ -1209,7 +1210,7 @@ codeunit 52203476 "Payroll Processing"
             fnUpdatePeriodTrans(strEmpCode, strTransCode, TGroup, TGroupOrder, TSubGroupOrder,
               strTransDescription, curTotalDeductions, curTransBalance, intMonth, intYear,
               prEmployeeTransactions.Membership, prEmployeeTransactions."Reference No", SelectedPeriod, Dept,
-              '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false);
+              '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::Deduction, false,P10TransactionType::" ");
 
             //END GET TOTAL DEDUCTIONS
         end;
@@ -1242,7 +1243,7 @@ codeunit 52203476 "Payroll Processing"
 
         fnUpdatePeriodTrans(strEmpCode, 'NPAY', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
         curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-        PayablesAcc, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true);
+        PayablesAcc, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true,P10TransactionType::" ");
 
         fnUpdateP9Table(strEmpCode, curBasicPay, curTotAllowances, 0, 0, curDefinedContrib, curOOI, curGrossPay, curTaxablePay, curTaxCharged,
                         curInsuranceReliefAmount, curReliefPersonal, curPAYE, curNSSF, curSHIF, curTotalDeductions, curNetPay, SelectedPeriod);
@@ -1317,7 +1318,7 @@ codeunit 52203476 "Payroll Processing"
     end;
 
     [Scope('Onprem')]
-    procedure fnUpdatePeriodTrans(EmpCode: Code[20]; TCode: Code[20]; TGroup: Code[20]; GroupOrder: Integer; SubGroupOrder: Integer; Description: Text[50]; curAmount: Decimal; curBalance: Decimal; Month: Integer; Year: Integer; mMembership: Text[30]; ReferenceNo: Text[30]; dtOpenPeriod: Date; Department: Code[50]; JournalAC: Code[20]; PostAs: Option " ",Debit,Credit; JournalACType: Option " ","G/L Account",Customer,Vendor; LoanNo: Code[20]; CoopParam: Option "none",shares,loan,"loan Interest","Emergency loan","Emergency loan Interest","School Fees loan","School Fees loan Interest",Welfare,Pension; PostToJournal: Boolean; PostIn: Option " ",ERP,CBS; TransactionType: Enum "Payroll Transaction Type"; ShowinSummay: Boolean)
+    procedure fnUpdatePeriodTrans(EmpCode: Code[20]; TCode: Code[20]; TGroup: Code[20]; GroupOrder: Integer; SubGroupOrder: Integer; Description: Text[50]; curAmount: Decimal; curBalance: Decimal; Month: Integer; Year: Integer; mMembership: Text[30]; ReferenceNo: Text[30]; dtOpenPeriod: Date; Department: Code[50]; JournalAC: Code[20]; PostAs: Option " ",Debit,Credit; JournalACType: Option " ","G/L Account",Customer,Vendor; LoanNo: Code[20]; CoopParam: Option "none",shares,loan,"loan Interest","Emergency loan","Emergency loan Interest","School Fees loan","School Fees loan Interest",Welfare,Pension; PostToJournal: Boolean; PostIn: Option " ",ERP,CBS; TransactionType: Enum "Payroll Transaction Type"; ShowinSummay: Boolean;P10TransactionType: Enum "P10 Transaction Type")
     var
         PRPeriodTransactions: Record "Payroll Period Transaction";
         PRPeriodTransactionsB: Record "Payroll Period Transaction";
@@ -2381,7 +2382,7 @@ codeunit 52203476 "Payroll Processing"
                                     PayrollEmployeeTransaction.Validate("Employer Amount", PayrollEmployeeTransaction.Amount);
                                 PayrollEmployeeTransaction.Modify();
                                 fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORIES', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
-                                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
+                                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true,PayrollTransactionCodes."P10 Transaction Type");
                             end;
                         PayrollTransactionCodes."Transaction Type"::"Company Deduction":
                             begin
@@ -2389,7 +2390,7 @@ codeunit 52203476 "Payroll Processing"
                                 PayrollEmployeeTransaction.Validate("Employer Amount", PayrollEmployeeTransaction.Amount);
                                 PayrollEmployeeTransaction.Modify();
                                 fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransaction."Transaction Code", 'STATUTORIES', 7, 1, PayrollEmployeeTransaction."Transaction Name", PayrollEmployeeTransaction.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
-                                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
+                                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true,PayrollTransactionCodes."P10 Transaction Type");
                             end;
                     end;
                 end else begin
@@ -2465,7 +2466,7 @@ codeunit 52203476 "Payroll Processing"
                     PayrollEmployeeTransactionb.Amount := PayrollRounding(PayrollEmployeeTransactionb.Amount) * -1;
                     PayrollEmployeeTransactionb.Insert();
                     fnUpdatePeriodTrans(EmpNo, PayrollEmployeeTransactionb."Transaction Code", 'STATUTORIES', 7, 1, PayrollEmployeeTransactionb."Transaction Name", PayrollEmployeeTransactionb.Amount, 0, intMonth, intYear, '', '', PayPeriod, '',
-                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true);
+                        '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", PayrollTransactionCodes."Transaction Type"::Deduction, true,PayrollTransactionCodes."P10 Transaction Type");
                 end;
             until PayrollTransactionCodes.Next() = 0;
         end;

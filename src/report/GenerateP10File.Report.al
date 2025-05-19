@@ -17,6 +17,7 @@ report 52203487 "Generate P10 File"
             {
                 field("Payroll Period"; PayrollPeriod)
                 {
+                    ApplicationArea = all;
                     TableRelation = "Payroll Periods"."Start Date";
                 }
             }
@@ -34,12 +35,13 @@ report 52203487 "Generate P10 File"
     trigger OnPostReport()
     var
         Window: Dialog;
+        GenerateP10: Codeunit "Generate P10";
     begin
 
         if PayrollPeriod = 0D then
             Error('Payroll Period Must Have a Value');
-
-        CreateExcellFile.GenerateP10Header();
+            GenerateP10.CreateP10(PayrollPeriod);
+        /*CreateExcellFile.GenerateP10Header();
         Employee.Reset();
         Employee.SetRange(Status, Employee.Status::Active);
         if Employee.FindSet then begin
@@ -72,7 +74,7 @@ report 52203487 "Generate P10 File"
             Window.Close();
         end;
         CreateExcellFile.CreateExcelSheet('P10 File', true);
-        CreateExcellFile.FnOpenExcelFile('P10 For ' + Format(PayrollPeriod), ' ');
+        CreateExcellFile.FnOpenExcelFile('P10 For ' + Format(PayrollPeriod), ' ');*/
     end;
 
     var

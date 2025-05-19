@@ -37,4 +37,12 @@ enum 52203430 "Leave Action"
     {
         Caption = 'Adjustment';
     }
+    value(9;"Balance Brought Forward")
+    {
+        Caption = 'Balance Brought Forward';
+    }
+    value(10;Commutted)
+    {
+        Caption = 'Commuted';
+    }
 }
