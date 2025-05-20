@@ -1,5 +1,6 @@
 page 52203744 "Objective Setting  List"
 {
+    Caption ='Target Setting List';
     CardPageID = "Appraisal Card";
     DeleteAllowed = true;
     InsertAllowed = false;

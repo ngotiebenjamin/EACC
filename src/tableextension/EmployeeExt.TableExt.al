@@ -67,7 +67,7 @@ tableextension 52203427 "Employee Ext" extends Employee
       
         modify(County)
         {
-            TableRelation = Counties;
+            TableRelation = Counties."County Code";
         }
         modify("First Name")
         {
@@ -1319,7 +1319,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                         "Payroll Period" = field("Pay Period Filter")));
             FieldClass = FlowField;
         }
-        field(71062; "Leave Balance Brought Forward"; Integer)
+        field(71062; "Leave Balance Brought Forward"; Decimal)
         {
             FieldClass = FlowField;
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),

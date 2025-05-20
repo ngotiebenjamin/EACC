@@ -68,6 +68,30 @@ codeunit 52203496 "Organisation Management"
         end;
         exit(Supervisor1);
     end;
+       Procedure GetEmployeeSupervisorsAppraisal(EmployeeID: Code[20]): array[3] of Code[50]
+    var
+        Emp: Record Employee;
+        UserSetup: Record "User Setup";
+        JobPosition: Record "HR Jobs";
+        Supervisor: array[3] of Code[50];
+        Supervisor1: array[3] of Code[50];
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        i: Integer;
+        Reliever: Code[50];
+    begin
+        Emp.Get(EmployeeID);
+        Clear(Supervisor);
+        Clear(Supervisor1);
+
+        for i := 1 to 3 do begin
+            Supervisor[i] := GetSupervisors(Emp."No.", Emp."Global Dimension 1 Code", Emp."Global Dimension 2 Code", Emp."Global Dimension 3 Code") [i];
+            if Supervisor[i] <> '' then begin
+                    Supervisor1[i] := Supervisor[i];
+            end;
+
+        end;
+        exit(Supervisor1);
+    end;
 
     Procedure GetSupervisors(EmpNo: Code[20]; GlobalDimension1Code: Code[20]; GlobalDimension2Code: Code[20]; GlobalDimension3Code: Code[20]): array[3] of Code[50]
     var
@@ -492,13 +516,13 @@ codeunit 52203496 "Organisation Management"
                 Clear(Supervisor);
                 //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
                 for i := 1 to 3 do begin
-                    Supervisor[i] := GetEmployeeSupervisors(Emp."No.") [i];
+                    Supervisor[i] := GetEmployeeSupervisorsAppraisal(Emp."No.") [i];
 
                 end;
                 if Supervisor[1] <> '' then
-                    Emp.Validate("Manager No.", Supervisor[1]);
+                    Emp.Validate("Manager No.", GetEmployeeNoFromUserID(Supervisor[1]));
                 if Supervisor[2] <> '' then
-                    Emp.Validate("Supervisor Two", Supervisor[2]);
+                    Emp.Validate("Supervisor Two", GetEmployeeNoFromUserID(Supervisor[2]));
                 Emp.Modify();
             until Emp.Next() = 0;
         end;

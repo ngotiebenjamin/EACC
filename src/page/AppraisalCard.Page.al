@@ -225,6 +225,7 @@ page 52203439 "Appraisal Card"
             }
             part(Weakness_Development_Plan; "Weakness Development Plan")
             {
+                Caption = 'Support Required';
                 SubPageLink = "Appraisal No." = FIELD("Appraisal No"),
                               "Employee No." = FIELD("Employee No");
             }

@@ -894,7 +894,7 @@ page 52203621 "HR Role Center"
                     action("Objective Setting List")
                     {
                         ApplicationArea = all;
-                        Caption = 'Objective Setting List';
+                        Caption = 'Target Setting List';
 
 
                         RunObject = page "Objective Setting  List";
@@ -912,7 +912,7 @@ page 52203621 "HR Role Center"
                     action("Overview Objective Approval List")
                     {
                         ApplicationArea = all;
-                        Caption = 'Overview Objective Approval List';
+                        Caption = 'Superviser Two Objective Approval List';
 
 
                         RunObject = page "Supervisor[2] obj. List";
@@ -948,7 +948,7 @@ page 52203621 "HR Role Center"
                     action("Mid Year Overview List")
                     {
                         ApplicationArea = all;
-                        Caption = 'Mid Year Overview List';
+                        Caption = 'Mid Year Supervisor Two List';
 
 
                         RunObject = page "MY Overview List";
@@ -985,7 +985,7 @@ page 52203621 "HR Role Center"
                     action("End Year Overview List")
                     {
                         ApplicationArea = all;
-                        Caption = 'End Year Overview List';
+                        Caption = 'End Year Supervisor Two List';
 
 
                         RunObject = page "EY Overview List";
@@ -1012,7 +1012,7 @@ page 52203621 "HR Role Center"
                     action("Short Term Objective Setting List")
                     {
                         ApplicationArea = all;
-                        Caption = 'Objective Setting List';
+                        Caption = 'Target Setting List';
 
 
                         RunObject = page "Sh Objective Setting  List";
@@ -1030,7 +1030,7 @@ page 52203621 "HR Role Center"
                     action("Supervisor[2] Objective Approval List")
                     {
                         ApplicationArea = all;
-                        Caption = 'Overview Manager Objective Approval List';
+                        Caption = 'Supervisor Two Objective Approval List';
 
 
                         RunObject = page "Sh Overview Manager obj. List";
@@ -1060,7 +1060,7 @@ page 52203621 "HR Role Center"
                     action("Overview Appraisal List")
                     {
                         ApplicationArea = all;
-                        Caption = 'Overview Appraisal List';
+                        Caption = 'Supervisor Two Appraisal List';
                         RunObject = page "Sh Overview List";
                     }
                     action("Closed Appraisals")
@@ -1088,7 +1088,7 @@ page 52203621 "HR Role Center"
                     action("Appraisee Objective Setting")
                     {
                         ApplicationArea = all;
-                        Caption = 'Appraisee Objective Setting List';
+                        Caption = 'Appraisee Target Setting List';
 
 
                         RunObject = page "NE Objective Setting  List";
@@ -1106,7 +1106,7 @@ page 52203621 "HR Role Center"
                     action("Supervisor[2] Objective Approval")
                     {
                         ApplicationArea = all;
-                        Caption = 'Overview Manager Objective Approval';
+                        Caption = 'Supervisor Two Manager Objective Approval';
 
 
                         RunObject = page "NE Overview List";
@@ -1133,7 +1133,7 @@ page 52203621 "HR Role Center"
                     action("Overview Appraisal Approval")
                     {
                         ApplicationArea = all;
-                        Caption = 'Overview Appraisal Approval';
+                        Caption = 'Supervisor Two Appraisal Approval';
 
 
                         RunObject = page "NE Overview List";
@@ -1181,7 +1181,7 @@ page 52203621 "HR Role Center"
                     action("PIP Overview Appraisal Approval")
                     {
                         ApplicationArea = all;
-                        Caption = 'Overview Appraisal Approval';
+                        Caption = 'Supervisor Two Appraisal Approval';
 
 
                         RunObject = page "PIP Overview List";

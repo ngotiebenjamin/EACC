@@ -3,6 +3,7 @@ page 52203897 "Weakness Development Plan"
     PageType = listPart;
     Applicationarea = all;
     SourceTable = "Weakness Development Plan";
+    Caption ='Support Required';
 
     layout
     {
@@ -22,23 +23,30 @@ page 52203897 "Weakness Development Plan"
                 {
                     Applicationarea = all;
                 }
+                 field("Wekaness Line No."; Rec."Wekaness Line No.")
+                {
+                    Applicationarea = all;
+                }
+                  field("Training Category"; Rec."Training Category")
+                {
+                    Caption = 'Support Category';
+                    Applicationarea = all;
+                }
                 field("Development Plan"; Rec."Development Plan")
                 {
                     Applicationarea = all;
-                }
-                field("Wekaness Line No."; Rec."Wekaness Line No.")
-                {
-                    Applicationarea = all;
-                }
-                field("Training Category"; Rec."Training Category")
-                {
-                    Applicationarea = all;
-                }
-                field("Proposed Trainer"; Rec."Proposed Trainer")
-                {
-                    Applicationarea = all;
+                    Caption = 'Support Required';
                 }
                 field("Training Need Description"; Rec."Training Need Description")
+                {
+                    Applicationarea = all;
+                    Caption = 'Description';
+                }
+                field(Responsibility;Rec.Responsibility)
+                {
+                    Applicationarea = all;
+                }
+                 field("Proposed Trainer"; Rec."Proposed Trainer")
                 {
                     Applicationarea = all;
                 }

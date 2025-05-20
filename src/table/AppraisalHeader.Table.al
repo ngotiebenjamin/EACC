@@ -20,7 +20,7 @@ table 52203432 "Appraisal Header"
                     "Level/Grade" := EmployeesHR."Payroll Scale";
                     Department := EmployeesHR."Global Dimension 1 Code";
                     EmployeesHR.TestField("Manager No.");
-                    EmployeesHR.TestField("Supervisor Two");
+                    //EmployeesHR.TestField("Supervisor Two");
                     "Supervisor Two" := EmployeesHR."Supervisor Two";
                     "Supervisor No" := EmployeesHR."Manager No.";
                     "Appraisal Start Date" := EmployeesHR."Employment Date";
@@ -156,7 +156,7 @@ table 52203432 "Appraisal Header"
         }
         field(13; "EY Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two Manager,Agreement Level,Closed,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two,Agreement Level,Closed,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified;
         }
         field(14; "No. Series"; Code[20])
@@ -200,7 +200,7 @@ table 52203432 "Appraisal Header"
         }
         field(23; "MY Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two Manager,Closed,Agreement Level,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two,Closed,Agreement Level,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified;
         }
         field(24; Department; Code[50])
@@ -477,7 +477,7 @@ table 52203432 "Appraisal Header"
         }
          field(79; "Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two Manager,Agreement Level,Closed,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two,Agreement Level,Closed,Nullified';
              OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified;
         }
         field(80;"Mid Year Score";Decimal)
