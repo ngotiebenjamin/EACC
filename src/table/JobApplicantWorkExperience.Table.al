@@ -1,5 +1,7 @@
 table 52203579 "Job Applicant Work Experience"
 {
+    LookupPageId = "Job Application Work Exp.";
+    DrillDownPageId = "Job Application Work Exp.";
 
     fields
     {
@@ -53,11 +55,15 @@ table 52203579 "Job Applicant Work Experience"
             
             TableRelation = "Experience Sector";
         }
+        field(13;"Job Applicant No"; Code[20])
+        {
+            
+        }
     }
 
     keys
     {
-        key(Key1; "Job Application No", "Line No")
+        key(Key1; "Job Application No", "Job Applicant No","Line No")
         {
         }
     }

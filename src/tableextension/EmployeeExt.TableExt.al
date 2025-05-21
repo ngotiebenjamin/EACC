@@ -403,7 +403,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70015; "Describe Disability"; Text[250])
         {
-            Caption ='Describe PWD';
+            Caption ='Describe Disability';
         }
         field(70017; "Surrendered Imprest"; Integer)
         {

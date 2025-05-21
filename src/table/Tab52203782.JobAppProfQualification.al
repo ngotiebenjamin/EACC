@@ -1,7 +1,8 @@
 table 52203782 "Job App Prof Qualification"
 {
     Caption = 'Job App Prof Qualification';
-
+    LookupPageId = "Application Prof Qualification";
+    DrillDownPageId = "Application Prof Qualification";
     
     fields
     {
@@ -44,13 +45,13 @@ table 52203782 "Job App Prof Qualification"
         {
 
         }
-        field(9;"Attachement path"; Text[200])
+        field(9;"Attachment path"; Text[200])
         {
             
             ExtendedDatatype = URL;
                 trigger onValidate()
             begin
-            if "Attachement path" <> ''then
+            if "Attachment path" <> ''then
             Attached := True;
             end;
         }

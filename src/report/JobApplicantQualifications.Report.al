@@ -90,7 +90,7 @@ report 52203501 "Job Applicant Qualifications"
                 column(ExpirationDate_JobApplicantQualification; "Job Applicant Qualification"."Expiration Date")
                 {
                 }
-                column(Attachementpath_JobApplicantQualification; "Job Applicant Qualification"."Attachement path")
+                column(Attachementpath_JobApplicantQualification; "Job Applicant Qualification"."Attachment path")
                 {
                 }
             }

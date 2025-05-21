@@ -29,10 +29,26 @@ table 52203577 "Job Applicant Qualification"
         field(4; "From Date"; Date)
         {
             Caption = 'From Date';
+            trigger OnValidate()
+            begin
+                if "To Date" <> 0D then
+                if "From Date" > "To Date" then
+                    Error('The "From Date" must be less than the "To Date".');
+                if "From Date" < Today() then
+                    Error('The "From Date" must be greater than or equal to today.');
+            end;
         }
         field(5; "To Date"; Date)
         {
             Caption = 'To Date';
+            trigger OnValidate()
+            begin
+                if "From Date" <> 0D then
+                if "From Date" > "To Date" then
+                    Error('The "To Date" must be greater than the "From Date".');
+                if "To Date" < Today() then
+                    Error('The "To Date" must be greater than or equal to today.');
+            end;
         }
         field(6; Type; Option)
         {
@@ -77,7 +93,7 @@ table 52203577 "Job Applicant Qualification"
         {
             Caption = 'Expiration Date';
         }
-        field(14; "Attachement path"; Text[250])
+        field(14; "Attachment path"; Text[250])
         {
             
         }

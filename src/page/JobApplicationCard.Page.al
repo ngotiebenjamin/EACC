@@ -177,36 +177,42 @@ page 52203658 "Job Application Card"
             }
              part(Control33; "Application Qualifications")
             {
+                 Caption = 'Qualifications';
                ApplicationArea = All;
                 SubPageLink ="Job Application No" =field("No."), "Job Applicant No" = FIELD("Profile No");
             }
-             part(Control30; "Job Applicant Work Exp.")
+            part(Control30; "Job Application Work Exp.")
             {
+                 Caption = 'Work Experience';
               ApplicationArea = All;
-                SubPageLink = "Job Application No" = FIELD("Profile No");
+                 SubPageLink = "Job Application No" = FIELD("No."), "Job Applicant No" = FIELD("Profile No");
             }
-             part(Control35; "Applicant Prof Qualifications")
+            part(Control35; "Application Prof Qualification")
             {
-                SubPageLink = "Job Applicant No" = FIELD("No.");
+                 Caption = 'Professional Qualifications';
+                 SubPageLink = "Job Application No" = field("No."), "Job Applicant No" = FIELD("Profile No");
             }
             part(Control31; "Job Applicant Membership")
             {
-                SubPageLink = "Application No." = FIELD("No.");
+                Caption = 'Membership';
+                SubPageLink = "Application No." = FIELD("No."), "Applicant No." = FIELD("Profile No");
             }
-            part(Control27; "Job Applicant Referees")
+            part(Control27; "Job Application Referees")
             {
-               ApplicationArea = All;
-                SubPageLink = "Application No" = FIELD("Profile No");
+                Caption = 'Referees';
+                SubPageLink = "Application No" = FIELD("No."), "Job Applicant No" = FIELD("Profile No");
             }
            
             part(Control32; "Job Applicant Hobbies")
             {
+                Visible = false;
              ApplicationArea = All;
-                SubPageLink = "Job Application No" = FIELD("Profile No");
+                SubPageLink = "Job Application No" = FIELD("No.");
             }
            
             part(Control34;"Application Sychometric Quiz")
             {
+                Caption = 'Sychometric Questions';
                 SubPageLink = "Job Application No." = FIELD("No.");
                 ApplicationArea = All;
 

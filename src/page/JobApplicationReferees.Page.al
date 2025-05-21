@@ -1,8 +1,8 @@
-page 52203655 "Job Applicant Referees"
+page 52203655 "Job Application Referees"
 {
     PageType = listPart;
     Applicationarea = all;
-    SourceTable = "Job Applicant Referees";
+    SourceTable = "Job Application Referees";
 
     layout
     {

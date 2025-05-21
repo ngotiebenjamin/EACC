@@ -2,7 +2,7 @@ page 52203657 "Job Applicant Work Exp."
 {
     PageType = listPart;
     Applicationarea = all;
-    SourceTable = "Job Applicant Work Experience";
+    SourceTable = "Applicant Work Experience";
 
     layout
     {
@@ -10,7 +10,7 @@ page 52203657 "Job Applicant Work Exp."
         {
             repeater(Group)
             {
-                field("Job Application No"; Rec."Job Application No")
+                field("Applicant No";Rec."Applicant No")
                 {
                     Applicationarea = all;
                 }

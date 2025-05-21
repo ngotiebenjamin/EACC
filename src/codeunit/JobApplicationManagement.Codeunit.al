@@ -346,10 +346,8 @@ codeunit 52203473 "Job Application Management"
                       '<br><br>We are in the process of reviewing with full attention all applications to this vacancy.' +
                       '<br><br>Provided that your skills correspond with our requirements, a member of our team will contact you via e-mail or telephone.' +
                       '<br><br>In addition, we invite you to regularly search and apply for additional opportunities on our career site.' +
-                      '<br><br>Thank you for your interest in ' +CompanyName+
-                      '<br><br>Best regards,' +
-                      '<br>KWTRP Recruitment Team.' +
-                      '<br><br>NOTE:  THIS MESSAGE IS SYSTEM GENERATED.  PLEASE DO NO REPLY TO THIS MESSAGE.';
+                      '<br><br>Thank you for your interest in ' + CompanyName
+                      + RecruitmentMailFooter();
                 IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
             end;
         end;
@@ -387,23 +385,23 @@ codeunit 52203473 "Job Application Management"
         RequisitionNo := JobApplications."Requisition No";
         if Employee.Get(ProfileNo) then begin
 
-            JobApplicantProfiles.Init;
-            JobApplicantProfiles.TransferFields(Employee);
-            JobApplicantProfiles."No." := ProfileNo;
-            if not JobApplicantProfiles.Get(ProfileNo) then
-                JobApplicantProfiles.Insert;
+            // JobApplicantProfiles.Init;
+            // JobApplicantProfiles.TransferFields(Employee);
+            // JobApplicantProfiles."No." := ProfileNo;
+            // if not JobApplicantProfiles.Get(ProfileNo) then
+            //     JobApplicantProfiles.Insert;
 
 
 
-            EmployeeQualification.Reset();
-            EmployeeQualification.SetRange("Employee No.", ProfileNo);
-            if EmployeeQualification.FindSet then begin
-                repeat
-                    JobApplicantQualification.Init;
-                    JobApplicantQualification.TransferFields(EmployeeQualification);
-                    JobApplicantQualification.Insert;
-                until EmployeeQualification.Next = 0;
-            end;
+            // EmployeeQualification.Reset();
+            // EmployeeQualification.SetRange("Employee No.", ProfileNo);
+            // if EmployeeQualification.FindSet then begin
+            //     repeat
+            //         JobApplicantQualification.Init;
+            //         JobApplicantQualification.TransferFields(EmployeeQualification);
+            //         JobApplicantQualification.Insert;
+            //     until EmployeeQualification.Next = 0;
+            // end;
         end;
 
         HumanResourcesSetup.Get;
@@ -419,6 +417,29 @@ codeunit 52203473 "Job Application Management"
             if JobRequisition.Get(RequisitionNo) then
                 JobApplications.Validate("Job Title", JobRequisition."Job Id");
             if JobApplications.Modify() then begin
+                CopyProfileToJobApplication(JobApplications);
+
+            end;
+        end;
+        exit(ApplicatinNo);
+    end;
+
+    local Procedure SendNotificationOnSubmitJobApplication(JobApplications: Record "Job Applications")
+    var
+        Recepients: List of [Text];
+        Subject: Text;
+        Body: Text;
+        JobApplicantProfiles: Record "Job Applicant Profiles";
+        JobRequisition: Record "Job Requisition";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        RequisitionNo: Code[20];
+        ProfileNo: Code[20];
+    BEGIN
+        Clear(Recepients);
+        ProfileNo := JobApplications."Profile No";
+        RequisitionNo := JobApplications."Requisition No";
+        if JobRequisition.Get(RequisitionNo) then
+            if JobApplicantProfiles.Get(ProfileNo) then begin
                 Recepients.Add(JobApplicantProfiles."E-Mail");
                 Subject := 'Job application';
                 Body := 'Dear ' + Format(JobApplicantProfiles."Last Name") +
@@ -426,15 +447,10 @@ codeunit 52203473 "Job Application Management"
                       '<br><br>We are in the process of reviewing with full attention all applications to this vacancy.' +
                       '<br><br>Provided that your skills correspond with our requirements, a member of our team will contact you via e-mail or telephone.' +
                       '<br><br>In addition, we invite you to regularly search and apply for additional opportunities on our career site.' +
-                      '<br><br>Thank you for your interest in ' +CompanyName+
-                      '<br><br>Best regards,' +
-                      '<br>KWTRP Recruitment Team.' +
-                      '<br><br>NOTE:  THIS MESSAGE IS SYSTEM GENERATED.  PLEASE DO NO REPLY TO THIS MESSAGE.';
+                      '<br><br>Thank you for your interest in ' + CompanyName + RecruitmentMailFooter();
                 IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
             end;
-        end;
-        exit(ApplicatinNo);
-    end;
+    END;
 
     local procedure IanCheckIfApplicantMeetsAgeRequirement(RequisitionNo: Code[20]; ApplicantNo: Code[20]): Boolean
     var
@@ -705,7 +721,7 @@ codeunit 52203473 "Job Application Management"
 
     local procedure IanTransferRefereeDetails(HrJobApplication: Record "Job Applications"; NewEmployeeNo: Code[40])
     var
-        JobApplicantReferees: Record "Job Applicant Referees";
+        JobApplicantReferees: Record "Job Application Referees";
         EmployeeReferees: Record "Employee Referees";
     begin
 
@@ -1332,8 +1348,7 @@ codeunit 52203473 "Job Application Management"
               '<br><br>You came across very strongly and no doubt that the panel saw great potential in you. ' +
               'However having fully considered your application, we regret to inform you that we have decided not to progress it any further.' +
               '<br><br>We take this opportunity to sincerely thank you once again for your interest in working with '+CompanyName+' and wish you every success in your future endeavors.' +
-              '<br><br>Kind regards,' +
-              '<br>KWTRP Recruitment Team.';
+                RecruitmentMailFooter();
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
 
         IanOnAfterSendRegretLetter(HrJobApplication);
@@ -1507,7 +1522,7 @@ codeunit 52203473 "Job Application Management"
               '<br><br>We appreciate your time and effort in submitting an application. We encourage you to visit our career portal for additional openings.' +
               '<br><br>Thank you again for your interest in working with '+CompanyName+ ' and we wish you success in your job search and future career.' +
               '<br>Kind regards,' +
-              '<br>KWTRP Recruitment Team.';
+                RecruitmentMailFooter();
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
     end;
 
@@ -1621,19 +1636,208 @@ codeunit 52203473 "Job Application Management"
 
     procedure CopyProfileToJobApplication(JobApplication: Record "Job Applications")
     var
-        JobApplicantProfile: Record "Job Applicant Profiles";
-        JobApplicantQualification: Record "Job Applicant Qualification";
-        JobApplicantReferees: Record "Job Applicant Referees";
-        JobApplicantCertificates: Record "Applicant Prof Qualification";
-        JobApplicantExperience: Record "Job Applicant Work Experience";
+        ApplicationNo: Code[20];
+        ProfileNo: Code[20];
+    begin
+        ApplicationNo := JobApplication."No.";
+        ProfileNo := JobApplication."Profile No";
+        CopyApplicantRefereesToJobApplication(ApplicationNo, ProfileNo);
+        CopyApplicantQualificationsToJobApplication(ApplicationNo, ProfileNo);
+        CopyApplicantExperienceToJobApplication(ApplicationNo, ProfileNo);
+        CopyApplicantMembershipToJobApplication(ApplicationNo, ProfileNo);
+        CopyApplicantProfQualificationToJobApplication(ApplicationNo, ProfileNo);
+
+
+    end;
+
+    local Procedure CopyApplicantProfQualificationToJobApplication(ApplicationNo: Code[20]; ProfileNo: Code[20])
+    var
+        JobApplicantProfQualification: Record "Applicant Prof Qualification";
+        JobApplicationProfQualification: Record "Job App Prof Qualification";
+        JobApplicationProfQualificationb: Record "Job App Prof Qualification";
+    begin
+        JobApplicationProfQualificationb.Reset();
+        JobApplicationProfQualificationb.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationProfQualificationb.FindSet() then
+            JobApplicationProfQualificationb.DeleteAll;
+        JobApplicantProfQualification.Reset();
+        JobApplicantProfQualification.SetRange("Job Applicant No", ProfileNo);
+        if JobApplicantProfQualification.FindSet() then begin
+            repeat
+                JobApplicationProfQualification.Init();
+                JobApplicationProfQualification."Job Application No" := ApplicationNo;
+                JobApplicationProfQualification."Job Applicant No" := JobApplicantProfQualification."Job Applicant No";
+                JobApplicationProfQualification."Line No." := JobApplicantProfQualification."Line No.";
+                JobApplicationProfQualification.Qualification := JobApplicantProfQualification.Qualification;
+                JobApplicationProfQualification."Professional Examiner" := JobApplicantProfQualification."Professional Examiner";
+                JobApplicationProfQualification."From Date" := JobApplicantProfQualification."From Date";
+                JobApplicationProfQualification."To Date" := JobApplicantProfQualification."To Date";
+                JobApplicationProfQualification."Date Attained" := JobApplicantProfQualification."Date Attained";
+                JobApplicationProfQualification."Level Achieved" := JobApplicantProfQualification."Level Achieved";
+                JobApplicationProfQualification."Attachment path" := JobApplicantProfQualification."Attachment path";
+                JobApplicationProfQualification.Attached := JobApplicantProfQualification.Attached;
+                JobApplicationProfQualification.Specialization := JobApplicantProfQualification.Specialization;
+                JobApplicationProfQualification.Insert(true);
+            until JobApplicantProfQualification.Next = 0;
+        end;
+    end;
+
+    local Procedure CopyApplicantMembershipToJobApplication(ApplicationNo: Code[20]; ProfileNo: Code[20])
+    var
         JobApplicantMembership: Record "Applicant Membership";
-        JobApplicationQualification: Record "Job Application Qualification";
-        //JobApplicationReferees: Record "Job Application Referees";
+        JobApplicationMembership: Record "Job Applicant Membership";
+        JobApplicationMembershipb: Record "Job Applicant Membership";
+    begin
+        JobApplicationMembershipb.Reset();
+        JobApplicationMembershipb.SetRange("Application No.", ApplicationNo);
+        if JobApplicationMembershipb.FindSet() then
+            JobApplicationMembershipb.DeleteAll;
+        JobApplicantMembership.Reset();
+        JobApplicantMembership.SetRange("Applicant No.", ProfileNo);
+        if JobApplicantMembership.FindSet() then begin
+            repeat
+                JobApplicationMembership.Init();
+                JobApplicationMembership."Application No." := ApplicationNo;
+                JobApplicationMembership."Applicant No." := JobApplicantMembership."Applicant No.";
+                JobApplicationMembership."Line No." := JobApplicantMembership."Line No.";
+                JobApplicationMembership."Membership Body" := JobApplicantMembership."Membership Body";
+                JobApplicationMembership."Membership No" := JobApplicantMembership."Membership No";
+                JobApplicationMembership."Membership Category" := JobApplicantMembership."Membership Category";
+                JobApplicationMembership."Renewal Frequency" := JobApplicantMembership."Renewal Frequency";
+                JobApplicationMembership."Renewal Cost" := JobApplicantMembership."Renewal Cost";
+                JobApplicationMembership."Document Link" := JobApplicantMembership."Document Link";
+                JobApplicationMembership.Insert(true);
+            until JobApplicantMembership.Next = 0;
+        end;
+    end;
 
-        begin
+    local Procedure CopyApplicantExperienceToJobApplication(ApplicationNo: Code[20]; ProfileNo: Code[20])
+    var
+        JobApplicantExperience: Record "Applicant Work Experience";
+        JobApplicationExperience: Record "Job Applicant Work Experience";
+        JobApplicationExperienceb: Record "Job Applicant Work Experience";
+    begin
+        JobApplicationExperienceb.Reset();
+        JobApplicationExperienceb.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationExperienceb.FindSet() then
+            JobApplicationExperienceb.DeleteAll;
+        JobApplicantExperience.Reset();
+        JobApplicantExperience.SetRange("Applicant No", ProfileNo);
+        if JobApplicantExperience.FindSet() then begin
+            repeat
+                JobApplicationExperience.Init();
+                JobApplicationExperience."Job Application No" := ApplicationNo;
+                JobApplicationExperience."Job Applicant No" := ProfileNo;
+                JobApplicationExperience."Line No" := JobApplicantExperience."Line No";
+                JobApplicationExperience.Position := JobApplicantExperience.Position;
+                JobApplicationExperience."Job Description" := JobApplicantExperience."Job Description";
+                JobApplicationExperience.Institution := JobApplicantExperience.Institution;
+                JobApplicationExperience.Period := JobApplicantExperience.Period;
+                JobApplicationExperience."Job Responsibility" := JobApplicantExperience."Job Responsibility";
+                JobApplicationExperience."Start Date" := JobApplicantExperience."Start Date";
+                JobApplicationExperience."End Date" := JobApplicantExperience."End Date";
+                JobApplicationExperience."Currently Working Here" := JobApplicantExperience."Currently Working Here";
+                JobApplicationExperience."Allowed To Contact Employer" := JobApplicantExperience."Allowed To Contact Employer";
+                JobApplicationExperience.Sector := JobApplicantExperience.Sector;
+                JobApplicationExperience.Insert(true);
+            until JobApplicantExperience.Next = 0;
+        end;
+    end;
 
+    local procedure CopyApplicantQualificationsToJobApplication(ApplicationNo: Code[20]; ProfileNo: Code[20])
+    var
+        JobApplicantQualifications: Record "Job Applicant Qualification";
+        JobApplicationQualifications: Record "Job Application Qualification";
+        JobApplicationQualificationsb: Record "Job Application Qualification";
+    begin
+        JobApplicationQualificationsb.Reset();
+        JobApplicationQualificationsb.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationQualificationsb.FindSet() then
+            JobApplicationQualificationsb.DeleteAll;
+        JobApplicantQualifications.Reset();
+        JobApplicantQualifications.SetRange("Job Applicant No", ProfileNo);
+        if JobApplicantQualifications.FindSet() then begin
+            repeat
+                JobApplicationQualifications.Init();
+                JobApplicationQualifications."Job Application No" := ApplicationNo;
+                JobApplicationQualifications."Job Applicant No" := JobApplicantQualifications."Job Applicant No";
+                JobApplicationQualifications."Line No." := JobApplicantQualifications."Line No.";
+                JobApplicationQualifications.Level := JobApplicantQualifications.Level;
+                JobApplicationQualifications."From Date" := JobApplicantQualifications."From Date";
+                JobApplicationQualifications."To Date" := JobApplicantQualifications."To Date";
+                JobApplicationQualifications.Type := JobApplicantQualifications.Type;
+                JobApplicationQualifications.Description := JobApplicantQualifications.Description;
+                JobApplicationQualifications."Institution/Company" := JobApplicantQualifications."Institution/Company";
+                JobApplicationQualifications.Cost := JobApplicantQualifications.Cost;
+                JobApplicationQualifications."Course Grade" := JobApplicantQualifications."Course Grade";
+                JobApplicationQualifications."Attachment path" := JobApplicantQualifications."Attachment path";
+                JobApplicationQualifications.Nature := JobApplicantQualifications.Nature;
+                JobApplicationQualifications."Expiration Date" := JobApplicantQualifications."Expiration Date";
+                JobApplicationQualifications."Job Applicant No" := JobApplicantQualifications."Job Applicant No";
+                JobApplicationQualifications."Academic Qualification" := JobApplicantQualifications."Academic Qualification";
+                JobApplicationQualifications."Professional Examiner" := JobApplicantQualifications."Professional Examiner";
+                JobApplicationQualifications.Sector := JobApplicantQualifications.Sector;
+                JobApplicationQualifications.Attainment := JobApplicantQualifications.Attainment;
+                JobApplicationQualifications.Specialization := JobApplicantQualifications.Specialization;
+                JobApplicationQualifications.Insert(true);
+            until JobApplicantQualifications.Next = 0;
+        end;
+    end;
+
+    local Procedure CopyApplicantRefereesToJobApplication(ApplicationNo: Code[20]; ProfileNo: Code[20])
+    var
+        JobApplicantReferees: Record "Job Applicant Referees";
+        JobApplicationReferees: Record "Job Application Referees";
+        JobApplicationRefereesb: Record "Job Application Referees";
+    begin
+        JobApplicationRefereesb.Reset();
+        JobApplicationRefereesb.SetRange("Application No", ApplicationNo);
+        if JobApplicationRefereesb.FindSet() then
+            JobApplicationRefereesb.DeleteAll;
+        JobApplicantReferees.Reset();
+        JobApplicantReferees.SetRange("Job Applicant No", ProfileNo);
+        if JobApplicantReferees.FindSet() then begin
+            repeat
+                JobApplicationReferees.Init();
+                JobApplicationReferees."Application No" := ApplicationNo;
+                JobApplicationReferees."First Name" := JobApplicantReferees."First Name";
+                JobApplicationReferees."Middle Name" := JobApplicantReferees."Middle Name";
+                JobApplicationReferees."Last Name" := JobApplicantReferees."Last Name";
+                JobApplicationReferees.Instituition := JobApplicantReferees.Instituition;
+                JobApplicationReferees.Position := JobApplicantReferees.Position;
+                JobApplicationReferees.Email := JobApplicantReferees.Email;
+                JobApplicationReferees."Phone No." := JobApplicantReferees."Phone No.";
+                JobApplicationReferees."Job Applicant No" := JobApplicantReferees."Job Applicant No";
+                JobApplicationReferees."Line No" := JobApplicantReferees."Line No";
+                JobApplicationReferees.Insert(true);
+            until JobApplicantReferees.Next = 0;
+        end;
+    end;
+
+    Procedure RecruitmentMailFooter(): Text
+    var
+        CompanyInfo: Record "Company Information";
+        footer: Text;
+    begin
+        footer := '';
+        footer := '<br>Kind Regards,<br>';
+        if CompanyInfo.Get() then begin
+            footer += CompanyInfo.Name + '<br>';
+            footer += 'Recruitment' + '<br>';
+            if CompanyInfo.Address <> '' then
+                footer += CompanyInfo.Address + '<br>';
+            if CompanyInfo."Address 2" <> '' then
+                footer += CompanyInfo."Address 2" + '<br>';
+            if CompanyInfo.City <> '' then
+                footer += CompanyInfo.City + '<br>';
+            if CompanyInfo."Phone No." <> '' then
+                footer += CompanyInfo."Phone No." + ' ';
+            if CompanyInfo."E-Mail" <> '' then
+                footer += CompanyInfo."E-Mail";
         end;
 
+        exit(footer);
+    end;
 
 }
 

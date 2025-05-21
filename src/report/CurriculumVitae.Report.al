@@ -68,7 +68,7 @@ report 52203440 "Curriculum Vitae"
             column(Citizenship_HrJobApplication; "Job Applications"."Total Absence (Base)")
             {
             }
-            dataitem("Job Applicant Referees"; "Job Applicant Referees")
+            dataitem("Job Applicant Referees"; "Job Application Referees")
             {
                 DataItemLink = "Application No" = FIELD("No.");
                 column(FirstName_JobApplicantReferees; "Job Applicant Referees"."First Name")
@@ -145,7 +145,7 @@ report 52203440 "Curriculum Vitae"
                 column(ExpirationDate_JobApplicantQualification; "Job Applicant Qualification"."Expiration Date")
                 {
                 }
-                column(Attachementpath_JobApplicantQualification; "Job Applicant Qualification"."Attachement path")
+                column(Attachementpath_JobApplicantQualification; "Job Applicant Qualification"."Attachment path")
                 {
                 }
             }

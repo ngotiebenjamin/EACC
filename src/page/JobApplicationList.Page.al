@@ -51,18 +51,7 @@ page 52203659 "Job Application List"
 
     actions
     {
-        area(Navigation)
-        {
-            action(Experience)
-            {
-                Image = Add;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                RunObject = Page "Job Applicant Work Exp.";
-                RunPageLink = "Job Application No" = FIELD("No.");
-            }
-        }
+      
     }
 
     var

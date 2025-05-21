@@ -56,11 +56,8 @@ page 52203965 "Application Qualifications"
                 {
                     Applicationarea = all;
                 }
-                field(Comment; Rec.Comment)
-                {
-                    Applicationarea = all;
-                }
-                field("Attachement path"; Rec."Attachement path")
+               
+                field("Attachement path"; Rec."Attachment path")
                 {
                     Applicationarea = all;
                 }

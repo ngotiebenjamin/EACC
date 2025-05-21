@@ -739,7 +739,7 @@ table 52203576 "Job Applicant Profiles"
         }
         field(70014; Disabled; Boolean)
         {
-
+             Caption = 'Enabled Differently(PWD)';
         }
         field(70015; "Describe Disability"; Text[250])
         {

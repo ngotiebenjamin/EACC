@@ -56,7 +56,7 @@ page 52203654 "Job Applicant Qualifications"
                 {
                     Applicationarea = all;
                 }
-                field("Attachement path"; Rec."Attachement path")
+                field("Attachement path"; Rec."Attachment path")
                 {
                     Applicationarea = all;
                 }

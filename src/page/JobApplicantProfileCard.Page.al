@@ -146,33 +146,40 @@ page 52203653 "Job Applicant Profile Card"
                     Applicationarea = all;
                 }
             }
-            part(Control27; "Job Applicant Referees")
+            part(Control27;"Job Applicant Referees")
             {
+                Caption = 'Referees';
                 ApplicationArea = All;
-                SubPageLink = "Application No" = FIELD("No.");
+                SubPageLink = "Job Applicant No" = FIELD("No.");
             }
             part(Control30; "Job Applicant Work Exp.")
             {
+                Caption = 'Work Experience';
                 ApplicationArea = All;
-                SubPageLink = "Job Application No" = FIELD("No.");
+                SubPageLink = "Applicant No" = FIELD("No.");
             }
             part(Control33; "Job Applicant Qualifications")
             {
+                Caption = 'Qualifications';
                 ApplicationArea = All;
                 SubPageLink = "Job Applicant No" = FIELD("No.");
             }
             part(Control35; "Applicant Prof Qualifications")
             {
+                Caption = 'Professional Qualifications';
                 ApplicationArea = All;
                 SubPageLink = "Job Applicant No" = FIELD("No.");
             }
             part(Control36; "Applicant Memberships")
             {
+                Caption = 'Memberships';
                 ApplicationArea = All;
                 SubPageLink = "Applicant No." = FIELD("No.");
             }
             part(Control37; "Job Applicant Relatives")
             {
+                Caption = 'Next of Kin';
+                Visible = false;
                 ApplicationArea = All;
                 SubPageLink = "Applicant No" = FIELD("No.");
             }

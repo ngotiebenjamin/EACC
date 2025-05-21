@@ -57,7 +57,7 @@ page 52203431 "Applicant Prof Qualifications"
                     Caption = 'Specialization';
                     Applicationarea = all;
                 }
-                field("Attachement path"; Rec."Attachement path")
+                field("Attachement path"; Rec."Attachment path")
                 {
                     Applicationarea = all;
                 }

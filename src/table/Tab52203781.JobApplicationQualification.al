@@ -1,7 +1,8 @@
 table 52203781 "Job Application Qualification"
 {
     Caption = 'Job Application Qualification';
-    DataClassification = ToBeClassified;
+    LookupPageId =  "Application Qualifications";
+    DrillDownPageId = "Application Qualifications";
     fields
     {
       
@@ -55,37 +56,22 @@ table 52203781 "Job Application Qualification"
         {
             Caption = 'Course Grade';
         }
-        field(11; "Employee Status"; Option)
-        {
-            Caption = 'Employee Status';
-            Editable = false;
-            OptionCaption = 'Active,Inactive,Terminated';
-            OptionMembers = Active,Inactive,Terminated;
-        }
-        field(12; Comment; Boolean)
-        {
-            CalcFormula = Exist("Human Resource Comment Line" WHERE("Table Name" = CONST("Employee Qualification"),
-                                                                     "No." = FIELD("Job Applicant No"),
-                                                                     "Table Line No." = FIELD("Line No.")));
-            Caption = 'Comment';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(13; "Expiration Date"; Date)
+       
+        field(11; "Expiration Date"; Date)
         {
             Caption = 'Expiration Date';
         }
-        field(14; "Attachement path"; Text[250])
+        field(12; "Attachment path"; Text[250])
         {
             
         }
-        field(15; Nature; Option)
+        field(13; Nature; Option)
         {
             
             OptionCaption = 'Academic,Professional';
             OptionMembers = Academic,Professional;
         }
-        field(16; "Currently Working Here"; Boolean)
+        field(14 ;"Currently Working Here"; Boolean)
         {
             
         }
@@ -135,8 +121,7 @@ table 52203781 "Job Application Qualification"
 
     trigger OnDelete()
     begin
-        if Comment then
-            Error(Text000);
+      
     end;
 
     var
