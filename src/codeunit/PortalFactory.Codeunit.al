@@ -13,7 +13,6 @@ codeunit 52203477 "Portal Factory"
         ChangeRequestManagement: Codeunit "Change Request Management";
         TextToCOnvert: BigText;
         TextToPass: Text;
-        Text0001: Label '\\keklf-hrm52\cogri\My Reports\';
 
     local procedure GetEntryNo() EntryNo: Integer
     var

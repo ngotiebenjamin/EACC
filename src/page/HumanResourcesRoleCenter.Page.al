@@ -2117,6 +2117,13 @@ page 52203621 "HR Role Center"
                         Image = Planning;
                         RunObject = Page "Approved Training Plans";
                     }
+                    action("Training Plan List")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Training Plan List';
+                        Image = Planning;
+                        RunObject = Page "Training Plan List";
+                    }
                     action("Training Application List")
                     {
                         ApplicationArea = all;

@@ -62,7 +62,7 @@ page 52203884 "Training Need Card"
                 field(Supervisor; rec.Supervisor)
                 {
                     Editable = false;
-                    Visible = Rec."From Appraisal";
+                    //Visible = Rec."From Appraisal";
                 }
                 field("Training Source"; Rec."Training Source")
                 {

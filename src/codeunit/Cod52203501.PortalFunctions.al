@@ -307,6 +307,8 @@ var
                 exit(AppDocumenType::Appraisal);
             PortalDocumentType::"Employee Requisition":
                 exit(AppDocumenType::"Job Requisition");
+            PortalDocumentType::"Training Application":
+                exit(AppDocumenType::"Training Application");
             else
                 exit(AppDocumenType::" ");
         end;
@@ -557,5 +559,8 @@ var
         HRLeaveJnlManagement.ApplyLeaveFromLeavePlan(LeavePlan);
         exit('success*The Leave Plan has been applied successfully');
     end;
+
+  
+
 
 }

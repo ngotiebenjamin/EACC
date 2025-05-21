@@ -24,4 +24,27 @@ enum 52203436 "Portal Document Type"
     {
         Caption = 'Employee Requisition';
     }
+    value(6;"Training Application")
+    {
+        Caption = 'Training Application';
+    }
+    value(7;"Employee Exit")
+    {
+        Caption = 'Employee Exit';
+    }
+    value(8; "Contract Renewal")
+    {
+        Caption ='Contract Renewal';
+
+    }
+    value(9;"Shortlisting Committee")
+    {
+        Caption ='Shortlisting Committee';
+
+    }
+    value(10;"Interviewing Committee")
+    {
+        Caption ='Interviewing Committee';
+
+    }
 }

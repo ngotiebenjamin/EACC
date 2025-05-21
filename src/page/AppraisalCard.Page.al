@@ -207,6 +207,7 @@ page 52203439 "Appraisal Card"
             }
             part(Employee_Appraisal_KRAs; "Employee Appraisal KRAs")
             {
+                Caption = 'Key Result Areas';
                 Editable = IsPageEditable;
                 SubPageLink = "Appraisal No" = FIELD("Appraisal No"),
                               "Employee No" = FIELD("Employee No");

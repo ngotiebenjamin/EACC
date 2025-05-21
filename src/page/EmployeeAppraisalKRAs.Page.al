@@ -63,10 +63,11 @@ page 52203516 "Employee Appraisal KRAs"
     {
         area(Processing)
         {
-            group("KPI's")
-            {
+            // group("KPI's")
+            // {
                 action("&KPI's")
                 {
+                    Caption = 'Key Performance Indicators';
                     Image = Add;
                     ApplicationArea = all;
                     RunObject = Page "Employee Appraisal KPI's";
@@ -82,7 +83,7 @@ page 52203516 "Employee Appraisal KRAs"
                     RunPageLink = "Employee No" = FIELD("Employee No"),
                                   "Appraisal No" = FIELD("Appraisal No");
                 }
-            }
+            //}
         }
     }
 

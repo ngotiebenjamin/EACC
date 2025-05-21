@@ -26,7 +26,7 @@ table 52203612 "leave Recall"
                     "Employee Phone No." := Employee."Mobile Phone No.";
                     "Global Dimension 1 Code" := Employee."Global Dimension 1 Code";
                     Validate("Global Dimension 1 Code");
-                    Validate("Supervisor Code", Employee."Manager No.");
+                    //Validate("Supervisor Code", Employee."Manager No.");
                     "Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     "Phone No." := Employee."Phone No.";
                     Grade := Employee.Grade;
@@ -83,18 +83,17 @@ table 52203612 "leave Recall"
         {
             Editable = false;
         }
-        field(47; "Supervisor Code"; Code[100])
+        field(47; "Supervisor Code"; Code[20])
         {
             //Editable = false;
             Caption = 'Supervisor Staff No.';
+            TableRelation = Employee;
 
             trigger OnValidate()
             begin
-                if UserSetup.Get("Supervisor Code") then begin
                     if Employee.Get(Rec."Supervisor Code") then
                         "Supervisor Name" := Employee.FullName();
-                    //TBL LM 1.0 VKP 26/08/2016 END
-                end;
+       
             end;
         }
         field(48; "Supervisor Name"; Text[70])

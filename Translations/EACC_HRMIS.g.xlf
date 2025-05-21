@@ -23698,11 +23698,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Payroll Processing - Method EmailPayslips - NamedType Text0002</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1299375668 - NamedType 2344539320" size-unit="char" translate="yes" xml:space="preserve">
-          <source>\\keklf-hrm52\cogri\My Reports\</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Portal Factory - NamedType Text0001</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4277848567 - NamedType 2700975802" size-unit="char" translate="yes" xml:space="preserve">
           <source>The selected approval requests have been delegated.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24588,6 +24583,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Appraisal Calender Lines - Action Close Period - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2338296427 - Control 3852784208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Result Areas</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Appraisal Card - Control Employee_Appraisal_KRAs - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2338296427 - Control 560658149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Support Required</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25243,6 +25243,11 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Document Types - Control Document - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2830720443 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Appraisal Key Performance Indicators</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Employee Appraisal KPI's - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2830720443 - NamedType 2344539320" size-unit="char" translate="yes" xml:space="preserve">
           <source>Are you sure you want to Re Open?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25267,6 +25272,11 @@
           <source>employeeAppraisalKPIsAPI</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Employee Appraisal KPIs API - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1653657296 - Action 1275932348 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Performance Indicators</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Employee Appraisal KRAs - Action &amp;KPI's - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3178200424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Appraisal KRAs API</source>
@@ -28732,6 +28742,11 @@
           <source>Training Needs</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Training Needs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3274325147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Plan List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Training Plan List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3966488508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Plans</source>
@@ -32383,6 +32398,111 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan Lines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3274325147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Plan List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 516071817 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Category Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Category Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1480804031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Employee Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1964419135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Employee No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Employee No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1303377601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Global Dimension 1 Code field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Global Dimension 1 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1337243520 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Global Dimension 2 Code field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Global Dimension 2 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 2166986343 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Need No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Need No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Status field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 2594411452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Supervisor field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Supervisor - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 3996842083 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Total Cost field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Total Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 3791596769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Trainer field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Trainer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 425087284 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Trainer Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Trainer Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 3627553810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Plan No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Calender - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 4149592804 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Training Category field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Category - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1568329765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Training Mode field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Mode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1221693520 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Training Need Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Need Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 635320545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Training Objective field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Objective - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 605838823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Training Source field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Source - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 3512560340 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Training Title field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Training Title - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3274325147 - Control 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Type field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Plan List - Control Type - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2395128485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Plan Pending Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35618,10 +35738,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Appraisal - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 4014744317 - EnumValue 2997449368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Renewal</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Contract Renewal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4014744317 - EnumValue 1285206518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Exit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Employee Exit - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 4014744317 - EnumValue 3182891506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Requisition</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Employee Requisition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4014744317 - EnumValue 2387886696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interviewing Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Interviewing Committee - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4014744317 - EnumValue 2299545035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Application</source>
@@ -35633,10 +35768,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Purchase Requisition - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 4014744317 - EnumValue 1780150423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisting Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Shortlisting Committee - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 4014744317 - EnumValue 1529549813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Store Requisition</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Store Requisition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4014744317 - EnumValue 423033942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Training Application</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Portal Document Type - EnumValue Training Application - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 984364438 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> </source>

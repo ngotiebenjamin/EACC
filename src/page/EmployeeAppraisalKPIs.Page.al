@@ -5,6 +5,8 @@ page 52203514 "Employee Appraisal KPI's"
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
+    Caption = 'Employee Appraisal Key Performance Indicators';
+    DataCaptionFields = "Appraisal No", "Employee No",Objective;
     SourceTable = "Employee Appraisal KPIs";
 
     layout

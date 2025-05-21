@@ -91,7 +91,7 @@ page 52203512 "Employee Appraisal Behaviors"
                 {
                     Applicationarea = all;
                 }
-                field(Weight; rec.Weight)
+                field(Weight; Rec.Weight)
                 {
                     Applicationarea = all;
                 }

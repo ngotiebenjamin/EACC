@@ -195,16 +195,18 @@ table 52203479 "Employee Appraisal Behaviour"
                 EmployeeAppraisalBehaviour.SetRange("Category Line No", Rec."Category Line No");
                 EmployeeAppraisalBehaviour.SetFilter("Line No", '<>%1', Rec."Line No");
                 if EmployeeAppraisalBehaviour.FindSet then begin
-                    EmployeeAppraisalBehaviour.CalcSums(Weight);
-                    TotalScore := EmployeeAppraisalKPIs.Weight + Rec.Weight;
+                    repeat
+                        TotalScore := TotalScore + EmployeeAppraisalBehaviour.Weight;
+                    until EmployeeAppraisalBehaviour.Next = 0;
                 end;
+                TotalScore := TotalScore + Rec.Weight;
 
                 EmployeeAppraisalCompetence.Reset();
                 EmployeeAppraisalCompetence.SetRange("Appraisal Code", Rec."Appraisal Code");
                 EmployeeAppraisalCompetence.SetRange("Line No", Rec."Category Line No");
                 if EmployeeAppraisalCompetence.FindFirst() then
                     if TotalScore > EmployeeAppraisalCompetence."Maximum Weigth" then
-                        Error('Score cannot be higher than %1', EmployeeAppraisalCompetence."Maximum Weigth");
+                        Error('Total behavior Score %2  cannot be higher than the category score %1', EmployeeAppraisalCompetence."Maximum Weigth", TotalScore);
             end;
         }
         field(21; Agree; Enum "Agreement Scale")

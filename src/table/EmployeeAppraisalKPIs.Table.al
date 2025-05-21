@@ -231,24 +231,28 @@ table 52203481 "Employee Appraisal KPIs"
 
             trigger OnValidate()
             begin
-                // TotalScore:=0;
-                // EmployeeAppraisalKPIs.Reset();
-                // EmployeeAppraisalKPIs.SETRANGE("Appraisal No",Rec."Appraisal No");
-                // EmployeeAppraisalKPIs.SETRANGE("Employee No",Rec."Employee No");
-                // EmployeeAppraisalKPIs.SETRANGE("KRA Line No",Rec."KRA Line No");
-                // IF EmployeeAppraisalKPIs.FINDSET THEN
-                //  BEGIN
-                //    EmployeeAppraisalKPIs.CALCSUMS(Weight);
-                //    TotalScore:=EmployeeAppraisalKPIs.Weight;
-                //  END;
-                //
-                //
-                // EmployeeAppraisalKRAs.Reset();
-                // EmployeeAppraisalKRAs.SETRANGE("Appraisal No",Rec."Appraisal No");
-                // EmployeeAppraisalKRAs.SETRANGE("Line No",Rec."KRA Line No");
-                // IF EmployeeAppraisalKRAs.FindFirst() then
-                // IF TotalScore>EmployeeAppraisalKRAs."Maximum Weight" THEN
-                //   ERROR('Score cannot be higher than %1',EmployeeAppraisalKRAs."Maximum Weight");
+                TotalScore:=0;
+                EmployeeAppraisalKPIs.Reset();
+                EmployeeAppraisalKPIs.SETRANGE("Appraisal No",Rec."Appraisal No");
+                EmployeeAppraisalKPIs.SETRANGE("Employee No",Rec."Employee No");
+                EmployeeAppraisalKPIs.SETRANGE("KRA Line No",Rec."KRA Line No");
+                EmployeeAppraisalKPIs.SetFilter("Line No",'<>%1',Rec."Line No");
+                IF EmployeeAppraisalKPIs.FINDSET() THEN
+                 BEGIN
+                 repeat
+                  // EmployeeAppraisalKPIs.CALCSUMS(Weight);
+                   TotalScore+=EmployeeAppraisalKPIs.Weight;
+                    until EmployeeAppraisalKPIs.NEXT()=0;
+                 END;
+                 TotalScore +=Rec.Weight;
+                
+                
+                EmployeeAppraisalKRAs.Reset();
+                EmployeeAppraisalKRAs.SETRANGE("Appraisal No",Rec."Appraisal No");
+                EmployeeAppraisalKRAs.SETRANGE("Line No",Rec."KRA Line No");
+                IF EmployeeAppraisalKRAs.FindFirst() then
+                IF TotalScore>EmployeeAppraisalKRAs."Maximum Weight" THEN
+                  ERROR('Total Key Performance Indicator Score %2 cannot be higher than the Key Result Area maximum  Score%1',EmployeeAppraisalKRAs."Maximum Weight",TotalScore);
             end;
         }
         field(18; "Appraisee Self Rating Ex"; Text[30])
