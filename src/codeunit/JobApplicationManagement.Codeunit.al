@@ -1839,5 +1839,113 @@ codeunit 52203473 "Job Application Management"
         exit(footer);
     end;
 
+    procedure CopyJobDetailsToRequisition(ReqNo: Code[20]; JobID: Code[50])
+    var
+    begin
+        CopyJobRequirementsToRequisition(ReqNo, JobID);
+        CopyJobResponsibilityToRequisition(ReqNo, JobID);
+    end;
+
+    local procedure CopyJobResponsibilityToRequisition(ReqNo: Code[20]; JobID: Code[50])
+    var
+        HRJobResponsibility: Record "HR Job Responsibility";
+        JobRespSpecifications: Record "Job Resp. Specifications";
+        RequisitionResponsibility: Record "Job Requisition Responsibility";
+        RequisitionReqSpecifications: Record "Requisition Resp Specification";
+    begin
+        RequisitionResponsibility.Reset();
+        RequisitionResponsibility.SetRange("Requisition No", ReqNo);
+        RequisitionResponsibility.SetRange("Job ID", JobID);
+        if RequisitionResponsibility.FindSet() then
+            RequisitionResponsibility.DeleteAll;
+        RequisitionReqSpecifications.Reset();
+        RequisitionReqSpecifications.SetRange("Requisition No", ReqNo);
+        RequisitionReqSpecifications.SetRange("Job ID", JobID);
+        if RequisitionReqSpecifications.FindSet() then
+            RequisitionReqSpecifications.DeleteAll;
+
+        HRJobResponsibility.Reset();
+        HRJobResponsibility.SetRange("Job ID", JobID);
+        if HRJobResponsibility.FindSet() then begin
+            repeat
+                RequisitionResponsibility.Init();
+                RequisitionResponsibility."Requisition No" := ReqNo;
+                RequisitionResponsibility."Job ID" := JobID;
+                RequisitionResponsibility."Responsibility Description" := HRJobResponsibility."Responsibility Description";
+                RequisitionResponsibility."Line No" := HRJobResponsibility."Line No";
+                RequisitionResponsibility.Insert(true);
+            until HRJobResponsibility.Next = 0;
+        end;
+
+        JobRespSpecifications.Reset();
+        JobRespSpecifications.SetRange("Job Id", JobID);
+        if JobRespSpecifications.FindSet() then begin
+            repeat
+                RequisitionReqSpecifications.Init();
+                RequisitionReqSpecifications."Requisition No" := ReqNo;
+                RequisitionReqSpecifications."Job Id" := JobID;
+                RequisitionReqSpecifications."Responsibility Line No" := JobRespSpecifications."Responsibility Line No";
+                RequisitionReqSpecifications.Specification := JobRespSpecifications.Specification;
+                RequisitionReqSpecifications."Line No." := JobRespSpecifications."Line No.";
+
+                RequisitionReqSpecifications.Insert(true);
+            until JobRespSpecifications.Next = 0;
+        end;
+    end;
+
+    local procedure CopyJobRequirementsToRequisition(ReqNo: Code[20]; JobID: Code[50])
+    var
+        HRJobRequirements: Record "HR Job Requirements";
+        JobReqSpecifications: Record "Job Req. Specifications";
+        RequisitionJobRequirements: Record "Requisition Job Requirements";
+        RequisitionReqSpecifications: Record "Requisition Req Specification";
+    begin
+        RequisitionJobRequirements.Reset();
+        RequisitionJobRequirements.SetRange("Requisition No.", ReqNo);
+        RequisitionJobRequirements.SetRange("Job ID", JobID);
+        if RequisitionJobRequirements.FindSet() then
+            RequisitionJobRequirements.DeleteAll;
+        RequisitionReqSpecifications.Reset();
+        RequisitionReqSpecifications.SetRange("Requisition No.", ReqNo);
+        RequisitionReqSpecifications.SetRange("Job ID", JobID);
+        if RequisitionReqSpecifications.FindSet() then
+            RequisitionReqSpecifications.DeleteAll;
+
+        HRJobRequirements.Reset();
+        HRJobRequirements.SetRange("Job ID", JobID);
+        if HRJobRequirements.FindSet() then begin
+            repeat
+                RequisitionJobRequirements.Init();
+                RequisitionJobRequirements."Requisition No." := ReqNo;
+                RequisitionJobRequirements."Job ID" := JobID;
+                RequisitionJobRequirements.Requirement := HRJobRequirements.Requirement;
+                RequisitionJobRequirements."Requirement Description" := HRJobRequirements."Requirement Description";
+                RequisitionJobRequirements.Insert(true);
+            until HRJobRequirements.Next = 0;
+        end;
+
+        JobReqSpecifications.Reset();
+        JobReqSpecifications.SetRange("Job Id", JobID);
+        if JobReqSpecifications.FindSet() then begin
+            repeat
+                RequisitionReqSpecifications.Init();
+                RequisitionReqSpecifications."Requisition No." := ReqNo;
+                RequisitionReqSpecifications."Job Id" := JobID;
+                RequisitionReqSpecifications."Requirement Line No" := JobReqSpecifications."Requirement Line No";
+                RequisitionReqSpecifications."Requirement Specifiaction" := JobReqSpecifications."Requirement Specifiaction";
+                RequisitionReqSpecifications.Score := JobReqSpecifications.Score;
+                RequisitionReqSpecifications.Priority := JobReqSpecifications.Priority;
+                RequisitionReqSpecifications.Mandatory := JobReqSpecifications.Mandatory;
+                RequisitionReqSpecifications.Nature := JobReqSpecifications.Nature;
+                RequisitionReqSpecifications."Level/Examiner" := JobReqSpecifications."Level/Examiner";
+                RequisitionReqSpecifications."Education Level" := JobReqSpecifications."Education Level";
+                RequisitionReqSpecifications."Level/Examiner Description" := JobReqSpecifications."Level/Examiner Description";
+                RequisitionReqSpecifications."Qualification Sector" := JobReqSpecifications."Qualification Sector";
+                RequisitionReqSpecifications.Insert(true);
+            until JobReqSpecifications.Next = 0;
+        end;
+    end;
+
+
 }
 

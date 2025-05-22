@@ -14,7 +14,19 @@ tableextension 52203425 "Company Information Ext" extends "Company Information"
         }
         field(70003; Motto; Text[200])
         {
-            DataClassification = ToBeClassified;
+            
+        }
+        field(70004;Abbreviation; Text[50])
+        {
+           
+        }
+        field(7005;Mission; Text[200])
+        {
+            
+        }
+        field(7006;Vision; Text[200])
+        {
+            
         }
 
     }

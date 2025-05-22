@@ -182,7 +182,7 @@ page 52203598 "Hr Jobs Card"
                     
                     JobRespSpecifications.Reset();
                     JobRespSpecifications.SETRANGE("Job Id",Rec."Job ID");
-                    JobRespSpecifications.SETFILTER(Specifaction,'<>%1','');
+                    JobRespSpecifications.SETFILTER(Specification,'<>%1','');
                     IF JobRespSpecifications.ISEMPTY THEN
                       ERROR('You have to atleast define one job responsibilty specifications for all the listed job responsibilities');
                     */

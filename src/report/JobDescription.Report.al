@@ -90,14 +90,14 @@ report 52203504 "Job Description"
             dataitem("Hr Job Requirements"; "Hr Job Requirements")
             {
                 DataItemLink = "Job ID" = FIELD("Job ID");
-                column(RequirmentDescription_HrJobRequirements; "Hr Job Requirements"."Requirment Description")
+                column(RequirmentDescription_HrJobRequirements; "Hr Job Requirements"."Requirement Description")
                 {
                 }
             }
             dataitem("Job Resp. Specifications"; "Job Resp. Specifications")
             {
                 DataItemLink = "Job Id" = FIELD("Job ID");
-                column(Specifaction_JobRespSpecifications; "Job Resp. Specifications".Specifaction)
+                column(Specification_JobRespSpecifications; "Job Resp. Specifications".Specification)
                 {
                 }
             }

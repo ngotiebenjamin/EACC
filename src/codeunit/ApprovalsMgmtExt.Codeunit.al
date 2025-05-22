@@ -1157,6 +1157,11 @@ codeunit 52203430 "Approvals Mgmt. Ext"
     begin
       //  ApprovalEntry.Validate("Approver ID");
       ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
+        UserSetup.Reset();
+        UserSetup.SetRange("Employee No.", ApprovalEntry."Approver No");
+        if UserSetup.FindFirst() then begin
+            ApprovalEntry."Sender ID" := UserSetup."User ID";
+        end;
         // if ApprovalEntry."Approver ID" = UserId then
         //     IsHandled := true;
     end;

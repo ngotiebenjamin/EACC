@@ -11,7 +11,7 @@ table 52203585 "Job Resp. Specifications"
         {
             DataClassification = CustomerContent;
         }
-        field(3; Specifaction; Text[250])
+        field(3; Specification; Text[250])
         {
             DataClassification = CustomerContent;
         }

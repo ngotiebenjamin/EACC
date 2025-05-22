@@ -342,14 +342,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Specifaction_JobRespSpecifications">
+                        <Textbox Name="Specification_JobRespSpecifications">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Specifaction_JobRespSpecifications.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Specification_JobRespSpecifications.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -359,7 +359,7 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Specifaction_JobRespSpecifications</rd:DefaultName>
+                          <rd:DefaultName>Specification_JobRespSpecifications</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -822,8 +822,8 @@ End Function
         <Field Name="ResponsibilityDescription_HrJobResponsibility">
           <DataField>ResponsibilityDescription_HrJobResponsibility</DataField>
         </Field>
-        <Field Name="Specifaction_JobRespSpecifications">
-          <DataField>Specifaction_JobRespSpecifications</DataField>
+        <Field Name="Specification_JobRespSpecifications">
+          <DataField>Specification_JobRespSpecifications</DataField>
         </Field>
       </Fields>
       <Query>

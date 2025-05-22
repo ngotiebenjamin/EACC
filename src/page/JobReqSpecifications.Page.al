@@ -25,7 +25,8 @@ page 52203661 "Job Req. Specifications"
                 }
                 field("Requirement Specifiaction"; Rec."Requirement Specifiaction")
                 {
-                    Visible = false;
+                    //Visible = false;
+                    Applicationarea = all;
                 }
                 field(Nature;Rec.Nature)
                 {
@@ -49,10 +50,12 @@ page 52203661 "Job Req. Specifications"
                 }
                 field("Level/Examiner Description"; Rec."Level/Examiner Description")
                 {
+                    
                     Caption = 'Qualification';
                     Applicationarea = all;
-                    Visible = (Rec.Nature = Rec.Nature::Academic);
-                    Enabled = (Rec.Nature = Rec.Nature::Academic);
+                    Visible =false;
+                    // Visible = (Rec.Nature = Rec.Nature::Academic);
+                    // Enabled = (Rec.Nature = Rec.Nature::Academic);
                 }
                 field(Mandatory;Rec.Mandatory)
                 {

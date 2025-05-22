@@ -495,6 +495,12 @@ page 52203621 "HR Role Center"
                         RunObject = Page "Approved Job Requisitions";
                         ToolTip = 'Create purchase quotes to represent your request for quotes from vendors. Quotes can be converted to purchase orders.';
                     }
+                    action("Job Adverts")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Job Adverts';
+                        RunObject = Page "Job Adverts";
+                    }
                 }
                 group("Job Setups")
                 {

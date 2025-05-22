@@ -15,20 +15,19 @@ table 52203584 "Job Requisition"
             TableRelation = "HR Jobs"."Job ID" WHERE(Status = CONST(Approved));
 
             trigger OnValidate()
+            var
+            JobApplicationManagement: Codeunit "Job Application Management";
             begin
                 if HRJobs.Get("Job Id") then begin
                     "Job Description" := HRJobs."Job Description";
                     "Role Description" := HRJobs."Job Purpose";
                     Grade := HRJobs.Grade;
                     Pointer := HRJobs.Pointer;
-                    // "Global Dimension 1 Code" := HRJobs."Global Dimension 1 Code";
-                    // "Global Dimension 2 Code" := HRJobs."Global Dimension 2 Code";
                     Criticality := HRJobs."Critically Status";
-                    // "Department Name" := HRJobs."Global Dimension 2 Name";
-                    // "Division Name" := HRJobs."Global Dimension 1 Name";
                     HRJobs.CalcFields("Occupied Positions");
                     "Occupied Position" := HRJobs."Occupied Positions";
                     Vacancies := HRJobs."Vacant Positions";
+                    JobApplicationManagement.CopyJobDetailsToRequisition(Rec."Requisition No",Rec."Job Id");
                 end else
                     "Job Description" := '';
             end;
@@ -43,8 +42,6 @@ table 52203584 "Job Requisition"
         }
         field(5; "No Posts"; Integer)
         {
-            
-
             trigger OnValidate()
             begin
                 if HRJobs.Get("Job Id") then begin
@@ -279,7 +276,7 @@ table 52203584 "Job Requisition"
             
             TableRelation = "Sitting Location".Location;
         }
-        field(41; "Role Description"; Text[250])
+        field(41; "Role Description"; Text[2048])
         {
             
         }
@@ -329,6 +326,14 @@ table 52203584 "Job Requisition"
         {
             
         }
+        field(93; "Advert No."; Code[50])
+        {
+            TableRelation = "Job Advert"."Advert No.";
+        }
+        field(94;Position;Text[250])
+        {
+            
+        }
        
     }
 
@@ -372,5 +377,41 @@ table 52203584 "Job Requisition"
         EndDate: Date;
         UserSetup: Record "User Setup";
         Factory: Codeunit IanSoftFactory;
+
+    procedure GenerateReferenceNo(): Text[50]
+    var
+        JobRequisition: Record "Job Requisition";
+        RefNo: Integer;
+        ReferenceNo: Code[50];
+        CompanyInformation: Record "Company Information";
+        Abbreviation: Text[50];
+    begin
+        CompanyInformation.Get();
+        Abbreviation := CompanyInformation.Abbreviation;
+        RefNo := 0;
+        JobRequisition.Reset();
+        JobRequisition.SetRange("Advert No.", Rec."Advert No.");
+        JobRequisition.SetFilter("Requisition No", '<>%1', Rec."Requisition No");
+        if JobRequisition.FindSet() then begin
+            RefNo := JobRequisition.Count;
+        end;
+        RefNo += 1;
+        if (Rec."Global Dimension 1 Code" <> '') and (Rec."Global Dimension 2 Code" <> '') then begin
+            ReferenceNo := Abbreviation + '/' + Rec."Global Dimension 1 Code" + '/' + Rec."Global Dimension 2 Code" + '/' + Format(RefNo);
+            exit(ReferenceNo);
+        end;
+        if (Rec."Global Dimension 1 Code" <> '') and (Rec."Global Dimension 2 Code" = '') then begin
+            ReferenceNo := Abbreviation + '/' + Rec."Global Dimension 1 Code" + '/' + Format(RefNo);
+            exit(ReferenceNo);
+        end;
+        if (Rec."Global Dimension 1 Code" = '') and (Rec."Global Dimension 2 Code" <> '') then begin
+            ReferenceNo := Abbreviation + '/' + Rec."Global Dimension 2 Code" + '/' + Format(RefNo);
+            exit(ReferenceNo);
+        end;
+        if (Rec."Global Dimension 1 Code" = '') and (Rec."Global Dimension 2 Code" = '') then begin
+            ReferenceNo := Abbreviation + '/' + Format(RefNo);
+            exit(ReferenceNo);
+        end;
+    end;
 }
 

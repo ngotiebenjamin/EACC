@@ -23,7 +23,7 @@ page 52203662 "Job Resp. Specifications"
                 {
                     Editable = false;
                 }
-                field(Specifaction; Rec.Specifaction)
+                field(Specification; Rec.Specification)
                 {
                     Applicationarea = all;
                 }

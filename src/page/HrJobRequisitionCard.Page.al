@@ -16,6 +16,10 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Applicationarea = all;
                 }
+                field("Advert No.";Rec."Advert No.")
+                {
+                    Applicationarea = all;
+                }
                 field("Reference No";Rec."Reference No")
                 {
                     Applicationarea = all;
@@ -28,9 +32,14 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Editable = false;
                 }
+                field(Position;Rec.Position)
+                {
+                    Applicationarea = all;
+                }
                 field("Role Description"; Rec."Role Description")
                 {
                     Applicationarea = all;
+                    MultiLine =true;
                 }
                 field("Occupied Position"; Rec."Occupied Position")
                 {
@@ -188,16 +197,16 @@ page 52203593 "Hr Job Requisition Card"
                 }
 
             }
-            part(Hr_job_requirements; "Hr job requirements")
+            part(Hr_job_requirements; "Requisition Job Requirements")
             {
                 ApplicationArea = all;
                // Editable = false;
-                SubPageLink = "Job ID" = FIELD("Job Id");
+                SubPageLink = "Requisition No." =field("Requisition No"),"Job ID" = FIELD("Job Id");
             }
-            part(Hr_Job_Responsibilities; "Hr Job Responsibilities")
+            part(Hr_Job_Responsibilities; "Requisition Responsibilities")
             {
                 ApplicationArea = all;
-                SubPageLink = "Job ID" = FIELD("Job Id");
+                SubPageLink ="Requisition No" =field("Requisition No"),"Job ID" = FIELD("Job Id");
             }
             part("Requisition Required Documents"; "Requisition Required Documents")
             {
@@ -602,6 +611,24 @@ page 52203593 "Hr Job Requisition Card"
                     RunObject = Page "Employed Job Applicants";
                     RunPageLink = "Requisition No" = field("Requisition No");
                 }
+                action(Advert)
+                {
+                    ApplicationArea = all;
+                    Caption = 'Job Advert';
+                   Promoted = true;
+                   PromotedCategory = Report;
+                    trigger OnAction()
+                    var
+                    Advert: Record "Job Advert";
+                    begin
+                        Advert.Reset();
+                        Advert.SetRange("Advert No.", Rec."Advert No.");
+                        if Advert.FindFirst() then begin
+                            REPORT.Run(Report::"Job Advert", true, false, Advert);
+                        end else
+                            Message('No Job Advert Found');
+                    end;
+                }
             }
         }
     }
@@ -641,19 +668,19 @@ page 52203593 "Hr Job Requisition Card"
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         WorkflowWebhookMgt: Codeunit "Workflow Webhook Management";
     begin
-        OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
-        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
-        HistoryVisible := false;
-        if (Rec.Status = Rec.Status::Advertised) or (Rec.Status = Rec.Status::Approved) then
-            HistoryVisible := true;
-                    if Rec.Status <> Rec.Status::New then begin
-            CurrPage.Editable(false);
-        end;
-        OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
-        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
-        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
-        WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
-        CanRequestApprovalForFlow := ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
+        // OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        // OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        // HistoryVisible := false;
+        // if (Rec.Status = Rec.Status::Advertised) or (Rec.Status = Rec.Status::Approved) then
+        //     HistoryVisible := true;
+        //             if Rec.Status <> Rec.Status::New then begin
+        //     CurrPage.Editable(false);
+        // end;
+        // OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        // OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        // CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
+        // WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        // CanRequestApprovalForFlow := ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
     end;
 }
 

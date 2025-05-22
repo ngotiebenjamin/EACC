@@ -18,7 +18,7 @@ page 52203591 "Hr job requirements"
                 {
                     Applicationarea = all;
                 }
-                field("Requirment Description"; Rec."Requirment Description")
+                field("Requirment Description"; Rec."Requirement Description")
                 {
                     Applicationarea = all;
                 }

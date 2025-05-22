@@ -67,7 +67,7 @@ report 52203507 "Job Responsibilities"
                 dataitem("Job Resp. Specifications"; "Job Resp. Specifications")
                 {
                     DataItemLink = "Job Id" = FIELD("Job ID");
-                    column(Specifaction_JobRespSpecifications; "Job Resp. Specifications".Specifaction)
+                    column(Specification_JobRespSpecifications; "Job Resp. Specifications".Specification)
                     {
                     }
                 }
