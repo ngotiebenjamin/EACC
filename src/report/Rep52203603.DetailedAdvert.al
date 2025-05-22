@@ -98,6 +98,9 @@ report 52203603 "Detailed Advert"
                     Column(Requirment_Description;"Requirement Description")
                     {
                     }
+                    column(ReqSno;ReqNoText)
+                    {
+                    }
                     dataitem("Job Req. Specifications";"Requisition Req Specification")
                     {
                         DataItemLink = "Requisition No." = field("Requisition No."),"Job Id" = FIELD("Job ID"), "Line No" = FIELD("Line No");
@@ -109,6 +112,12 @@ report 52203603 "Detailed Advert"
                         {
                         }
                     }
+                    trigger OnAfterGetRecord()
+                    begin
+                         ReqSno +=1;
+                         ReqNoText:= '';
+                       ReqNoText := format(ReqSno)+'.';
+                    end;
                    
                 }
                 dataitem("Hr Job Responsibility";"Job Requisition Responsibility")
@@ -118,15 +127,30 @@ report 52203603 "Detailed Advert"
                     Column(Responsibility;"Responsibility Description")
                     {
                     }
+                    column(RespSno;RespNoText)
+                    {
+                    }
+                    trigger OnAfterGetRecord()
+                    begin
+                       RespSno +=1;
+                          RespNoText:= '';
+                       RespNoText := format(RespSno)+'.';
+                    end;
                    
                 }
                 trigger OnAfterGetRecord()
+                var
+                CompanyInfo: Record "Company Information";
                 begin
+                    ReqSno := 0;
+                    RespSno := 0;
+                    Abbrev := CompanyInfo.Abbreviation;
+                    CompanyInfo.get();
                     RefNo := '';
                     if "No Posts" > 1 then
-                    RefNo := Position + ', JOB GRADE-EACC"'+Grade+'" '+Format("No Posts") + ' Posts, REF: ' + "Reference No"
+                    RefNo := Position + ', JOB GRADE-'+Abbrev+'"'+Grade+'" '+Format("No Posts") + ' Posts, REF: ' + "Reference No"
                     else
-                    RefNo := Position + ', JOB GRADE-EACC"'+Grade+'" '+Format("No Posts") + ' Post, REF: ' + "Reference No";
+                    RefNo := Position + ', JOB GRADE-'+Abbrev+'"'+Grade+'" '+Format("No Posts") + ' Post, REF: ' + "Reference No";
                 end;
 
             }
@@ -155,6 +179,11 @@ report 52203603 "Detailed Advert"
         varSuffix: Text;
         varPrefix: Text;
         RefNo: Text;
+        Abbrev:Text;
+        RespSno:Integer;
+        ReqSno:Integer;
+        RespNoText:Text;
+        ReqNoText:Text;
 
         trigger OnPreReport()
     begin
