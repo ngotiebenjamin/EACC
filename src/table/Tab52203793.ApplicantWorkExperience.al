@@ -45,7 +45,13 @@ table 52203793 "Applicant Work Experience"
         }
         field(10; "Currently Working Here"; Boolean)
         {
-            
+            trigger OnValidate()
+            begin
+                if Rec."Currently Working Here" then
+                    Rec."End Date" := 0D // Clear end date if currently working here
+                else
+                    Rec."End Date" := WorkDate(); // Set end date to today if not currently working here
+            end;
         }
         field(11; "Allowed To Contact Employer"; Boolean)
         {

@@ -10523,10 +10523,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field From Date - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2937000126 - Field 3647888328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Institution/Company</source>
+        <trans-unit id="Table 2937000126 - Field 2418789808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Institution</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Institution/Company - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Institution - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2937000126 - Field 1999375254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Applicant No</source>
@@ -10552,6 +10552,11 @@
           <source>Academic,Professional</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Nature - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2937000126 - Field 729782515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ongoing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Qualification - Field Ongoing - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2937000126 - Field 3514929846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Professional Examiner</source>
@@ -10753,10 +10758,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field From Date - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3046918320 - Field 3647888328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Institution/Company</source>
+        <trans-unit id="Table 3046918320 - Field 2418789808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Institution</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Institution/Company - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Application Qualification - Field Institution - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3046918320 - Field 1999375254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Applicant No</source>
@@ -11778,6 +11783,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Approval Entries - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2197010885 - Field 4169368700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Budget Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2197010885 - Field 1778072510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closed</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11852,6 +11862,11 @@
           <source>Employee No</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Employee No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2197010885 - Field 882311172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employment Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Employment Category - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2197010885 - Field 4003090428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employment Type</source>
@@ -11987,6 +12002,16 @@
           <source>Requisition Details</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Requisition Details - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2197010885 - Field 1474040485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requisition Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Requisition Est. Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2197010885 - Field 3341391272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requisition Est. Cost Per Post</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Requisition Est. Cost Per Post - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2197010885 - Field 2948122607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition No</source>
@@ -19277,6 +19302,26 @@
           <source>Used</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Qualification Criteria - Field Used - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3980669345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recruitment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Recruitment Plan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3980669345 - Field 4169368700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Recruitment Plan - Field Budget Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3980669345 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Recruitment Plan - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3980669345 - Field 3996842083 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Recruitment Plan - Field Total Cost - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1831107347 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Relevance</source>
@@ -27198,6 +27243,61 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Hr Notification Setup - Control ST Contract Exp not Period - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1252934768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HR Requisition Details</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 1464521377 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Advert No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Advert No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 2991555307 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Job Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Job Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 4229485142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Job Id field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Job Id - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 1667146294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No Posts field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control No Posts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 2928663782 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Reference No field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Reference No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 3341391272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Requisition Est. Cost Per Post field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Requisition Est. Cost Per Post - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 4090894115 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Requisition Est. Total Cost field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Requisition Est. Total Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 2948122607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Requisition No field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Requisition No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 3684633414 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Role Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Role Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1252934768 - Control 838216273 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Vacancies field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Requisition Details - Control Vacancies - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2066736455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Human Resources Role Center</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -27482,6 +27582,11 @@
           <source>Open Job Requisitions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Open Job Requisitions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 978847928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recruitment Plans</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Recruitment Plans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3362755913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.</source>
@@ -29798,6 +29903,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Profile Card - Control Control37 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 52961432 - Action 266928969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applicant Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Profile Card - Action Applicant Profile - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1690770347 - Control 81364991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Attainment</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -31057,6 +31167,51 @@
           <source>Self,Other</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Salary Advance - NamedType Text0001</note>
+        </trans-unit>
+        <trans-unit id="Page 3980669345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recruitment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3980669345 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plan - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3980669345 - Control 4169368700 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Budget Code field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plan - Control Budget Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3980669345 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plan - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3980669345 - Control 3996842083 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Total Cost field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plan - Control Total Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3980669345 - Control 1252934768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HR Requisition Details</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plan - Control HR Requisition Details - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 978847928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recruitment Plans</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plans - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 978847928 - Control 4169368700 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Budget Code field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plans - Control Budget Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 978847928 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recruitment Plans - Control Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1831107347 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Relevance</source>
@@ -33288,6 +33443,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Workflow User Group Members ES - Action Get From Employee Data - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Report 266928969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applicant Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Applicant Profile - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3353859117 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33457,6 +33617,11 @@
           <source>Job Advert</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Job Advert - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 832246601 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Requisition Summary</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Job Requisition Summary - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2123949107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave Approval  E-Mail</source>
@@ -34418,6 +34583,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Relatives Ext - Change First Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2427719752 - Control 2649176925 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4098937927">
+          <source>Specifies the end date of the budget.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension G/L Budget Names Ext - Control End Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2427719752 - Control 2649176925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4098937927">
+          <source>End Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension G/L Budget Names Ext - Control End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2427719752 - Control 474480784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4098937927">
+          <source>Specifies the start date of the budget.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension G/L Budget Names Ext - Control Start Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2427719752 - Control 474480784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4098937927">
+          <source>Start Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension G/L Budget Names Ext - Control Start Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 945640172 - Control 2613430022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 520017643">
           <source>Human Resource Advisory Committee</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35367,6 +35552,16 @@
           <source>Probation period</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employment Contract Ext - Field Probation period - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1050168681 - Field 2649176925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3278559610">
+          <source>End Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension G/L Budget Name Ext - Field End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1050168681 - Field 474480784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3278559610">
+          <source>Start Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension G/L Budget Name Ext - Field Start Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 2637039571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Academic Training Nos.</source>

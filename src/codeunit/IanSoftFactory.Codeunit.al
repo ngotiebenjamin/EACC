@@ -2279,7 +2279,20 @@ codeunit 52203472 IanSoftFactory
         end;
         Error('There is no Chairperson in your committee');
     end;
-    
+
+    procedure GetBudgetCode(BudgetDate:Date)BudgetCode:Code[10]
+    var
+    BudgetName: Record "G/L Budget Name";
+    begin
+        BudgetName.Reset();
+        BudgetName.SetFilter("Start Date", '<=%1', BudgetDate);
+        BudgetName.SetFilter("End Date", '>= %1', BudgetDate);
+        if BudgetName.FindFirst() then
+            exit(BudgetName.Name)
+        else
+            Error('There is no budget for the date %1', BudgetDate);
+    end;
+        
 
 }
 

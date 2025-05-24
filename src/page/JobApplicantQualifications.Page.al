@@ -48,7 +48,7 @@ page 52203654 "Job Applicant Qualifications"
                 {
                     Applicationarea = all;
                 }
-                field("Institution/Company"; Rec."Institution/Company")
+                field(Institution; Rec.Institution)
                 {
                     Applicationarea = all;
                 }

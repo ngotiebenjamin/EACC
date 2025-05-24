@@ -53,7 +53,7 @@ table 52203584 "Job Requisition"
                     end
                     else
                         HRJobs.Modify(true);
-
+                        "Requisition Est. Cost" := "Requisition Est. Cost Per Post" * "No Posts";
                 end
             end;
         }
@@ -282,7 +282,15 @@ table 52203584 "Job Requisition"
         }
         field(42; Grade; Code[10])
         {
-            
+            TableRelation = "Employee Payroll Scales";
+            trigger OnValidate()
+            begin
+                if GuiAllowed then
+                if Rec."Employment Category" = '' then
+                Message('Please select an employment category.');
+                "Requisition Est. Cost Per Post" := PayrollProcessing.GetGradeAmount(Rec."Grade", Rec."Employment Category");
+                "Requisition Est. Cost" := "Requisition Est. Cost Per Post" * "No Posts";
+            end;
         }
         field(43; Pointer; Code[10])
         {
@@ -334,6 +342,31 @@ table 52203584 "Job Requisition"
         {
             
         }
+        field(95; "Budget Code"; Code[10])
+        {
+            TableRelation = "G/L Budget Name".Name;
+        }
+        field(96;"Employment Category";Code[20])
+        {
+            Caption ='Employment Category';
+            TableRelation = "Employee Posting Group".Code;
+            trigger OnValidate()
+            begin
+                "Requisition Est. Cost Per Post" := PayrollProcessing.GetGradeAmount(Rec."Grade", Rec."Employment Category");
+                "Requisition Est. Cost" := "Requisition Est. Cost Per Post" * "No Posts";
+            end;
+        }
+        field(97;"Requisition Est. Cost Per Post";Decimal)
+        {
+            Editable = false;
+            DecimalPlaces = 2;
+        }
+        field(98;"Requisition Est. Cost";Decimal)
+        {
+            Editable = false;
+            Caption = 'Requisition Cost';
+            DecimalPlaces = 2;
+        }
        
     }
 
@@ -365,7 +398,8 @@ table 52203584 "Job Requisition"
             "Created By" := UserSetup."Employee No.";
         end;
 
-        "Created on" := Today;
+        "Created on" := WorkDate();
+        Rec."Budget Code" := Factory.GetBudgetCode(Rec."Created on");
     end;
 
     var
@@ -377,6 +411,8 @@ table 52203584 "Job Requisition"
         EndDate: Date;
         UserSetup: Record "User Setup";
         Factory: Codeunit IanSoftFactory;
+        JobApplicationManagement: Codeunit "Job Application Management";
+        PayrollProcessing: Codeunit "Payroll Processing";
 
     procedure GenerateReferenceNo(): Text[50]
     var

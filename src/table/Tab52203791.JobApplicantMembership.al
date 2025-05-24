@@ -18,11 +18,11 @@ table 52203791 "Job Applicant Membership"
         }
         field(3; "Membership Body"; Text[150])
         {
-            Editable = false;
+            //Editable = false;
             TableRelation = "Membership Body";
         }
     
-        field(4; "Membership Category"; Code[50])
+        field(4; "Membership Category"; Text[100])
         {
             
             TableRelation = "Membership Category";

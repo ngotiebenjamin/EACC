@@ -8,44 +8,16 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem("Payroll Employee Transaction"; "Payroll Employee Transaction")
+        dataitem("Job Requisition";"Job Requisition")
         {
             trigger OnAfterGetRecord()
             var
-
+            Factory: Codeunit IanSoftFactory;
             begin
-                if Balance <= 0 then
-                    exit;
-                PayrollEmployeeTransaction.Reset();
-                PayrollEmployeeTransaction.SetRange("Employee Code", "Payroll Employee Transaction"."Employee Code");
-                PayrollEmployeeTransaction.SetRange("Transaction Code", "Payroll Employee Transaction"."Transaction Code");
-                PayrollEmployeeTransaction.SetRange("Period Month", 3);
-                if PayrollEmployeeTransaction.FindFirst() then begin
-                    PayrollTransactionCode.Get(PayrollEmployeeTransaction."Transaction Code");
-                    IF PayrollTransactionCode."Exempt Interest" OR (PayrollTransactionCode."Balance Type" <> PayrollTransactionCode."Balance Type"::None) THEN
-                        CurrReport.Skip();
-                    Bal := Balance;
-                    Balance := Balance -
-                        PayrollEmployeeTransaction.Amount;
-                    if Bal < Balance then
-                        CurrReport.Skip();
-                    if (Balance > 0) then
-                        modify;
-                end;
-            end;
-            trigger OnPreDataItem()
-            begin
-                Setfilter(Balance, '>%1', 0);
-                SetRange("Exempt from Interest", false);
-                setrange("Period Month", 4);
-                setrange("Employee Code", '=%1','2015045');
-                Evaluate(ActTime, '08:00:00');
-                Yesterday := Today - 1;
-                Setfilter("Transaction Name", 'Loan -*');
-                Setfilter(SystemModifiedAt, '<%1', CreateDateTime(Yesterday, ActTime));
+                Factory.GetBudgetCode("Created on");
+                Modify();
             end;
         }
-       
     }
     requestpage
     {

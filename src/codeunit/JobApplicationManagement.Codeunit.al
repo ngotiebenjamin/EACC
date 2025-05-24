@@ -815,7 +815,7 @@ codeunit 52203473 "Job Application Management"
                 EmployeeQualification."Level/Examiner" := JobApplicantQualification.Level;
                 EmployeeQualification."Level/Examiner Description" := JobApplicantQualification."Professional Examiner";
                 EmployeeQualification.Description := JobApplicantQualification."Academic Qualification";
-                EmployeeQualification."Institution/Company" := JobApplicantQualification."Institution/Company";
+                EmployeeQualification."Institution/Company" := JobApplicantQualification.Institution;
                 EmployeeQualification.Insert;
             until JobApplicantQualification.Next = 0;
         end;
@@ -1767,7 +1767,7 @@ codeunit 52203473 "Job Application Management"
                 JobApplicationQualifications."To Date" := JobApplicantQualifications."To Date";
                 JobApplicationQualifications.Type := JobApplicantQualifications.Type;
                 JobApplicationQualifications.Description := JobApplicantQualifications.Description;
-                JobApplicationQualifications."Institution/Company" := JobApplicantQualifications."Institution/Company";
+                JobApplicationQualifications.Institution := JobApplicantQualifications.Institution;
                 JobApplicationQualifications.Cost := JobApplicantQualifications.Cost;
                 JobApplicationQualifications."Course Grade" := JobApplicantQualifications."Course Grade";
                 JobApplicationQualifications."Attachment path" := JobApplicantQualifications."Attachment path";
@@ -1823,7 +1823,7 @@ codeunit 52203473 "Job Application Management"
         footer := '<br>Kind Regards,<br>';
         if CompanyInfo.Get() then begin
             footer += CompanyInfo.Name + '<br>';
-            footer += 'Recruitment' + '<br>';
+            footer += 'Recruitment.' + '<br>';
             if CompanyInfo.Address <> '' then
                 footer += CompanyInfo.Address + '<br>';
             if CompanyInfo."Address 2" <> '' then
@@ -1946,6 +1946,67 @@ codeunit 52203473 "Job Application Management"
         end;
     end;
 
+    procedure GetGradeAllowances(Grade: Code[10]; EmpPostingGroup: Code[20]) TotalAllowance: Decimal
+    var
+        IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+        SalaryScalePointers: Record "Salary Scale Pointers";
+        Allowance: Decimal;
+    begin
+        Allowance := 0;
+        TotalAllowance := 0;
+        SalaryScalePointers.Reset();
+        SalaryScalePointers.SetCurrentKey("Basic Pay");
+        SalaryScalePointers.SetRange(Scale, Grade);
+        SalaryScalePointers.SetRange("Employee Posting group", EmpPostingGroup);
+        if SalaryScalePointers.FindFirst() then begin
+            Allowance := SalaryScalePointers."Basic Pay";
+        end;
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetCurrentKey(Amount);
+        IncomeDeductionConfiguration.SetRange(Scale, Grade);
+        IncomeDeductionConfiguration.SetFilter(Step, '');
+        IncomeDeductionConfiguration.SetRange(Type, IncomeDeductionConfiguration.Type::Income);
+        IncomeDeductionConfiguration.SetRange("Employee Posting group", EmpPostingGroup);
+        if IncomeDeductionConfiguration.FindSet() then begin
+            repeat
+                Allowance += IncomeDeductionConfiguration.Amount;
+            until IncomeDeductionConfiguration.Next() = 0;
+        end;
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetCurrentKey(Amount);
+        IncomeDeductionConfiguration.SetRange(Scale, Grade);
+        IncomeDeductionConfiguration.SetFilter(Step, '<>%1', '');
+        IncomeDeductionConfiguration.SetRange(Type, IncomeDeductionConfiguration.Type::Income);
+        IncomeDeductionConfiguration.SetRange("Employee Posting group", EmpPostingGroup);
+        if IncomeDeductionConfiguration.FindSet() then begin
+            repeat
+                Allowance += IncomeDeductionConfiguration.Amount;
+            until IncomeDeductionConfiguration.Next() = 0;
+        end;
+        TotalAllowance := Allowance;
+        exit(TotalAllowance);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", IanOnAfterReleaseJobRequsition, '', false, false)]
+    local procedure IanOnAfterReleaseJobRequsition(var JobRequisition: Record "Job Requisition")
+    var
+        RecruitmentPlan: Record "Recruitment Plan";
+        Factory: Codeunit IanSoftFactory;
+    begin
+        if JobRequisition."Budget Code" = '' then begin
+            JobRequisition."Budget Code" := Factory.GetBudgetCode(WorkDate);
+            JobRequisition.Modify();
+        end;
+            
+        RecruitmentPlan.Reset();
+        RecruitmentPlan.SetRange("Budget Code", JobRequisition."Budget Code");
+        if not RecruitmentPlan.FindFirst() then begin
+            RecruitmentPlan.Init();
+            RecruitmentPlan."Budget Code" := JobRequisition."Budget Code";
+            RecruitmentPlan.Description := JobRequisition."Budget Code" + ' Recruitment Plan';
+            RecruitmentPlan.Insert(true);
+        end;
+    end;
 
 }
 

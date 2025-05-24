@@ -56,10 +56,6 @@ page 52203621 "HR Role Center"
                 Visible = false;
             }
 
-            part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
-            {
-                ApplicationArea = all;
-            }
             systempart(Control1901377608; MyNotes)
             {
                 ApplicationArea = all;
@@ -500,6 +496,12 @@ page 52203621 "HR Role Center"
                         ApplicationArea = all;
                         Caption = 'Job Adverts';
                         RunObject = Page "Job Adverts";
+                    }
+                    action("Recruitment Plans")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Recruitment Plans';
+                        RunObject = Page "Recruitment Plans";
                     }
                 }
                 group("Job Setups")

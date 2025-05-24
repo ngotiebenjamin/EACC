@@ -52,7 +52,7 @@ page 52203965 "Application Qualifications"
                 {
                     Applicationarea = all;
                 }
-                field("Institution/Company"; Rec."Institution/Company")
+                field(Institution; Rec.Institution)
                 {
                     Applicationarea = all;
                 }

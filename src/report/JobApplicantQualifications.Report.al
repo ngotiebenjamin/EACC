@@ -72,7 +72,7 @@ report 52203501 "Job Applicant Qualifications"
                 column(Description_JobApplicantQualification; "Job Applicant Qualification".Description)
                 {
                 }
-                column(InstitutionCompany_JobApplicantQualification; "Job Applicant Qualification"."Institution/Company")
+                column(InstitutionCompany_JobApplicantQualification; "Job Applicant Qualification".Institution)
                 {
                 }
                 column(Cost_JobApplicantQualification; "Job Applicant Qualification".Cost)

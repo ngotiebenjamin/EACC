@@ -142,14 +142,15 @@ page 52203658 "Job Application Card"
                 {
                     Applicationarea = all;
                 }
-                field("Describe Disability"; Rec."Describe Disability")
-                {
-                    Applicationarea = all;
-                }
                 field(Disabled; Rec.Disabled)
                 {
                     Applicationarea = all;
                 }
+                field("Describe Disability"; Rec."Describe Disability")
+                {
+                    Applicationarea = all;
+                }
+                
                 field(Age; Rec.Age)
                 {
                     Applicationarea = all;

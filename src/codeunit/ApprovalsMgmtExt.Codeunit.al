@@ -1178,21 +1178,45 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         ApprovalEntry: Record "Approval Entry";
         IsHandled: Boolean;
     begin
-        ApprovalEntry.RESET;
+        ApprovalEntry.RESET();
         ApprovalEntry.SetRange("Table ID", RecordID.TableNo);
         ApprovalEntry.SetRange("Record ID to Approve", RecordID);
         ApprovalEntry.SetFilter(Status, '=%1|=%2|%3', ApprovalEntry.Status::Open, ApprovalEntry.Status::Created, ApprovalEntry.Status::Approved);
         // Initial check before performing an expensive query due to the "Related to Change" flow field.
         if ApprovalEntry.IsEmpty() then
             exit(true);
-        ApprovalEntry.SetRange("Related to Change", false);
-        exit(ApprovalEntry.IsEmpty);
     end;
-
+    [ErrorBehavior(ErrorBehavior::Collect)]
     Procedure Onbeforesendjobrequisitionforapproval(var JobRequisition: Record "Job Requisition")
+    var
+       ErrorContextElement: Codeunit "Error Context Element";
+        ErrorMessageMgt: Codeunit "Error Message Management";
+        ErrorMessageHandler: Codeunit "Error Message Handler";
+         i: Record Integer;
     begin
-        JobRequisition.TestField("Role Description");
-        
+        // ErrorMessageMgt.Activate(ErrorMessageHandler);
+        // ErrorMessageHandler.AppendTo()
+        // ErrorMessageMgt.PushContext(ErrorContextElement, JobRequisition.RecordId, 0,  'Onbeforesendjobrequisitionforapproval');
+        if JobRequisition."Role Description" = '' then
+            Error(ErrorInfo.Create('Please enter the role description.'));
+        if JobRequisition."Job Description" = '' then
+            Error(ErrorInfo.Create('Please enter the job description.'));
+        if JobRequisition."No Posts" <= 0 then
+            Error(ErrorInfo.Create('Please enter the number of posts.'));
+        if JobRequisition."Employment Category" = '' then
+            Error(ErrorInfo.Create('Please select the employment category.'));
+        if JobRequisition.Grade = '' then
+            Error(ErrorInfo.Create('Please select the grade.'));
+        if JobRequisition."Reference No" = '' then
+            Error(ErrorInfo.Create('Please enter the reference number.'));
+        if JobRequisition."Job Id" = '' then
+            Error(ErrorInfo.Create('Please enter the job id.'));
+            if JobRequisition."Requisition Days" =0 then
+            Error(ErrorInfo.Create('Please enter the number of days for the requisition.'));
+            if JobRequisition."Start Date" = 0D then
+            Error(ErrorInfo.Create('Please enter the requisition start date.'));
+        //  if ErrorMessageMgt.GetLastErrorID > 0 then
+        //     ErrorMessageHandler.ShowErrors;
     end;
 }
 

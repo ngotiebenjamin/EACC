@@ -127,7 +127,7 @@ report 52203440 "Curriculum Vitae"
                 column(Description_JobApplicantQualification; "Job Applicant Qualification".Description)
                 {
                 }
-                column(InstitutionCompany_JobApplicantQualification; "Job Applicant Qualification"."Institution/Company")
+                column(InstitutionCompany_JobApplicantQualification; "Job Applicant Qualification".Institution)
                 {
                 }
                 column(Cost_JobApplicantQualification; "Job Applicant Qualification".Cost)

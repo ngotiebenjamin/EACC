@@ -188,6 +188,29 @@ page 52203653 "Job Applicant Profile Card"
 
     actions
     {
+        area(Processing)
+        {
+            action("Applicant Profile")
+            {
+                ApplicationArea = All;
+                Caption = 'Applicant Profile';
+                Promoted = true;
+                PromotedCategory = Report;
+                trigger OnAction()
+                var
+                ApplicantProfile: Record "Job Applicant Profiles";
+                begin
+                    ApplicantProfile.Reset();
+                    ApplicantProfile.SetRange("No.", Rec."No.");
+                    if ApplicantProfile.FindFirst() then begin
+                        Report.Run(Report::"Applicant Profile", true, true, ApplicantProfile);
+                    end else
+                        Error('Applicant Profile not found for %1', Rec."No.");
+                end;
+
+            }
+           
+        }
     }
 }
 

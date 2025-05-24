@@ -71,6 +71,10 @@ report 52203602 "Job Advert"
                 {
 
                 }
+                trigger OnPreDataItem()
+                begin
+                    SetRange(Status, Status::Approved);
+                end;
 
             }
             trigger OnAfterGetRecord()

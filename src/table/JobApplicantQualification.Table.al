@@ -34,8 +34,9 @@ table 52203577 "Job Applicant Qualification"
                 if "To Date" <> 0D then
                 if "From Date" > "To Date" then
                     Error('The "From Date" must be less than the "To Date".');
-                if "From Date" < Today() then
-                    Error('The "From Date" must be greater than or equal to today.');
+                if "From Date" <> 0D then
+                if "From Date" > Today() then
+                    Error('The "From Date" must be less than or equal to today.');
             end;
         }
         field(5; "To Date"; Date)
@@ -46,8 +47,8 @@ table 52203577 "Job Applicant Qualification"
                 if "From Date" <> 0D then
                 if "From Date" > "To Date" then
                     Error('The "To Date" must be greater than the "From Date".');
-                if "To Date" < Today() then
-                    Error('The "To Date" must be greater than or equal to today.');
+                // if "To Date" > Today() then
+                //     Error('The "To Date" must be less than or equal to today.');
             end;
         }
         field(6; Type; Option)
@@ -60,9 +61,9 @@ table 52203577 "Job Applicant Qualification"
         {
             Caption = 'Description';
         }
-        field(8; "Institution/Company"; Text[50])
+        field(8; Institution; Text[100])
         {
-            Caption = 'Institution/Company';
+            Caption = 'Institution';
         }
         field(9; Cost; Decimal)
         {
@@ -129,6 +130,15 @@ table 52203577 "Job Applicant Qualification"
         field(21;Specialization; Text[150])
         {
 
+        }
+        field(22;Ongoing; Boolean)
+        {
+            Caption = 'Ongoing';
+            trigger OnValidate()
+            begin
+                if Rec.Ongoing then
+                    Rec."To Date" := 0D; // Clear "To Date" if ongoing
+            end;
         }
     }
 

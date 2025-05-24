@@ -17,7 +17,6 @@ table 52203788 "Applicant Membership"
         }
         field(3; "Membership Body"; Text[150])
         {
-            Editable = false;
             TableRelation = "Membership Body";
         }
     

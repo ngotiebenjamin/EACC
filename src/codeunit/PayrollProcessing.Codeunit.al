@@ -3063,6 +3063,158 @@ codeunit 52203476 "Payroll Processing"
         end;
     end;
 
+    procedure GetGradeAllowances(Grade: Code[10]; EmpPostingGroup: Code[20]; var BasicPay: Decimal) TotalAllowance: Decimal
+    var
+        IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+        SalaryScalePointers: Record "Salary Scale Pointers";
+        Allowance: Decimal;
 
+    begin
+        Allowance := 0;
+        TotalAllowance := 0;
+        SalaryScalePointers.Reset();
+        SalaryScalePointers.SetCurrentKey("Basic Pay");
+        SalaryScalePointers.SetRange(Scale, Grade);
+        SalaryScalePointers.SetRange("Employee Posting group", EmpPostingGroup);
+        if SalaryScalePointers.FindFirst() then begin
+            Allowance := SalaryScalePointers."Basic Pay";
+        end;
+        BasicPay := Allowance;
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetCurrentKey(Amount);
+        IncomeDeductionConfiguration.SetRange(Scale, Grade);
+        IncomeDeductionConfiguration.SetFilter(Step, '');
+        IncomeDeductionConfiguration.SetRange(Type, IncomeDeductionConfiguration.Type::Income);
+        IncomeDeductionConfiguration.SetRange("Employee Posting group", EmpPostingGroup);
+        if IncomeDeductionConfiguration.FindSet() then begin
+            repeat
+                Allowance += IncomeDeductionConfiguration.Amount;
+            until IncomeDeductionConfiguration.Next() = 0;
+        end;
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetCurrentKey(Amount);
+        IncomeDeductionConfiguration.SetRange(Scale, Grade);
+        IncomeDeductionConfiguration.SetFilter(Step, '<>%1', '');
+        IncomeDeductionConfiguration.SetRange(Type, IncomeDeductionConfiguration.Type::Income);
+        IncomeDeductionConfiguration.SetRange("Employee Posting group", EmpPostingGroup);
+        if IncomeDeductionConfiguration.FindSet() then begin
+            repeat
+                Allowance += IncomeDeductionConfiguration.Amount;
+            until IncomeDeductionConfiguration.Next() = 0;
+        end;
+        TotalAllowance := Allowance;
+        exit(TotalAllowance);
+    end;
+
+    local procedure GetEmployerDeductions(var BasicPay: Decimal; var GrossPay: Decimal) TotalDeduction: Decimal
+    var
+        payrollTransactionCodes: Record "Payroll Transaction Code";
+        Amount: Decimal;
+    begin
+        TotalDeduction := 0;
+        payrollTransactionCodes.Reset();
+        PayrollTransactionCodes.SetRange("Transaction Type", PayrollTransactionCodes."Transaction Type"::Deduction);
+        PayrollTransactionCodes.SetRange("Include Employer Deduction", true);
+        if PayrollTransactionCodes.FindSet() then begin
+            repeat
+                Case PayrollTransactionCodes."Calculation Method" of
+                    payrollTransactionCodes."Calculation Method"::"Flat Amount":
+                        begin
+                            Amount := PayrollTransactionCodes.Amount;
+                        end;
+                    PayrollTransactionCodes."Calculation Method"::"% of Basic pay":
+                        begin
+                            Amount := (PayrollTransactionCodes.Amount / 100) * BasicPay;
+                        end;
+                    PayrollTransactionCodes."Calculation Method"::"% of Gross Pay":
+                        begin
+                            Amount := (PayrollTransactionCodes.Amount / 100) * GrossPay;
+                        end;
+                    PayrollTransactionCodes."Calculation Method"::"% of Regular Pay":
+                        begin
+                            Amount := (PayrollTransactionCodes.Amount / 100) * GrossPay;
+                        end;
+                    PayrollTransactionCodes."Calculation Method"::Formula:
+                        begin
+                            Amount := fnFormulaResult(fnPureFormula(PayrollTransactionCodes."Is Formula for employer", BasicPay, GrossPay));
+                        end;
+                end;
+                TotalDeduction += Amount;
+            until PayrollTransactionCodes.Next() = 0;
+        end;
+    end;
+
+    local procedure fnPureFormula(strFormula: Text[250]; BasicPay: Decimal; GrossPay: Decimal) Formula: Text[250]
+    var
+        Where: Text[30];
+        Which: Text[30];
+        i: Integer;
+        TransCode: Code[20];
+        Char: Text[1];
+        FirstBracket: Integer;
+        StartCopy: Boolean;
+        FinalFormula: Text[250];
+        TransCodeAmount: Decimal;
+        AccSchedLine: Record "Acc. Schedule Line";
+        ColumnLayout: Record "Column Layout";
+        CalcAddCurr: Boolean;
+        AccSchedMgt: Codeunit AccSchedManagement;
+    begin
+        TransCode := '';
+        for i := 1 to StrLen(strFormula) do begin
+            Char := CopyStr(strFormula, i, 1);
+            if Char = '[' then StartCopy := true;
+
+            if StartCopy then TransCode := TransCode + Char;
+            //Copy Characters as long as is not within []
+            if not StartCopy then
+                FinalFormula := FinalFormula + Char;
+            if Char = ']' then begin
+                StartCopy := false;
+                //Get Transcode
+                Where := '=';
+                Which := '[]';
+                TransCode := DelChr(TransCode, Where, Which);
+                //Get TransCodeAmount
+                TransCodeAmount := GetTempTransAmount(TransCode, BasicPay, GrossPay);
+                //Reset Transcode
+                TransCode := '';
+                //Get Final Formula
+                FinalFormula := FinalFormula + Format(TransCodeAmount);
+                //End Get Transcode
+            end;
+        end;
+        Formula := FinalFormula;
+    end;
+
+    local procedure GetTempTransAmount(TransCode: Code[20]; BasicPay: Decimal; GrossPay: Decimal) Amount: Decimal
+    begin
+        Case TransCode of
+            'BPAY':
+                begin
+                    Amount := BasicPay;
+                end;
+            'GPAY':
+                begin
+                    Amount := GrossPay;
+                end;
+            else
+                exit(0);
+        end;
+    end;
+
+    procedure GetGradeAmount(Grade: Code[10]; EmpPostingGroup: Code[20]):Decimal
+    var
+        GrossPay: Decimal;
+        TotalAllowance: Decimal;
+        BasicPay: Decimal;
+        EmployerDeductions: Decimal;
+    begin
+        GrossPay := 0;
+        TotalAllowance := 0;
+        GrossPay := GetGradeAllowances(Grade, EmpPostingGroup, BasicPay);
+        EmployerDeductions := GetEmployerDeductions(BasicPay, GrossPay);
+        exit(GrossPay + EmployerDeductions);
+    end;
 }
 

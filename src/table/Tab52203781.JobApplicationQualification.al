@@ -43,9 +43,9 @@ table 52203781 "Job Application Qualification"
         {
             Caption = 'Description';
         }
-        field(8; "Institution/Company"; Text[50])
+        field(8; Institution; Text[100])
         {
-            Caption = 'Institution/Company';
+            Caption = 'Institution';
         }
         field(9; Cost; Decimal)
         {

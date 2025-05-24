@@ -57,6 +57,10 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Applicationarea = all;
                 }
+                field("Employment Category";Rec."Employment Category")
+                {
+                    Applicationarea = all;
+                }
                 field("Employment Type"; Rec."Employment Type")
                 {
                     Applicationarea = all;
@@ -181,7 +185,7 @@ page 52203593 "Hr Job Requisition Card"
                 }
                 field(Grade; Rec.Grade)
                 {
-                    TableRelation = "Employee Payroll Scales";
+                    
                 }
                 field(Pointer; Rec.Pointer)
                 {
@@ -192,6 +196,14 @@ page 52203593 "Hr Job Requisition Card"
                     Applicationarea = all;
                 }
                 field("Created By"; Rec."Created By")
+                {
+                    Applicationarea = all;
+                }
+                field("Requisition Est. Cost Per Post";Rec."Requisition Est. Cost Per Post")
+                {
+                    Applicationarea = all;
+                }
+                field("Requisition Est. Cost"; Rec."Requisition Est. Cost")
                 {
                     Applicationarea = all;
                 }
@@ -432,6 +444,25 @@ page 52203593 "Hr Job Requisition Card"
                     end;
                 end;
             }
+            action("Requisition Summary")
+            {
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                JobRequisition: Record "Job Requisition";
+                begin
+                    JobRequisition.Reset();
+                    JobRequisition.SetRange("Requisition No", Rec."Requisition No");
+                    if JobRequisition.FindFirst() then begin
+                        REPORT.Run(Report::"Job Requisition Summary", true, false, JobRequisition);
+                    end else
+                        Message('No Job Requisition Found');
+                end;
+            }
             action(Advertise)
             {
                 Image = AddContacts;
@@ -440,19 +471,22 @@ page 52203593 "Hr Job Requisition Card"
                 PromotedIsBig = true;
                 Visible = Rec.Status = Rec.Status::Approved;
                 trigger OnAction()
+                var
+                JobRequisition: Record "Job Requisition";
                 begin
                     Rec.TestField(Status, Rec.Status::Approved);
-                    HRJobs.Reset();
-                    HRJobs.SetRange("Job ID", Rec."Job Id");
-                    if HRJobs.FindFirst() then
-                        REPORT.Run(Report::"Job Description", true, false, HRJobs);
+                    JobRequisition.Reset();
+                    JobRequisition.SetRange("Requisition No", Rec."Requisition No");
+                    if JobRequisition.FindFirst() then
+                        REPORT.Run(Report::"Job Requisition Summary", true, false, JobRequisition);
                     if not Confirm('Are you sure you want to advertise?') then
                         exit;
 
                     rec.Status := rec.Status::Advertised;
-                    rec."Date Advertised" := Today;
+                    rec."Date Advertised" := WorkDate();
                     if Rec.Modify then
                         Message('Done');
+                    CurrPage.Close();
                 end;
             }
             action("Mark As Non Responsive")
@@ -668,19 +702,19 @@ page 52203593 "Hr Job Requisition Card"
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         WorkflowWebhookMgt: Codeunit "Workflow Webhook Management";
     begin
-        // OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
-        // OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
-        // HistoryVisible := false;
-        // if (Rec.Status = Rec.Status::Advertised) or (Rec.Status = Rec.Status::Approved) then
-        //     HistoryVisible := true;
-        //             if Rec.Status <> Rec.Status::New then begin
-        //     CurrPage.Editable(false);
-        // end;
-        // OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
-        // OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
-        // CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
-        // WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
-        // CanRequestApprovalForFlow := ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
+        OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        HistoryVisible := false;
+        if (Rec.Status = Rec.Status::Advertised) or (Rec.Status = Rec.Status::Approved) then
+            HistoryVisible := true;
+                    if Rec.Status <> Rec.Status::New then begin
+            CurrPage.Editable(false);
+        end;
+        OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
+        WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        CanRequestApprovalForFlow :=  ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
     end;
 }
 
