@@ -12,6 +12,7 @@ page 52203836 "Shortlisting Committee Card"
         {
             group(General)
             {
+                Editable = OpenEditable;
                 field(No; Rec.No)
                 {
                     Applicationarea = all;
@@ -52,10 +53,24 @@ page 52203836 "Shortlisting Committee Card"
                 {
                     Applicationarea = all;
                 }
+                field("Approval Status";Rec."Approval Status")
+                {
+                    Editable = false;
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the approval status of the record.';
+                    Caption = 'Approval Status';
+                }
             }
             part(Control8; "Shortlisting Committee Members")
             {
+                ApplicationArea = all;
+                Editable = OpenEditable;
                 SubPageLink = "ShortList No" = FIELD(No);
+            }
+            part(Control9; "Shortlisting Criteria")
+            {
+                ApplicationArea = all;
+                SubPageLink ="Shortlist No." = FIELD(No);
             }
         }
     }
@@ -254,6 +269,7 @@ page 52203836 "Shortlisting Committee Card"
         CanCancelApprovalForRecord: Boolean;
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;
+        OpenEditable: Boolean;
 
 
     trigger OnAfterGetCurrRecord()
@@ -280,7 +296,7 @@ page 52203836 "Shortlisting Committee Card"
         ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
     begin
         if Rec."Approval Status" <> Rec."Approval Status"::New then begin
-            CurrPage.Editable(false);
+            OpenEditable := false;
         end;
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);

@@ -20,7 +20,7 @@ table 52203788 "Applicant Membership"
             TableRelation = "Membership Body";
         }
     
-        field(4; "Membership Category"; Code[50])
+        field(4; "Membership Category"; Text[100])
         {
             
             TableRelation = "Membership Category";
@@ -51,6 +51,8 @@ table 52203788 "Applicant Membership"
         {
             // OptionMembers = "Monthly", "Quarterly", "Annually";
             // Caption = 'Renewal Frequency';
+            TableRelation = "Renewal Frequency";
+            ValidateTableRelation=false;
         }
         
         field(11;"Renewal Cost"; Decimal)

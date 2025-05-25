@@ -24,7 +24,6 @@ table 52203779 "Applicant Prof Qualification"
         }
         field(4; "Professional Examiner"; Text[150])
         {
-            
             TableRelation = "Professional Examiners"."Professional Examiner";
         }
         
@@ -35,7 +34,7 @@ table 52203779 "Applicant Prof Qualification"
          field(6; "Level Achieved"; Text[100])
         {
             Caption ='Level Attained/Achieved'; 
-            
+            TableRelation = "Professional Level".Level;
         }
         field(7;"From Date";Date)
         {
@@ -79,6 +78,7 @@ table 52203779 "Applicant Prof Qualification"
             Caption = 'Ongoing';
             
         }
+      
     }
     keys
     {

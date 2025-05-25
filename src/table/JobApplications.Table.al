@@ -458,11 +458,11 @@ table 52203580 "Job Applications"
         }
         field(70000; "Full Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70001; "National ID"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -494,15 +494,15 @@ table 52203580 "Job Applications"
         }
         field(70002; Age; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70003; "Physical Address"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70004; Grade; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Employee Payroll Scales".Scale;
 
             trigger OnValidate()
@@ -599,17 +599,17 @@ table 52203580 "Job Applications"
         }
         field(70005; "Nature Of Employment"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Contract,Permanent,Board,Secondary';
             OptionMembers = " ",Contract,Permanent,Board,Secondary;
         }
         field(70006; "Global Dimension 1 Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70007; "SHIF Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -644,7 +644,7 @@ table 52203580 "Job Applications"
         }
         field(70008; "NSSF Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -676,7 +676,7 @@ table 52203580 "Job Applications"
         }
         field(70009; "KRA Number"; Code[15])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -708,29 +708,29 @@ table 52203580 "Job Applications"
         }
         field(70010; "Marital Status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Single,Married,Separated,Divorced,Widow(er),Other';
             OptionMembers = " ",Single,Married,Separated,Divorced,"Widow(er)",Other;
         }
         field(70011; "Suspend Leave Application"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70012; "Suspend Pay"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70013; "Date of Leaving"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70014; Disabled; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70015; "Describe Disability"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70017; "Surrendered Imprest"; Integer)
         {
@@ -760,11 +760,11 @@ table 52203580 "Job Applications"
         }
         field(70020; "End of Probation Period"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70021; "End of Contract Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70022; "Annual Leave Balance"; Decimal)
         {
@@ -832,72 +832,72 @@ table 52203580 "Job Applications"
         }
         field(70030; "Max Imprest Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70031; "Global Dimension 3 Code"; Code[50])
         {
             CaptionClass = '1,1,3';
-            DataClassification = CustomerContent;
+            
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(3),
                                                           Blocked = CONST(false));
         }
         field(70032; "Period To Retirement"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70033; "Job Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70034; "Service Period"; Text[40])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70035; "Payroll Scale"; Code[10])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Employee Payroll Scales".Scale;
         }
         field(70036; "Notice Period"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70037; "Maximum Applicable Trainings"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70038; "FOSA Account No"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70039; "Reason For Pay Suspension"; Text[200])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70040; "Percentage To Hold"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70041; "Probabtion Extended By"; DateFormula)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70042; "New Probation Period End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70043; "Reasons For Extension"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70044; "Bosa Account No"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70045; "User ID"; Code[50])
         {
             Caption = 'User ID';
-            DataClassification = CustomerContent;
+            
             TableRelation = User."User Name";
 
             trigger OnLookup()
@@ -914,31 +914,31 @@ table 52203580 "Job Applications"
         }
         field(70046; "Probation Status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,On Probation,Terminated,Confirmed,Extended';
             OptionMembers = " ","On Probation",Terminated,Confirmed,Extended;
         }
         field(70047; "Probation Period Extended"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70048; "Payroll Number"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70049; "Board Member"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70057; "Job Application status"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'Application,Long Listed,Shortlisted,Interview,Offer Letter,Regret Letter,Employed,Unsuccessful,Submited';
             OptionMembers = Application,"Long Listed",Shortlisted,Interview,"Offer Letter","Regret Letter",Employed,Unsuccessful,Submited;
         }
         field(70058; "Requisition No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Job Requisition"."Requisition No";
             trigger OnValidate()
             var
@@ -958,7 +958,7 @@ table 52203580 "Job Applications"
         }
         field(70059; "Profile No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Job Applicant Profiles"."No.";
             trigger OnValidate()
             var
@@ -973,62 +973,62 @@ table 52203580 "Job Applications"
         }
         field(70060; "Cover Letter"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
             ExtendedDatatype = URL;
         }
         field(70061; "Curriculum Vitae"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
             ExtendedDatatype = URL;
         }
         field(70062; "Application Feedback"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(70063; "Job Applying For"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "HR Jobs";
         }
         field(90010; Score; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(90011; "Shortlist Entries"; Integer)
         {
-            CalcFormula = Count("Shortlist Member Entries" WHERE("Applicant No" = FIELD("No.")));
+            CalcFormula = Count("Shortlist Member Entries" WHERE("Application No" = FIELD("No.")));
             FieldClass = FlowField;
         }
         field(90012; "No of Shortlist"; Integer)
         {
-            CalcFormula = Count("Shortlist Member Entries" WHERE("Applicant No" = FIELD("No."),
+            CalcFormula = Count("Shortlist Member Entries" WHERE("Application No" = FIELD("No."),
                                                                   Status = CONST(Shortlisted)));
             FieldClass = FlowField;
         }
         field(90013; "No Of Rejection"; Integer)
         {
-            CalcFormula = Count("Shortlist Member Entries" WHERE("Applicant No" = FIELD("No."),
+            CalcFormula = Count("Shortlist Member Entries" WHERE("Application No" = FIELD("No."),
                                                                   Status = CONST(Rejected)));
             FieldClass = FlowField;
         }
         field(90014; Preference; Text[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Interview Preference";
         }
         field(90015; "Offer Letter Accepted"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(90016; "Referee Response"; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Positive,Negative,Conservative';
             OptionMembers = " ",Positive,Negative,Conservative;
         }
         field(90017; "Shortlist Preference"; Integer)
         {
-            CalcFormula = Sum("Shortlist Member Entries".Sequence WHERE("Applicant No" = FIELD("No.")));
+            CalcFormula = Sum("Shortlist Member Entries".Sequence WHERE("Application No" = FIELD("No.")));
             FieldClass = FlowField;
         }
         field(90018; "Unsuccessful Reason"; Text[100])
@@ -1046,6 +1046,10 @@ table 52203580 "Job Applications"
         field(90021;"Reference No";Text[50])
         {
     
+        }
+        field(90022;Ethnicity;Text[50])
+        {
+            
         }
     }
 

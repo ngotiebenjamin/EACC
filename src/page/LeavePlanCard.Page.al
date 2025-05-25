@@ -83,8 +83,7 @@ page 52203681 "Leave Plan Card"
                 Editable = GlobalEditable;
                 ApplicationArea = all;
                 SubPageLink = "Plan No." = FIELD("Plan No."),
-                              "Employee Code." = FIELD("Employee No."),
-                              "Global Dimension 1 Code" = FIELD("Global Dimension 1 Code");
+                              "Employee Code." = FIELD("Employee No.");
             }
         }
     }

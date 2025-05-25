@@ -5,6 +5,7 @@ page 52203835 "Shortlisting Commitee"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "ShortListing Committee";
+    PromotedActionCategories ='New,Process,Report,Request Approval,Approvals';
 
     layout
     {

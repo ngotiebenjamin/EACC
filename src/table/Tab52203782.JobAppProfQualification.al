@@ -1,6 +1,6 @@
 table 52203782 "Job App Prof Qualification"
 {
-    Caption = 'Job App Prof Qualification';
+    Caption = 'Job Application Professional Qualification';
     LookupPageId = "Application Prof Qualification";
     DrillDownPageId = "Application Prof Qualification";
     
@@ -79,11 +79,14 @@ table 52203782 "Job App Prof Qualification"
     }
     trigger OnInsert()
     var
-        ApplicantCertifications: Record "Applicant Prof Qualification";
+        ApplicantCertifications: Record "Job App Prof Qualification";
     begin
         ApplicantCertifications.Reset();
+        ApplicantCertifications.SetRange("Job Application No", Rec."Job Application No");
         ApplicantCertifications.SetRange("Job Applicant No", Rec."Job Applicant No");
         if ApplicantCertifications.FindLast() then
-            "Line No." := ApplicantCertifications."Line No." + 3;
+            "Line No." := ApplicantCertifications."Line No." + 1
+            else
+            "Line No." := 1;
     end;
 }

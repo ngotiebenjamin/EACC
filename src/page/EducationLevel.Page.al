@@ -15,6 +15,10 @@ page 52203510 "Education Level"
                 {
                     Applicationarea = all;
                 }
+                field(Sequence; rec.Sequence)
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }

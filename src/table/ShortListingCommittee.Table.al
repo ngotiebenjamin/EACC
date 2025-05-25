@@ -1,6 +1,7 @@
 table 52203691 "ShortListing Committee"
 {
-
+    DrillDownPageId = "Shortlisting Commitee";
+    LookupPageId = "Shortlisting Commitee";
     fields
     {
         field(1; No; Code[20])
@@ -13,7 +14,13 @@ table 52203691 "ShortListing Committee"
             TableRelation = "Job Requisition"."Requisition No";
 
             trigger OnValidate()
+            var
+            ShortlistingCommittee: Record "ShortListing Committee";
             begin
+                ShortlistingCommittee.Reset();
+                ShortlistingCommittee.SetRange("Requisition No", "Requisition No");
+                if not ShortlistingCommittee.IsEmpty() then
+                    Error('Shortlisting Committee already exists for this Requisition No. %1. Committee No.: %2', "Requisition No", ShortlistingCommittee.No);
                 if JobRequisition.Get("Requisition No") then begin
                     "Job Code" := JobRequisition."Job Id";
                     "Job Description" := JobRequisition."Job Description";
@@ -138,7 +145,7 @@ table 52203691 "ShortListing Committee"
         field(15;"No. of Members"; Integer)
         {
             FieldClass =flowfield;
-            CalcFormula = count("Shortlisting Members" where("Commitee No"=field(No)));
+            CalcFormula = count("Shortlisting Members" where("ShortList No"=field(No)));
         }
     }
 

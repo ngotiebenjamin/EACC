@@ -7,46 +7,46 @@ table 52203693 "Shortlist Member Entries"
     {
         field(1; "Shortlist No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
-        field(2; "Applicant No"; Code[20])
+        field(2; "Application No"; Code[20])
         {
-            DataClassification = CustomerContent;
+           
         }
         field(3; "Profile No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Member No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            TableRelation = "Shortlisting Members"."Commitee No" where("ShortList No" = field("Shortlist No"));
         }
         field(5; "Member Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "Applicant Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Position Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; Status; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = 'New,Shortlisted,Rejected';
             OptionMembers = New,Shortlisted,Rejected;
         }
         field(9; "Rejection Comments"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Shortlist Comment";
         }
         field(10; Preference; Text[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Shortlist Preference"."Interview Preference";
 
             trigger OnValidate()
@@ -57,13 +57,17 @@ table 52203693 "Shortlist Member Entries"
         }
         field(11; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(12;"Stage Code"; Code[20])
+        {
+           // TableRelation = "Recruitment Stage"."Recruitement Stage" where("Is Shortlisting" = const(true));
         }
     }
 
     keys
     {
-        key(Key1; "Shortlist No", "Applicant No", "Member No")
+        key(Key1; "Shortlist No", "Application No", "Member No","Stage Code")
         {
         }
     }

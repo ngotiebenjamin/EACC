@@ -414,6 +414,10 @@ codeunit 52203473 "Job Application Management"
             JobApplications."Job Application status" := JobApplications."Job Application status"::Application;
             JobApplications."Profile No" := ProfileNo;
             JobApplications."Requisition No" := RequisitionNo;
+            JobApplications.County := JobApplicantProfiles.County;
+            JobApplications."Sub County" := JobApplicantProfiles."Sub County";
+            JobApplications.Ethnicity := JobApplicantProfiles.Ethnicity;
+            JobApplications."Mobile Phone No." := JobApplicantProfiles."Mobile Phone No.";
             if JobRequisition.Get(RequisitionNo) then
                 JobApplications.Validate("Job Title", JobRequisition."Job Id");
             if JobApplications.Modify() then begin
@@ -423,6 +427,16 @@ codeunit 52203473 "Job Application Management"
         end;
         exit(ApplicatinNo);
     end;
+
+    Procedure AcknowledgeJobApplication(ApplicationNo: Code[20])
+    var
+        JobApplication: Record "Job Applications";
+    begin
+        If JobApplication.Get(ApplicationNo) then begin
+            SendNotificationOnSubmitJobApplication(JobApplication);
+        end;
+    end;
+
 
     local Procedure SendNotificationOnSubmitJobApplication(JobApplications: Record "Job Applications")
     var
@@ -800,8 +814,6 @@ codeunit 52203473 "Job Application Management"
         JobApplicantQualification: Record "Job Applicant Qualification";
         EmployeeQualification: Record "Employee Qualification";
     begin
-
-
         JobApplicantQualification.Reset();
         JobApplicantQualification.SetRange("Job Applicant No", HrJobApplication."Profile No");
         JobApplicantQualification.SetRange(Nature, JobApplicantQualification.Nature::Academic);
@@ -870,7 +882,7 @@ codeunit 52203473 "Job Application Management"
     begin
         ShortlistMemberEntries.Reset();
         ShortlistMemberEntries.SetRange("Member No", MemberNo);
-        ShortlistMemberEntries.SetRange("Applicant No", ApplicantNo);
+        ShortlistMemberEntries.SetRange("Application No", ApplicantNo);
         if ShortlistMemberEntries.FindFirst() then begin
             ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::Shortlisted;
             ShortlistMemberEntries.Preference := Preference;
@@ -898,6 +910,9 @@ codeunit 52203473 "Job Application Management"
         Subject: Text;
         Body: Text;
     begin
+        ShortListingCommittee.TestField("Requisition No");
+        if ShortListingCommittee."Approval Status" <> ShortListingCommittee."Approval Status"::Approved then
+            Error('You cannot generate shortlist entries for a committee that has not been approved');
         ShortlistMemberEntries.Reset();
         ShortlistMemberEntries.SetRange("Shortlist No", ShortListingCommittee.No);
         ShortlistMemberEntries.SetRange(Status, ShortlistMemberEntries.Status::New);
@@ -913,12 +928,12 @@ codeunit 52203473 "Job Application Management"
                 ProgressWindow.Update(1, ShortlistMembers."Employee Name");
                 JobApplications.Reset();
                 JobApplications.SetRange("Requisition No", ShortListingCommittee."Requisition No");
-                JobApplications.SetRange("Job Application status", JobApplications."Job Application status"::"Long Listed");
+                JobApplications.SetRange("Job Application status", JobApplications."Job Application status"::Submited);
                 if JobApplications.FindSet then begin
                     repeat
                         ProgressWindow.Update(2, JobApplications."Full Name");
                         ShortlistMemberEntries.Init;
-                        ShortlistMemberEntries."Applicant No" := JobApplications."No.";
+                        ShortlistMemberEntries."Application No" := JobApplications."No.";
                         ShortlistMemberEntries."Profile No" := JobApplications."Profile No";
                         ShortlistMemberEntries."Member No" := ShortlistMembers."Commitee No";
                         ShortlistMemberEntries."Member Name" := ShortlistMembers."Employee Name";
@@ -932,12 +947,15 @@ codeunit 52203473 "Job Application Management"
                 ShortlistMembers."Invite Status" := ShortlistMembers."Invite Status"::"In Progress";
                 if ShortlistMembers.Modify then begin
                     Employee.Get(ShortlistMembers."Commitee No");
+                    Clear(Recipient);
+                    if Employee."Company E-Mail" <> '' then
                     Recipient.Add(Employee."Company E-Mail");
                     Subject := 'Interviewing Process';
                     Body := 'Dear ' + Format(Employee."Last Name") +
                           '<br><br>This is to notify you that you have been selected as a shortlisting committee member for employee requisition for postion ' +
-                          Format(ShortListingCommittee."Job Description") + ' <br>Kindly log in to your ESS and complete the process ' +
+                          Format(ShortListingCommittee."Job Description") + ' <br>Kindly log in to your ESS to complete the process ' +
                           '<br><br>Regards<br>Human Resources';
+                    if Recipient.Count > 0 then
                     IansoftFactory.IanSendEmailWithoutAttachement(Recipient, Subject, Body);
                 end;
             until ShortlistMembers.Next = 0;
@@ -953,7 +971,7 @@ codeunit 52203473 "Job Application Management"
 
         ShortlistMemberEntries.Reset();
         ShortlistMemberEntries.SetRange("Member No", MemberNo);
-        ShortlistMemberEntries.SetRange("Applicant No", ApplicantNo);
+        ShortlistMemberEntries.SetRange("Application No", ApplicantNo);
         if ShortlistMemberEntries.FindFirst() then begin
             //  ShortlistMemberEntries.TESTFIELD("Rejection Comments");
             ShortlistMemberEntries."Rejection Comments" := rejectionComment;

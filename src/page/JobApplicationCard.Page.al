@@ -63,6 +63,10 @@ page 52203658 "Job Application Card"
                 field("Profile No"; Rec."Profile No")
                 {
                     Applicationarea = all;
+                    trigger OnValidate()
+                    begin
+                      //  CurrPage.Update();
+                    end;
                 }
                 field("Application Feedback"; Rec."Application Feedback")
                 {
@@ -223,6 +227,28 @@ page 52203658 "Job Application Card"
 
     actions
     {
+        area(Processing)
+        {  
+             action("Applicant Profile")
+            {
+                ApplicationArea = All;
+                Caption = 'Applicant Profile';
+                Promoted = true;
+                PromotedCategory = Report;
+                trigger OnAction()
+                var
+                ApplicantProfile: Record "Job Applicant Profiles";
+                begin
+                    ApplicantProfile.Reset();
+                    ApplicantProfile.SetRange("No.", Rec."Profile No");
+                    if ApplicantProfile.FindFirst() then begin
+                        Report.Run(Report::"Applicant Profile", true, true, ApplicantProfile);
+                    end else
+                        Error('Applicant Profile not found for %1', Rec."Profile No");
+                end;
+
+            }
+        }
     }
 }
 

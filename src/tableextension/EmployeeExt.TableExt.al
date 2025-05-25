@@ -3,6 +3,15 @@ tableextension 52203427 "Employee Ext" extends Employee
 
     fields
     {
+        modify("Employee Posting Group")
+        {
+            trigger OnAfterValidate()
+            var
+                EmployeePostingGroup: Record "Employee Posting Group";
+                begin
+                    Rec."Nature Of Employment" :=EmployeePostingGroup."Nature Of Employment";
+                end;
+        }
         modify(Title)
         {
             TableRelation = Title;
@@ -211,11 +220,11 @@ tableextension 52203427 "Employee Ext" extends Employee
                 "Payroll Scale" := Grade + '.' + Pointer;
             end;
         }
-        field(70005; "Nature Of Employment"; Option)
+        field(70005; "Nature Of Employment"; Enum "Nature Of Employment")
         {
             Caption = 'Terms of Employment';
-            OptionCaption = ' ,Contract,Permanent,Commissioner,Attachment';
-            OptionMembers = " ",Contract,Permanent,Board,Secondary;
+            // OptionCaption = ' ,Contract,Permanent,Commissioner,Attachment';
+            // OptionMembers = " ",Contract,Permanent,Board,Secondary;
             trigger OnValidate()
             begin
                 case Rec."Nature Of Employment" of

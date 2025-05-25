@@ -525,6 +525,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnSendShortlistingCommitteeForApproval', '', false, false)]
     procedure RunWorkflowOnSendShortlistingCommitteeForApproval(var ShortlistingCommittee: Record "Shortlisting Committee")
     begin
+        OnbeforeSendShortlistingCommitteeForApproval(ShortlistingCommittee);
         WorkflowManagement.HandleEvent(RunWorkflowOnSendShortlistingCommitteeForApprovalCode, ShortlistingCommittee);
     end;
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnCancelShortlistingCommitteeApprovalRequest', '', false, false)]
@@ -532,6 +533,12 @@ codeunit 52203488 "Workflow Event Handling Ext"
     begin
         WorkflowManagement.HandleEvent(RunWorkflowOnCancelShortlistingCommitteeApprovalRequestCode, ShortlistingCommittee);
     end;
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeSendShortlistingCommitteeForApproval(var ShortlistingCommittee: Record "Shortlisting Committee")
+    begin
+
+    end;
+    
     /*************************************Shortlisting Comitee**********************************/
     /*************************************Interview Comitee**********************************/
     procedure RunWorkflowOnSendInterviewCommitteeForApprovalCode(): Code[128]

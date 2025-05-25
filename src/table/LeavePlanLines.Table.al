@@ -5,15 +5,15 @@ table 52203611 "Leave Plan Lines"
     {
         field(2; "Plan No."; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(3; "Employee Code."; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Leave Code"; Code[30])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Leave Types";
 
             trigger OnValidate()
@@ -35,15 +35,15 @@ table 52203611 "Leave Plan Lines"
         }
         field(5; "Leave Type Description"; Text[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "Leave Balance"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             begin
@@ -70,24 +70,17 @@ table 52203611 "Leave Plan Lines"
                     "Total No Of Days" := "End Date" - "Start Date";
                 Holidays := 0;
 
-                if "Start Date" <> 0D then begin
-                    LeavePlanLines.Reset();
-                    LeavePlanLines.SetRange("Employee Code.", Rec."Employee Code.");
-                    LeavePlanLines.SetRange("Plan No.", Rec."Plan No.");
-                    LeavePlanLines.SetFilter("End Date", '>%1', Rec."Start Date");
-                    LeavePlanLines.SetFilter("Line No", '<>%1', Rec."Line No");
-                    if LeavePlanLines.FindFirst() then
-                        Error('You have already planned for this period (%1)', LeavePlanLines.GetFilters);
-                end;
+               
             end;
         }
         field(8; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
                 TempDate: Date;
+                CurrDate: Date;
             begin
                 if "End Date" = 0D then
                     exit;
@@ -99,6 +92,14 @@ table 52203611 "Leave Plan Lines"
                 end;
                 if (("Start Date" <> 0D) and ("End Date" <> 0D)) then begin
                     "Total No Of Days" := ("End Date" - "Start Date") + 1;
+                end;
+                 if "Start Date" <> 0D then begin
+                    CurrDate := "Start Date";
+                    while CurrDate <= "End Date" do begin
+                        if IsOnLeavePlanned(CurrDate, Rec."Line No") then
+                            Error('You have already planned for this period (%1)', CurrDate);
+                        CurrDate := CalcDate('+1D', CurrDate);
+                    end;
                 end;
 
                 Holidays := 0;
@@ -150,7 +151,7 @@ table 52203611 "Leave Plan Lines"
         }
         field(9; "Days Planned"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnValidate()
             var
@@ -164,31 +165,31 @@ table 52203611 "Leave Plan Lines"
         }
         field(10; Holidays; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; "Weekend Days"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "Total No Of Days"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; Days; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; "Line No"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(15; "Global Dimension 1 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(16; "Leave Calender"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; Status; Option)
         {
@@ -214,7 +215,7 @@ table 52203611 "Leave Plan Lines"
 
     keys
     {
-        key(Key1; "Plan No.", "Employee Code.", "Line No", "Global Dimension 1 Code", "Leave Calender")
+        key(Key1; "Plan No.", "Employee Code.", "Line No", "Leave Calender")
         {
         }
     }
@@ -282,5 +283,25 @@ table 52203611 "Leave Plan Lines"
             exit(LeavePlanLines."Days Planned");
         end;
     end;
+
+
+    LOCAL Procedure IsOnLeavePlanned(DateToCheck:Date;LineNo:Integer): Boolean
+    var
+        LeavePlanLine: Record "Leave Plan Lines";
+    begin
+        if DateToCheck = 0D then
+            DateToCheck := Today;
+        LeavePlanLine.Reset();
+        LeavePlanLine.SetRange("Employee Code.",Rec."Employee Code.");
+        LeavePlanLine.SetRange("Plan No.", Rec."Plan No.");
+        LeavePlanLine.SetFilter("Line No", '<>%1', LineNo);
+        LeavePlanLine.SetFilter("Start Date", '<=%1', DateToCheck);
+        LeavePlanLine.SetFilter("end Date", '>=%1', DateToCheck);
+        if LeavePlanLine.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
 }
+
+
 

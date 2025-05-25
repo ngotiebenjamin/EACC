@@ -22,6 +22,14 @@ page 52203837 "Shortlisting Committee Members"
                 {
                     Applicationarea = all;
                 }
+                field(Designation;Rec.Designation)
+                {
+                    Applicationarea = all;
+                }
+                field(Role;Rec.Role)
+                {
+                    Applicationarea = all;
+                }
                 field("Invite Status"; Rec."Invite Status")
                 {
                     Applicationarea = all;

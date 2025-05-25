@@ -7,7 +7,11 @@ table 52203477 "Education Level"
     {
         field(1; Level; Code[50])
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(2;Sequence; Integer)
+        {
+            
         }
     }
 

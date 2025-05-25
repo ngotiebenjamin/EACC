@@ -1,0 +1,521 @@
+codeunit 52203506 "Shortlisting Management"
+{
+    trigger OnRun()
+    begin
+    end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", OnbeforeSendShortlistingCommitteeForApproval, '', false, false)]
+     local procedure OnbeforeSendShortlistingCommitteeForApproval(var ShortlistingCommittee: Record "Shortlisting Committee")
+     var
+     ShortlistingMembers: Record "Shortlisting Members";
+    begin
+        ShortlistingCommittee.CalcFields("No. of Members");
+        if ShortlistingCommittee."Requisition No" = '' then
+            Error('Shortlisting Committee %1 is not linked to any Job Requisition', ShortlistingCommittee.No);
+        if ShortlistingCommittee."No. of Members" = 0 then
+            Error('Shortlisting Committee %1 has no members', ShortlistingCommittee.No);
+        ShortlistingMembers.Reset();
+        ShortlistingMembers.SetRange("ShortList No", ShortlistingCommittee.No);
+        ShortlistingMembers.SetRange(Role, ShortlistingMembers.Role::Chairperson);
+        if not ShortlistingMembers.FindFirst() then
+            Error('There is no Chairperson for the Shortlisting Committee %1', ShortlistingCommittee.No);
+        ShortlistingMembers.Reset();
+        ShortlistingMembers.SetRange("ShortList No", ShortlistingCommittee.No);
+        ShortlistingMembers.SetRange(Role, ShortlistingMembers.Role::Secretary);
+        if not ShortlistingMembers.FindFirst() then
+            Error('There is no Secretary for the Shortlisting Committee %1', ShortlistingCommittee.No);
+    end;
+
+     procedure CheckExperience(JobRequisition: Record "Job Requisition")
+    var
+        JobApplication: Record "Job Applications";
+        StageShortlist: Record "R. Shortlisting Criteria";
+        JobExperience: Decimal;
+        ShortlistingLines: Record "R. Shortlisting Criteria";
+        JobAppExperience: Record "Job Applicant Work Experience";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("Requisition No", JobRequisition."Requisition No");
+        JobApplication.Setfilter("Job Application status",'<>%1' ,JobApplication."Job Application status"::Unsuccessful);
+        if JobApplication.FindSet() then begin
+            repeat
+                JobAppExperience.Reset();
+                JobAppExperience.SetRange("Job Application No", JobApplication."No.");
+                if JobAppExperience.FindSet() then begin
+                    repeat
+                        JobExperience := 0;
+                        IF JobAppExperience."Currently Working Here" = true then
+                            JobAppExperience."End Date" := WorkDate();
+                        if (JobAppExperience."Start Date" <> 0D) and (JobAppExperience."End Date" <> 0D) then
+                            JobExperience := JobAppExperience."End Date" - JobAppExperience."Start Date";
+                        JobExperience := JobExperience + (JobAppExperience."End Date" - JobAppExperience."Start Date");
+                    until JobAppExperience.Next() = 0;
+                  
+                   
+                end;
+            until JobApplication.Next() = 0;
+        end;
+    end;
+
+    procedure InitializeShortlistingStage(ShortlistNo: Code[20]; StageCode: Code[20])
+    var
+    ShortlistingCommittee: Record "Shortlisting Committee";
+    begin
+        ShortlistingCommittee.Reset();
+        ShortlistingCommittee.SetRange(No, ShortlistNo);
+        if  ShortlistingCommittee.FindFirst() then
+        InitializeShortlistingStage(ShortlistingCommittee."Requisition No", ShortlistNo, StageCode);
+    end;
+
+    local procedure InitializeShortlistingStage(RequisitionNo:Code[20];ShortlistNo: Code[20]; StageCode: Code[20])
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        JobApplication: Record "Job Applications";
+        ShortlistingMembers: Record "Shortlisting Members";
+        ShortlistingMembersb: Record "Shortlisting Members";
+        ShortlistMemberEntriesb: Record "Shortlist Member Entries";
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        ShortlistingCriteria: Record "R. Shortlisting Criteria";
+        ConfirmManagement: Codeunit "Confirm Management";
+    begin
+        ShortlistingCriteria.Reset();
+        ShortlistingCriteria.SetRange("Shortlist No.", ShortlistNo);
+        ShortlistingCriteria.SetRange("Stage Code", StageCode);
+        ShortlistingCriteria.FindFirst();
+        if ShortlistingCriteria.Initialized then
+        if not ConfirmManagement.GetResponseOrDefault(StrSubstNo('Shortlisting Stage %1 for Job Requisition %2 is already initialized. Do you want to re-initialize it?', true, StageCode, RequisitionNo),false) then
+            exit;
+        if ShortlistingCommittee.Get(ShortlistNo) then begin
+          if ShortlistingCommittee."Approval Status" <> ShortlistingCommittee."Approval Status"::Approved then
+            Error('Shortlisting Committee %1 is not approved', ShortlistNo);
+  
+        end else
+            Error('Shortlisting Committee %1 does not exist', ShortlistNo);
+        ShortlistMemberEntriesb.Reset();
+        ShortlistMemberEntriesb.SetRange("Shortlist No", ShortlistNo);
+        ShortlistMemberEntriesb.SetRange("Stage Code", StageCode);
+        if ShortlistMemberEntriesb.FindSet() then begin
+           ShortlistMemberEntriesb.DeleteAll();
+        end;
+        ShortlistingMembers.Reset();
+        ShortlistingMembers.SetRange("ShortList No", ShortlistNo);
+        if ShortlistingMembers.FindSet() then begin
+            repeat
+            JobApplication.Reset();
+            JobApplication.SetRange("Requisition No", RequisitionNo);
+            JobApplication.SetFilter("Job Application status", '<>%1', JobApplication."Job Application status"::Unsuccessful);
+            if JobApplication.FindSet() then begin
+                repeat
+                    ShortlistMemberEntries.Init();
+                    ShortlistMemberEntries."Shortlist No" := ShortlistNo;
+                    ShortlistMemberEntries."Application No" := JobApplication."No.";
+                    ShortlistMemberEntries."Profile No" := JobApplication."Profile No";
+                    ShortlistMemberEntries."Member No" := ShortlistingMembers."Commitee No";
+                    ShortlistMemberEntries."Member Name" := ShortlistingMembers."Employee Name";
+                    ShortlistMemberEntries."Applicant Name" := JobApplication.FullName();
+                    ShortlistMemberEntries."Position Description" := JobApplication."Job Description";
+                    ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::New;
+                    ShortlistMemberEntries."Stage Code" := StageCode;
+                    if not ShortlistMemberEntries.Insert() then
+                        Error('Error inserting Shortlist Member Entry for %1', JobApplication.FullName());
+                until JobApplication.Next() = 0;
+            end;
+            until ShortlistingMembers.Next() = 0;
+        end;
+        
+            ShortlistingCriteria.Initialized := true;
+            ShortlistingCriteria.Modify(true);
+    end;
+
+    Procedure Shortlist(ShortlistNo: Code[20]; StageCode: Code[20])
+    var
+    ShortlistingCriteria: Record "R. Shortlisting Criteria";
+    begin
+        ShortlistingCriteria.Reset();
+        ShortlistingCriteria.SetRange("Shortlist No.", ShortlistNo);
+        ShortlistingCriteria.SetRange("Stage Code", StageCode);
+        if ShortlistingCriteria.FindFirst() then begin
+            case ShortlistingCriteria."Qualification Type" of 
+            ShortlistingCriteria."Qualification Type"::Academic:
+            begin
+                CheckAcademicQualification(ShortlistingCriteria);
+            end;
+            ShortlistingCriteria."Qualification Type"::Professional:
+            begin
+                CheckProfessionalQualification(ShortlistingCriteria);
+            end;
+            ShortlistingCriteria."Qualification Type"::Membership:
+            begin
+                CheckMembership(ShortlistingCriteria);
+            end;
+            ShortlistingCriteria."Qualification Type"::"Affirmative Action":
+            begin
+                CheckAffirmativeAction(ShortlistingCriteria);
+            end;
+            ShortlistingCriteria."Qualification Type"::Experience:
+            begin
+                CheckExperience(ShortlistingCriteria);
+            end;
+            end;
+            ShortlistingCriteria.Completed := true;
+            ShortlistingCriteria.Modify(true);
+        end;
+    end;
+    /************************************Academic Qualification Shortlisting Logic Starts Here*********************************/
+    local Procedure CheckAcademicQualification(ShortlistingCriteria: Record "R. Shortlisting Criteria")
+    var
+    ShortlistMemberEntries: Record "Shortlist Member Entries";
+    JobApplicationQualification: Record "Job Application Qualification";
+    RequiredLevel: Integer;
+    ApplicantLevel: Integer;
+    Successful: Boolean;
+    begin
+       ShortlistMemberEntries.Reset();
+       ShortlistMemberEntries.SetRange("Shortlist No", ShortlistingCriteria."Shortlist No.");
+       ShortlistMemberEntries.SetRange("Stage Code", ShortlistingCriteria."Stage Code");
+       if ShortlistMemberEntries.FindSet() then begin
+        repeat
+        if ShortlistingCriteria.Level <> '' then begin
+            RequiredLevel := GetEducationLevelSequence(ShortlistingCriteria.Level);
+            ApplicantLevel := GetHighestEducationLevel(ShortlistMemberEntries."Application No");
+            if ApplicantLevel < RequiredLevel then begin
+                MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not meet the required academic qualification level %1',  ShortlistingCriteria.Level));
+            Successful := false;
+            end
+            else
+                Successful := true;
+            if Successful then begin
+               //Check Academic field 
+               if ShortlistingCriteria.Qualification <> '' then begin
+                if not HasSector(ShortlistMemberEntries."Application No", GetSector(ShortlistingCriteria.Qualification)) then begin
+                    MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not have the required academic qualification %1', ShortlistingCriteria.Qualification));
+                    Successful := false;
+                end;
+               end;
+            end;
+        end;
+        until ShortlistMemberEntries.Next() = 0;
+       end;
+    end;
+local procedure GetHighestEducationLevel(ApplicationNo: Code[20])Level: Integer
+var
+JobApplicationQualification: Record "Job Application Qualification";
+CurrLevel:Integer;
+EdLevel: Integer;
+
+    begin
+        EdLevel := 0;
+        JobApplicationQualification.Reset();
+        JobApplicationQualification.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationQualification.FindSet() then begin
+            repeat
+                CurrLevel := GetEducationLevelSequence(JobApplicationQualification.Level);
+                if EdLevel < CurrLevel then
+                    EdLevel := CurrLevel;
+            until JobApplicationQualification.Next() = 0;
+        end;
+        exit(EdLevel);
+    end;
+
+    local Procedure HasSector(ApplicationNo: Code[20];Sector:Text[50]): Boolean
+    var
+    JobApplicationQualification: Record "Job Application Qualification";
+    begin
+        JobApplicationQualification.Reset();
+        JobApplicationQualification.SetRange("Job Application No", ApplicationNo);
+        JobApplicationQualification.SetRange(Sector, Sector);
+        if JobApplicationQualification.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
+    local Procedure GetSector(Qualification: Text[150]): Text[50]
+    var
+    AcademicQualification: Record "Academic Qualification";
+    begin
+        AcademicQualification.Reset();
+        AcademicQualification.SetRange(Qualification, Qualification);
+        if AcademicQualification.FindFirst() then
+            exit(AcademicQualification."Academic Sector");
+        exit('');
+    end;
+    
+    local Procedure GetEducationLevelSequence(Level: Text[50]): Integer
+    var
+        EducationLevel: Record "Education Level";
+    begin
+        if Level = '' then
+            exit(0);
+        EducationLevel.Reset();
+        EducationLevel.SetRange(Level, Level);
+        if EducationLevel.FindFirst() then
+            exit(EducationLevel.Sequence);
+        exit(0);
+    end;
+    /************************************Academic Qualification Shortlisting Logic Ends Here*********************************/
+    /************************************Professional Qualification Shortlisting Logic Starts Here*********************************/
+    local Procedure CheckProfessionalQualification(ShortlistingCriteria: Record "R. Shortlisting Criteria")
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        JobApplicationProfQualification: Record "Job App Prof Qualification";
+        Successful: Boolean;
+    begin
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Shortlist No", ShortlistingCriteria."Shortlist No.");
+        ShortlistMemberEntries.SetRange("Stage Code", ShortlistingCriteria."Stage Code");
+        if ShortlistMemberEntries.FindSet() then begin
+            repeat
+                if ShortlistingCriteria.Qualification <> '' then begin
+                    JobApplicationProfQualification.Reset();
+                    JobApplicationProfQualification.SetRange("Job Application No", ShortlistMemberEntries."Application No");
+                    JobApplicationProfQualification.SetRange(Qualification, ShortlistingCriteria.Qualification);
+                    if not JobApplicationProfQualification.FindFirst() then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not have the required professional qualification %1', ShortlistingCriteria.Qualification));
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+            until ShortlistMemberEntries.Next() = 0;
+        end;
+    end; 
+    /************************************Professional Qualification Shortlisting Logic Ends Here*********************************/
+    /************************************Membership Shortlisting Logic Starts Here*********************************/
+    local Procedure CheckMembership(ShortlistingCriteria: Record "R. Shortlisting Criteria")
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        JobApplicationMembership: Record "Job Applicant Membership";
+        Successful: Boolean;
+        begin
+            ShortlistMemberEntries.Reset();
+            ShortlistMemberEntries.SetRange("Shortlist No", ShortlistingCriteria."Shortlist No.");
+            ShortlistMemberEntries.SetRange("Stage Code", ShortlistingCriteria."Stage Code");
+            if ShortlistMemberEntries.FindSet() then begin
+                repeat
+                    if ShortlistingCriteria.Qualification <> '' then begin
+                        JobApplicationMembership.Reset();
+                        JobApplicationMembership.SetRange("Application No.", ShortlistMemberEntries."Application No");
+                        JobApplicationMembership.SetRange("Membership Body", ShortlistingCriteria.Qualification);
+                        if not JobApplicationMembership.FindFirst() then begin
+                            MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not have the required membership %1', ShortlistingCriteria.Qualification));
+                            Successful := false;
+                        end else
+                            Successful := true;
+                    end;
+                    if Successful then begin
+                        //Check Membership Level
+                        if ShortlistingCriteria.Level <> '' then begin
+                            JobApplicationMembership.Reset();
+                            JobApplicationMembership.SetRange("Application No.", ShortlistMemberEntries."Application No");
+                            JobApplicationMembership.SetRange("Membership Category", ShortlistingCriteria.Level);
+                            if not JobApplicationMembership.FindFirst() then begin
+                                MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not have the required membership level %1', ShortlistingCriteria.Level));
+                                Successful := false;
+                            end;
+                        end;
+                    end;
+                until ShortlistMemberEntries.Next() = 0;
+            end;
+        end;
+    /************************************Membership Shortlisting Logic Ends Here*********************************/
+    /************************************Experience Shortlisting Logic Starts Here*********************************/
+    local Procedure CheckExperience(ShortlistingCriteria: Record "R. Shortlisting Criteria")
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        JobApplicationExperience: Record "Job Applicant Work Experience";
+        Successful: Boolean;
+        JobExperience: Decimal;
+        RequiredExperience: Decimal;
+    begin
+        if ShortlistingCriteria.Qualification = '' then
+            exit; // No experience required if qualification is not specified
+        JobExperience := 0;
+        RequiredExperience := RequiredExperience(ShortlistingCriteria.Qualification);
+        if RequiredExperience = 0 then
+            exit; // No valid experience requirement specified
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Shortlist No", ShortlistingCriteria."Shortlist No.");
+        ShortlistMemberEntries.SetRange("Stage Code", ShortlistingCriteria."Stage Code");
+        if ShortlistMemberEntries.FindSet() then begin
+            repeat
+                JobApplicationExperience.Reset();
+                JobApplicationExperience.SetRange("Job Application No", ShortlistMemberEntries."Application No");
+                if JobApplicationExperience.FindSet() then begin
+                    repeat
+                        if JobApplicationExperience."Currently Working Here" = true then
+                            JobApplicationExperience."End Date" := WorkDate();
+                        if (JobApplicationExperience."Start Date" <> 0D) and (JobApplicationExperience."End Date" <> 0D) then
+                            JobExperience := JobApplicationExperience."End Date" - JobApplicationExperience."Start Date";
+                        JobExperience := JobExperience + (JobApplicationExperience."End Date" - JobApplicationExperience."Start Date");
+                    until JobApplicationExperience.Next() = 0;
+                   if JobExperience < RequiredExperience then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not meet the required experience of %1 years',ShortlistingCriteria.Qualification));
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+            until ShortlistMemberEntries.Next() = 0;
+        end;
+    end;
+
+    local Procedure RequiredExperience(Qualification: Text[150]): Decimal
+    var
+    Experience:Decimal;
+    begin
+        Experience := 0;
+        if Qualification = '' then
+            exit(0);
+       if Evaluate(Experience, Qualification) then
+        exit(Experience)
+        else
+        Exit(0);
+    end;
+
+    local Procedure DaysToYears(Days: Decimal): Decimal
+    var
+        DaysInYear: Decimal;
+    begin
+        DaysInYear := 365.25; // Average days in a year considering leap years
+        exit(Days / DaysInYear);
+    end;
+    /************************************Experience Shortlisting Logic Ends Here*********************************/
+    /************************************Affirmative Action Shortlisting Logic Starts Here*********************************/
+    local Procedure CheckAffirmativeAction(ShortlistingCriteria: Record "R. Shortlisting Criteria")
+    var
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
+        JobApplication: Record "Job Applications";
+        Successful: Boolean;
+        ActionType: Enum "Affirmative Action Type";
+    begin
+        ActionType := AffirmativeActionType(ShortlistingCriteria.Qualification);
+        if ActionType = ActionType::" " then
+            exit; // No affirmative action required
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Shortlist No", ShortlistingCriteria."Shortlist No.");
+        ShortlistMemberEntries.SetRange("Stage Code", ShortlistingCriteria."Stage Code");
+        if ShortlistMemberEntries.FindSet() then begin
+            repeat
+                case ActionType of
+                ActionType::County:
+                begin
+                    if not CheckCounty(ShortlistMemberEntries."Application No", ShortlistingCriteria.Level) then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not come from the desired county %1', ShortlistingCriteria.Level));
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+                ActionType::"Sub County":
+                begin
+                    if not CheckSubCounty(ShortlistMemberEntries."Application No", ShortlistingCriteria.Level) then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not come from the desired sub-county %1', ShortlistingCriteria.Level));
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+                ActionType::Disability:
+                begin
+                    if not CheckDisability(ShortlistMemberEntries."Application No") then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", 'Applicant does not have a disability');
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+                ActionType::Ethnicity:
+                begin
+                    if not CheckEthnicity(ShortlistMemberEntries."Application No", ShortlistingCriteria.Qualification) then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not belong to the desired Ethnicity %1', ShortlistingCriteria.Qualification));
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+                ActionType::Gender:
+                begin
+                    if not CheckGender(ShortlistMemberEntries."Application No", ShortlistingCriteria.Qualification) then begin
+                        MarkAsUnsuccessful(ShortlistMemberEntries."Application No", StrSubstNo('Applicant does not have the desired Gender %1', ShortlistingCriteria.Qualification));
+                        Successful := false;
+                    end else
+                        Successful := true;
+                end;
+                end;
+            until ShortlistMemberEntries.Next() = 0;
+        end;
+    end;
+
+    local Procedure CheckGender(ApplicationNo: Code[20];Gender: Text[50]): Boolean
+    var
+        JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        if JobApplication.FindFirst() then begin
+            if Format(JobApplication.Gender) = Gender then
+                exit(true);
+        end;
+        exit(false);
+    end;
+    local Procedure CheckEthnicity(ApplicationNo: Code[20];Ethnicity:Text[50]): Boolean
+    var
+        JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        JobApplication.SetFilter(Ethnicity,Ethnicity);
+        if JobApplication.FindFirst() then
+            exit(true);
+    end;
+    local Procedure CheckDisability(ApplicationNo: Code[20]): Boolean
+    var
+        JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        JobApplication.SetRange(Disabled, true);
+        if JobApplication.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
+    local Procedure CheckSubCounty(ApplicationNo: Code[20]; SubCounty: Text[50]): Boolean
+    var
+        JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        JobApplication.Setfilter("Sub County", SubCounty);
+        if JobApplication.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
+    local Procedure CheckCounty(ApplicationNo: Code[20]; County: Text[50]): Boolean
+    var
+        JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        JobApplication.Setfilter("County", County);
+        if JobApplication.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
+
+    local Procedure AffirmativeActionType("Affirmative Action": Text[100]): Enum "Affirmative Action Type"
+    var
+    AffirmativeAction: Record "Affirmative Action";
+    begin
+        AffirmativeAction.Reset();
+        AffirmativeAction.SetRange("Affirmative Action", "Affirmative Action");
+        if AffirmativeAction.FindFirst() then
+            exit(AffirmativeAction.Type);
+    end;
+    /************************************Affirmative Action Shortlisting Logic Ends Here*********************************/
+
+      local Procedure MarkAsUnsuccessful(ApplicationNo: Code[20];Reason: Text[100])
+    var
+    JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        if JobApplication.FindFirst() then begin
+            JobApplication."Job Application status" := JobApplication."Job Application status"::Unsuccessful;
+            JobApplication."Unsuccessful Reason" := Reason;
+            JobApplication.Modify(true);
+        end else
+            Error('Job Application %1 does not exist', ApplicationNo);
+    end;
+}

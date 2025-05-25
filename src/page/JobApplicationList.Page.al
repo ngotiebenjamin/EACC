@@ -5,7 +5,7 @@ page 52203659 "Job Application List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Job Applications";
-    SourceTableView = WHERE("Job Application status" = filter(Application|Submited));
+    SourceTableView = sorting("No.") order(descending) WHERE("Job Application status" = filter(Application|Submited));
 
     layout
     {

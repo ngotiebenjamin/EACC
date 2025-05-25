@@ -325,11 +325,11 @@ table 52203679 "Request Lines"
         {
             
         }
-        field(38; "Board Member"; Option)
+        field(38; "Board Member"; Enum "Nature Of Employment")
         {
             
-            OptionCaption = ' ,Contract,Permanent,Board';
-            OptionMembers = " ",Contract,Permanent,Board;
+            // OptionCaption = ' ,Contract,Permanent,Board';
+            // OptionMembers = " ",Contract,Permanent,Board;
         }
         field(39; "Allow Edit"; Boolean)
         {

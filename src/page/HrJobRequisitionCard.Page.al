@@ -41,6 +41,10 @@ page 52203593 "Hr Job Requisition Card"
                     Applicationarea = all;
                     MultiLine =true;
                 }
+                 field("Reasons For Requisition"; Rec."Reasons For Requisition")
+                {
+                    Applicationarea = all;
+                }
                 field("Occupied Position"; Rec."Occupied Position")
                 {
                     Editable = false;
@@ -65,10 +69,7 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Applicationarea = all;
                 }
-                field("Reasons For Requisition"; Rec."Reasons For Requisition")
-                {
-                    Visible = false;
-                }
+               
                 field(Status; Rec.Status)
                 {
                     Applicationarea = all;

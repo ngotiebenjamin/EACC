@@ -43,6 +43,10 @@ pageextension 52203427 "Employee Posting Groups Ext" extends "Employee Posting G
             {
                 ApplicationArea = All;
             }
+            field("Nature Of Employment"; Rec."Nature Of Employment")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 }
