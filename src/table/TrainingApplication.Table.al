@@ -68,7 +68,7 @@ table 52203713 "Training Application"
         field(12; Status; Option)
         {
 
-            OptionCaption = 'New,Pending Approval,Approved,Rejected,Line Manager,HRO,Closed';
+            OptionCaption = 'New,Pending Approval,Approved,Rejected,Supervisor One,HRO,Closed';
             OptionMembers = New,"Pending Approval",Approved,Rejected,"Supervisor One",HRO,Closed;
         }
         field(13; "Start Date"; Date)

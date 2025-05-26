@@ -129,7 +129,10 @@ codeunit 52203506 "Shortlisting Management"
     Procedure Shortlist(ShortlistNo: Code[20]; StageCode: Code[20])
     var
     ShortlistingCriteria: Record "R. Shortlisting Criteria";
+    userSetup:Record "User Setup";
+    ShortlistingMembers: Record "Shortlisting Members";
     begin
+
         ShortlistingCriteria.Reset();
         ShortlistingCriteria.SetRange("Shortlist No.", ShortlistNo);
         ShortlistingCriteria.SetRange("Stage Code", StageCode);

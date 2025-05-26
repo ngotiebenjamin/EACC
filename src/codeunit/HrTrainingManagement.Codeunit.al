@@ -180,7 +180,7 @@ codeunit 52203471 "Hr Training Management"
         Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
               ' has sent a training attendance belonging to ' +
               Format(TrainingApplication."Employee Name") + ' for closure.' +
-              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br><a>' +
+              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br> <a>' +
               Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
@@ -199,22 +199,88 @@ codeunit 52203471 "Hr Training Management"
     begin
         TrainingApplication.Reset();
         TrainingApplication.Get(ApplicationNo);
-        TrainingApplication.TestField("Recomended Action");
+        // TrainingApplication.TestField("Recomended Action");
         TrainingApplication.TestField("Supervisor One Comments");
-        TrainingApplication.TestField("HRO Comments");
+        // TrainingApplication.TestField("HRO Comments");
+        if TrainingApplication.Status = TrainingApplication.Status::"Supervisor One" then begin
+            MoveTrainingAplictaionToHRO(TrainingApplication, UrLToSend);
+            exit;
+        end;
 
         TrainingApplication.Status := TrainingApplication.Status::Closed;
         TrainingApplication.Modify;
-        Employee.Get(TrainingApplication."HRO No");
-        Recepient.Add(Employee."Company E-Mail");
-        Subject := 'Training Closure';
-        Body := 'Dear ' + Format(Employee."Last Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
-              ' has sent a training attendance belonging to ' +
-              Format(TrainingApplication."Employee Name") + ' for closure.' +
-              ' <br>Kindly follow the Link below to send to indicate your comments and close: <br><a>' +
+        NotifyEmployeeOnTrainingApproved(TrainingApplication, UrLToSend);
+    end;
+
+    local procedure NotifyEmployeeOnTrainingApproved(TrainingApplication: Record "Training Application"; UrLToSend: Text)
+    var
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Employee: Record Employee;
+        CompanyInformation: Record "Company Information";
+    begin
+        Employee.Get(TrainingApplication."Employee No");
+        if Employee."Company E-Mail" <> '' then
+            Recepient.Add(Employee."Company E-Mail")
+        else
+            exit;
+            CompanyInformation.Get();
+        Subject := 'Training Application  Approved';
+        Body := 'Dear ' + Format(Employee."Full Name") + ' <br><br>'+
+              ' Your training application ' + TrainingApplication."Application No" + ' has been approved. ' +
+              '<br>'+ 'Details' + '<br>Training Title: ' + TrainingApplication."Training Title" +
+                '<br>Training Category: ' + TrainingApplication."Training Category Name" +
+                '<br>Training Type: ' + TrainingApplication."Training Type Name" +
+                '<br>Start Date: ' + Format(TrainingApplication."Start Date") +
+                '<br>End Date: ' + Format(TrainingApplication."End Date") +
+                '<br>Venue: ' + TrainingApplication.Venue +
+                '<br>Trainer: ' + TrainingApplication.Trainer +
+                //wish them well
+                
+                CompanyInformation.Name + ' wishes you well as you proceed for your training.' +
               Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
     end;
+
+    local procedure MoveTrainingAplictaionToHRO(TrainingApplication: Record "Training Application"; UrLToSend: Text)
+    var
+        HumanResourcesSetup: Record "Human Resources Setup";
+
+    begin
+        TrainingApplication.Status := TrainingApplication.Status::HRO;
+        if TrainingApplication."HRO No" = '' then begin
+            HumanResourcesSetup.Get;
+            HumanResourcesSetup.TestField("Training HRO");
+            TrainingApplication.Validate("HRO No", HumanResourcesSetup."Training HRO");
+        end;
+        TrainingApplication.Modify;
+        NotifyHROToApproveTraining(TrainingApplication, UrLToSend);
+    end;
+
+    local procedure NotifyHROToApproveTraining(TrainingApplication: Record "Training Application"; UrLToSend: Text)
+    var
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+    begin
+        Emp.Get(TrainingApplication."HRO No");
+        if Emp."Company E-Mail" <> '' then
+            Recepient.Add(Emp."Company E-Mail")
+        else
+            exit;
+        Subject := 'Training Application  Approval';
+        Body := 'Dear ' + Format(Emp."Full Name") + ' <br><br>' + Format(TrainingApplication."Manager Name") +
+              ' has sent a training application belonging to ' +
+              Format(TrainingApplication."Employee Name") + ' for your approval.' +
+              ' <br>Kindly follow the Link below to send to indicate your comments and send it to HR for closure: <br><a>' +
+              Format(UrLToSend) + '</a>  <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+        IanSoftFactory.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
+    end;
+
     //[Scope('Personalization')]
     procedure IanSendTrainingForApprovaLineManager(ApplicationNo: Code[20]; UrLToSend: Text)
     var

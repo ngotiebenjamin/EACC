@@ -7454,7 +7454,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Group Training Header - Field Approval Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1202051260 - Field 1878856189 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>,Supervisor,HR,Approved,Rejected</source>
+          <source>New,Supervisor,HR,Approved,Rejected</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Group Training Header - Field Approval Status - Property OptionCaption</note>
         </trans-unit>
@@ -22369,7 +22369,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Application - Field Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 423033942 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Pending Approval,Approved,Rejected,Line Manager,HRO,Closed</source>
+          <source>New,Pending Approval,Approved,Rejected,Supervisor One,HRO,Closed</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Application - Field Status - Property OptionCaption</note>
         </trans-unit>
@@ -22974,7 +22974,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Approval Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1037560038 - Field 1878856189 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>,Supervisor,HR,Approved,Rejected</source>
+          <source>New,Supervisor,HR,Approved,Rejected</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Training Need - Field Approval Status - Property OptionCaption</note>
         </trans-unit>
@@ -27023,15 +27023,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grievance Card - Property PromotedActionCategories</note>
         </trans-unit>
-        <trans-unit id="Page 2617471429 - Control 1381718180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cost breakdown per employee</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Group Training Card - Control Control16 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2617471429 - Control 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Group Training Card - Control Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2617471429 - Control 302571323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost breakdown per employee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Group Training Card - Control TrainingNeedCost - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2617471429 - Action 803889193 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approve</source>
@@ -27052,6 +27052,11 @@
           <source>No. of Nominees</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Group Training Subform - Control No. of Nominees - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1395069264 - Control 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Group Trainings - Control Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4075839962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Handover Notes</source>

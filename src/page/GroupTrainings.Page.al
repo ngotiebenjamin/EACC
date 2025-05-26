@@ -48,6 +48,15 @@ page 52203584 "Group Trainings"
                 {
                     Applicationarea = all;
                 }
+                field("Employee No";Rec."Employee No")
+                {
+                    Applicationarea = all;
+                }
+                field(Status;Rec."Approval Status")
+                {
+                    Applicationarea = all;
+                    Caption = 'Status';
+                }
             }
         }
     }

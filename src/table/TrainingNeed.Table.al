@@ -36,6 +36,8 @@ table 52203724 "Training Need"
             TableRelation = Employee."No.";
 
             trigger OnValidate()
+            var
+            UserSetup: Record "User Setup";
             begin
                 if Employee.Get("Employee No") then begin
                     Rec."Employee Name" := Employee.FullName();
@@ -43,6 +45,10 @@ table 52203724 "Training Need"
                     Rec."Global Dimension 2 Code" := Employee."Global Dimension 2 Code";
                     Rec.Supervisor := Employee."Manager No.";
                     "Employee Specific" := true;
+                    UserSetup.Reset();
+                    UserSetup.SetRange("Employee No.", "Employee No");
+                    if UserSetup.findfirst() then
+                    Rec."Created By" := UserSetup."User ID";
                 end;
             end;
         }
@@ -148,8 +154,8 @@ table 52203724 "Training Need"
         }
         field(28;"Approval Status";Option)
         {
-            OptionMembers = " ",Supervisor,HR,"Approved","Rejected";
-            OptionCaption = ',Supervisor,HR,Approved,Rejected';
+            OptionMembers =New,Supervisor,HR,"Approved","Rejected";
+            OptionCaption = 'New,Supervisor,HR,Approved,Rejected';
         }
         field(29;HRO;Code[20])
         {

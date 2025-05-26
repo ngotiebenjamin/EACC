@@ -9,6 +9,7 @@ page 52203885 "Training Needs"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Training Need";
+    SourceTableView = sorting("Document No") order(descending);
 
     layout
     {
@@ -56,7 +57,11 @@ page 52203885 "Training Needs"
                 {
                     Applicationarea = all;
                 }
-                field(Status; Rec.Status)
+                // field(Status; Rec.Status)
+                // {
+                //     Applicationarea = all;
+                // }
+                field(Status;Rec."Approval Status")
                 {
                     Applicationarea = all;
                 }

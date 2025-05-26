@@ -170,8 +170,8 @@ table 52203539 "Group Training Header"
         }
         field(37;"Approval Status";Option)
         {
-            OptionMembers = " ",Supervisor,HR,"Approved","Rejected";
-            OptionCaption = ',Supervisor,HR,Approved,Rejected';
+            OptionMembers = New,Supervisor,HR,"Approved","Rejected";
+            OptionCaption = 'New,Supervisor,HR,Approved,Rejected';
         }
         field(38;"Supervisor Comment";Text[250])
         {

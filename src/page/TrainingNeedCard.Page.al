@@ -115,7 +115,7 @@ page 52203884 "Training Need Card"
                 {
                     ApplicationArea = Basic;
                 }
-                field("Status"; rec.Status)
+                field("Status"; rec."Approval Status")
                 {
                     Applicationarea = all;
                 }

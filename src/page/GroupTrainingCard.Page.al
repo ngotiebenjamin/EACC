@@ -127,13 +127,13 @@ page 52203583 "Group Training Card"
                     Applicationarea = all;
                 }
             }
-            part(Control16; "Training Need Cost")
+            part(TrainingNeedCost; "Training Need Cost")
             {
                 Caption = 'Cost breakdown per employee';
                 ApplicationArea = all;
                 SubPageLink = "Need No." = FIELD("Group Training No");
             }
-            part(Control17; "Group Training Subform")
+            part(GroupTrainingSubform; "Group Training Subform")
             {
                 ApplicationArea = all;
                 SubPageLink = "Group Training No" = FIELD("Group Training No");
