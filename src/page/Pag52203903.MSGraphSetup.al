@@ -61,6 +61,10 @@ page 52203903 "MS Graph Setup"
                 {
                     ApplicationArea = All;
                 }
+                field("Sharepoint Parent Name"; Rec."Sharepoint Parent Name")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
@@ -68,17 +72,7 @@ page 52203903 "MS Graph Setup"
     {
         area(Processing)
         {
-            action(Test)
-            {
-                ApplicationArea = Basic;
-                Promoted =true;
-                trigger OnAction()
-                var
-                    Sharepoint: Codeunit "Sharepoint Integration";
-                begin
-                    Sharepoint.GetSharepointParentID();
-                end;
-            }
+           
         }
     }
 }

@@ -252,7 +252,7 @@ table 52203607 "Leave Journal Line"
             var
                 HRLeaveJnlManagement: Codeunit "HR Leave Jnl Management";
             begin
-                Rec."Leave Entry Type":= HRLeaveJnlManagement.GetLeaveEntryType(Rec."Leave Action");
+                Rec.Validate("Leave Entry Type",HRLeaveJnlManagement.GetLeaveEntryType(Rec."Leave Action"));
             end;
 
 

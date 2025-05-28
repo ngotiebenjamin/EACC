@@ -360,6 +360,14 @@ table 52203481 "Employee Appraisal KPIs"
             Validate("Mid Year Appraisee Assesment",AppraisalManagement.GetAppraisalRating(Rec."Mid Year Appraisee Score",Rec.Weight));
            end;
         }
+        field(36;"Start Date";Date)
+        {
+           
+        }
+        field(37;"End Date";Date)
+        {
+           
+        }
     }
 
     keys

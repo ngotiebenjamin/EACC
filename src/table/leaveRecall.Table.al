@@ -784,9 +784,10 @@ table 52203612 "leave Recall"
         {
             
             TableRelation = "leave Application"."Application No" WHERE(Status = CONST(Approved),
-                                                                        Posted = CONST(true),
-                                                                        "Employee No" = FIELD("Employee No"),
-                                                                        "Nature of Application" = CONST("Leave Appliction"));
+                                                                        //Posted = CONST(true),
+                                                                        "Employee No" = FIELD("Employee No")
+                                                                       // ,"Nature of Application" = CONST("Leave Appliction")
+                                                                        );
 
             trigger OnValidate()
             begin

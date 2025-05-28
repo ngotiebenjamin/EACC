@@ -629,5 +629,125 @@ codeunit 52203496 "Organisation Management"
         end;
     end;
 
+    Procedure GetLeavePlans(Calendar: Code[20]; EmpNo: Code[20])Res: Text
+    var
+        LeavePlanLines: Record "Leave Plan Lines";
+        Emp: Record Employee;
+        JObj: JsonObject;
+        JArray: JsonArray;
+    begin
+        //Get the leave plans for the employee and those he supervises.
+        Clear(JObj);
+        Clear(JArray);
+        Clear(Res);
+
+        LeavePlanLines.Reset();
+        LeavePlanLines.SetRange("Leave Calender", Calendar);
+        LeavePlanLines.SetRange("Employee Code.", EmpNo);
+        if LeavePlanLines.FindSet() then begin
+            repeat
+                Clear(JObj);
+                JObj.Add('Employee Code', LeavePlanLines."Employee Code.");
+                JObj.Add('Employee Name', LeavePlanLines."Employee Name");
+                JObj.Add('Leave Type', LeavePlanLines."Leave Type Description");
+                JObj.Add('Start Date', Format(LeavePlanLines."Start Date"));
+                JObj.Add('End Date', Format(LeavePlanLines."End Date"));
+                JArray.Add(JObj);
+            until LeavePlanLines.Next() = 0;
+        end;
+        //if Employee is top level manager, get leave plans of employees under him and those under supervisors below him
+
+        Emp.Reset();
+        Emp.SetRange("No.", EmpNo);
+        Emp.SetRange("Manager No.", EmpNo);
+        if Emp.FindSet() then begin
+            repeat
+               leavePlanLines.Reset();
+                leavePlanLines.SetRange("Leave Calender", Calendar);
+                leavePlanLines.SetRange("Employee Code.", Emp."No.");
+                if leavePlanLines.FindSet() then begin
+                    repeat
+                        Clear(JObj);
+                        JObj.Add('Employee Code', leavePlanLines."Employee Code.");
+                        JObj.Add('Employee Name', leavePlanLines."Employee Name");
+                        JObj.Add('Leave Type', leavePlanLines."Leave Type Description");
+                        JObj.Add('Start Date', Format(leavePlanLines."Start Date"));
+                        JObj.Add('End Date', Format(leavePlanLines."End Date"));
+                        JArray.Add(JObj);
+                    until leavePlanLines.Next() = 0;
+                end;
+            until Emp.Next() = 0;
+        end;
+        if JArray.Count() > 0 then begin
+            JObj.Add('Leave Plans', JArray);
+            JObj.WriteTo(Res);
+            exit(Res);
+        end else begin
+            exit('');
+        end;
+    end;
+
+    procedure GetLeaveApplications(Calendar: Code[20]; EmpNo: Code[20]): Text
+    var
+        LeaveApplication: Record "Leave Application";
+        Emp: Record Employee;
+        JObj: JsonObject;
+        JArray: JsonArray;
+        Res: Text;
+    begin
+        Clear(JObj);
+        Clear(JArray);
+        Clear(Res);
+
+        LeaveApplication.Reset();
+        LeaveApplication.SetRange("Leave Calender Code", Calendar);
+        LeaveApplication.SetRange("Employee No", EmpNo);
+        if LeaveApplication.FindSet() then begin
+            repeat
+                Clear(JObj);
+                JObj.Add('Employee Code', LeaveApplication."Employee No");
+                JObj.Add('Employee Name', LeaveApplication."Employee Name");
+                JObj.Add('Leave Type', LeaveApplication."Leave Type Decription");
+                JObj.Add('Start Date', Format(LeaveApplication."Start Date"));
+                Jobj.Add('No. of Days', Format(LeaveApplication."Days Applied"));
+                JObj.Add('End Date', Format(LeaveApplication."End Date"));
+                Jobj.Add('Releiver', LeaveApplication."Reliever Name");
+                JArray.Add(JObj);
+            until LeaveApplication.Next() = 0;
+        end;
+
+        Emp.Reset();
+        Emp.SetRange("No.", EmpNo);
+        Emp.SetRange("Manager No.", EmpNo);
+        if Emp.FindSet() then begin
+            repeat
+                LeaveApplication.Reset();
+                LeaveApplication.SetRange("Leave Calender Code", Calendar);
+                LeaveApplication.SetRange("Employee No", Emp."No.");
+                if LeaveApplication.FindSet() then begin
+                    repeat
+                        Clear(JObj);
+                        JObj.Add('Employee Code', LeaveApplication."Employee No");
+                JObj.Add('Employee Name', LeaveApplication."Employee Name");
+                JObj.Add('Leave Type', LeaveApplication."Leave Type Decription");
+                JObj.Add('Start Date', Format(LeaveApplication."Start Date"));
+                Jobj.Add('No. of Days', Format(LeaveApplication."Days Applied"));
+                JObj.Add('End Date', Format(LeaveApplication."End Date"));
+                Jobj.Add('Releiver', LeaveApplication."Reliever Name");
+                        JArray.Add(JObj);
+                    until LeaveApplication.Next() = 0;
+                end;
+            until Emp.Next() = 0;
+        end;
+
+        if JArray.Count() > 0 then begin
+            JObj.Add('Leave Applications', JArray);
+            JObj.WriteTo(Res);
+            exit(Res);
+        end else begin
+            exit('');
+        end;
+    end;
+
 
 }

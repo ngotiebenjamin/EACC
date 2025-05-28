@@ -52,7 +52,11 @@ table 52203743 "Microsoft Graph Setup"
         }
         field(12; Resource; Text[100])
         {
-            DataClassification = ToBeClassified;
+            
+        }
+        field(13; "Sharepoint Parent Name"; Text[100])
+        {
+            
         }
     }
     keys

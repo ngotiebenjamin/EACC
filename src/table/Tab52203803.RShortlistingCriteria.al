@@ -1,7 +1,8 @@
 table 52203803 "R. Shortlisting Criteria"
 {
     Caption = 'R. Shortlisting Criteria';
-    DataClassification = ToBeClassified;
+    LookupPageId = "Shortlisting Criteria";
+    DrillDownPageId = "Shortlisting Criteria Card";
     
     fields
     {
@@ -70,7 +71,7 @@ table 52203803 "R. Shortlisting Criteria"
         }
         field(10;Initialized; Boolean)
         {
-            Editable = false;
+            //Editable = false;
             Caption = 'Initialized';
         }
       
@@ -81,6 +82,30 @@ table 52203803 "R. Shortlisting Criteria"
         field(12;Stage; Code[50])
         {
             TableRelation = "Recruitment Stage"."Recruitement Stage" where("Is Shortlisting" = const(true));
+        }
+        field(13;"Unsuccessful Reason"; Text[250])
+        {
+            Caption = 'Unsuccessful Reason';
+  
+        }
+        field(14;"Shortlisted Candidates"; Integer)
+        {
+            Caption = 'Shortlisted Candidates';
+            Editable = false;
+            trigger OnLookup()
+            begin
+                
+            end;
+        }
+        field(15;"Non Shortlisted Candidates"; Integer)
+        {
+            Caption = 'Non Shortlisted Candidates';
+            Editable = false;
+        }
+        field(17;"Total Candidates"; Integer)
+        {
+            Caption = 'Total Candidates';
+            Editable = false;
         }
         
         
@@ -98,6 +123,14 @@ table 52203803 "R. Shortlisting Criteria"
 
     fieldgroups
     {
+        fieldgroup(Brick;"Shortlist No.","Stage Code",Qualification,"Qualification Description",Level)
+        {
+
+        }
+        fieldgroup(DropDown;"Shortlist No.","Stage Code",Qualification,"Qualification Description",Level,Completed,"Final Stage","Line No.",Stage,Initialized,"Unsuccessful Reason","Shortlisted Candidates","Non Shortlisted Candidates","Total Candidates")
+        {
+
+        }
     }
     trigger OnInsert()
     var

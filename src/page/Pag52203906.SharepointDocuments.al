@@ -3,7 +3,7 @@ page 52203906 "Sharepoint Documents"
     ApplicationArea = All;
     Caption = 'Sharepoint Documents';
     PageType = List;
-    SourceTable = "Sharepoint Documents";
+    SourceTable = "Document Attachment";
     UsageCategory = Lists;
 
     layout
@@ -14,6 +14,7 @@ page 52203906 "Sharepoint Documents"
             {
                 field("Document Type"; Rec."Document Type")
                 {
+                    ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Document Type field.', Comment = '%';
                 }
                 field("No."; Rec."No.")
@@ -29,35 +30,20 @@ page 52203906 "Sharepoint Documents"
 
                     end;
                 }
-                field("File Name"; Rec.Name)
+                field("File Name"; Rec."File Name")
                 {
-                    trigger OnDrillDown()
-                    begin
-                        Hyperlink(SharepointIntegration.PreviewItem(Rec."Site ID", Rec."Item ID", Rec.Name));
-                    end;
+                    ApplicationArea = Basic;
                 }
                 field(ID; Rec.ID)
                 {
                     Visible = false;
                     ToolTip = 'Specifies the value of the ID field.', Comment = '%';
                 }
-                field(createdDateTime; Rec.createdDateTime)
+                field(createdDateTime; Rec."Attached Date")
                 {
                     Caption = 'Attached Date';
                     ApplicationArea = Basic;
 
-                }
-                field(Document; Document)
-                {
-                    Visible = false;
-                    trigger OnDrillDown()
-                    begin
-
-                    end;
-                }
-                field("Attached By"; Rec."Attached By")
-                {
-                    Editable = false;
                 }
             }
         }
@@ -90,29 +76,11 @@ page 52203906 "Sharepoint Documents"
                     Stream: InStream;
                     DocumentType: Enum "Attachment Document Type";
                 begin
-                    SharepointIntegration.DownloadFile(Rec."Site ID", Rec."Item ID", Rec.Name);
+                    SharepointIntegration.DownloadFile(Rec."Site ID", Rec."Item ID", Rec."File Name");
                 end;
             }
-            action(Preview)
-            {
-                ApplicationArea = All;
-                trigger OnAction()
-                begin
-                    Hyperlink(SharepointIntegration.PreviewItem(Rec."Site ID", Rec."Item ID", Rec.Name));
-                end;
-            }
-            action("Get Item")
-            {
-                ApplicationArea = All;
-                trigger OnAction()
-                var
-                    FromFile: Text;
-                    Stream: InStream;
-                    DocumentType: Enum "Attachment Document Type";
-                begin
-                    SharepointIntegration.GetItem(Rec."Site ID", Rec."Item ID", Rec.Name);
-                end;
-            }
+
+
         }
     }
     var

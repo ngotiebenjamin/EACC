@@ -46,6 +46,21 @@ page 52203652 "Job Applicant Profile"
 
     actions
     {
+        area(Processing)
+        {
+            action("Test Upload")
+            {
+                ApplicationArea = All;
+                Caption = 'Test Upload';
+
+                trigger OnAction()
+                var
+                    SharepointIntegration: Codeunit "Sharepoint Integration";
+                begin
+                    SharepointIntegration.UploadIntoStreamTest();
+                end;
+            }
+        }
     }
 }
 

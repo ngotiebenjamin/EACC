@@ -823,6 +823,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender - Field Previous Calender - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1791995653 - Field 3894956722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Setting Guidline</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender - Field Target Setting Guidline - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 911372162 - Field 3822566277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calender Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3608,6 +3613,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Employee No - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4293801402 - Field 2649176925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>End Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field End Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4293801402 - Field 2678578796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Year Supervisor Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3687,6 +3697,11 @@
           <source>Objective</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Objective - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4293801402 - Field 474480784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Appraisal KPIs - Field Start Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4293801402 - Field 2560450128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supervisor[2] Comments</source>
@@ -10968,6 +10983,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applications - Field Annual Leave Balance - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1540052202 - Field 3350937930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Application Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applications - Field Application Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1540052202 - Field 1375416749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Application Feedback</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15848,6 +15868,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Microsoft Graph Setup - Field Sharepoint Parent ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2947380025 - Field 2263572006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sharepoint Parent Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Microsoft Graph Setup - Field Sharepoint Parent Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2947380025 - Field 2324506054 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sharepoint Site</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19398,6 +19423,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Line No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 625252649 - Field 2093731796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Non Shortlisted Candidates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Non Shortlisted Candidates - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 625252649 - Field 2251411675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qualification</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19418,6 +19448,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Shortlist No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 625252649 - Field 3342285665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisted Candidates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Shortlisted Candidates - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 625252649 - Field 1872075040 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Stage</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19427,6 +19462,16 @@
           <source>Stage Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Stage Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 625252649 - Field 1903056992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Candidates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Total Candidates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 625252649 - Field 4060138845 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unsuccessful Reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table R. Shortlisting Criteria - Field Unsuccessful Reason - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3980669345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recruitment Plan</source>
@@ -20648,6 +20693,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Severity of Offenses - Field Severity - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3138291402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sharepoint Configuration Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sharepoint Configuration Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3138291402 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sharepoint Configuration Setup - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3138291402 - Field 2112408681 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parent Folder Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sharepoint Configuration Setup - Field Parent Folder Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3138291402 - Field 2595195487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parent Folder Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sharepoint Configuration Setup - Field Parent Folder Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3138291402 - Field 2035656729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subfolder Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sharepoint Configuration Setup - Field Subfolder Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3138291402 - Field 1857773391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subfolder Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sharepoint Configuration Setup - Field Subfolder Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1084473175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sharepoint Documents</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20869,7 +20944,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Shortlist Member Entries - Field Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1028834926 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Shortlisted,Rejected</source>
+          <source>New,Shortlisted,Not Shortlisted</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Shortlist Member Entries - Field Status - Property OptionCaption</note>
         </trans-unit>
@@ -20967,6 +21042,46 @@
           <source>New,Closed</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 1841975671 - Field 3664149433 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Treshold</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field Treshold - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisting Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Field 1974420055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Application No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Field Application No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Field 3949583116 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Non-Shortlist Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Field Non-Shortlist Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Field 2106941849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlist No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Field Shortlist No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Field 3111323846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisting Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Field Shortlisting Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Field 2950315848 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisting Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Field Shortlisting Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3111323846 - Field 1394607907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stage Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Shortlisting Entries - Field Stage Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3143554829 - Field 2328102388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Commitee No</source>
@@ -25217,6 +25332,16 @@
           <source>Specifies the number of time sheets that you have submitted for approval but are not yet approved.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Appraisal Activities - Control Short Term Goal Setting - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2759879917 - Control 717819428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Setting Guide</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Appraisal Calendar Card - Control TargetSettingGuideGrp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2759879917 - Control 2038094087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This is a guide for setting targets for the appraisal period.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Appraisal Calendar Card - Control Target Setting Guide - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2759879917 - Action 3733295229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Close Period &amp; Open New</source>
@@ -30103,6 +30228,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Membership - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3213734380 - Action 4212045943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test Upload</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Profile - Action Test Upload - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 52961432 - Control 1603514974 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Referees</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32408,6 +32538,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Control Approval Status - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2248061011 - Control 1565924551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of members in the shortlisting committee.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Control No. of Members - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2248061011 - Control 3664149433 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the treshold for the shortlisting committee.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Control Treshold - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2248061011 - Action 227370865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approval</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32483,6 +32623,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action SendApprovalRequest - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2248061011 - Action 32650042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisting Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Committee Card - Action Shortlisting Report - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4146600221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shortlisting Criteria</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32527,6 +32672,16 @@
           <source>Specifies the value of the Stage Code field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria - Control Stage Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4146600221 - Action 3248742623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consolidates the results of the shortlisting process for the selected stage.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria - Action Consolidate Results - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4146600221 - Action 3248742623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consolidate Results</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria - Action Consolidate Results - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4146600221 - Action 59423316 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Initializes the shortlisting criteria for the selected stage.</source>
@@ -32578,6 +32733,11 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria Card - Control Final Stage - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 536427553 - Control 1258534936 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Initialized field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria Card - Control Initialized - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 536427553 - Control 1789400218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Level field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
@@ -32612,6 +32772,16 @@
           <source>Shortlist Member Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria Card - Control ShortlistMemberEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 536427553 - Action 3248742623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consolidates the results of the shortlisting process for the selected stage.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria Card - Action Consolidate Results - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 536427553 - Action 3248742623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consolidate Results</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Criteria Card - Action Consolidate Results - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 536427553 - Action 59423316 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Initializes the shortlisting criteria for the selected stage.</source>
@@ -34633,6 +34803,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report SHIF Report - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 32650042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisting Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Shortlisting Report - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 1378364484 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payslip</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35167,6 +35342,36 @@
           <source>Minimum No. of Employees</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Dimension Value Ext - Field Minimum No. of Employees - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1431060665 - Field 2942265325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 282138634">
+          <source>Folder ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Document Attachment Ext - Field Folder ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1431060665 - Field 2068882432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 282138634">
+          <source>IsFile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Document Attachment Ext - Field IsFile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1431060665 - Field 808550004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 282138634">
+          <source>Item ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Document Attachment Ext - Field Item ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1431060665 - Field 300456786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 282138634">
+          <source>Site ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Document Attachment Ext - Field Site ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1431060665 - Field 3964473375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 282138634">
+          <source>Size</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Document Attachment Ext - Field Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1431060665 - Field 264396141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 282138634">
+          <source>webUrl</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Document Attachment Ext - Field webUrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - NamedType 1144110476" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1028528413">
           <source>You cannot create this document because employee %1 is blocked due to privacy.</source>
@@ -37167,6 +37372,21 @@
           <source>Professional Qualification</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Recruitment Qualification Type - EnumValue Professional - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2950315848 - EnumValue 4137051400 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Shortlisting Status - EnumValue New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2950315848 - EnumValue 112619232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not Shortlisted</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Shortlisting Status - EnumValue Not Shortlisted - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2950315848 - EnumValue 3236113907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortlisted</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Shortlisting Status - EnumValue Shortlisted - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 811891709 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>

@@ -147,6 +147,17 @@ table 52203691 "ShortListing Committee"
             FieldClass =flowfield;
             CalcFormula = count("Shortlisting Members" where("ShortList No"=field(No)));
         }
+        field(16;Treshold; Integer)
+        {
+            trigger OnValidate()
+            begin
+                if Treshold < 0 then
+                    Error('Treshold cannot be less than 0.');
+                    CalcFields("No. of Members");
+                if Treshold > "No. of Members" then
+                    Error('Treshold cannot be greater than the number of members %1.', "No. of Members");
+            end;
+        }
     }
 
     keys

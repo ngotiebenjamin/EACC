@@ -1054,5 +1054,18 @@ codeunit 52203454 "Hr Appraisal Management"
         end else
             Percentage := 0;
     end;
+
+    procedure GetTargetSettingGuide(CalendarCode:Code[40])TargetSettingGuide:Text
+    var
+        AppraisalCalender: Record "Appraisal Calender";
+        
+    begin
+    AppraisalCalender.Reset();
+    AppraisalCalender.SetRange("Calendar Code", CalendarCode);
+    if AppraisalCalender.FindFirst() then begin
+        TargetSettingGuide := AppraisalCalender.GetTargetSettingGuide();
+    end else
+        TargetSettingGuide := '';
+    end;
 }
 

@@ -60,6 +60,16 @@ page 52203836 "Shortlisting Committee Card"
                     ToolTip = 'Specifies the approval status of the record.';
                     Caption = 'Approval Status';
                 }
+                field("No. of Members";Rec."No. of Members")
+                {
+                    ApplicationArea = all;
+                    ToolTip = 'Specifies the number of members in the shortlisting committee.';
+                }
+                field(Treshold;Rec.Treshold)
+                {
+                    ApplicationArea = all;
+                    ToolTip = 'Specifies the treshold for the shortlisting committee.';
+                }
             }
             part(Control8; "Shortlisting Committee Members")
             {
@@ -119,6 +129,24 @@ page 52203836 "Shortlisting Committee Card"
                 begin
                     if not Confirm('Are you sure you want to reopen the shortlisting process?') then
                         exit;
+                end;
+            }
+            action("Shortlisting Report")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Shortlisting Report';
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ShortlistingCommittee: Record "ShortListing Committee";
+                begin
+                    ShortlistingCommittee.Reset();
+                    ShortlistingCommittee.SetRange("No", Rec."No");
+                    Report.Run(Report::"Shortlisting Report",true,true, ShortlistingCommittee);
                 end;
             }
              group("Request Approval")
@@ -298,6 +326,7 @@ page 52203836 "Shortlisting Committee Card"
         if Rec."Approval Status" <> Rec."Approval Status"::New then begin
             OpenEditable := false;
         end;
+       // OpenEditable := true;
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);

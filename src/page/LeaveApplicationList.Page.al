@@ -6,8 +6,8 @@ page 52203676 "Leave Application List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "leave Application";
-    SourceTableView = WHERE("Leave Status" = FILTER(Open | Submitted),
-                            "Nature of Application" = CONST("Leave Appliction"));
+    // SourceTableView = WHERE("Leave Status" = FILTER(Open | Submitted),
+    //                         "Nature of Application" = CONST("Leave Appliction"));
 
     layout
     {

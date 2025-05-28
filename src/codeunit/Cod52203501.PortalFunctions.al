@@ -560,7 +560,18 @@ var
         exit('success*The Leave Plan has been applied successfully');
     end;
 
-  
+    Procedure GetLeavePlans(Calendar: Code[20]; EmpNo: Code[20])Res: Text
+    var
+    OrganisationMgt: Codeunit "Organisation Management";
+    begin
+        exit(OrganisationMgt.GetLeavePlans(Calendar, EmpNo));
+    end;
+    Procedure GetLeaveApplications(Calendar: Code[20]; EmpNo: Code[20])Res: Text
+    var
+        OrganisationMgt: Codeunit "Organisation Management";
+    begin
+        exit(OrganisationMgt.GetLeaveApplications(Calendar, EmpNo));
+    end;
 
 
 }

@@ -50,6 +50,10 @@ page 52203990 "Shortlisting Criteria Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Qualification Description field.', Comment = '%';
                 }
+                field("Unsuccessful Reason";Rec."Unsuccessful Reason")
+                {
+                    ApplicationArea = All;
+                }
             
                 field("Final Stage"; Rec."Final Stage")
                 {
@@ -61,6 +65,12 @@ page 52203990 "Shortlisting Criteria Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Done field.', Comment = '%';
                 }
+                field(Initialized;Rec.Initialized)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Initialized field.', Comment = '%';
+                }
+                
                 // field(CommitteeFilter;CommitteeFilter)
                 // {
                 //     ApplicationArea = All;
@@ -93,6 +103,8 @@ page 52203990 "Shortlisting Criteria Card"
                 ApplicationArea = All;
                 Caption = 'Initialize';
                 ToolTip = 'Initializes the shortlisting criteria for the selected stage.';
+                Promoted = true;
+                PromotedCategory = Process;
                 trigger OnAction()
                 var
                     ShortlistingCommittee: Record "Shortlisting Committee";
@@ -112,6 +124,8 @@ page 52203990 "Shortlisting Criteria Card"
                 Caption = 'Run Shortlisting';
                 ToolTip = 'Runs the shortlisting process for the selected stage.';
                 Image = Process;
+                Promoted = true;
+                PromotedCategory = Process;
                 trigger OnAction()
                 var
                     ShortlistingCommittee: Record "Shortlisting Committee";
@@ -124,10 +138,36 @@ page 52203990 "Shortlisting Criteria Card"
                     ShortList.Shortlist(Rec."Shortlist No.", Rec."Stage Code");
                 end;
             }
+            action("Consolidate Results")
+            {
+                ApplicationArea = All;
+                Caption = 'Consolidate Results';
+                ToolTip = 'Consolidates the results of the shortlisting process for the selected stage.';
+                Image = Process;
+                Promoted = true;
+                PromotedCategory = Process;
+                trigger OnAction()
+                var
+                    ShortlistingCommittee: Record "Shortlisting Committee";
+                    ConfirmManagement: Codeunit "Confirm Management";
+
+                begin
+                    ShortlistingCommittee.Get(Rec."Shortlist No.");
+                    if not ConfirmManagement.GetResponseOrDefault(StrSubstNo('Do you want to consolidate the results for stage %1 of requisition %2?', Rec."Stage Code", ShortlistingCommittee."Requisition No"), false) then
+                        exit;
+                    ShortList.ConsolidateShortlistingStage(Rec."Shortlist No.", Rec."Stage Code");
+                end;
+            }
         }
     }
     var
     CommitteeFilter: Code[20];
         ShortList: Codeunit "Shortlisting Management";
+
+        trigger OnAfterGetRecord()
+        begin
+            if Rec.Completed then
+            CurrPage.Editable := false
+        end;
     
 }

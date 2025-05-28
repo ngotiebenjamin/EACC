@@ -36,8 +36,8 @@ table 52203693 "Shortlist Member Entries"
         field(8; Status; Option)
         {
             
-            OptionCaption = 'New,Shortlisted,Rejected';
-            OptionMembers = New,Shortlisted,Rejected;
+            OptionCaption = 'New,Shortlisted,Not Shortlisted';
+            OptionMembers = New,Shortlisted,"Not Shortlisted";
         }
         field(9; "Rejection Comments"; Text[250])
         {

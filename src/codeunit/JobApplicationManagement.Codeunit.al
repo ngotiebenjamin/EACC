@@ -975,7 +975,7 @@ codeunit 52203473 "Job Application Management"
         if ShortlistMemberEntries.FindFirst() then begin
             //  ShortlistMemberEntries.TESTFIELD("Rejection Comments");
             ShortlistMemberEntries."Rejection Comments" := rejectionComment;
-            ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::Rejected;
+            ShortlistMemberEntries.Status := ShortlistMemberEntries.Status::"Not Shortlisted";
             ShortlistMemberEntries.Modify;
         end;
     end;
@@ -1639,6 +1639,38 @@ codeunit 52203473 "Job Application Management"
         if ApplicantProfileB.FindFirst() then
             Error('Applicant with email [%1] already exists', ApplicantProfile."E-Mail");
     end;
+
+    procedure CreateJobApplication(ProfileNo: Code[20]; RequisitionNo: Code[20])ApplicationNo: Code[20];
+    var
+    JobApplication: Record "Job Applications";
+    begin
+        JobApplication.Init();
+        JobApplication."Profile No" := ProfileNo;
+        JobApplication."Requisition No" := RequisitionNo;
+       
+        JobApplication."Job Application status" := JobApplication."Job Application status"::Application;
+        JobApplication."Application Date" := Today;
+        JobApplication.Insert(true);
+        ApplicationNo := JobApplication."No.";
+        CopyProfileToJobApplication(JobApplication);
+        InitsychometricQuestions(JobApplication);
+        ValidateApplicationNo(JobApplication);
+    end;
+
+    procedure SubmitJobApplication(ApplicationNo: Code[20]):Boolean
+    var
+        JobApplication: Record "Job Applications";
+        begin
+        JobApplication.Reset();
+        JobApplication.SetRange("No.", ApplicationNo);
+        if JobApplication.FindFirst() then begin
+            JobApplication."Job Application status" := JobApplication."Job Application status"::Submited;
+            JobApplication.Modify(true);
+            exit(true);
+        end else
+        exit(false);
+            Error('Job Application with No. %1 does not exist', ApplicationNo);
+        end;
 
     procedure ValidateApplicationNo(JobApplication: Record "Job Applications")
     var

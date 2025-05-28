@@ -60,6 +60,10 @@ page 52203987 "Shortlisting Criteria"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Done field.', Comment = '%';
                 }
+                field("Unsuccessful Reason";Rec."Unsuccessful Reason")
+                {
+                    ApplicationArea = All;
+                }
             
             }
         }
@@ -78,6 +82,7 @@ page 52203987 "Shortlisting Criteria"
                     ShortlistingCriteriaCard: Page "Shortlisting Criteria Card";
                 begin
                     ShortlistingCriteriaCard.SetRecord(Rec);
+                  //  ShortlistingCriteriaCard.Editable := false;
                     ShortlistingCriteriaCard.Run();
                 end;
             }
@@ -115,6 +120,24 @@ page 52203987 "Shortlisting Criteria"
                     if not ConfirmManagement.GetResponseOrDefault(StrSubstNo('Do you want to run the shortlisting process for stage %1 of requisition %2?', Rec."Stage Code", ShortlistingCommittee."Requisition No"), false) then
                         exit;
                     ShortList.Shortlist(Rec."Shortlist No.", Rec."Stage Code");
+                end;
+            }
+            action("Consolidate Results")
+            {
+                ApplicationArea = All;
+                Caption = 'Consolidate Results';
+                ToolTip = 'Consolidates the results of the shortlisting process for the selected stage.';
+                Image = Process;
+                trigger OnAction()
+                var
+                    ShortlistingCommittee: Record "Shortlisting Committee";
+                    ConfirmManagement: Codeunit "Confirm Management";
+
+                begin
+                    ShortlistingCommittee.Get(Rec."Shortlist No.");
+                    if not ConfirmManagement.GetResponseOrDefault(StrSubstNo('Do you want to consolidate the results for stage %1 of requisition %2?', Rec."Stage Code", ShortlistingCommittee."Requisition No"), false) then
+                        exit;
+                    ShortList.ConsolidateShortlistingStage(Rec."Shortlist No.", Rec."Stage Code");
                 end;
             }
 

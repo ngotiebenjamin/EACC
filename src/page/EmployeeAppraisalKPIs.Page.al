@@ -31,6 +31,14 @@ page 52203514 "Employee Appraisal KPI's"
                 {
                     Applicationarea = all;
                 }
+                field("Start Date";Rec."Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("End Date";Rec."End Date")
+                {
+                    Applicationarea = all;
+                }
                 field("Mid Year Appraisee Score";Rec."Mid Year Appraisee Score")
                 {
                     Applicationarea = all;

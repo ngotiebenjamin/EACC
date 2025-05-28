@@ -35,10 +35,6 @@ codeunit 52203492 "Sharepoint Integration"
         graph.Reset();
         graph.SetRange(Type, graph.Type::Sharepoint);
         if graph.FindFirst() then begin
-            // JsonObj.Add('grant_type', 'client_credentials');
-            // JsonObj.Add('client_id', graph."Client ID");
-            // JsonObj.Add('client_secret', graph."Client Secret");
-            // JsonObj.Add('resource', 'https://graph.microsoft.com');
             url := 'https://login.microsoftonline.com/' + graph."Tenant ID" + '/oauth2/token';
             Body := 'grant_type=client_credentials' + '&Client_id=' + graph."Client ID" + '&client_secret=' + graph."Client Secret" + '&resource=' + 'https://graph.microsoft.com';
             Contents.Clear();
@@ -59,248 +55,7 @@ codeunit 52203492 "Sharepoint Integration"
             Response := ResultJtoken.AsValue().AsText();
         end;
     end;
-
-    procedure GetSharepointParentID() Id: Text
-    var
-        HttpClient: HttpClient;
-        Headers: HttpHeaders;
-        RequestMessage: HttpRequestMessage;
-        RequestContent: HttpContent;
-        ResponseMessage: HttpResponseMessage;
-        JsonResponse: JsonObject;
-        IsSucces: Boolean;
-        ResponseText: Text;
-        graph: Record "Microsoft Graph Setup";
-        url: Text;
-        Client: HttpClient;
-        Contents: HttpContent;
-        Response: Text;
-        ResultJtoken: JsonToken;
-        ResultObj: JsonObject;
-        httprequest: HttpRequestMessage;
-        ContentText: Text;
-        ResponseList: List of [Text];
-    begin
-        url := '';
-        graph.Reset();
-        graph.SetRange(Type, graph.Type::Sharepoint);
-        if graph.FindFirst() then begin
-            graph.TestField(Resource);
-            graph.TestField(Host);
-            graph.TestField("Sharepoint Site");
-            url := graph.Resource + '/sites/' + graph.Host + ':/' + graph."Sharepoint Site";
-
-            //Contents.WriteFrom(ContentText);
-            Contents.GetHeaders(Headers);
-            Headers.Remove('Content-Type');
-            Headers.Remove('Charset');
-            Headers.Add('Content-Type', 'application/json');
-            httpRequest.GetHeaders(Headers);
-            httpRequest.Content(Contents);
-            httpRequest.Method('GET');
-            client.Clear();
-            Client.SetBaseAddress(url);
-            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
-            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
-            if Client.Get(url, ResponseMessage) then
-                ResponseMessage.Content.ReadAs(Response);
-            if ResponseMessage.IsSuccessStatusCode = false then
-                Error(Response);
-            Clear(ResultObj);
-            ResultObj.ReadFrom(Response);
-            ResultObj.get('id', ResultJtoken);
-            Response := ResultJtoken.AsValue().AsText();
-            ID := '';
-            ID := SelectStr(2, Response);
-            graph."Sharepoint Parent ID" := Id;
-            graph.Modify();
-            exit(Id);
-        end;
-    end;
-
-    Procedure GetFolder(DocumentType: Enum "Attachment Document Type") FolderId: Text
-    var
-        JsonObj: JsonObject;
-        HttpClient: HttpClient;
-        Headers: HttpHeaders;
-        RequestMessage: HttpRequestMessage;
-        RequestContent: HttpContent;
-        ResponseMessage: HttpResponseMessage;
-        JsonResponse: JsonObject;
-        IsSucces: Boolean;
-        ResponseText: Text;
-        graph: Record "Microsoft Graph Setup";
-        url: Text;
-        Client: HttpClient;
-        Contents: HttpContent;
-        Response: Text;
-        ResultJtoken: JsonToken;
-        ResultObj: JsonObject;
-        httprequest: HttpRequestMessage;
-        ContentText: Text;
-    begin
-        url := '';
-        graph.Reset();
-        graph.SetRange(Type, graph.Type::Sharepoint);
-        if graph.FindFirst() then begin
-            graph.TestField(Resource);
-            graph.TestField(Host);
-            graph.TestField("Sharepoint Site");
-            url := graph.Resource + '/sites/' + GetSharepointParentID() + '/drive/root:/' + format(DocumentType) + '/';
-            // Contents.WriteFrom(ContentText);
-            Contents.GetHeaders(Headers);
-            Headers.Remove('Content-Type');
-            Headers.Remove('Charset');
-            Headers.Add('Content-Type', 'application/json');
-            httpRequest.GetHeaders(Headers);
-            httpRequest.Content(Contents);
-            httpRequest.Method('GET');
-            client.Clear();
-            Client.SetBaseAddress(url);
-            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
-            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
-            if Client.Get(url, ResponseMessage) then
-                ResponseMessage.Content.ReadAs(Response);
-            if ResponseMessage.IsSuccessStatusCode = false then begin
-                Clear(ResultObj);
-                ResultObj.ReadFrom(Response);
-                ResultObj.get('code', ResultJtoken);
-                Response := ResultJtoken.AsValue().AsText();
-                exit(Response);
-                //returns 'itemNotFound'
-            end;
-            Clear(ResultObj);
-            ResultObj.ReadFrom(Response);
-            ResultObj.get('id', ResultJtoken);
-            Response := ResultJtoken.AsValue().AsText();
-            exit(Response);
-
-        end;
-    end;
-
-    Procedure FolderExists(DocumentType: Enum "Attachment Document Type"): Boolean
-    var
-        JsonObj: JsonObject;
-        HttpClient: HttpClient;
-        Headers: HttpHeaders;
-        RequestMessage: HttpRequestMessage;
-        RequestContent: HttpContent;
-        ResponseMessage: HttpResponseMessage;
-        JsonResponse: JsonObject;
-        IsSucces: Boolean;
-        ResponseText: Text;
-        graph: Record "Microsoft Graph Setup";
-        url: Text;
-        Client: HttpClient;
-        Contents: HttpContent;
-        Response: Text;
-        ResultJtoken: JsonToken;
-        ResultObj: JsonObject;
-        httprequest: HttpRequestMessage;
-        ContentText: Text;
-    begin
-        url := '';
-        graph.Reset();
-        graph.SetRange(Type, graph.Type::Sharepoint);
-        if graph.FindFirst() then begin
-            graph.TestField(Resource);
-            graph.TestField(Host);
-            graph.TestField("Sharepoint Site");
-            url := graph.Resource + '/sites/' + GetSharepointParentID() + '/drive/root:/' + format(DocumentType) + '/';
-            // Contents.WriteFrom(ContentText);
-            Contents.GetHeaders(Headers);
-            Headers.Remove('Content-Type');
-            Headers.Remove('Charset');
-            Headers.Add('Content-Type', 'application/json');
-            httpRequest.GetHeaders(Headers);
-            httpRequest.Content(Contents);
-            httpRequest.Method('GET');
-            client.Clear();
-            Client.SetBaseAddress(url);
-            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
-            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
-            if Client.Get(url, ResponseMessage) then
-                ResponseMessage.Content.ReadAs(Response);
-            if ResponseMessage.IsSuccessStatusCode = false then begin
-                exit(false);
-            end;
-            Clear(ResultObj);
-            ResultObj.ReadFrom(Response);
-            if ResultObj.get('id', ResultJtoken) then
-                exit(true);
-            // Response := ResultJtoken.AsValue().AsText();
-            // exit(Response);
-
-        end;
-    end;
-
-    procedure CreateSharepointFolder(DocumentType: Enum "Attachment Document Type") FolderId: Text
-    var
-        JsonObj: JsonObject;
-        HttpClient: HttpClient;
-        Headers: HttpHeaders;
-        RequestMessage: HttpRequestMessage;
-        RequestContent: HttpContent;
-        ResponseMessage: HttpResponseMessage;
-        JsonResponse: JsonObject;
-        IsSucces: Boolean;
-        JToken: JsonToken;
-        ResponseText: Text;
-        graph: Record "Microsoft Graph Setup";
-        url: Text;
-        Client: HttpClient;
-        Contents: HttpContent;
-        Response: Text;
-        ResultJtoken: JsonToken;
-        ResultObj: JsonObject;
-        httprequest: HttpRequestMessage;
-        ContentText: Text;
-        FolderJobj: JsonObject;
-    begin
-        url := '';
-        graph.Reset();
-        graph.SetRange(Type, graph.Type::Sharepoint);
-        if graph.FindFirst() then begin
-            graph.TestField(Resource);
-            graph.TestField(Host);
-            graph.TestField("Sharepoint Site");
-            url := graph.Resource + '/sites/' + GetSharepointParentID() + '/drive/items/';
-            Clear(JsonObj);
-            JsonObj.Add('name', Format(DocumentType));
-            JsonObj.Add('folder', FolderJobj);
-            JsonObj.Add('@microsoft.graph.conflictBehavior', 'rename');
-            JsonObj.WriteTo(ContentText);
-            Contents.Clear();
-            Contents.WriteFrom(ContentText);
-            Contents.GetHeaders(Headers);
-            Headers.Remove('Content-Type');
-            Headers.Remove('Charset');
-            Headers.Add('Content-Type', 'application/json');
-            httpRequest.GetHeaders(Headers);
-            httpRequest.Content(Contents);
-            httpRequest.Method('GET');
-            client.Clear();
-            Client.SetBaseAddress(url);
-            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
-            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
-            if Client.Post(url, Contents, ResponseMessage) then
-                ResponseMessage.Content.ReadAs(Response);
-            if ResponseMessage.IsSuccessStatusCode = false then
-                Error(Response);
-            Clear(ResultObj);
-            ResultObj.ReadFrom(Response);
-            ResultObj.get('id', ResultJtoken);
-            Response := ResultJtoken.AsValue().AsText();
-            exit(Response);
-        end;
-    end;
-
-    procedure CreateSharepointSubfolder()
-    begin
-
-    end;
-
-    procedure UploadFile(DocumentType: Enum "Attachment Document Type"; DocumentNo: Code[20]; Sharepoint: Record "Sharepoint Documents") ItemId: Text
+    procedure UploadFile(DocumentType: Enum "Attachment Document Type"; DocumentNo: Code[20]; Sharepoint: Record "Document Attachment") ItemId: Text
     var
         JsonObj: JsonObject;
         HttpClient: HttpClient;
@@ -329,6 +84,8 @@ codeunit 52203492 "Sharepoint Integration"
         FileManagement: Codeunit "File Management";
         Size: Decimal;
         SizeToken: JsonToken;
+        ParentId: Text;
+        Attachmenturl: Text;
     begin
         FromFile := '';
         SiteId := '';
@@ -336,21 +93,22 @@ codeunit 52203492 "Sharepoint Integration"
         Size := 0;
         Clear(Stream);
         url := '';
-        if not FolderExists(DocumentType) then
-            CreateSharepointFolder(DocumentType);
+        // if not FolderExists(DocumentType) then
+        //     CreateSharepointFolder(DocumentType);
         graph.Reset();
         graph.SetRange(Type, graph.Type::Sharepoint);
         if graph.FindFirst() then begin
             graph.TestField(Resource);
             graph.TestField(Host);
             graph.TestField("Sharepoint Site");
-            SiteId := GetSharepointParentID();
-            FolderId := GetFolder(DocumentType);
+            //  SiteId := GetSharepointParentID();
+            FolderId := GetFolder(DocumentType, ParentId);
             if UploadIntoStream('Select a File', '', '', FromFile, Stream) then
-                url := graph.Resource + '/sites/' + SiteId + '/drive/items/' + FolderId + ':/' + FromFile + ':/content';
+                url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/items/' + FolderId + ':/' + FromFile + ':/content'
+            else
+                exit;
             Clear(JsonObj);
             Contents.Clear();
-            // Contents.WriteFrom(Base64Convert.ToBase64(Stream));
             Contents.WriteFrom(Stream);
             Contents.GetHeaders(Headers);
             Headers.Remove('Content-Type');
@@ -374,20 +132,267 @@ codeunit 52203492 "Sharepoint Integration"
                 Clear(SizeToken);
                 if ResultObj.Get('Size', SizeToken) then
                     Size := SizeToken.AsValue().AsDecimal();
+                if ResultObj.Get('webUrl', ResultJtoken) then
+                    Attachmenturl := ResultJtoken.AsValue().AsText();
+                if ResultObj.Get('id', ResultJtoken) then
+                    ItemId := ResultJtoken.AsValue().AsText();
                 Sharepoint.Init();
+                //SharePoint.InitFieldsFromRecRef(RecRef);
                 Sharepoint."Item ID" := Response;
                 Sharepoint."Document Type" := DocumentType;
-                Sharepoint.Validate(mimeType, FileManagement.GetExtension(FromFile));
-                Sharepoint.Name := CopyStr(FromFile, 1, MaxStrLen(Sharepoint.Name));
+                Sharepoint.Validate("File Extension", FileManagement.GetExtension(FromFile));
+                Sharepoint."File Name" := CopyStr(FromFile, 1, MaxStrLen(Sharepoint."File Name"));
                 Sharepoint."Folder ID" := FolderId;
-                Sharepoint."Site ID" := SiteId;
+                Sharepoint."Site ID" := graph."Sharepoint Site";
+                SharePoint.webUrl := Attachmenturl;
+                Sharepoint."Attached Date" := CurrentDateTime();
                 Sharepoint.IsFile := true;
                 Sharepoint.Size := Size;
-                Sharepoint."Attached By" := UserId;
-                Sharepoint.createdDateTime := CreateDateTime(Today, Time);
-                Sharepoint.Modify();
+                Sharepoint."Attached By" := UserSecurityId();
+                if Sharepoint."Line No." <> 0 then
+                    Sharepoint.Modify()
+                else begin
+                    Sharepoint.Insert(true);
+                end;
             end;
 
+            exit(Response);
+        end;
+    end;
+    Procedure GetFolder(DocumentType: Enum "Attachment Document Type"; Var ParentId: Text) FolderId: Text
+    var
+        JsonObj: JsonObject;
+        HttpClient: HttpClient;
+        Headers: HttpHeaders;
+        RequestMessage: HttpRequestMessage;
+        RequestContent: HttpContent;
+        ResponseMessage: HttpResponseMessage;
+        JsonResponse: JsonObject;
+        IsSucces: Boolean;
+        ResponseText: Text;
+        graph: Record "Microsoft Graph Setup";
+        SharepointConfigurationSetup: Record "Sharepoint Configuration Setup";
+        url: Text;
+        Client: HttpClient;
+        Contents: HttpContent;
+        Response: Text;
+        ResultJtoken: JsonToken;
+        ResultObj: JsonObject;
+        httprequest: HttpRequestMessage;
+        ContentText: Text;
+        ItemId: Text;
+        ParentObj: JsonObject;
+    begin
+        url := '';
+        graph.Reset();
+        graph.SetRange(Type, graph.Type::Sharepoint);
+        if graph.FindFirst() then begin
+            graph.TestField(Resource);
+            graph.TestField(Host);
+            graph.TestField("Sharepoint Site");
+            graph.TestField("Sharepoint Parent ID");
+            graph.TestField("Sharepoint Parent Name");
+            SharepointConfigurationSetup.Reset();
+            SharepointConfigurationSetup.SetRange("Document Type", DocumentType);
+            if not SharepointConfigurationSetup.FindFirst() then
+                error('Document Type %1 not found in Sharepoint Configuration Setup', DocumentType)
+            else begin
+                SharepointConfigurationSetup.TestField("Parent Folder Name");
+                //SharepointConfigurationSetup.TestField("Subfolder Name");
+                if (SharepointConfigurationSetup."Parent Folder Id" <> '') and (SharepointConfigurationSetup."Subfolder Id" <> '') then begin
+                    ParentId := SharepointConfigurationSetup."Parent Folder Id";
+                    ItemId := SharepointConfigurationSetup."Subfolder Id";
+                    exit(ItemId);
+                end;
+                //if SharepointConfigurationSetup."Subfolder Name" <> '' then
+                url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/root:/' + graph."Sharepoint Parent Name" + '/' + SharepointConfigurationSetup."Parent Folder Name" + '/' + SharepointConfigurationSetup."Subfolder Name";
+                // else
+                //     url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/root:/' + graph."Sharepoint Parent Name" + '/' + SharepointConfigurationSetup."Parent Folder Name";
+
+                ItemId := GetDriveItemid(url, Format(DocumentType), ParentId);
+
+                if ItemId = '' then begin
+                    ItemId := CreateItemFolder(url, Format(DocumentType), ParentId);
+                end;
+                SharepointConfigurationSetup."Parent Folder Id" := ParentId;
+                SharepointConfigurationSetup."Subfolder Id" := ItemId;
+                SharepointConfigurationSetup.Modify(true);
+                exit(ItemId);
+                //exit(url+'/'+format(DocumentType));
+                //   exit(GetDriveItemid(url, ParentId));
+            end;
+        end;
+    end;
+    procedure CreateItemFolder(url: Text; FolderName: Text; Var ParentId: Text): Text
+    var
+        JsonObj: JsonObject;
+        HttpClient: HttpClient;
+        Headers: HttpHeaders;
+        RequestMessage: HttpRequestMessage;
+        RequestContent: HttpContent;
+        ResponseMessage: HttpResponseMessage;
+        JsonResponse: JsonObject;
+        IsSucces: Boolean;
+        JToken: JsonToken;
+        ResponseText: Text;
+        graph: Record "Microsoft Graph Setup";
+        SharepointConfigurationSetup: Record "Sharepoint Configuration Setup";
+        Client: HttpClient;
+        Contents: HttpContent;
+        Response: Text;
+        ResultJtoken: JsonToken;
+        ResultObj: JsonObject;
+        httprequest: HttpRequestMessage;
+        ContentText: Text;
+        FolderJobj: JsonObject;
+        ParentObj: JsonObject;
+    begin
+        graph.Reset();
+        graph.SetRange(Type, graph.Type::Sharepoint);
+        if graph.FindFirst() then begin
+            graph.TestField(Resource);
+            graph.TestField(Host);
+            graph.TestField("Sharepoint Site");
+            graph.TestField("Sharepoint Parent ID");
+            graph.TestField("Sharepoint Parent Name");
+            //  SharepointConfigurationSetup.Reset();
+            //  SharepointConfigurationSetup.SetRange("Document Type", DocType);
+            //SharepointConfigurationSetup.Findfirst();
+            // url := StrSubstNo(CreateFolderUrl, graph."Sharepoint Parent ID", SharepointConfigurationSetup."Parent Folder Id");
+            url := url + ':/children';
+            Clear(JsonObj);
+            JsonObj.Add('name', FolderName);
+            JsonObj.Add('folder', FolderJobj);
+            JsonObj.Add('@microsoft.graph.conflictBehavior', 'rename');
+            JsonObj.WriteTo(ContentText);
+            Contents.Clear();
+            Contents.WriteFrom(ContentText);
+            Contents.GetHeaders(Headers);
+            Headers.Remove('Content-Type');
+            Headers.Remove('Charset');
+            Headers.Add('Content-Type', 'application/json');
+            httpRequest.GetHeaders(Headers);
+            httpRequest.Content(Contents);
+            httpRequest.Method('GET');
+            client.Clear();
+            Client.SetBaseAddress(url);
+            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
+            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
+            if Client.Post(url, Contents, ResponseMessage) then
+                ResponseMessage.Content.ReadAs(Response);
+            if ResponseMessage.IsSuccessStatusCode = false then
+                Error(Response);
+            Clear(ResultObj);
+            ResultObj.ReadFrom(Response);
+            ResultObj.get('id', ResultJtoken);
+            Response := ResultJtoken.AsValue().AsText();
+            ResultObj.get('parentReference', ResultJtoken);
+            ParentObj := ResultJtoken.AsObject();
+            if ParentObj.get('id', ResultJtoken) then
+                ParentId := ResultJtoken.AsValue().AsText();
+            exit(Response);
+        end;
+    end;
+    procedure GetDriveItemid(SiteUrl: Text; FolderId: Text; Var ParentId: Text): Text
+    var
+        JsonObj: JsonObject;
+        HttpClient: HttpClient;
+        Headers: HttpHeaders;
+        RequestMessage: HttpRequestMessage;
+        RequestContent: HttpContent;
+        ResponseMessage: HttpResponseMessage;
+        JsonResponse: JsonObject;
+        IsSucces: Boolean;
+        ResponseText: Text;
+        graph: Record "Microsoft Graph Setup";
+        Client: HttpClient;
+        Contents: HttpContent;
+        Response: Text;
+        ResultJtoken: JsonToken;
+        ResultObj: JsonObject;
+        httprequest: HttpRequestMessage;
+        ContentText: Text;
+        FromFile: Text;
+        url: Text;
+        ParentObj: JsonObject;
+    begin
+        url := SiteUrl;
+        Contents.GetHeaders(Headers);
+        Headers.Remove('Content-Type');
+        Headers.Remove('Charset');
+        Headers.Add('Content-Type', 'application/json');
+        httpRequest.GetHeaders(Headers);
+        httpRequest.Content(Contents);
+        httpRequest.Method('GET');
+        client.Clear();
+        Client.SetBaseAddress(url);
+        Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
+        Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
+        if Client.Get(url, ResponseMessage) then begin
+            ResponseMessage.Content.ReadAs(Response);
+            if ResponseMessage.IsSuccessStatusCode = false then
+                exit('');
+            //Error(Response);
+            Clear(ResultObj);
+            ResultObj.ReadFrom(Response);
+            ResultObj.get('id', ResultJtoken);
+            Response := ResultJtoken.AsValue().AsText();
+            ResultObj.get('parentReference', ResultJtoken);
+            ParentObj := ResultJtoken.AsObject();
+            if ParentObj.get('id', ResultJtoken) then
+                ParentId := ResultJtoken.AsValue().AsText();
+            exit(Response);
+        end;
+    end;
+
+    procedure GetDriveItemid(SiteUrl: Text; Var ParentId: Text): Text
+    var
+        JsonObj: JsonObject;
+        HttpClient: HttpClient;
+        Headers: HttpHeaders;
+        RequestMessage: HttpRequestMessage;
+        RequestContent: HttpContent;
+        ResponseMessage: HttpResponseMessage;
+        JsonResponse: JsonObject;
+        IsSucces: Boolean;
+        ResponseText: Text;
+        graph: Record "Microsoft Graph Setup";
+        Client: HttpClient;
+        Contents: HttpContent;
+        Response: Text;
+        ResultJtoken: JsonToken;
+        ResultObj: JsonObject;
+        httprequest: HttpRequestMessage;
+        ContentText: Text;
+        FromFile: Text;
+        url: Text;
+        ParentObj: JsonObject;
+    begin
+        url := SiteUrl;
+        Contents.GetHeaders(Headers);
+        Headers.Remove('Content-Type');
+        Headers.Remove('Charset');
+        Headers.Add('Content-Type', 'application/json');
+        httpRequest.GetHeaders(Headers);
+        httpRequest.Content(Contents);
+        httpRequest.Method('GET');
+        client.Clear();
+        Client.SetBaseAddress(url);
+        Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
+        Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
+        if Client.Get(url, ResponseMessage) then begin
+            ResponseMessage.Content.ReadAs(Response);
+            if ResponseMessage.IsSuccessStatusCode = false then
+                exit('');
+            //Error(Response);
+            Clear(ResultObj);
+            ResultObj.ReadFrom(Response);
+            ResultObj.get('id', ResultJtoken);
+            Response := ResultJtoken.AsValue().AsText();
+            ResultObj.get('parentReference', ResultJtoken);
+            ParentObj := ResultJtoken.AsObject();
+            if ParentObj.get('id', ResultJtoken) then
+                ParentId := ResultJtoken.AsValue().AsText();
             exit(Response);
         end;
     end;
@@ -447,19 +452,18 @@ codeunit 52203492 "Sharepoint Integration"
                 TempBlob.CreateInStream(Instr);
                 ResponseMessage.Content.ReadAs(Instr);
                 if DownloadFromStream(Instr, 'Downloading', '', '', FileName) then
-                Message('File Downloaded');
+                    Message('File Downloaded');
             end;
             if ResponseMessage.IsSuccessStatusCode = false then begin
                 Error(Response);
             end;
-          
+
 
         end;
     end;
 
-    procedure GetItem(SiteId: Text; Itemid: Text; FileName: Text): Text
+     procedure GetSharepointParentID() Id: Text
     var
-        JsonObj: JsonObject;
         HttpClient: HttpClient;
         Headers: HttpHeaders;
         RequestMessage: HttpRequestMessage;
@@ -477,13 +481,7 @@ codeunit 52203492 "Sharepoint Integration"
         ResultObj: JsonObject;
         httprequest: HttpRequestMessage;
         ContentText: Text;
-        FromFile: Text;
-        Stream: InStream;
-        Base64Convert: Codeunit "Base64 Convert";
-        ContentSecreteText: SecretText;
-        TempOutstream: OutStream;
-        TempBlob: Codeunit "Temp Blob";
-        Instr: InStream;
+        ResponseList: List of [Text];
     begin
         url := '';
         graph.Reset();
@@ -492,11 +490,8 @@ codeunit 52203492 "Sharepoint Integration"
             graph.TestField(Resource);
             graph.TestField(Host);
             graph.TestField("Sharepoint Site");
-            if SiteId = '' then
-                SiteId := GetSharepointParentID();
-            // url := graph.Resource + '/sites/' + SiteId + '/drive/items/' + Itemid + '/content';
-            url := graph.Resource + '/sites/' + SiteId + '/drive/items/' + Itemid;
-            // Contents.WriteFrom(ContentText);
+            // url := graph.Resource + '/sites/' + graph.Host + ':/' + graph."Sharepoint Site";
+            url := graph."Sharepoint Site";
             Contents.GetHeaders(Headers);
             Headers.Remove('Content-Type');
             Headers.Remove('Charset');
@@ -510,20 +505,31 @@ codeunit 52203492 "Sharepoint Integration"
             Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
             if Client.Get(url, ResponseMessage) then
                 ResponseMessage.Content.ReadAs(Response);
-            if ResponseMessage.IsSuccessStatusCode = false then begin
+            if ResponseMessage.IsSuccessStatusCode = false then
                 Error(Response);
-            end;
             Clear(ResultObj);
             ResultObj.ReadFrom(Response);
-            if ResultObj.get('@microsoft.graph.downloadUrl', ResultJtoken) then
-                Response := ResultJtoken.AsValue().AsText();
-
-            exit(Response);
-
+            ResultObj.get('id', ResultJtoken);
+            Response := ResultJtoken.AsValue().AsText();
+            ID := '';
+            ID := SelectStr(2, Response);
+            graph."Sharepoint Parent ID" := Id;
+            graph.Modify();
+            exit(Id);
         end;
     end;
-
-    procedure PreviewItem(SiteId: Text; Itemid: Text; FileName: Text): Text
+    //Upload to applicant folder
+    procedure UploadIntoStreamTest()
+    var
+        FromFile: Text;
+        Stream: InStream;
+        Base64Convert: Codeunit "Base64 Convert";
+    begin
+        if UploadIntoStream('Select a File', '', '', FromFile, Stream) then begin
+            UploadRecruitmentFile(Base64Convert.ToBase64(Stream,false), 'APP123456', FromFile);
+        end;
+    end;
+   procedure UploadRecruitmentFile(Base64File:Text;ApplicantNo:Code[20];FileName:Text): Text
     var
         JsonObj: JsonObject;
         HttpClient: HttpClient;
@@ -547,9 +553,82 @@ codeunit 52203492 "Sharepoint Integration"
         Stream: InStream;
         Base64Convert: Codeunit "Base64 Convert";
         ContentSecreteText: SecretText;
-        TempOutstream: OutStream;
-        TempBlob: Codeunit "Temp Blob";
-        Instr: InStream;
+        SiteId: Text;
+        Attachmenturl : Text;
+        FolderId: Text;
+        ParentId: Text;
+        begin
+            FromFile := '';
+        SiteId := '';
+        FolderId := '';
+        Clear(Stream);
+        url := '';
+        graph.Reset();
+        graph.SetRange(Type, graph.Type::Sharepoint);
+        if graph.FindFirst() then begin
+            graph.TestField(Resource);
+            graph.TestField(Host);
+            graph.TestField("Sharepoint Site");
+            FolderId := GetFolder(ApplicantNo, ParentId);
+            if UploadIntoStream('Select a File', '', '', FromFile, Stream) then
+                url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/items/' + FolderId + ':/' + FromFile + ':/content'
+            else
+                exit;
+            Clear(JsonObj);
+            Contents.Clear();
+            Contents.WriteFrom(Stream);
+            Contents.GetHeaders(Headers);
+            Headers.Remove('Content-Type');
+            Headers.Remove('Charset');
+            Headers.Add('Content-Type', 'text/plain');
+            httpRequest.GetHeaders(Headers);
+            httpRequest.Content(Contents);
+            httpRequest.Method('PUT');
+            client.Clear();
+            Client.SetBaseAddress(url);
+            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
+            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
+            if Client.Put(url, Contents, ResponseMessage) then
+                ResponseMessage.Content.ReadAs(Response);
+            if ResponseMessage.IsSuccessStatusCode = false then
+                Error(Response);
+            Clear(ResultObj);
+            ResultObj.ReadFrom(Response);
+            if ResultObj.get('id', ResultJtoken) then begin
+                Response := ResultJtoken.AsValue().AsText();
+
+                if ResultObj.Get('webUrl', ResultJtoken) then
+                    Attachmenturl := ResultJtoken.AsValue().AsText();
+
+                end;
+            end;
+
+            exit(Response);
+        end;
+
+        Procedure GetFolder(ApplicantNo:Code[20]; Var ParentId: Text) FolderId: Text
+    var
+        JsonObj: JsonObject;
+        HttpClient: HttpClient;
+        Headers: HttpHeaders;
+        RequestMessage: HttpRequestMessage;
+        RequestContent: HttpContent;
+        ResponseMessage: HttpResponseMessage;
+        JsonResponse: JsonObject;
+        IsSucces: Boolean;
+        ResponseText: Text;
+        graph: Record "Microsoft Graph Setup";
+        SharepointConfigurationSetup: Record "Sharepoint Configuration Setup";
+        url: Text;
+        Client: HttpClient;
+        Contents: HttpContent;
+        Response: Text;
+        ResultJtoken: JsonToken;
+        ResultObj: JsonObject;
+        httprequest: HttpRequestMessage;
+        ContentText: Text;
+        ItemId: Text;
+        ParentObj: JsonObject;
     begin
         url := '';
         graph.Reset();
@@ -558,47 +637,18 @@ codeunit 52203492 "Sharepoint Integration"
             graph.TestField(Resource);
             graph.TestField(Host);
             graph.TestField("Sharepoint Site");
-            if SiteId = '' then
-                SiteId := GetSharepointParentID();
-            // url := graph.Resource + '/sites/' + SiteId + '/drive/items/' + Itemid + '/content';
-            url := graph.Resource + '/sites/' + SiteId + '/drive/items/' + Itemid + '/preview';
+            graph.TestField("Sharepoint Parent ID");
+            graph.TestField("Sharepoint Parent Name");
 
-            Clear(JsonObj);
-            JsonObj.Add('Page', '1');
-            JsonObj.WriteTo(ContentText);
-            Contents.WriteFrom(ContentText);
-            Contents.GetHeaders(Headers);
-            Headers.Remove('Content-Type');
-            Headers.Remove('Charset');
-            Headers.Add('Content-Type', 'application/json');
-            httpRequest.GetHeaders(Headers);
-            httpRequest.Content(Contents);
-            httpRequest.Method('GET');
-            client.Clear();
-            Client.SetBaseAddress(url);
-            Client.DefaultRequestHeaders.Add('Charset', 'utf-8');
-            Client.DefaultRequestHeaders.Add('Authorization', GetAccessToken());
-            if Client.Post(url, Contents, ResponseMessage) then
-                ResponseMessage.Content.ReadAs(Response);
-            if ResponseMessage.IsSuccessStatusCode = false then begin
-                Error(Response);
-            end;
-            Clear(ResultObj);
-            ResultObj.ReadFrom(Response);
-            if ResultObj.get('getUrl', ResultJtoken) then
-                Response := ResultJtoken.AsValue().AsText();
-            exit(Response);
+                url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/root:/' + graph."Sharepoint Parent Name" + '/' + ApplicantNo;
 
+                ItemId := GetDriveItemid(url, ApplicantNo, ParentId);
+
+                if ItemId = '' then begin
+                    ItemId := CreateItemFolder(url, ApplicantNo, ParentId);
+                end;
+                exit(ItemId);
         end;
     end;
 
-    var
-        DrivesUrl: Label 'https://graph.microsoft.com/v1.0/drives', Locked = true;
-        DrivesItemsUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/root/children', Comment = '%1 = Drive ID', Locked = true;
-        DrivesChildItemsUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/items/%2/children', Comment = '%1 = Drive ID, %2 = Item ID', Locked = true;
-        UploadUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/items/root:/%2:/content', Comment = '%1 = Drive ID, %2 = File Name', Locked = true;
-        DownloadUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/items/%2/content', Comment = '%1 = Drive ID, %2 = Item ID', Locked = true;
-        DeleteUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/items/%2', Comment = '%1 = Drive ID, %2 = Item ID', Locked = true;
-        CreateFolderUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/items/%2/children', Comment = '%1 = Drive ID, %2 = Item ID', Locked = true;
-        CreateRootFolderUrl: Label 'https://graph.microsoft.com/v1.0/drives/%1/root/children', Comment = '%1 = Drive ID', Locked = true;
 }

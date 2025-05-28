@@ -153,7 +153,7 @@ codeunit 52203472 IanSoftFactory
         LeaveJournal.Validate("Staff No.", EmployeeCode);
         LeaveJournal."Posting Date" := PostingDate;
         LeaveJournal."Leave Type" := LeaveType;
-        
+        LeaveJournal.Validate("Leave Action",LeaveAction);
         LeaveJournal."Document No." := DocNo;
         LeaveJournal."No. of Days" := NoDays;
         LeaveJournal.Description := DescriptionPar;
@@ -435,7 +435,6 @@ codeunit 52203472 IanSoftFactory
     local procedure IanChangeLeaveStatusAfterPosting(LeaveApp: Record "leave Application")
     begin
         LeaveApp.Posted := true;
-        if LeaveApp."Leave Code" = 'SCK' then
             LeaveApp.Status := LeaveApp.Status::Approved;
         LeaveApp.Modify(true);
         Message('Leave Application No. %1 has been successfully posted', LeaveApp."Application No");

@@ -83,6 +83,22 @@ page 52203436 "Appraisal Calendar Card"
                     Applicationarea = all;
                 }
             }
+            group(TargetSettingGuideGrp)
+            {
+                Caption = 'Target Setting Guide';
+                ShowCaption =false;
+                field("Target Setting Guide";TargetSettingGuide)
+                {
+                    Applicationarea = all;
+                    ToolTip = 'This is a guide for setting targets for the appraisal period.';
+                  ExtendedDatatype = RichContent;
+                  MultiLine = true;
+                  trigger OnValidate()
+                  begin
+                    Rec.SetTargetSettingGuide(TargetSettingGuide);
+                  end;
+                }
+            }
         }
     }
 
@@ -128,11 +144,13 @@ page 52203436 "Appraisal Calendar Card"
 
     trigger OnAfterGetRecord()
     begin
+        TargetSettingGuide := Rec.GetTargetSettingGuide();
         IanControlPageAppearance();
     end;
 
     trigger OnOpenPage()
     begin
+         TargetSettingGuide := Rec.GetTargetSettingGuide();
         IanControlPageAppearance();
     end;
 
@@ -141,6 +159,7 @@ page 52203436 "Appraisal Calendar Card"
         AppraisalPeriodEditable: Boolean;
         HrAppraisalManagement: Codeunit "Hr Appraisal Management";
         MidYearAvailable: Boolean;
+        TargetSettingGuide: Text;
 
     local procedure IanControlPageAppearance()
     begin

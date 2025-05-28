@@ -951,6 +951,7 @@ table 52203580 "Job Applications"
                     Rec."Reference No" := JobRequisition."Reference No";
                     Rec."Job Applying For" := JobRequisition."Job Description";
                 end;
+                
                 JobApplicationManagement.ValidateApplicationNo(Rec);
                 JobApplicationManagement.InitsychometricQuestions(Rec);
 
@@ -1008,7 +1009,7 @@ table 52203580 "Job Applications"
         field(90013; "No Of Rejection"; Integer)
         {
             CalcFormula = Count("Shortlist Member Entries" WHERE("Application No" = FIELD("No."),
-                                                                  Status = CONST(Rejected)));
+                                                                  Status = CONST("Not Shortlisted")));
             FieldClass = FlowField;
         }
         field(90014; Preference; Text[50])
@@ -1050,6 +1051,10 @@ table 52203580 "Job Applications"
         field(90022;Ethnicity;Text[50])
         {
             
+        }
+        field(90023;"Application Date"; Date)
+        {
+            DataClassification = ToBeClassified;
         }
     }
 

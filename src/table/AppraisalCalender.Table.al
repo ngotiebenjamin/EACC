@@ -132,6 +132,10 @@ table 52203430 "Appraisal Calender"
         {
             
         }
+        field(22;"Target Setting Guidline"; Blob)
+        {
+            
+        }
     }
 
     keys
@@ -188,6 +192,26 @@ table 52203430 "Appraisal Calender"
                 CurrentLineStartDate := CalcDate(PeriodLength, CurrentLineStartDate);
             end;
         end;
+    end;
+
+     procedure SetTargetSettingGuide(NewTargetSettingGuide: Text)
+    var
+        OutStream: OutStream;
+    begin
+        Clear("Target Setting Guidline");
+        "Target Setting Guidline".CreateOutStream(OutStream, TEXTENCODING::UTF8);
+        OutStream.WriteText(NewTargetSettingGuide);
+        Modify();
+    end;
+
+    procedure GetTargetSettingGuide(): Text
+    var
+        TypeHelper: Codeunit "Type Helper";
+        InStream: InStream;
+    begin
+        CalcFields("Target Setting Guidline");
+        "Target Setting Guidline".CreateInStream(InStream, TEXTENCODING::UTF8);
+        exit(TypeHelper.TryReadAsTextWithSepAndFieldErrMsg(InStream, TypeHelper.LFSeparator(), FieldName("Target Setting Guidline")));
     end;
 }
 
