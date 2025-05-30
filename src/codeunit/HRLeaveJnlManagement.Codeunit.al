@@ -247,7 +247,7 @@ codeunit 52203458 "HR Leave Jnl Management"
         ReleaverDaysOnLeave := 0;
         CurrentDate := LeaveApplication."Start Date";
         while CurrentDate < LeaveApplication."End Date" do begin
-            if (IsEmployeeOnLeave(LeaveApplication.Reliever, CurrentDate)) and (Factory.IsNonWorkingDay(CurrentDate, false, false, false)) then
+            if (IsEmployeeOnLeave(LeaveApplication.Reliever, CurrentDate)) and (Not Factory.IsNonWorkingDay(CurrentDate, false, false, false)) then
                 ReleaverDaysOnLeave := ReleaverDaysOnLeave + 1;
             CurrentDate := CurrentDate + 1;
         end;

@@ -21039,7 +21039,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1841975671 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Closed</source>
+          <source>Draft,Submitted,Approved,Rejected,Closed</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table ShortListing Committee - Field Status - Property OptionCaption</note>
         </trans-unit>
@@ -32808,6 +32808,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Shortlisting Entries - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1250306274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>shortlistingAction</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ShortlistingAction - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 22939641 - Control 2256317303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Global Dimension 1 Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -37442,6 +37447,16 @@
           <source>Shortlisting Committee</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Shortlisting Committee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 21484713 - EnumValue 3494328632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 337701178">
+          <source>Interview Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Attachment Document Type Ext - EnumValue Interview Committee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 21484713 - EnumValue 1780150423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 337701178">
+          <source>Shortlisting Committee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Attachment Document Type Ext - EnumValue Shortlisting Committee - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2741983249 - EnumValue 3870045799 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3986422194">
           <source>Hierachy</source>

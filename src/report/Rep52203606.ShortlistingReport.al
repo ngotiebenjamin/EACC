@@ -107,6 +107,10 @@ report 52203606 "Shortlisting Report"
                 {
 
                 }
+                column(SNo;SNo)
+                {
+                   
+                }
                 dataitem("Job Applications";"Job Applications")
                 {
                     DataItemLink=  "No." = field("Application No.");
@@ -130,7 +134,15 @@ report 52203606 "Shortlisting Report"
                     {
                     }
                 }
+                trigger OnAfterGetRecord()
+                begin
+                    SNo += 1;
+                end;
             }
+            trigger OnPreDataItem()
+            begin
+                SNo := 0;
+            end;
             }
             dataitem("Shortlisting Members";"Shortlisting Members")
             {
@@ -182,6 +194,7 @@ report 52203606 "Shortlisting Report"
         RespCenter: Record "Responsibility Center";
         UserSetup: Record "User Setup";
         StageCode: Code[10];
+        SNo:Integer;
             trigger OnPreReport()
     begin
         if CompanyInfo.get() then begin

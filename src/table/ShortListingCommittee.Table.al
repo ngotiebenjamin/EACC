@@ -55,8 +55,8 @@ table 52203691 "ShortListing Committee"
         field(9; Status; Option)
         {
             
-            OptionCaption = 'New,Closed';
-            OptionMembers = New,Closed;
+            OptionCaption = 'Draft,Submitted,Approved,Rejected,Closed';
+            OptionMembers = Draft,Submitted,Approved,Rejected,Closed;
         }
         field(10; "Pass Mark"; Integer)
         {

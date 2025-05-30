@@ -893,7 +893,7 @@ codeunit 52203473 "Job Application Management"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", IanOnAfterReleaseShortlistingCommittee, '', false,false)]
     local procedure GenerateShortlistEntry(ShortListingCommittee: Record "ShortListing Committee")
     begin
-        IanGenerateShortListEntry(ShortListingCommittee);
+     //   IanGenerateShortListEntry(ShortListingCommittee);
     end;
 
     procedure IanGenerateShortListEntry(ShortListingCommittee: Record "ShortListing Committee")
@@ -1008,16 +1008,16 @@ codeunit 52203473 "Job Application Management"
         end;
     end;
 
-    procedure IanCloseShortlistProcess(ShortListingCommittee: Record "ShortListing Committee")
-    var
-        ShortlistingMembers: Record "Shortlisting Members";
-    begin
-        IanCalculateShortlistEntries(ShortListingCommittee."Requisition No");
-        ShortListingCommittee.Status := ShortListingCommittee.Status::Closed;
-        if ShortListingCommittee.Modify then begin
-            Message('Process Successfuly closed');
-        end;
-    end;
+    // procedure IanCloseShortlistProcess(ShortListingCommittee: Record "ShortListing Committee")
+    // var
+    //     ShortlistingMembers: Record "Shortlisting Members";
+    // begin
+    //     IanCalculateShortlistEntries(ShortListingCommittee."Requisition No");
+    //     ShortListingCommittee.Status := ShortListingCommittee.Status::Closed;
+    //     if ShortListingCommittee.Modify then begin
+    //         Message('Process Successfuly closed');
+    //     end;
+    // end;
 
     procedure IanCalculateShortlistEntries(RequisitionNo: Code[20])
     var

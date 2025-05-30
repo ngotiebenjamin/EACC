@@ -95,6 +95,7 @@ page 52203836 "Shortlisting Committee Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                Visible = false;
 
                 trigger OnAction()
                 begin
@@ -104,20 +105,7 @@ page 52203836 "Shortlisting Committee Card"
                     JobAplicationManagement.IanGenerateShortListEntry(Rec);
                 end;
             }
-            action(Close)
-            {
-                Image = Close;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-
-                trigger OnAction()
-                begin
-                    if not Confirm('Are you sure you want to close the shortlisting process?') then
-                        exit;
-                    JobAplicationManagement.IanCloseShortlistProcess(Rec);
-                end;
-            }
+            
             action(Reopen)
             {
                 Image = ReOpen;

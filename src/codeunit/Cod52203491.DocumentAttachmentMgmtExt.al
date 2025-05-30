@@ -149,4 +149,19 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         DocAttachment."Document Flow Purchase" := RecRef.Number() = Database::"Purchase Header";
         DocAttachment.SaveAttachmentFromStream(varInstream, RecRef, StrSubstNo('%1.pdf', FileName));
     end;
+
+     procedure HasAttachment(TableId:Integer;DocNo: Code[20]; DocType: Enum "Attachment Document Type"):Boolean
+    var
+        DocumentAttachments: Record "Document Attachment";
+    begin
+        DocumentAttachments.Reset();
+        DocumentAttachments.SetRange("Table ID",TableId);
+        DocumentAttachments.SetRange("No.", DocNo);
+        DocumentAttachments.SetRange("Document Type", DocType);
+        if DocumentAttachments.FindSet() then
+            exit(true)
+        else
+            exit(false);
+          
+    end;
 }
