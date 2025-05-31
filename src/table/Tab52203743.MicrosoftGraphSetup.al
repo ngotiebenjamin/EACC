@@ -48,7 +48,7 @@ table 52203743 "Microsoft Graph Setup"
         }
         field(11; "Sharepoint Parent ID"; Text[400])
         {
-            Editable = false;
+            //Editable = false;
         }
         field(12; Resource; Text[100])
         {
@@ -57,6 +57,10 @@ table 52203743 "Microsoft Graph Setup"
         field(13; "Sharepoint Parent Name"; Text[100])
         {
             
+        }
+          field(14; "Sharepoint Sub Parent Id"; Text[200])
+        {
+            Caption = 'Sharepoint Sub -Parent Id';
         }
     }
     keys

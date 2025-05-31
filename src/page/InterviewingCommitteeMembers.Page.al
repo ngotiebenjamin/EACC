@@ -2,6 +2,7 @@ page 52203643 "Interviewing Committee Members"
 {
     PageType = listPart;
     Applicationarea = all;
+    Caption = 'Committee Members';
     SourceTable = "Interviewing Members";
 
     layout
@@ -21,6 +22,11 @@ page 52203643 "Interviewing Committee Members"
                 field("Employee Name"; Rec."Employee Name")
                 {
                     Applicationarea = all;
+                }
+                field(Role; Rec.Role)
+                {
+                    Applicationarea = all;
+                    Caption = 'Role';
                 }
                 field(Status; Rec.Status)
                 {

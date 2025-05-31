@@ -50,4 +50,22 @@ page 52203973 "Job Applicant Referees"
             }
         }
     }
+    actions{
+        area(Processing)
+        {
+            action(Upload)
+            {
+                ApplicationArea = All;
+                Caption = 'Upload';
+                Image = Import;
+                ToolTip = 'Upload Referee Details';
+                trigger OnAction()
+                var
+                    SharepointIntegration: Codeunit "SharePoint Integration";
+                begin
+                   SharepointIntegration.UploadApplicantFile(Rec."Job Applicant No");
+                end;
+            }
+        }
+    }
 }

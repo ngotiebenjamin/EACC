@@ -57,7 +57,7 @@ page 52203652 "Job Applicant Profile"
                 var
                     SharepointIntegration: Codeunit "Sharepoint Integration";
                 begin
-                    SharepointIntegration.UploadIntoStreamTest();
+                     SharepointIntegration.UploadApplicantFile(Rec."No.");
                 end;
             }
         }

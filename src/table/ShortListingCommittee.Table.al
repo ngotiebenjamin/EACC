@@ -179,6 +179,13 @@ table 52203691 "ShortListing Committee"
             No := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Shortlist  Nos.", Today, true);
         end;
     end;
+    trigger OnDelete()
+    begin
+        if Rec."Approval Status" <> Rec."Approval Status"::New then
+            Error('You cannot delete a Shortlisting Committee that has been sent for approval or has been approved.');
+        if Status <> Status::Draft then
+            Error('You cannot delete a Shortlisting Committee that is not in Draft status.');
+    end;
 
     var
         JobRequisition: Record "Job Requisition";

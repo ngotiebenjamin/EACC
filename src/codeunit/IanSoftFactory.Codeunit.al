@@ -2016,10 +2016,16 @@ codeunit 52203472 IanSoftFactory
                 footer += CompanyInfo."Address 2" + '<br>';
             if CompanyInfo.City <> '' then
                 footer += CompanyInfo.City + '<br>';
-            if CompanyInfo."Phone No." <> '' then
-                footer += CompanyInfo."Phone No." + ' ';
+            if CompanyInfo."Telephone No." <> '' then
+                footer +='Tel: '+CompanyInfo."Telephone No." + '<br>';
+            if (CompanyInfo."Phone No." <> '') and (CompanyInfo."Phone No. 2" <> '') then
+                footer += 'Mobile: '+ CompanyInfo."Phone No." + ' ; ' + CompanyInfo."Phone No. 2" + '<br>';
+            if (CompanyInfo."Phone No." <> '') and (CompanyInfo."Phone No. 2" = '' ) then
+                footer += 'Mobile: '+ CompanyInfo."Phone No." + '<br>';
             if CompanyInfo."E-Mail" <> '' then
-                footer += CompanyInfo."E-Mail";
+                footer += 'Email: '+ CompanyInfo."E-Mail" + '<br>';
+            // if CompanyInfo."Home Page" <> '' then
+            //     footer += 'Website: ' + CompanyInfo."Home Page";
         end;
         if Automated then
         footer += '<br><i> This is an automated email. Please do not reply to this email</i>.';

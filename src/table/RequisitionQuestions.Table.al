@@ -1,24 +1,30 @@
 table 52203681 "Requisition Questions"
 {
-
+    LookupPageId = "Requisition Questions";
+    DrillDownPageId = "Requisition Questions";
     fields
     {
         field(1; "Requisition No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Line No"; Integer)
         {
             AutoIncrement = true;
-            DataClassification = CustomerContent;
+            
         }
         field(3; Question; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
-        field(4; Score; Decimal)
+        field(4; Weight; Decimal)
         {
-            DataClassification = CustomerContent;
+            
+        }
+        field(5;Category; Text[50])
+        {
+            Caption = 'Category';
+            TableRelation = "Interview Question Category";
         }
     }
 
@@ -31,6 +37,14 @@ table 52203681 "Requisition Questions"
 
     fieldgroups
     {
+        fieldgroup(Brick; "Requisition No",  Question, Weight, Category)
+        {
+            Caption = 'Brick';
+        }
+        fieldgroup(Dropdown; "Requisition No", Question, Weight, Category)
+        {
+            Caption = 'Dropdown';
+        }
     }
 }
 

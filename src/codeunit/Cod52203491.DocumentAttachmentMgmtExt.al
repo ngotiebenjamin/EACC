@@ -8,6 +8,8 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         LeaveApplication: Record "leave Application";
         TrainingApp: Record "Training Application";
         TrainingEvaluation: Record "Training Evaluation";
+        ShortlistingCommittee: Record "ShortListing Committee";
+        InterviewingCommittee: Record "Interviewing Committee";
     begin
         case DocumentAttachment."Table ID" of
           
@@ -42,6 +44,18 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     RecRef.Open(DATABASE::"Training Evaluation");
                     if TrainingEvaluation.Get(DocumentAttachment."No.") then
                      RecRef.GetTable(TrainingEvaluation);
+                end;
+                Database::"ShortListing Committee":
+                begin
+                    RecRef.Open(DATABASE::"ShortListing Committee");
+                    if ShortlistingCommittee.Get(DocumentAttachment."No.") then
+                        RecRef.GetTable(ShortlistingCommittee);
+                end;
+                Database::"Interviewing Committee":
+                begin
+                    RecRef.Open(DATABASE::"Interviewing Committee");
+                    if InterviewingCommittee.Get(DocumentAttachment."No.") then
+                        RecRef.GetTable(InterviewingCommittee);
                 end;
         end;
     end;
@@ -78,6 +92,20 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     RecNo := FieldRef.Value;
                     DocumentAttachment.SetRange("No.", RecNo);
                 end;
+                Database::"ShortListing Committee":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                    DocumentAttachment.SetRange("Document Type", Enum::"Attachment Document Type"::"Shortlisting Committee");
+                end;
+                Database::"Interviewing Committee":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                    DocumentAttachment.SetRange("Document Type", Enum::"Attachment Document Type"::"Interview Committee");
+                end;
         end;
     end;
 
@@ -87,6 +115,7 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         FieldRef: FieldRef;
         RecNo: Code[20];
         LineNo: Integer;
+        AttachmentDocumentType: Enum "Attachment Document Type";
     begin
         DocumentAttachment.Validate("Table ID", RecRef.Number);
         case RecRef.Number of
@@ -107,6 +136,20 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     FieldRef := RecRef.Field(1);
                     RecNo := FieldRef.Value;
                     DocumentAttachment.Validate("No.", RecNo);
+                end;
+                Database::"ShortListing Committee":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                    DocumentAttachment.Validate("Document Type", AttachmentDocumentType::"Shortlisting Committee");
+                end;
+                Database::"Interviewing Committee":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                    DocumentAttachment.Validate("Document Type", AttachmentDocumentType::"Interview Committee");
                 end;
         end;
     end;

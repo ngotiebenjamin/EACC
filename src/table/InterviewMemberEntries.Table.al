@@ -7,45 +7,45 @@ table 52203570 "Interview Member Entries"
     {
         field(1; "Interview No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(2; "Applicant No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(3; "Profile No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(4; "Member No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(5; "Member Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(6; "Applicant Name"; Text[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Position Description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; Status; Option)
         {
-            DataClassification = CustomerContent;
-            OptionCaption = 'New,Shortlisted,Rejected';
-            OptionMembers = New,Shortlisted,Rejected;
+            
+            OptionCaption = 'New,Shortlisted,Nullified';
+            OptionMembers = New,Shortlisted,Nullified;
         }
         field(9; Question; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(10; Score; Decimal)
         {
-            DataClassification = CustomerContent;
+            
             
             trigger OnValidate()
             begin
@@ -55,15 +55,15 @@ table 52203570 "Interview Member Entries"
         }
         field(11; "Maximum Score"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(12; "Line No"; Integer)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; Rating; Text[50])
         {
-            DataClassification = CustomerContent;
+            
 
             trigger OnLookup()
             begin
@@ -83,7 +83,7 @@ table 52203570 "Interview Member Entries"
         }
         field(14; "Overall Comments"; Text[300])
         {
-            DataClassification = CustomerContent;
+            
         }
     }
 

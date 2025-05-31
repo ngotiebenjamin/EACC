@@ -149,6 +149,8 @@ table 52203803 "R. Shortlisting Criteria"
     begin
         if Rec.Initialized then
             Error('You cannot delete a stage that has been initialized.');
+        if Rec.Completed then
+            Error('You cannot delete a stage that has been completed.');
     end;
 
     var

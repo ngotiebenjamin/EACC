@@ -12,7 +12,7 @@ page 52203903 "MS Graph Setup"
         {
             group(General)
             {
-                field("Type"; Rec."Type")
+                 field("Type"; Rec."Type")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Type field.';
@@ -62,6 +62,11 @@ page 52203903 "MS Graph Setup"
                     ApplicationArea = All;
                 }
                 field("Sharepoint Parent Name"; Rec."Sharepoint Parent Name")
+                {
+
+                    ApplicationArea = All;
+                }
+                field("Sharepoint Sub Parent Id"; Rec."Sharepoint Sub Parent Id")
                 {
                     ApplicationArea = All;
                 }

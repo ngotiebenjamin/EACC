@@ -872,7 +872,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71002; "Personal E-mail"; Text[70])
         {
+             ExtendedDatatype = EMail;
 
+            trigger OnValidate()
+            var
+                MailManagement: Codeunit "Mail Management";
+            begin
+                MailManagement.ValidateEmailAddressField("E-Mail");
+            end;
         }
         field(71003; "Reimbursed Leave Days"; Decimal)
         {

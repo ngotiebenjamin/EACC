@@ -40,6 +40,7 @@ page 52203836 "Shortlisting Committee Card"
                 field("Pass Mark"; Rec."Pass Mark")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
@@ -83,6 +84,27 @@ page 52203836 "Shortlisting Committee Card"
                 SubPageLink ="Shortlist No." = FIELD(No);
             }
         }
+         area(factboxes)
+        {
+            part("Attached Documents"; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = const(Database::"ShortListing Committee"),
+                "Document Type" = const("Shortlisting Committee"),
+                              "No." = field(No);
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = RecordLinks;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = Notes;
+                Visible = true;
+            }
+        }
     }
 
     actions
@@ -105,13 +127,76 @@ page 52203836 "Shortlisting Committee Card"
                     JobAplicationManagement.IanGenerateShortListEntry(Rec);
                 end;
             }
-            
+            action(SubmitShortlistingToCEO)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Submit Shortlisting to CEO';
+                Image = SendTo;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = SubmitVisible;
+                ToolTip = 'Submit the shortlisting process to the CEO for approval.';
+
+                trigger OnAction()
+                var
+                    ShortlistingManagement: Codeunit "Shortlisting Management";
+                begin
+                    if not Confirm('Are you sure you want to submit the shortlisting process to the CEO?') then
+                        exit;
+
+                    ShortlistingManagement.SubmitShortlistingToCEO(Rec.No);
+                end;
+            }
+            action(ApproveShortlisting)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Approve Shortlisting';
+                Image = Approve;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = CEOApprovalVisible;
+                ToolTip = 'Approve the shortlisting process.';
+
+                trigger OnAction()
+                var
+                    ShortlistingManagement: Codeunit "Shortlisting Management";
+                begin
+                    if not Confirm('Are you sure you want to approve the shortlisting process?') then
+                        exit;
+
+                    ShortlistingManagement.ApproveShortlisting(Rec.No);
+                end;
+            }
+            action(RejectShortlisting)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Reject Shortlisting';
+                Image = Reject;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = CEOApprovalVisible;
+                ToolTip = 'Reject the shortlisting process.';
+
+                trigger OnAction()
+                var
+                    ShortlistingManagement: Codeunit "Shortlisting Management";
+                begin
+                    if not Confirm('Are you sure you want to reject the shortlisting process?') then
+                        exit;
+
+                    ShortlistingManagement.RejectShortlisting(Rec.No);
+                end;
+            }
             action(Reopen)
             {
                 Image = ReOpen;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                Visible =false;
 
                 trigger OnAction()
                 begin
@@ -135,6 +220,24 @@ page 52203836 "Shortlisting Committee Card"
                     ShortlistingCommittee.Reset();
                     ShortlistingCommittee.SetRange("No", Rec."No");
                     Report.Run(Report::"Shortlisting Report",true,true, ShortlistingCommittee);
+                end;
+            }
+             action("Detailed Shortlisting Report")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Detailed Shortlisting Report';
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ShortlistingCommittee: Record "ShortListing Committee";
+                begin
+                    ShortlistingCommittee.Reset();
+                    ShortlistingCommittee.SetRange("No", Rec."No");
+                    Report.Run(Report::"Detailed Shortlisting Report",true,true, ShortlistingCommittee);
                 end;
             }
              group("Request Approval")
@@ -286,6 +389,8 @@ page 52203836 "Shortlisting Committee Card"
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;
         OpenEditable: Boolean;
+            SubmitVisible: Boolean;
+            CEOApprovalVisible: Boolean;
 
 
     trigger OnAfterGetCurrRecord()
@@ -314,7 +419,36 @@ page 52203836 "Shortlisting Committee Card"
         if Rec."Approval Status" <> Rec."Approval Status"::New then begin
             OpenEditable := false;
         end;
-       // OpenEditable := true;
+        if Rec.Status = Rec.Status::Approved then
+            SubmitVisible := true
+        else
+            SubmitVisible := false;
+        if Rec.Status = Rec.Status::Draft then
+            SubmitVisible := true
+        else
+            SubmitVisible := false;
+        case Rec.Status of
+            Rec.Status::Rejected,
+            Rec.Status::Draft:
+                begin
+                    SubmitVisible := true;
+                    CEOApprovalVisible := false;
+                end;
+            Rec.Status::Submitted:
+                begin
+                    CEOApprovalVisible := true;
+                    SubmitVisible := false;
+                    CurrPage.Editable(false);
+                end;
+            Rec.Status::Approved:
+                begin
+                    OpenEditable := false;
+                    CEOApprovalVisible := false;
+                    CurrPage.Editable(false);
+                end;
+        end;
+
+        // OpenEditable := true;
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);

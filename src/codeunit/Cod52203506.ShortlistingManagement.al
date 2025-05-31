@@ -754,9 +754,9 @@ EdLevel: Integer;
             Error('Shortlisting Committee %1 is not approved', ShortlistingCommitteeNo);
         if not CustomDocumentAttachment.HasAttachment(ShortlistingCommittee.RecordId.TableNo, ShortlistingCommittee.No,AttachmentDocumentType::"Shortlisting Committee") then
             Error('Shortlisting Committee %1 does not have any attachments. Please attach the committee minutes to proceed', ShortlistingCommitteeNo);
-
         ShortlistingCommittee.Status := ShortlistingCommittee.Status::Submitted;
         ShortlistingCommittee.Modify(true);
+        NotifyCEOOnShortlistingSubmission(ShortlistingCommittee);
     end;
 
     local Procedure NotifyCEOOnShortlistingSubmission(ShortlistingCommittee: Record "Shortlisting Committee")
@@ -768,20 +768,27 @@ EdLevel: Integer;
         Body: Text;
          RecRef: RecordRef;
          Outs: OutStream;
+        fref: FieldRef;
         DocStream: InStream;
+        RecRefb: RecordRef;
+        Outsb: OutStream;
+        frefb: FieldRef;
+        DocStreamb: InStream;
         CCRecepient: List of [Text];
         BCCRecepient: List of [Text];
         ToRecepient: List of [Text];
         EmpHOD: Record Employee;
         EmailMessage: Codeunit "Email Message";
-         UserSetup: Record "User Setup";
-        fref: FieldRef;
+        UserSetup: Record "User Setup";
         Mail: Codeunit Email;
            TempBlob: Codeunit "Temp Blob";
         ShortlistingCommitteeMembers: Record "Shortlisting Members";
         OrganisationManagement: Codeunit "Organisation Management";
         CEO:Code[20];
         SNo: Integer;
+        BaseUrl: Text;
+        PageManagement: Codeunit "Page Management";
+        PageRecRef: RecordRef;
     begin
        CEO:= OrganisationManagement.GetExecutiveHeadEmpNo();
        Emp.Get(CEO);
@@ -790,43 +797,51 @@ EdLevel: Integer;
 
         ToRecepient.Add(Emp."Company E-Mail");
         Subject := StrSubstNo('Shortlisting Committee %1 has been submitted for your Review and approval', ShortlistingCommittee.No);
-        Body := StrSubstNo('Dear %1,<br><br>The shortlisting committee %2 has submitted their shortlisting report for your review and approval.');
-        Body += 'Details:<br><br>Shortlisting Committee No: '+ ShortlistingCommittee.No + '<br>';
+        Body := StrSubstNo('Dear %1,<br><br>The shortlisting committee %2 has submitted their shortlisting report for your review and approval.', Emp.FullName(), ShortlistingCommittee.No);
+        Body += ' Details:<br><br>Shortlisting Committee No: ' + ShortlistingCommittee.No + '<br>';
         Body += 'Requisition No: ' + ShortlistingCommittee."Requisition No" + '<br>';
         Body += 'Job Position: ' + ShortlistingCommittee."Job Description" + '<br>';
         Body += 'Requisition Reason: ' + ShortlistingCommittee."Requisition Purpose" + '<br>';
-        Body += 'Committee Sitting Dates: Start Date: ' + Format(ShortlistingCommittee."Start Date") + '- End Date: ' + Format(ShortlistingCommittee."End Date") + '<br>';
-        Body += 'Committee Members: <br>';
+        Body += 'Committee Sitting Dates: Start Date: ' + Format(ShortlistingCommittee."Start Date") + '- End Date: ' + Format(ShortlistingCommittee."End Date") + '<br><br>';
+        Body += 'Committee Members: <br><br>';
         SNo :=0;
         ShortlistingCommitteeMembers.Reset();
-        ShortlistingCommitteeMembers.SetRange("Commitee No", ShortlistingCommittee.No);
+        ShortlistingCommitteeMembers.SetRange("ShortList No", ShortlistingCommittee.No);
         if ShortlistingCommitteeMembers.FindSet() then begin
             repeat
             SNo += 1;
-            Body += Format(SNo) + '. ' + ShortlistingCommitteeMembers."Employee Name" +  ' '+ format(ShortlistingCommitteeMembers.Role) + '<br>';
+                Body += Format(SNo) + '. ' + ShortlistingCommitteeMembers."Employee Name" + ' - <b>' + format(ShortlistingCommitteeMembers.Role) + '</b><br>';
             until ShortlistingCommitteeMembers.Next() = 0;
         end;
 
-        Body += 'Attached is the shortlisting report for your review.<br>';
-
-        Body += 'Click here to approve '+ '<a href="https://your-dynamics-url/approve?committee=' + ShortlistingCommittee.No + '">Approve</a> or ';
-        Body += '<a href="https://your-dynamics-url/reject?committee=' + ShortlistingCommittee.No + '">Reject</a> the shortlisting committee report.<br>';
+        Body += '<br><br>Attached is the shortlisting report for your review.<br>';
+        PageRecRef := ShortlistingCommittee.RecordId.GetRecord();
+        BaseUrl := PageManagement.GetWebUrl(PageRecRef, Page::"Shortlisting Committee Card");
+        Body += 'Click here to ' + '<a href="' + BaseUrl + '">Approve</a> or ';
+        Body += '<a href="' + BaseUrl + '">Reject</a> the shortlisting committee report.<br>';
 
         Body += IansoftFactory.GetHRMailFooter(false);
-
         EmailMessage.Create(ToRecepient,Subject, Body,true, CCRecepient, BCCRecepient);
         TempBlob.CreateOutStream(Outs);
         RecRef.Open(Database::"ShortListing Committee");
         fref := RecRef.field(1);
         fref.setrange(ShortlistingCommittee."No");
-        Report.SaveAs(Report::"Overtime Summary Template", '', ReportFormat::Pdf, Outs, RecRef);
+        Report.SaveAs(Report::"Shortlisting Report", '', ReportFormat::Pdf, Outs, RecRef);
         TempBlob.CreateInStream(DocStream);
         EmailMessage.AddAttachment(StrSubstNo('%1 Shortlisting Report.pdf', ShortlistingCommittee."No"), 'pdf', DocStream);
-        mail.send(EmailMessage);
+        //RecRef.Open(Database::"Shortlisting Committee");
+        //frefb := RecRefb.field(1);
+        // frefb.setrange(ShortlistingCommittee."No");
+        Report.SaveAs(Report::"Detailed Shortlisting Report", '', ReportFormat::Pdf, Outs, RecRef);
+        TempBlob.CreateInStream(DocStreamb);
+        EmailMessage.AddAttachment(StrSubstNo('%1 Detailed Shortlisting Report.pdf', ShortlistingCommittee."No"), 'pdf', DocStreamb);
+        Mail.send(EmailMessage);
+        RecRef.Close();
     end;
 
     procedure ApproveShortlisting(CommitteeNo: Code[20])
     var
+        Notificationav: Codeunit "Notification Management";
         ShortlistingCommittee: Record "Shortlisting Committee";
         ShortlistingCommitteeMembers: Record "Shortlisting Members";
          Subject: Text;
@@ -842,12 +857,15 @@ EdLevel: Integer;
         IanSoftFactory: Codeunit IanSoftFactory;
         EmailMessage: Codeunit "Email Message";
         Mail: Codeunit Email;
+        HRO: Record Employee;
+        HRSetup: Record "Human Resources Setup";
         begin
-            Clear(ToRecepient);
+        Clear(ToRecepient);
             Clear(CCRecepient);
             Clear(BCCRecepient);
-            //Send Email to chairperson, cc secretary and members
-            ShortlistingCommittee.Reset();
+
+        //Send Email to chairperson, cc secretary and members
+        ShortlistingCommittee.Reset();
             ShortlistingCommittee.SetRange(No, CommitteeNo);
             if not ShortlistingCommittee.FindFirst() then
                 Error('Shortlisting Committee %1 does not exist', CommitteeNo);
@@ -855,8 +873,9 @@ EdLevel: Integer;
                 Error('Shortlisting Committee %1 is not in a state to be approved', CommitteeNo);
             ShortlistingCommittee.Status := ShortlistingCommittee.Status::Approved;
             ShortlistingCommittee.Modify();
+            MoveCandidatesToInterview(ShortlistingCommittee);
             ShortlistingCommitteeMembers.Reset();
-            ShortlistingCommitteeMembers.SetRange("Commitee No", CommitteeNo);
+        ShortlistingCommitteeMembers.SetRange("ShortList No", CommitteeNo);
             ShortlistingCommitteeMembers.SetRange(Role, ShortlistingCommitteeMembers.Role::Chairperson);
             if ShortlistingCommitteeMembers.FindFirst() then begin
                 Chairperson := ShortlistingCommitteeMembers."Commitee No";
@@ -884,22 +903,42 @@ EdLevel: Integer;
             Body += IanSoftFactory.GetHRMailFooter(true);
             Subject := StrSubstNo('Shortlisting Committee %1 has been approved', ShortlistingCommittee.No);
                         ShortlistingCommitteeMembers.Reset();
-            ShortlistingCommitteeMembers.SetRange("Commitee No", CommitteeNo);
+        ShortlistingCommitteeMembers.SetRange("ShortList No", CommitteeNo);
             ShortlistingCommitteeMembers.Setfilter(Role,'<>%1', ShortlistingCommitteeMembers.Role::Chairperson);
             if ShortListingCommitteeMembers.FindSet() then begin
                 repeat
                     if ShortlistingCommitteeMembers."Employee Name" <> '' then begin
-                        Emp.Get(ShortlistingCommitteeMembers."Employee Name");
+                        Emp.Get(ShortlistingCommitteeMembers."Commitee No");
                         if Emp."Company E-Mail" <> '' then
                             CCRecepient.Add(Emp."Company E-Mail");
                     end;
                 until ShortlistingCommitteeMembers.Next() = 0;
             end;
+        HRSetup.Get();
+        if HRSetup."Recruitment HRO" <> '' then begin
+            HRO.Get(HRSetup."Recruitment HRO");
+            BCCRecepient.Add(HRO."Company E-Mail");
+        end;
             EmailMessage.Create(ToRecepient, Subject, Body, true, CCRecepient, BCCRecepient);
             Mail.Send(EmailMessage);
         end;
 
-        Procedure RejectShortlisting(CommitteeNo: Code[20])
+        local procedure MoveCandidatesToInterview(ShortlistingCommittee: Record "Shortlisting Committee")
+        var
+        JobApplication: Record "Job Applications";
+        begin
+            JobApplication.Reset();
+            JobApplication.SetRange("Requisition No",ShortlistingCommittee."Requisition No");
+            JobApplication.SetRange("Job Application status",JobApplication."Job Application status"::Shortlisted);
+            if JobApplication.FindSet() then begin
+                repeat
+                JobApplication."Job Application status" := JobApplication."Job Application status"::Interview;
+                JobApplication.Modify();
+                until JobApplication.Next() =0;
+            end;
+        end;
+
+    Procedure RejectShortlisting(CommitteeNo: Code[20])
     var
         ShortlistingCommittee: Record "Shortlisting Committee";
         ShortlistingCommitteeMembers: Record "Shortlisting Members";
@@ -912,6 +951,7 @@ EdLevel: Integer;
         BCCRecepient: List of [Text];
         EmailMessage: Codeunit "Email Message";
         Mail: Codeunit Email;
+        ShortlistMemberEntries: Record "Shortlist Member Entries";
     begin
         Clear(ToRecepient);
         Clear(CCRecepient);
@@ -925,17 +965,26 @@ EdLevel: Integer;
             Error('Shortlisting Committee %1 is not in a state to be rejected', CommitteeNo);
         ShortlistingCommittee.Status := ShortlistingCommittee.Status::Rejected;
         ShortlistingCommittee.Modify();
+        ShortlistMemberEntries.Reset();
+        ShortlistMemberEntries.SetRange("Shortlist No", CommitteeNo);
+        if ShortlistMemberEntries.FindSet() then begin
+            repeat
+                ShortListMemberEntries."Status" := ShortlistMemberEntries.Status::Nullified;
+                // ShortListMemberEntries."Rejection Comments" := 'Shortlisting Committee has been rejected by the CEO';
+                ShortListMemberEntries.Modify();
+            until ShortlistMemberEntries.Next() = 0;
+        end;
         ShortlistingCommitteeMembers.Reset();
-        ShortlistingCommitteeMembers.SetRange("Commitee No", CommitteeNo);
+        ShortlistingCommitteeMembers.SetRange("ShortList No", CommitteeNo);
         ShortlistingCommitteeMembers.SetRange(Role, ShortlistingCommitteeMembers.Role::Chairperson);
         if ShortlistingCommitteeMembers.FindFirst() then begin
-            Emp.Get(ShortlistingCommitteeMembers."Employee Name");
+            Emp.Get(ShortlistingCommitteeMembers."Commitee No");
             if Emp."Company E-Mail" = '' then
                 Error('Chairperson %1 does not have a company email address. Please update the employee record before proceeding', Emp.FullName());
             ToRecepient.Add(Emp."Company E-Mail");
         end else
             Error('Shortlisting Committee %1 does not have a chairperson assigned', CommitteeNo);
-        Body := StrSubstNo('Dear %1,<br><br>The shortlisting committee %2 has been rejected by the CEO. The committee members are advised to review the committee minutes and resubmit for approval.',
+        Body := StrSubstNo('Dear %1,<br><br>The shortlisting committee %2 has been rejected by the CEO. The committee members are advised to review the process and resubmit for approval.',
             Emp.FullName(), ShortlistingCommittee.No);
         Body += '<br><br>Details:<br><br>';
         Body += 'Shortlisting Committee No: ' + ShortlistingCommittee.No + '<br>';
@@ -952,12 +1001,12 @@ EdLevel: Integer;
         Body += IanSoftFactory.GetHRMailFooter(true);
         Subject := StrSubstNo('Shortlisting Committee %1 has been rejected', ShortlistingCommittee.No);
         ShortlistingCommitteeMembers.Reset();
-        ShortlistingCommitteeMembers.SetRange("Commitee No", CommitteeNo);
+        ShortlistingCommitteeMembers.SetRange("ShortList No", CommitteeNo);
         ShortlistingCommitteeMembers.Setfilter(Role,'<>%1', ShortlistingCommitteeMembers.Role::Chairperson);
         if ShortlistingCommitteeMembers.FindSet() then begin
             repeat
                 if ShortlistingCommitteeMembers."Employee Name" <> '' then begin
-                    Emp.Get(ShortlistingCommitteeMembers."Employee Name");
+                    Emp.Get(ShortlistingCommitteeMembers."Commitee No");
                     if Emp."Company E-Mail" <> '' then
                         CCRecepient.Add(Emp."Company E-Mail");
                 end;
@@ -966,5 +1015,318 @@ EdLevel: Integer;
         EmailMessage.Create(ToRecepient, Subject, Body, true, CCRecepient, BCCRecepient);
         Mail.Send(EmailMessage);
     end;
+    /************************************Ends Shortlisting*****************************/
+    /************************************Start Interviewing*********************************/
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", 'OnBeforesendInterviewCommitteeForApproval', '', false, false)]
+    local procedure OnBeforesendInterviewCommitteeForApproval(var InterviewCommittee: Record "Interviewing Committee")
+    var
+        InterviewingMembers: Record "Interviewing Members";
+        ChairExists: Boolean;
+        SecretaryExists: Boolean;
+    begin
+        if InterviewCommittee."Approval Status" <> InterviewCommittee."Approval Status"::New then
+            Error('You cannot send an Interviewing Committee that has already been sent for approval or has been approved.');
+        // Check if all members have been assigned roles
+        InterviewingMembers.Reset();
+        InterviewingMembers.SetRange("Interview No", InterviewCommittee.No);
+        if InterviewingMembers.FindSet() then begin
+            ChairExists := false;
+            SecretaryExists := false;
+            repeat
+                if InterviewingMembers.Role = InterviewingMembers.Role::Chairperson then
+                    ChairExists := true;
+                if InterviewingMembers.Role = InterviewingMembers.Role::Secretary then
+                    SecretaryExists := true;
+            until InterviewingMembers.Next() = 0;
+
+            if not ChairExists then
+                Error('You must assign a chairperson to the interview committee before sending it for approval.');
+            if not SecretaryExists then
+                Error('You must assign a secretary to the interview committee before sending it for approval.');
+        end else
+            Error('You must assign members to the interview committee before sending it for approval.');
+    end;
+
+    procedure SubmitInterviewingCommitteeToCEO(InterviewingCommitteeNo: Code[20])
+    var
+        OrganisationManagement: Codeunit "Organisation Management";
+        InterviewingCommittee: Record "Interviewing Committee";
+        Recepient: List of [Text];
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+        CustomDocumentAttachment: Codeunit "Document Attachment Mgmt Ext";
+        AttachmentDocumentType: Enum "Attachment Document Type";
+    begin
+        InterviewingCommittee.Reset();
+        InterviewingCommittee.SetRange(No, InterviewingCommitteeNo);
+        InterviewingCommittee.FindFirst();
+        IF InterviewingCommittee."Approval Status" <> InterviewingCommittee."Approval Status"::Approved then
+            Error('Interviewing Committee %1 is not approved', InterviewingCommitteeNo);
+        if not CustomDocumentAttachment.HasAttachment(InterviewingCommittee.RecordId.TableNo, InterviewingCommittee.No, AttachmentDocumentType::"Interview Committee") then
+            Error('Interviewing Committee %1 does not have any attachments. Please attach the committee minutes to proceed', InterviewingCommitteeNo);
+        InterviewingCommittee.Status := InterviewingCommittee.Status::Submitted;
+        InterviewingCommittee.Modify(true);
+        NotifyCEOOnInterviewSubmission(InterviewingCommittee);
+    end;
+
+    local procedure NotifyCEOOnInterviewSubmission(InterviewingCommittee: Record "Interviewing Committee")
+    var
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+        InterviewingReport: Report "Interviewing Report";
+        Subject: Text;
+        Body: Text;
+        RecRef: RecordRef;
+        Outs: OutStream;
+        fref: FieldRef;
+        DocStream: InStream;
+        RecRefb: RecordRef;
+        Outsb: OutStream;
+        frefb: FieldRef;
+        DocStreamb: InStream;
+        CCRecepient: List of [Text];
+        BCCRecepient: List of [Text];
+        ToRecepient: List of [Text];
+        EmpHOD: Record Employee;
+        EmailMessage: Codeunit "Email Message";
+        UserSetup: Record "User Setup";
+        Mail: Codeunit Email;
+        TempBlob: Codeunit "Temp Blob";
+        InterviewingCommitteeMembers: Record "Interviewing Members";
+        OrganisationManagement: Codeunit "Organisation Management";
+        CEO: Code[20];
+        SNo: Integer;
+        BaseUrl: Text;
+        PageManagement: Codeunit "Page Management";
+        PageRecRef: RecordRef;
+    begin
+        CEO := OrganisationManagement.GetExecutiveHeadEmpNo();
+        Emp.Get(CEO);
+        if Emp."Company E-Mail" = '' then
+            Error('CEO %1 does not have a company email address. Please update the employee record before proceeding', Emp.FullName());
+
+        ToRecepient.Add(Emp."Company E-Mail");
+        Subject := StrSubstNo('Interviewing Committee %1 has been submitted for your Review and approval', InterviewingCommittee.No);
+        Body := StrSubstNo('Dear %1,<br><br>The interviewing committee %2 has submitted their interview report for your review and approval.', Emp.FullName(), InterviewingCommittee.No);
+        Body += ' Details:<br><br>Interviewing Committee No: ' + InterviewingCommittee.No + '<br>';
+        Body += 'Requisition No: ' + InterviewingCommittee."Requisition No" + '<br>';
+        Body += 'Job Position: ' + InterviewingCommittee."Job Description" + '<br>';
+        Body += 'Requisition Reason: ' + InterviewingCommittee."Requisition Purpose" + '<br>';
+        Body += 'Committee Sitting Dates: Start Date: ' + Format(InterviewingCommittee."Start Date") + '- End Date: ' + Format(InterviewingCommittee."End Date") + '<br><br>';
+        Body += 'Committee Members: <br><br>';
+        SNo := 0;
+        InterviewingCommitteeMembers.Reset();
+        InterviewingCommitteeMembers.SetRange("Interview No", InterviewingCommittee.No);
+        if InterviewingCommitteeMembers.FindSet() then begin
+            repeat
+                SNo += 1;
+                Body += Format(SNo) + '. ' + InterviewingCommitteeMembers."Employee Name" + ' - <b>' + format(InterviewingCommitteeMembers.Role) + '</b><br>';
+            until InterviewingCommitteeMembers.Next() = 0;
+        end;
+
+        Body += '<br><br>Attached is the interview report for your review.<br>';
+        PageRecRef := InterviewingCommittee.RecordId.GetRecord();
+        BaseUrl := PageManagement.GetWebUrl(PageRecRef, Page::"Interviewing Committee Card");
+        Body += 'Click here to ' + '<a href="' + BaseUrl + '">Approve</a> or ';
+        Body += '<a href="' + BaseUrl + '">Reject</a> the interviewing committee report.<br>';
+
+        Body += IansoftFactory.GetHRMailFooter(false);
+        EmailMessage.Create(ToRecepient, Subject, Body, true, CCRecepient, BCCRecepient);
+        TempBlob.CreateOutStream(Outs);
+        RecRef.Open(Database::"Interviewing Committee");
+        fref := RecRef.field(1);
+        fref.setrange(InterviewingCommittee."No");
+        Report.SaveAs(Report::"Interviewing Report", '', ReportFormat::Pdf, Outs, RecRef);
+        TempBlob.CreateInStream(DocStream);
+        EmailMessage.AddAttachment(StrSubstNo('%1 Interviewing Report.pdf', InterviewingCommittee."No"), 'pdf', DocStream);
+        //RecRef.Open(Database::"Interviewing Committee");
+        //frefb := RecRefb.field(1);
+        // frefb.setrange(InterviewingCommittee."No");
+        Report.SaveAs(Report::"Detailed Interview Report", '', ReportFormat::Pdf, Outs, RecRef);
+        TempBlob.CreateInStream(DocStreamb);
+        EmailMessage.AddAttachment(StrSubstNo('%1 Detailed Interviewing Report.pdf', InterviewingCommittee."No"), 'pdf', DocStreamb);
+        Mail.send(EmailMessage);
+        RecRef.Close();
+    end;
+
+    Procedure ApproveInterviewing(CommitteeNo: Code[20])
+    var
+        Notificationav: Codeunit "Notification Management";
+        InterviewingCommittee: Record "Interviewing Committee";
+        InterviewingCommitteeMembers: Record "Interviewing Members";
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+        ToRecepient: List of [Text];
+        CCRecepient: List of [Text];
+        BCCRecepient: List of [Text];
+        EmailMessage: Codeunit "Email Message";
+        Mail: Codeunit Email;
+        HRO: Record Employee;
+        HRSetup: Record "Human Resources Setup";
+    begin
+        Clear(ToRecepient);
+        Clear(CCRecepient);
+        Clear(BCCRecepient);
+
+        //Send Email to chairperson, cc secretary and members
+        InterviewingCommittee.Reset();
+        InterviewingCommittee.SetRange(No, CommitteeNo);
+        if not InterviewingCommittee.FindFirst() then
+            Error('Interviewing Committee %1 does not exist', CommitteeNo);
+        if InterviewingCommittee.Status <> InterviewingCommittee.Status::Submitted then
+            Error('Interviewing Committee %1 is not in a state to be approved', CommitteeNo);
+        InterviewingCommittee.Status := InterviewingCommittee.Status::Approved;
+        InterviewingCommittee.Modify();
+        InterviewingCommitteeMembers.Reset();
+        InterviewingCommitteeMembers.SetRange("Interview No", CommitteeNo);
+        InterviewingCommitteeMembers.SetRange(Role, InterviewingCommitteeMembers.Role::Chairperson);
+        if InterviewingCommitteeMembers.FindFirst() then begin
+            Emp.Get(InterviewingCommitteeMembers."Commitee No");
+            if Emp."Company E-Mail" = '' then
+                Error('Chairperson %1 does not have a company email address. Please update the employee record before proceeding', Emp.FullName());
+            ToRecepient.Add(Emp."Company E-Mail");
+        end else
+            Error('Interviewing Committee %1 does not have a chairperson assigned', CommitteeNo);
+        Body := StrSubstNo('Dear %1,<br><br>The interviewing committee %2 has been approved by the CEO. The committee members are now authorized to proceed with the next process.',
+            Emp.FullName(), InterviewingCommittee.No);
+        Body += '<br><br>Details:<br><br>';
+        Body += 'Interviewing Committee No: ' + InterviewingCommittee.No + '<br>';
+        Body += 'Requisition No: ' + InterviewingCommittee."Requisition No" + '<br>';
+        Body += 'Job Position: ' + InterviewingCommittee."Job Description" + '<br>';
+        Body += 'Requisition Reason: ' + InterviewingCommittee."Requisition Purpose" + '<br>';
+        Body += 'Committee Sitting Dates: Start Date: ' + Format(InterviewingCommittee."Start Date") + '- End Date: ' + Format(InterviewingCommittee."End Date") + '<br>';
+        Body += 'Committee Members: <br>';
+        if InterviewingCommitteeMembers.FindSet() then begin
+            repeat
+                Body += InterviewingCommitteeMembers."Employee Name" + ' ' + Format(InterviewingCommitteeMembers.Role) + '<br>';
+            until InterviewingCommitteeMembers.Next() = 0;
+        end;
+        Body += IanSoftFactory.GetHRMailFooter(true);
+        Subject := StrSubstNo('Interviewing Committee %1 has been approved', InterviewingCommittee.No);
+        InterviewingCommitteeMembers.Reset();
+        InterviewingCommitteeMembers.SetRange("Interview No", CommitteeNo);
+        InterviewingCommitteeMembers.Setfilter(Role, '<>%1', InterviewingCommitteeMembers.Role::Chairperson);
+        if InterviewingCommitteeMembers.FindSet() then begin
+            repeat
+                if InterviewingCommitteeMembers."Employee Name" <> '' then begin
+                    Emp.Get(InterviewingCommitteeMembers."Commitee No");
+                    if Emp."Company E-Mail" <> '' then
+                        CCRecepient.Add(Emp."Company E-Mail");
+                end;
+            until InterviewingCommitteeMembers.Next() = 0;
+        end;
+        HRSetup.Get();
+        if HRSetup."Recruitment HRO" <> '' then begin
+            HRO.Get(HRSetup."Recruitment HRO");
+            BCCRecepient.Add(HRO."Company E-Mail");
+        end;
+        EmailMessage.Create(ToRecepient, Subject, Body, true, CCRecepient, BCCRecepient);
+        Mail.Send(EmailMessage);
+    end;
+
+    Procedure RejectInterviewing(CommitteeNo: Code[20])
+    var
+        InterviewingCommittee: Record "Interviewing Committee";
+        InterviewingCommitteeMembers: Record "Interviewing Members";
+        Subject: Text;
+        Body: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Emp: Record Employee;
+        ToRecepient: List of [Text];
+        CCRecepient: List of [Text];
+        BCCRecepient: List of [Text];
+        EmailMessage: Codeunit "Email Message";
+        Mail: Codeunit Email;
+        InterviewMemberEntries: Record "Interview Member Entries";
+    begin
+        Clear(ToRecepient);
+        Clear(CCRecepient);
+        Clear(BCCRecepient);
+        //Send Email to chairperson, cc secretary and members
+        InterviewingCommittee.Reset();
+        InterviewingCommittee.SetRange(No, CommitteeNo);
+        if not InterviewingCommittee.FindFirst() then
+            Error('Interviewing Committee %1 does not exist', CommitteeNo);
+        if InterviewingCommittee.Status <> InterviewingCommittee.Status::Submitted then
+            Error('Interviewing Committee %1 is not in a state to be rejected', CommitteeNo);
+        InterviewingCommittee.Status := InterviewingCommittee.Status::Rejected;
+        InterviewingCommittee.Modify();
+        InterviewMemberEntries.Reset();
+        InterviewMemberEntries.SetRange("Interview No", CommitteeNo);
+        if InterviewMemberEntries.FindSet() then begin
+            repeat
+                InterviewMemberEntries."Status" := InterviewMemberEntries.Status::Nullified;
+                //InterviewMemberEntries."Rejection Comments" := 'Interviewing Committee has been rejected by the CEO';
+                InterviewMemberEntries.Modify();
+            until InterviewMemberEntries.Next() = 0;
+        end;
+        InterviewingCommitteeMembers.Reset();
+        InterviewingCommitteeMembers.SetRange("Interview No", CommitteeNo);
+        InterviewingCommitteeMembers.SetRange(Role, InterviewingCommitteeMembers.Role::Chairperson);
+        if InterviewingCommitteeMembers.FindFirst() then begin
+            Emp.Get(InterviewingCommitteeMembers."Commitee No");
+            if Emp."Company E-Mail" = '' then
+                Error('Chairperson %1 does not have a company email address. Please update the employee record before proceeding', Emp.FullName());
+            ToRecepient.Add(Emp."Company E-Mail");
+        end else
+            Error('Interviewing Committee %1 does not have a chairperson assigned', CommitteeNo);
+        Body := StrSubstNo('Dear %1,<br><br>The interviewing committee %2 has been rejected by the CEO. The committee members are advised to review the process and resubmit for approval.',
+            Emp.FullName(), InterviewingCommittee.No);
+        Body += '<br><br>Details:<br><br>';
+        Body += 'Interviewing Committee No: ' + InterviewingCommittee.No + '<br>';
+        Body += 'Requisition No: ' + InterviewingCommittee."Requisition No" + '<br>';
+        Body += 'Job Position: ' + InterviewingCommittee."Job Description" + '<br>';
+        Body += 'Requisition Reason: ' + InterviewingCommittee."Requisition Purpose" + '<br>';
+        Body += 'Committee Sitting Dates: Start Date: ' + Format(InterviewingCommittee."Start Date") + '- End Date: ' + Format(InterviewingCommittee."End Date") + '<br>';
+        Body += 'Committee Members: <br>';
+        if InterviewingCommitteeMembers.FindSet() then begin
+            repeat
+                Body += InterviewingCommitteeMembers."Employee Name" + ' ' + Format(InterviewingCommitteeMembers.Role) + '<br>';
+            until InterviewingCommitteeMembers.Next() = 0;
+        end;
+        Body += IanSoftFactory.GetHRMailFooter(true);
+        Subject := StrSubstNo('Interviewing Committee %1 has been rejected', InterviewingCommittee.No);
+        InterviewingCommitteeMembers.Reset();
+        InterviewingCommitteeMembers.SetRange("Interview No", CommitteeNo);
+        InterviewingCommitteeMembers.Setfilter(Role, '<>%1', InterviewingCommitteeMembers.Role::Chairperson);
+        if InterviewingCommitteeMembers.FindSet() then begin
+            repeat
+                if InterviewingCommitteeMembers."Employee Name" <> '' then begin
+                    Emp.Get(InterviewingCommitteeMembers."Commitee No");
+                    if Emp."Company E-Mail" <> '' then
+                        CCRecepient.Add(Emp."Company E-Mail");
+                end;
+            until InterviewingCommitteeMembers.Next() = 0;
+        end;
+        EmailMessage.Create(ToRecepient, Subject, Body, true, CCRecepient, BCCRecepient);
+        Mail.Send(EmailMessage);
+    end;
+
+    local Procedure CheckInterviewQuestions(RequisitionNo: Code[20])
+    var
+        InterviewQuestion: Record "Requisition Questions";
+        Weight: Decimal;
+    begin
+        InterviewQuestion.Reset();
+        InterviewQuestion.SetRange("Requisition No", RequisitionNo);
+        if InterviewQuestion.FindSet() then begin
+            Weight := 0;
+            repeat
+                Weight += InterviewQuestion.Weight;
+            until InterviewQuestion.Next() = 0;
+            if Weight <> 100 then
+                Error('The total weight of interview questions for requisition %1 must be 100. Current total weight is %2', RequisitionNo, Weight);
+        end else
+            Error('You must set interview questions for the requisition %1 before proceeding', RequisitionNo);
+    end;
+
+    local Procedure SuggestCandidates(RequisitionNo:Code[20])
+    var
+    begin
+    end;
 }

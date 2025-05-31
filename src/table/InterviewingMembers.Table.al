@@ -24,9 +24,12 @@ table 52203569 "Interviewing Members"
         }
         field(4; Status; Option)
         {
-            
             OptionCaption = 'New,In Progress,Submited';
             OptionMembers = New,"In Progress",Submited;
+        }
+        field(5;Role;Enum "Committee Role")
+        {
+            Caption = 'Role';
         }
         
     }

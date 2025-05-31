@@ -559,6 +559,11 @@ codeunit 52203488 "Workflow Event Handling Ext"
     begin
         WorkflowManagement.HandleEvent(RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode, InterviewCommittee);
     end;
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforesendInterviewCommitteeForApproval(var InterviewCommittee: Record "Interviewing Committee")
+    begin
+
+    end;
     /*************************************Interview Comitee**********************************/
 
 

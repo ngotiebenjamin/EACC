@@ -12,6 +12,7 @@ page 52203642 "Interviewing Committee Card"
         {
             group(General)
             {
+                Editable = PageEditable;
                 field(No; Rec.No)
                 {
                     Applicationarea = all;
@@ -35,11 +36,36 @@ page 52203642 "Interviewing Committee Card"
             }
             part(Control8; "Interviewing Committee Members")
             {
+                Editable = PageEditable;
+                ApplicationArea = All;
                 SubPageLink = "Interview No" = FIELD(No);
             }
             part(Control12; "Requisition Questions")
             {
+                Editable = QuestionsEditable;
+                ApplicationArea = All;
                 SubPageLink = "Requisition No" = FIELD("Requisition No");
+            }
+        }
+        area(factboxes)
+        {
+            part("Attached Documents"; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = const(Database::"Interviewing Committee"),
+                "Document Type" = const("Interview Committee"),
+                              "No." = field(No);
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = RecordLinks;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = Notes;
+                Visible = true;
             }
         }
     }
@@ -77,6 +103,15 @@ page 52203642 "Interviewing Committee Card"
 
                     JobAplicationManagement.IanCalculateScores(Rec);
                 end;
+            }
+            action("Interview Card")
+            {
+                Image = ContactPerson;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = page "Interview Card";
+                RunPageLink = "Requisition No" = field("Requisition No");
             }
             action("Copy From Shortlist")
             {
@@ -240,6 +275,8 @@ page 52203642 "Interviewing Committee Card"
         CanCancelApprovalForRecord: Boolean;
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;
+        QuestionsEditable: Boolean;
+        PageEditable: Boolean;
 
 
     trigger OnAfterGetCurrRecord()
@@ -266,8 +303,16 @@ page 52203642 "Interviewing Committee Card"
         ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
     begin
         if Rec."Approval Status" <> Rec."Approval Status"::New then begin
-            CurrPage.Editable(false);
+            PageEditable := false;
+        end
+        else begin
+            PageEditable := true;
         end;
+        if (Rec."Approval Status" = Rec."Approval Status"::Approved) then
+            if (Rec.Status = Rec.Status::Draft) then
+                QuestionsEditable := true
+            else
+                QuestionsEditable := false;
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);

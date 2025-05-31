@@ -519,14 +519,14 @@ codeunit 52203492 "Sharepoint Integration"
         end;
     end;
     //Upload to applicant folder
-    procedure UploadIntoStreamTest()
+    procedure UploadApplicantFile(ApplicantNo: Code[20])
     var
         FromFile: Text;
         Stream: InStream;
         Base64Convert: Codeunit "Base64 Convert";
     begin
         if UploadIntoStream('Select a File', '', '', FromFile, Stream) then begin
-            UploadRecruitmentFile(Base64Convert.ToBase64(Stream,false), 'APP123456', FromFile);
+            UploadRecruitmentFile(Base64Convert.ToBase64(Stream,false), ApplicantNo, FromFile);
         end;
     end;
    procedure UploadRecruitmentFile(Base64File:Text;ApplicantNo:Code[20];FileName:Text): Text
@@ -568,12 +568,15 @@ codeunit 52203492 "Sharepoint Integration"
         if graph.FindFirst() then begin
             graph.TestField(Resource);
             graph.TestField(Host);
-            graph.TestField("Sharepoint Site");
+            // SiteId := graph."Sharepoint Site";
+            //    if SiteId = '' then
+            //     SiteId := GetSharepointParentID();
+            // graph.TestField("Sharepoint Site");
             FolderId := GetFolder(ApplicantNo, ParentId);
-            if UploadIntoStream('Select a File', '', '', FromFile, Stream) then
-                url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/items/' + FolderId + ':/' + FromFile + ':/content'
-            else
-                exit;
+           // if UploadIntoStream('Select a File', '', '', FromFile, Stream) then
+                url := graph.Resource + 'drives/' + graph."Sharepoint Parent ID" + '/items/' + FolderId + ':/' + FromFile + ':/content';
+            // else
+            //     exit;
             Clear(JsonObj);
             Contents.Clear();
             Contents.WriteFrom(Stream);
@@ -599,11 +602,9 @@ codeunit 52203492 "Sharepoint Integration"
 
                 if ResultObj.Get('webUrl', ResultJtoken) then
                     Attachmenturl := ResultJtoken.AsValue().AsText();
-
+                    exit(Attachmenturl);
                 end;
             end;
-
-            exit(Response);
         end;
 
         Procedure GetFolder(ApplicantNo:Code[20]; Var ParentId: Text) FolderId: Text

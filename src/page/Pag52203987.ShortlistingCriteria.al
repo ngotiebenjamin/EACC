@@ -71,6 +71,8 @@ page 52203987 "Shortlisting Criteria"
     actions{
         area(Processing)
         {
+            group(Process)
+            {
             action("View")
             {
                 ApplicationArea = All;
@@ -139,6 +141,7 @@ page 52203987 "Shortlisting Criteria"
                         exit;
                     ShortList.ConsolidateShortlistingStage(Rec."Shortlist No.", Rec."Stage Code");
                 end;
+            }
             }
 
         }

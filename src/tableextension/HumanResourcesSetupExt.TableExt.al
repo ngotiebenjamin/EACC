@@ -379,7 +379,14 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         }
         field(500132; "HR E-Mail"; Text[80])
         {
+             ExtendedDatatype = EMail;
 
+            trigger OnValidate()
+            var
+                MailManagement: Codeunit "Mail Management";
+            begin
+                MailManagement.ValidateEmailAddressField(Rec."HR E-Mail");
+            end;
         }
         field(500133;"Committee Nos";Code[20])
         {
@@ -486,11 +493,21 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
            
         }
-       
-        
+        field(500147;"Recruitment E-Mail";Text[80])
+        {
+            ExtendedDatatype = EMail;
 
-
-
+            trigger OnValidate()
+            var
+                MailManagement: Codeunit "Mail Management";
+            begin
+                MailManagement.ValidateEmailAddressField(Rec."Recruitment E-Mail");
+            end;
+        }
+        field(500149;"Recruitment HRO";Code[20])
+        {
+            TableRelation = Employee."No.";
+        }
     }
     var
         AppraisalRatings: Record "Appraisal Ratings";

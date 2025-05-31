@@ -22,7 +22,11 @@ page 52203808 "Requisition Questions"
                 {
                     Applicationarea = all;
                 }
-                field("Score"; Rec.Score)
+                field(Category;Rec.Category)
+                {
+                    ApplicationArea = all;
+                }
+                field("Score"; Rec.Weight)
                 {
                     Applicationarea = all;
                 }

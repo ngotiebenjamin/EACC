@@ -1191,7 +1191,7 @@ codeunit 52203473 "Job Application Management"
                                 ShortlistMemberEntries[1]."Position Description" := JobApplications."Job Description";
                                 ShortlistMemberEntries[1]."Interview No" := ShortListingCommittee.No;
                                 ShortlistMemberEntries[1].Question := RequistionQuestions.Question;
-                                ShortlistMemberEntries[1]."Maximum Score" := RequistionQuestions.Score;
+                                ShortlistMemberEntries[1]."Maximum Score" := RequistionQuestions.Weight;
                                 ShortlistMemberEntries[1].Status := ShortlistMemberEntries[1].Status::New;
                                 ShortlistMemberEntries[1].Insert;
                             until JobApplications.Next = 0;

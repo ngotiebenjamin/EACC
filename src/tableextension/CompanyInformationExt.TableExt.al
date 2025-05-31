@@ -28,6 +28,11 @@ tableextension 52203425 "Company Information Ext" extends "Company Information"
         {
             
         }
+        field(7007;"Telephone No."; Text[50])
+        {
+            ExtendedDatatype = PhoneNo;
+        }
+
 
     }
 }

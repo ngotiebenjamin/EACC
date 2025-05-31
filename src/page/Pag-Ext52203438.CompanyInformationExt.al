@@ -9,6 +9,14 @@ pageextension 52203438 "Company Information Ext" extends "Company Information"
                 ToolTip = 'Abbreviation of the company name.';
             }
         }
+        addbefore("Phone No.2")
+        {
+            field("Telephone No."; Rec."Telephone No.")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Telephone No.';
+            }
+        }
         addlast(General)
         {
             field(Motto;Rec.Motto)

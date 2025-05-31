@@ -1,6 +1,7 @@
 table 52203568 "Interviewing Committee"
 {
-
+    LookupPageId = "Interviewing Commitee";
+    DrillDownPageId = "Interviewing Commitee";
     fields
     {
         field(1; No; Code[20])
@@ -47,9 +48,8 @@ table 52203568 "Interviewing Committee"
         }
         field(9; Status; Option)
         {
-            
-            OptionCaption = 'New,Closed';
-            OptionMembers = New,Closed;
+           OptionCaption = 'Draft,Submitted,Approved,Rejected,Closed';
+            OptionMembers = Draft,Submitted,Approved,Rejected,Closed;
         }
         field(10; "Start Date"; Date)
         {
@@ -100,6 +100,13 @@ table 52203568 "Interviewing Committee"
             HumanResourcesSetup.TestField("Interview Committee Nos");
              No := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Interview Committee Nos", Today, true);
         end;
+    end;
+    trigger OnDelete()
+    begin
+        if Rec."Approval Status" <> Rec."Approval Status"::New then
+            Error('You cannot delete a Shortlisting Committee that has been sent for approval or has been approved.');
+        if Status <> Status::Draft then
+            Error('You cannot delete a Shortlisting Committee that is not in Draft status.');
     end;
 
 
