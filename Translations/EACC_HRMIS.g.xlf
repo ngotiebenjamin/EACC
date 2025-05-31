@@ -9478,6 +9478,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Interview Preference - Field Shortlist Preference - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 459280121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interview Question Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interview Question Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 459280121 - Field 3702373668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interview Question Category - Field Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 459280121 - Field 1807658044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Score</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interview Question Category - Field Maximum Score - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 459280121 - FieldGroup 3066854715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Brick</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interview Question Category - FieldGroup Brick - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 459280121 - FieldGroup 2808719797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dropdown</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Interview Question Category - FieldGroup Dropdown - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1043907535 - Field 3123372377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line No</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20413,6 +20438,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Requisition Job Requirements - Field Requisition No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2017404571 - Field 3702373668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Requisition Questions - Field Category - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2017404571 - Field 3123372377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line No</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20432,6 +20462,16 @@
           <source>Weight</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Requisition Questions - Field Weight - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2017404571 - FieldGroup 3066854715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Brick</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Requisition Questions - FieldGroup Brick - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2017404571 - FieldGroup 2808719797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dropdown</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Requisition Questions - FieldGroup Dropdown - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1000647185 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition Requirement Specification</source>
@@ -30072,6 +30112,16 @@
           <source>Specifies the value of the Policy Type field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page InsuranceList - Control Policy Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3186295955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interview Question Categories</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interview Question Categories - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3186295955 - Control 3702373668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Category field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Interview Question Categories - Control Category - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2832743292 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>New,Process,Reports,Request Approval,Approval</source>
