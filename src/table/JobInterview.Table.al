@@ -5,24 +5,34 @@ table 52203581 "Job Interview"
     {
         field(1; "Interview No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             Editable = false;
         }
         field(2; "Interview Venue"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
-        field(3; "From Time"; Time)
+        field(3; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if Factory.IsNonWorkingDay("Start Date",false,false,false) then
+                    Error('The start date %1 is a non-working day.', Format("Start Date"));
+            end;
         }
-        field(4; "To Time"; Time)
+        field(4; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if Factory.IsNonWorkingDay("End Date",false,false,false) then
+                    Error('The end date %1 is a non-working day.', Format("End Date"));
+                if "Start Date" > "End Date" then
+                    Error('The start date %1 cannot be greater than the end date %2.', Format("Start Date"), Format("End Date"));
+            end;
         }
         field(5; "Requisition No"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = IF (Source = CONST("Job Application")) "Job Requisition"."Requisition No" WHERE(Status = CONST(Advertised))
             ELSE IF (Source = CONST(Succession)) "Job Succession Header"."Succession No";
 
@@ -89,50 +99,67 @@ table 52203581 "Job Interview"
         }
         field(6; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(7; "Interview Date"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(8; "Created By"; Code[70])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(9; "Create On"; Date)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(10; "Invitation Sent"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(11; Source; Option)
         {
-            DataClassification = CustomerContent;
+            
             OptionCaption = ' ,Job Application,Succession';
             OptionMembers = " ","Job Application",Succession;
         }
         field(12; "Is Virtual"; Boolean)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(13; "Job Purpose"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(14; "Job description"; Text[100])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(15; "Interview Venue Type"; Enum "Meeting Type")
         {
-            DataClassification = ToBeClassified;
+            
             trigger OnValidate()
             begin
                 if Rec."Interview Venue Type" = Rec."Interview Venue Type"::Virtual then
                 Rec.Validate("Is Virtual",true);
             end;
+        }
+        field(16;"Interview Duration"; Duration)
+        {
+        
+           
+        }
+        field(17;"Interview Start Time"; Time)
+        {
+            
+        }
+        field(18;"Interview End Time"; Time)
+        {
+            
+        }
+        field(19;"Interview Breaks"; Duration)
+        {
+            
         }
     }
 
@@ -170,5 +197,6 @@ table 52203581 "Job Interview"
         JobSuccessionLines: Record "Job Succession Lines";
         Employee: Record Employee;
         JobRequisition: Record "Job Requisition";
+        Factory: Codeunit IanSoftFactory;
 }
 

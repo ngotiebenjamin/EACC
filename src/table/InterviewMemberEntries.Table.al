@@ -9,7 +9,7 @@ table 52203570 "Interview Member Entries"
         {
             
         }
-        field(2; "Applicant No"; Code[20])
+        field(2; "Application No"; Code[20])
         {
             
         }
@@ -85,11 +85,16 @@ table 52203570 "Interview Member Entries"
         {
             
         }
+        field(15;Category; Text[50])
+        {
+            
+        }
+        
     }
 
     keys
     {
-        key(Key1; "Interview No", "Member No", "Applicant No", "Line No")
+        key(Key1; "Interview No", "Member No", "Application No", "Line No")
         {
         }
     }
@@ -100,5 +105,18 @@ table 52203570 "Interview Member Entries"
 
     var
         InterviewRatings: Record "Interview Ratings";
+    trigger OnInsert()
+    var
+        InterviewMemberEntries: Record "Interview Member Entries";
+    begin
+        InterviewMemberEntries.Reset();
+        InterviewMemberEntries.SetRange("Interview No", Rec."Interview No");
+        InterviewMemberEntries.SetRange("Member No", Rec."Member No");
+        InterviewMemberEntries.SetRange("Application No", Rec."Application No");
+        if InterviewMemberEntries.FindLast() then
+            Rec."Line No" := InterviewMemberEntries."Line No" + 1
+        else
+            Rec."Line No" := 1;
+    end;
 }
 

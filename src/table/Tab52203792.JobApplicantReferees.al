@@ -43,6 +43,11 @@ table 52203792 "Job Applicant Referees"
             AutoIncrement = true;
             
         }
+        field(10;Attachment;Text[250])
+        {
+            Caption = 'Attachment';
+            ExtendedDatatype = URL;
+        }
        
     }
 

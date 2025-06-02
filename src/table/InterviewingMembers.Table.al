@@ -14,8 +14,10 @@ table 52203569 "Interviewing Members"
 
             trigger OnValidate()
             begin
-                if Employee.Get("Commitee No") then
+                if Employee.Get("Commitee No") then begin
+                    Designation := Employee."Job Description";
                     "Employee Name" := Employee.FullName();
+                end;
             end;
         }
         field(3; "Employee Name"; Text[70])
@@ -30,6 +32,10 @@ table 52203569 "Interviewing Members"
         field(5;Role;Enum "Committee Role")
         {
             Caption = 'Role';
+        }
+        field(6; Designation; Text[100])
+        {
+            Caption = 'Designation';
         }
         
     }

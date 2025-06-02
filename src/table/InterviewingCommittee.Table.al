@@ -79,7 +79,7 @@ table 52203568 "Interviewing Committee"
         field(14;"No. of Members"; Integer)
         {
             FieldClass =flowfield;
-            CalcFormula = count("Interviewing Members" where("Commitee No"=field(No)));
+            CalcFormula = count("Interviewing Members" where("Interview No"=field(No)));
         }
     }
 

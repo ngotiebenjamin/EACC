@@ -527,7 +527,13 @@ page 52203621 "HR Role Center"
             group(Action150)
             {
                 Caption = 'Employee Recruitment';
-                ToolTip = 'Manage physical or service-type items that you trade in by setting up item cards with rules for pricing, costing, planning, reservation, and tracking. Set up storage places or warehouses and how to transfer between such locations. Count, adjust, reclassify, or revalue inventory.';
+                action("Recruitment Documents")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Recruitment Documents';
+                    Image = Document;
+                    RunObject = Page "Recruitment Documents";
+                }
                 action("Job Applicant Profiles")
                 {
                     ApplicationArea = all;

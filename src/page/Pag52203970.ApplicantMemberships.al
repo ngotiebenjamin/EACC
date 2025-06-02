@@ -42,6 +42,11 @@ page 52203970 "Applicant Memberships"
                   field("Document Link";Rec."Document Link")
                 {
                     ApplicationArea = All;
+                    Editable = false;
+                    trigger OnDrillDown()
+                    begin
+                        Hyperlink(Rec."Document Link");
+                    end;
                   
                 }
                 field(Attached;Rec.Attached)
@@ -49,6 +54,25 @@ page 52203970 "Applicant Memberships"
                     ApplicationArea = All;
                    
                 }
+            }
+        }
+    }
+    actions{
+        area(Processing)
+        {
+            action(Upload)
+            {
+                ApplicationArea = All;
+                Caption = 'Upload';
+                Image = Import;
+                ToolTip = 'Upload Referee Details';
+                trigger OnAction()
+                var
+                    SharepointIntegration: Codeunit "SharePoint Integration";
+                begin
+                   Rec."Document Link":= SharepointIntegration.UploadApplicantFile(Rec."Applicant No.");
+                   Rec.Modify();
+                end;
             }
         }
     }

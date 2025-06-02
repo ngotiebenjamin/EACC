@@ -214,6 +214,12 @@ page 52203658 "Job Application Card"
              ApplicationArea = All;
                 SubPageLink = "Job Application No" = FIELD("No.");
             }
+              part(Control38; "Applicant Documents")
+            {
+                Caption = 'Documents';
+                ApplicationArea = All;
+                SubPageLink = "Applicant No." = FIELD("Profile No");
+            }
            
             part(Control34;"Application Sychometric Quiz")
             {

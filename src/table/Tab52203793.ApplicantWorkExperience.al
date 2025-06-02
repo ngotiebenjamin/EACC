@@ -62,6 +62,11 @@ table 52203793 "Applicant Work Experience"
             
             TableRelation = "Experience Sector";
         }
+        field(13; Attachment; Text[250])
+        {
+            Caption = 'Attachment';
+            ExtendedDatatype = URL;
+        }
        
     }
 

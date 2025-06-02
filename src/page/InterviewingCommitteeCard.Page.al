@@ -4,7 +4,7 @@ page 52203642 "Interviewing Committee Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "Interviewing Committee";
-    PromotedActionCategories = 'New,Process,Reports,Request Approval,Approval';
+    PromotedActionCategories = 'New,Process,Reports,Request Approval,Approval,Report Approval,Due Diligence';
 
     layout
     {
@@ -30,6 +30,14 @@ page 52203642 "Interviewing Committee Card"
                     Applicationarea = all;
                 }
                 field("Requisition Purpose"; Rec."Requisition Purpose")
+                {
+                    Applicationarea = all;
+                }
+                field("Start Date"; Rec."Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("End Date"; Rec."End Date")
                 {
                     Applicationarea = all;
                 }
@@ -86,7 +94,7 @@ page 52203642 "Interviewing Committee Card"
                     if not Confirm('Are you sure you want to generate entries') then
                         exit;
 
-                    JobAplicationManagement.IanGenerateInterviewListEntry(Rec);
+                    Shortlisting.GenerateApplicantInterviewEntries(Rec."Requisition No");
                 end;
             }
             action("Calculate Score")
@@ -101,7 +109,7 @@ page 52203642 "Interviewing Committee Card"
                     if not Confirm('Are you sure you want to calculate the scores?') then
                         exit;
 
-                    JobAplicationManagement.IanCalculateScores(Rec);
+                   Shortlisting.CalculateInterviewScore(Rec.No);
                 end;
             }
             action("Interview Card")
@@ -110,8 +118,28 @@ page 52203642 "Interviewing Committee Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = page "Interview Card";
-                RunPageLink = "Requisition No" = field("Requisition No");
+                trigger OnAction()
+                var
+                    JobInterview: Record "Job Interview";
+                begin
+                    Rec.TestField("Requisition No");
+                    JobInterview.Reset();
+                    JobInterview.SetRange("Requisition No", Rec."Requisition No");
+                    if JobInterview.FindFirst() then begin
+                        Page.Run(Page::"Interview Card", JobInterview);
+                    end
+                    else begin
+                        JobInterview.Init();
+                        JobInterview."Requisition No" := Rec."Requisition No";
+                        JobInterview."Job description" := Rec."Job Description";
+                        JobInterview."Start Date" := Rec."Start Date";
+                        JobInterview."End Date" := Rec."End Date";
+                        JobInterview."Job Purpose" := Rec."Requisition Purpose";
+                        JobInterview.Source := JobInterview.Source::"Job Application";
+                        JobInterview.Insert(true);
+                        Page.Run(Page::"Interview Card", JobInterview);
+                    end;
+                end;
             }
             action("Copy From Shortlist")
             {
@@ -119,6 +147,7 @@ page 52203642 "Interviewing Committee Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                Enabled = PageEditable;
 
                 trigger OnAction()
                 begin
@@ -126,6 +155,69 @@ page 52203642 "Interviewing Committee Card"
                         exit;
                     JobAplicationManagement.IanCopyCommittee(Rec."Requisition No", Rec.No);
                     Message('Done');
+                end;
+            }
+            action("Interview Report")
+            {
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                   InterviewingCommittee: Record "Interviewing Committee";
+                begin
+                    Rec.TestField("Requisition No");
+                    InterviewingCommittee.Reset();
+                    InterviewingCommittee.SetRange("Requisition No", Rec."Requisition No");
+                    if InterviewingCommittee.FindFirst() then begin
+                        Report.Run(Report::"Interviewing Report", true, true, InterviewingCommittee);
+                    end
+                    else
+                        Error('No entries found for the selected Requisition No.');
+                end;
+            }
+            action("Detailed Interview Report")
+            {
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    InterviewingCommittee: Record "Interviewing Committee";
+                begin
+                    Rec.TestField("Requisition No");
+                    InterviewingCommittee.Reset();
+                    InterviewingCommittee.SetRange("Requisition No", Rec."Requisition No");
+                    if InterviewingCommittee.FindFirst() then begin
+                        Report.Run(Report::"Detailed Interview Report", true, true, InterviewingCommittee);
+                    end
+                    else
+                        Error('No entries found for the selected Requisition No.');
+                end;
+            }
+            action("Interviewing Committee Report")
+            {
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    InterviewingCommittee: Record "Interviewing Committee";
+                begin
+                    Rec.TestField("Requisition No");
+                    InterviewingCommittee.Reset();
+                    InterviewingCommittee.SetRange("Requisition No", Rec."Requisition No");
+                    if InterviewingCommittee.FindFirst() then begin
+                        Report.Run(Report::"Detailed Interview Matrix", true, true, InterviewingCommittee);
+                    end
+                    else
+                        Error('No entries found for the selected Requisition No.');
                 end;
             }
               group("Request Approval")
@@ -262,6 +354,104 @@ page 52203642 "Interviewing Committee Card"
                         ApprovalsMgmt.GetApprovalComment(Rec);
                     end;
                 }
+                action("Submit Interview Committee")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Submit Interview To CEO';
+                    Image = SendTo;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Submit the interview committee for approval.';
+                    Visible = SubmitVisible;
+
+                    trigger OnAction()
+                    begin
+                        Shortlisting.SubmitInterviewingCommitteeToCEO(Rec.No);
+                    end;
+                }
+                action(ApproveCommitteeReport)
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Approve Committee Report';
+                    Image = Approve;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Approve the committee report.';
+                    Visible = CEOApprovalVisible;
+
+                    trigger OnAction()
+                    begin
+                        Shortlisting.ApproveInterviewing(Rec.No);
+                    end;
+                }
+                action(RejectCommitteeReport)
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Reject Committee Report';
+                    Image = Reject;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Reject the committee report.';
+                    Visible = CEOApprovalVisible;
+
+                    trigger OnAction()
+                    begin
+                        Shortlisting.RejectInterviewing(Rec.No);
+                    end;
+                }
+                action("Due Diligence")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Due Diligence';
+                    Image = CreateInteraction;
+                    Promoted = true;
+                    PromotedCategory = Category7;
+                    Visible = ApprovedVisible;
+                    PromotedIsBig = true;
+                    ToolTip = 'Create Due Diligence for the Interviewing Committee.';
+
+                    trigger OnAction()
+                    var
+                        RequisitionDueDiligence: Record "Requisition Due Diligence";
+                        DueDiligenceLines: Record "Due Diligence Lines";
+                    begin
+                        RequisitionDueDiligence.Reset();
+                        RequisitionDueDiligence.SetRange("Requisition No.", Rec."Requisition No");
+                        if RequisitionDueDiligence.FindFirst() then begin
+                            Page.Run(Page::"Due Diligence", RequisitionDueDiligence);
+                            exit;
+                        end else begin
+                        RequisitionDueDiligence.Init();
+                        RequisitionDueDiligence."Requisition No." := Rec."Requisition No";
+                        RequisitionDueDiligence."Job Code" := Rec."Job Code";
+                        RequisitionDueDiligence."Job Description" := Rec."Job Description";
+                        RequisitionDueDiligence."Requisition Purpose" := Rec."Requisition Purpose";
+                        
+                        RequisitionDueDiligence.Insert(true);
+                        Page.Run(Page::"Due Diligence", RequisitionDueDiligence);
+                        end;
+ 
+                    end;
+                }
+                 action("Due Diligence Report")
+            {
+                ApplicationArea = All;
+                Caption = 'Due Diligence Report';
+                Image = Report;
+                Promoted = true;
+                PromotedCategory =Category7;
+                trigger OnAction()
+                begin
+                    ShortListing.RunDueDiligenceReport(Rec."Requisition No");
+                end;
+            }
+
             }
         }
     }
@@ -277,6 +467,11 @@ page 52203642 "Interviewing Committee Card"
         CanCancelApprovalForFlow: Boolean;
         QuestionsEditable: Boolean;
         PageEditable: Boolean;
+        Shortlisting: Codeunit "Shortlisting Management";
+        SubmitVisible: Boolean;
+        CEOApprovalVisible: Boolean;
+        OpenEditable: Boolean;
+        ApprovedVisible: Boolean;
 
 
     trigger OnAfterGetCurrRecord()
@@ -313,6 +508,37 @@ page 52203642 "Interviewing Committee Card"
                 QuestionsEditable := true
             else
                 QuestionsEditable := false;
+         if Rec.Status = Rec.Status::Approved then
+            SubmitVisible := true
+        else
+            SubmitVisible := false;
+        if Rec.Status = Rec.Status::Draft then
+            SubmitVisible := true
+        else
+            SubmitVisible := false;
+        case Rec.Status of
+            Rec.Status::Rejected,
+            Rec.Status::Draft:
+                begin
+                    SubmitVisible := true;
+                    CEOApprovalVisible := false;
+                    ApprovedVisible := false;
+                end;
+            Rec.Status::Submitted:
+                begin
+                    CEOApprovalVisible := true;
+                    SubmitVisible := false;
+                    ApprovedVisible := false;
+                    CurrPage.Editable(false);
+                end;
+            Rec.Status::Approved:
+                begin
+                    OpenEditable := false;
+                    CEOApprovalVisible := false;
+                    ApprovedVisible := true;
+                    CurrPage.Editable(false);
+                end;
+        end;
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);

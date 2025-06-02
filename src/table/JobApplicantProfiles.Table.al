@@ -1034,6 +1034,9 @@ table 52203576 "Job Applicant Profiles"
     end;
 
     trigger OnInsert()
+    var
+    RecruitmentDcoments: Record "Recruitment Document";
+    ApplicantDocument: Record "Applicant Document";
     begin
         "Last Modified Date Time" := CurrentDateTime;
         if "No." = '' then begin
@@ -1041,6 +1044,16 @@ table 52203576 "Job Applicant Profiles"
             HumanResSetup.TestField("Profile Nos");
             "No." := NoSeriesMgt.GetNextNo(HumanResSetup."Profile Nos", Today, true);
             Rec."Country/Region Code" := HumanResSetup."Default Country";
+        end;
+        RecruitmentDcoments.Reset();
+        RecruitmentDcoments.SetRange(Blocked,false);
+        if RecruitmentDcoments.FindSet() then begin
+            repeat
+                ApplicantDocument.Init();
+                ApplicantDocument."Applicant No." := "No.";
+                ApplicantDocument."Document Type" := RecruitmentDcoments.Document;
+                ApplicantDocument.Insert(true);
+            until RecruitmentDcoments.Next() = 0;
         end;
         
 

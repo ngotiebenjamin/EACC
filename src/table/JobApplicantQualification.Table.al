@@ -96,7 +96,7 @@ table 52203577 "Job Applicant Qualification"
         }
         field(14; "Attachment path"; Text[250])
         {
-            
+            ExtendedDatatype = URL;
         }
         field(15; Nature; Option)
         {

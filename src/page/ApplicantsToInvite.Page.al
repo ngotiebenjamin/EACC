@@ -35,11 +35,27 @@ page 52203434 "Applicants To Invite"
                     Editable = false;
                     Applicationarea = all;
                 }
+                field("Interview Date";Rec."Interview Date")
+                {
+                    Applicationarea = all;
+                }
                 field("From Time"; Rec."From Time")
                 {
                     Applicationarea = all;
                 }
                 field("To Time"; Rec."To Time")
+                {
+                    Applicationarea = all;
+                }
+                field("Invitation Status";Rec."Invitation Status")
+                {
+                    Applicationarea = all;
+                }
+                field("Interview Score";Rec."Interview Score")
+                {
+                    Applicationarea = all;
+                }
+                field("Interview Status"; Rec."Interview Status")
                 {
                     Applicationarea = all;
                 }

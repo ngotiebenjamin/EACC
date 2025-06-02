@@ -31,7 +31,11 @@ page 52203640 "Interview Card"
                 {
                     Applicationarea = all;
                 }
-                field("Interview Date"; Rec."Interview Date")
+               field("Start Date";Rec."Start Date")
+                {
+                    Applicationarea = all;
+                }
+                field("To Date";Rec."End Date")
                 {
                     Applicationarea = all;
                 }
@@ -40,6 +44,22 @@ page 52203640 "Interview Card"
                     Applicationarea = all;
                 }
                 field("Job description"; Rec."Job description")
+                {
+                    Applicationarea = all;
+                }
+                field("Interview Duration";Rec."Interview Duration")
+                {
+                    Applicationarea = all;
+                }
+                field("Interview Start Time"; Rec."Interview Start Time")
+                {
+                    Applicationarea = all;
+                }
+                field("Interview End Time"; Rec."Interview End Time")
+                {
+                    Applicationarea = all;
+                }
+                field("Interview Breaks"; Rec."Interview Breaks")
                 {
                     Applicationarea = all;
                 }
@@ -91,6 +111,36 @@ page 52203640 "Interview Card"
                     CurrPage.Close();
                 end;
             }
+            action("Suggest Candidates")
+            {
+                Image = Suggest;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    if not Confirm('Are you sure you want to suggest candidates for this interview?') then
+                        exit;
+
+                    Shortlisting.SuggestCandidates(Rec."Requisition No");
+                end;
+            }
+            action("Generate Schedule")
+            {
+                Image = Create;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    if not Confirm('Are you sure you want to generate schedule for this interview?') then
+                        exit;
+
+                    Shortlisting.GenerateInterviewSchedule(Rec."Interview No");
+                end;
+            }
         }
     }
 
@@ -98,5 +148,6 @@ page 52203640 "Interview Card"
         JobAplicationManagement: Codeunit "Job Application Management";
         HrJobApplication: Record "Job Applications";
         ApplicantsToInviteForInt: Record "Applicants To Invite For Int.";
+        Shortlisting: Codeunit "Shortlisting Management";
 }
 

@@ -614,6 +614,23 @@ codeunit 52203473 "Job Application Management"
     begin
     end;
 
+    procedure CheckCandidatePassedDueDiligence(HrJobApplication: Record "Job Applications"): Boolean
+    var
+        DueDiligenceLines: Record "Due Diligence Lines";
+        DueDiligenceLine: Record "Due Diligence Lines";
+        JobRequisition: Record "Job Requisition";
+    begin
+        DueDiligenceLines.Reset();
+        DueDiligenceLines.SetRange("Job Application No.", HrJobApplication."No.");
+        DueDiligenceLines.SetRange(Status, DueDiligenceLines.Status::Passed);
+        DueDiligenceLines.SetRange("Requisition No.", HrJobApplication."Requisition No");
+        if not DueDiligenceLines.FindSet() then begin
+            exit(false);
+        end
+        else
+        exit(true);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, codeunit::"Job Application Management", 'IanOnCreateEmployee', '', true, true)]
     local procedure IanCreateEmployee(HrJobApplication: Record "Job Applications")
     var
@@ -628,11 +645,16 @@ codeunit 52203473 "Job Application Management"
         Employee: Record Employee;
         ExceedstwoThirdsTxt: Text[250];
     begin
-        CheckGenderBeforeTransferEmployeeDetails(HrJobApplication, ExceedstwoThirdsTxt);
-        if ExceedstwoThirdsTxt <> '' then begin
-            Error(ExceedstwoThirdsTxt);
+
+        if not CheckCandidatePassedDueDiligence(HrJobApplication) then begin
+            Error('Candidate %1 has not passed due diligence', HrJobApplication."Full Name");
             exit;
         end;
+        // CheckGenderBeforeTransferEmployeeDetails(HrJobApplication, ExceedstwoThirdsTxt);
+        // if ExceedstwoThirdsTxt <> '' then begin
+        //     Error(ExceedstwoThirdsTxt);
+        //     exit;
+        // end;
         AssignedEmployeeNo := IanTransferEmployeeDetails(HrJobApplication);
         IanTransaferHobbies(HrJobApplication, AssignedEmployeeNo);
         IanTransferEducationQualification(HrJobApplication, AssignedEmployeeNo);
@@ -1087,17 +1109,18 @@ codeunit 52203473 "Job Application Management"
         Recepients.Add(HrJobApplication."E-Mail");
         Subject := 'Interview Invitation';
         Body := 'Dear ' + Format(HrJobApplication."First Name") + ' ,' +
-              '<br><br>Thank you for applying for the position of ' + Format(HrJobApplication."Job Description") + ' with ' +CompanyName+
-              ' We are pleased to inform you that you application was successful.' +
-              '<br><br>We hereby invite for an oral interview session which will take place as per the below schedule:' +
+              '<br><br>Thank you for applying for the position of <b>' + Format(HrJobApplication."Job Description") + '</b> with the <b>' +CompanyName+
+              '</b> We are pleased to inform you that you application was successful.' +
+              '<br><br>We hereby invite you for an  interview session which will take place as per the below schedule:' +
               '<br><br>Type: ' + Format(JobInterview."Interview Venue Type") + ' ' + VenueText +
-              '<br><br>Time:' + Format(ApplicantsToInviteForInt."From Time") + '-' + Format(ApplicantsToInviteForInt."To Time") + '(EAT)' +
-              '<br><br> Day: ' + Format(JobInterview."Interview Date") +
-              '<br><br>The oral interview will be an opportunity to get to know you more and to add context to the skills and experience listed on your resume.' +
-              '<br><br>Please acknowledge receipt of this email and confirm on availability. Ensure you have great internet connection for the call.' +
-              '<br><br>We look forward to hearing from you.' +
-              '<br><br>Kind regards,' +
-              '<br>HR Recruitment Team.';
+              '<br><br> Day: ' + Format(ApplicantsToInviteForInt."Interview Date") +
+              '<br><br>Time:' + Format(ApplicantsToInviteForInt."From Time") + '-' + Format(ApplicantsToInviteForInt."To Time") + ' (EAT)' +
+              '<br><br>The interview will be an opportunity to get to know you more and to add context to the skills and experience listed on your resume.' +
+              '<br><br>Please acknowledge receipt of this email and confirm on availability. ' +
+              '<br><br>We look forward to hearing from you.<br><br' +
+              RecruitmentMailFooter();
+              ApplicantsToInviteForInt."Invitation Status" := ApplicantsToInviteForInt."Invitation Status"::Sent;
+              ApplicantsToInviteForInt.Modify(true);
         IanSoftFactory.IanSendEmailWithoutAttachement(Recepients, Subject, Body);
 
         IanOnAfterSendInterviewInviation(JobInterview, HrJobApplication);
@@ -1110,11 +1133,11 @@ codeunit 52203473 "Job Application Management"
         HrJobApplication.Modify(true);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents",IanOnAfterReleaseInterviewingCommittee, '', false,false)]
-    local procedure GenerateInterviewEntry(InterviewingCommittee: Record "Interviewing Committee")
-    begin
-        IanGenerateInterviewListEntry(InterviewingCommittee);
-    end;
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents",IanOnAfterReleaseInterviewingCommittee, '', false,false)]
+    // local procedure GenerateInterviewEntry(InterviewingCommittee: Record "Interviewing Committee")
+    // begin
+    //     //IanGenerateInterviewListEntry(InterviewingCommittee);
+    // end;
 
     procedure IanGenerateInterviewListEntry(ShortListingCommittee: Record "Interviewing Committee")
     var
@@ -1149,7 +1172,7 @@ codeunit 52203473 "Job Application Management"
                 if JobApplications.FindSet then begin
                     repeat
                         MemberApplicantEntries.Init;
-                        MemberApplicantEntries."Applicant No" := JobApplications."No.";
+                        MemberApplicantEntries."Application No" := JobApplications."No.";
                         MemberApplicantEntries."Applicant Name" := JobApplications."Full Name";
                         MemberApplicantEntries."Member No" := ShortlistMembers."Commitee No";
                         MemberApplicantEntries."Interview No" := ShortListingCommittee.No;
@@ -1183,7 +1206,7 @@ codeunit 52203473 "Job Application Management"
                                     ShortlistMemberEntries[1]."Line No" := 1
                                 else
                                     ShortlistMemberEntries[1]."Line No" := ShortlistMemberEntries[2]."Line No" + 1;
-                                ShortlistMemberEntries[1]."Applicant No" := JobApplications."No.";
+                                ShortlistMemberEntries[1]."Application No" := JobApplications."No.";
                                 ShortlistMemberEntries[1]."Profile No" := JobApplications."Profile No";
                                 ShortlistMemberEntries[1]."Member No" := ShortlistMembers."Commitee No";
                                 ShortlistMemberEntries[1]."Member Name" := ShortlistMembers."Employee Name";
@@ -1276,7 +1299,7 @@ codeunit 52203473 "Job Application Management"
                 ProgressWindow.Update(1, JobApplications."Full Name");
                 TotalScore := 0;
                 ShortlistMemberEntries.Reset();
-                ShortlistMemberEntries.SetRange("Applicant No", JobApplications."No.");
+                ShortlistMemberEntries.SetRange("Application No", JobApplications."No.");
                 if ShortlistMemberEntries.FindSet then begin
                     repeat
                         //ShortlistMemberEntries.Validate(Rating);
@@ -1880,10 +1903,14 @@ codeunit 52203473 "Job Application Management"
                 footer += CompanyInfo."Address 2" + '<br>';
             if CompanyInfo.City <> '' then
                 footer += CompanyInfo.City + '<br>';
-            if CompanyInfo."Phone No." <> '' then
-                footer += CompanyInfo."Phone No." + ' ';
+            if CompanyInfo."Telephone No." <> '' then
+                footer += 'Tel: ' + CompanyInfo."Telephone No." + '<br>';
+            if (CompanyInfo."Phone No." <> '') and (CompanyInfo."Phone No. 2" <> '') then
+                footer += 'Mobile: ' + CompanyInfo."Phone No." + ' ; ' + CompanyInfo."Phone No. 2" + '<br>';
+            if (CompanyInfo."Phone No." <> '') and (CompanyInfo."Phone No. 2" = '') then
+                footer += 'Mobile: ' + CompanyInfo."Phone No." + '<br>';
             if CompanyInfo."E-Mail" <> '' then
-                footer += CompanyInfo."E-Mail";
+                footer += 'Email: ' + CompanyInfo."E-Mail" + '<br>';
         end;
 
         exit(footer);

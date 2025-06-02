@@ -20,11 +20,11 @@ page 52203644 "Interview List"
                 {
                     Applicationarea = all;
                 }
-                field("From Time"; Rec."From Time")
+                field("Start Date";Rec."Start Date")
                 {
                     Applicationarea = all;
                 }
-                field("To Time"; Rec."To Time")
+                field("To Date";Rec."End Date")
                 {
                     Applicationarea = all;
                 }

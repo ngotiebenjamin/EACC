@@ -176,6 +176,12 @@ page 52203653 "Job Applicant Profile Card"
                 ApplicationArea = All;
                 SubPageLink = "Applicant No." = FIELD("No.");
             }
+            part(Control38; "Applicant Documents")
+            {
+                Caption = 'Documents';
+                ApplicationArea = All;
+                SubPageLink = "Applicant No." = FIELD("No.");
+            }
             part(Control37; "Job Applicant Relatives")
             {
                 Caption = 'Next of Kin';

@@ -23,6 +23,11 @@ page 52203643 "Interviewing Committee Members"
                 {
                     Applicationarea = all;
                 }
+                field(Designation; Rec.Designation)
+                {
+                    Applicationarea = all;
+                    Caption = 'Designation';
+                }
                 field(Role; Rec.Role)
                 {
                     Applicationarea = all;

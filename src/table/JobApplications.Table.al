@@ -1034,11 +1034,11 @@ table 52203580 "Job Applications"
         }
         field(90018; "Unsuccessful Reason"; Text[100])
         {
-            DataClassification = ToBeClassified;
+            
         }
         field(90019; "Accept Offer Letter"; Boolean)
         {
-            DataClassification = ToBeClassified;
+            
         }
          field(90020;"Sub County";Text[30])
         {
@@ -1054,7 +1054,11 @@ table 52203580 "Job Applications"
         }
         field(90023;"Application Date"; Date)
         {
-            DataClassification = ToBeClassified;
+            
+        }
+        field(90024;"Interview Score"; Decimal)
+        {
+            
         }
     }
 

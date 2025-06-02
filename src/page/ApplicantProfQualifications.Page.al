@@ -59,7 +59,12 @@ page 52203431 "Applicant Prof Qualifications"
                 }
                 field("Attachement path"; Rec."Attachment path")
                 {
+                    Editable = false;
                     Applicationarea = all;
+                    trigger OnDrillDown()
+                    begin
+                        Hyperlink(Rec."Attachment path");
+                    end;
                 }
                 field("Line No."; Rec."Line No.")
                 {
@@ -69,8 +74,24 @@ page 52203431 "Applicant Prof Qualifications"
         }
     }
 
-    actions
-    {
+   actions{
+        area(Processing)
+        {
+            action(Upload)
+            {
+                ApplicationArea = All;
+                Caption = 'Upload';
+                Image = Import;
+                ToolTip = 'Upload Referee Details';
+                trigger OnAction()
+                var
+                    SharepointIntegration: Codeunit "SharePoint Integration";
+                begin
+                   Rec."Attachment path":= SharepointIntegration.UploadApplicantFile(Rec."Job Applicant No");
+                   Rec.Modify();
+                end;
+            }
+        }
     }
 
    

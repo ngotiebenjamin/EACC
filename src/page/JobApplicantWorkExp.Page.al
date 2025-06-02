@@ -54,12 +54,37 @@ page 52203657 "Job Applicant Work Exp."
                 {
                     Applicationarea = all;
                 }
+                field(Attachment; Rec.Attachment)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Attachment';
+                    Editable = false;
+                    trigger OnDrillDown()
+                    begin
+                        Hyperlink(Rec.Attachment);
+                    end;
+                }
             }
         }
     }
 
-    actions
-    {
+    actions{
+        area(Processing)
+        {
+            action(Upload)
+            {
+                ApplicationArea = All;
+                Caption = 'Upload';
+                Image = Import;
+                ToolTip = 'Upload Referee Details';
+                trigger OnAction()
+                var
+                    SharepointIntegration: Codeunit "SharePoint Integration";
+                begin
+                   Rec.Attachment := SharepointIntegration.UploadApplicantFile(Rec."Applicant No");
+                end;
+            }
+        }
     }
 }
 

@@ -15,7 +15,7 @@ page 52203645 "Interview Member Entries"
                 {
                     Visible = false;
                 }
-                field("Applicant No"; Rec."Applicant No")
+                field("Applicant No"; Rec."Application No")
                 {
                     Visible = false;
                 }
@@ -74,7 +74,7 @@ page 52203645 "Interview Member Entries"
             {
                 Image = StepInto;
                 RunObject = Page "Interview Overall Comments";
-                RunPageLink = "Applicant No" = FIELD("Applicant No"),
+                RunPageLink = "Application No" = FIELD("Application No"),
                               "Member No" = FIELD("Member No");
             }
         }

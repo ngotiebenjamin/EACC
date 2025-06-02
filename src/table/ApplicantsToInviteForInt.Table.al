@@ -5,31 +5,31 @@ table 52203429 "Applicants To Invite For Int."
     {
         field(1; "Interview No"; Code[20])
         {
-            DataClassification = CustomerContent;
+
         }
         field(2; "Job Application No"; Code[40])
         {
-            DataClassification = CustomerContent;
+
         }
         field(3; "Applicant Name"; Text[100])
         {
-            DataClassification = CustomerContent;
+
         }
         field(4; "Email Address"; Text[40])
         {
-            DataClassification = CustomerContent;
+
         }
         field(5; "Phone No"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(6; "ID Number"; Code[50])
         {
-            DataClassification = CustomerContent;
+
         }
         field(7; "From Time"; Time)
         {
-            DataClassification = CustomerContent;
+
             trigger OnValidate()
             begin
                 if Rec."To Time" <> 0T then
@@ -39,7 +39,7 @@ table 52203429 "Applicants To Invite For Int."
         }
         field(8; "To Time"; Time)
         {
-            DataClassification = CustomerContent;
+
             trigger OnValidate()
             begin
                 if Rec."From Time" <> 0T then begin
@@ -56,6 +56,37 @@ table 52203429 "Applicants To Invite For Int."
                     end;
                 end;
             end;
+        }
+        field(9; "Interview Date"; Date)
+        {
+            trigger OnValidate()
+            var
+                JobInterview: Record "Job Interview";
+            begin
+                if JobInterview.Get(Rec."Interview No") then begin
+                    if Rec."Interview Date" <> 0D then begin
+                        if Rec."Interview Date" < JobInterview."Start Date" then
+                            Error('Interview Date cannot be before the Start Date of the Interview committee sitting Dates');
+                        if Rec."Interview Date" > JobInterview."End Date" then
+                            Error('Interview Date cannot be after the End Date of the Interview committee sitting Dates');
+                    end;
+                end;
+            end;
+        }
+        field(10;"Invitation Status";Option)
+        {
+            OptionMembers = Pending,Sent,Accepted,Declined;
+            OptionCaption = 'Pending,Sent,Accepted,Declined';
+        }
+        field(11;"Interview Score"; Decimal)
+        {
+            Editable = false;
+        }
+        field(12;"Interview Status"; Option)
+        {
+            OptionMembers = New,Passed,Failed,Nullified;
+            OptionCaption = ' ,Passed,Failed,Nullified';
+
         }
     }
 

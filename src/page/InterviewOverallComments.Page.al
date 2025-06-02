@@ -11,7 +11,7 @@ page 52203646 "Interview Overall Comments"
         {
             repeater(Group)
             {
-                field("Applicant No"; Rec."Applicant No")
+                field("Applicant No"; Rec."Application No")
                 {
                     Applicationarea = all;
                 }

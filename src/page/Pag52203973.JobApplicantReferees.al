@@ -47,6 +47,16 @@ page 52203973 "Job Applicant Referees"
                 {
                     Applicationarea = all;
                 }
+                field(Attachment; Rec.Attachment)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Attachment';
+                    Editable = false;
+                    trigger OnDrillDown()
+                    begin
+                        Hyperlink(Rec.Attachment);
+                    end;
+                }
             }
         }
     }
@@ -63,7 +73,8 @@ page 52203973 "Job Applicant Referees"
                 var
                     SharepointIntegration: Codeunit "SharePoint Integration";
                 begin
-                   SharepointIntegration.UploadApplicantFile(Rec."Job Applicant No");
+                    Rec.Attachment := SharepointIntegration.UploadApplicantFile(Rec."Job Applicant No");
+                    Rec.Modify();
                 end;
             }
         }

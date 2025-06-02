@@ -59,6 +59,11 @@ page 52203654 "Job Applicant Qualifications"
                 field("Attachement path"; Rec."Attachment path")
                 {
                     Applicationarea = all;
+                    Editable = false;
+                    trigger OnDrillDown()
+                    begin
+                        Hyperlink(Rec."Attachment path");
+                    end;
                 }
                 field("Line No."; Rec."Line No.")
                 {
@@ -76,8 +81,24 @@ page 52203654 "Job Applicant Qualifications"
         }
     }
 
-    actions
-    {
+    actions{
+        area(Processing)
+        {
+            action(Upload)
+            {
+                ApplicationArea = All;
+                Caption = 'Upload';
+                Image = Import;
+                ToolTip = 'Upload Referee Details';
+                trigger OnAction()
+                var
+                    SharepointIntegration: Codeunit "SharePoint Integration";
+                begin
+                   Rec."Attachment path":= SharepointIntegration.UploadApplicantFile(Rec."Job Applicant No");
+                   Rec.Modify();
+                end;
+            }
+        }
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)

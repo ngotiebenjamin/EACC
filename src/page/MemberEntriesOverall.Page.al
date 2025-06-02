@@ -19,7 +19,11 @@ page 52203709 "Member Entries Overall"
                 {
                     Applicationarea = all;
                 }
-                field("Applicant No"; Rec."Applicant No")
+                field("Member Name";Rec."Member Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Applicant No"; Rec."Application No")
                 {
                     Applicationarea = all;
                 }
@@ -30,6 +34,11 @@ page 52203709 "Member Entries Overall"
                 field("Profile No"; Rec."Profile No")
                 {
                     Applicationarea = all;
+                }
+                field("Total Score"; Rec."Total Score")
+                {
+                    Applicationarea = all;
+                    Editable = false;
                 }
                 
             }
@@ -49,13 +58,13 @@ page 52203709 "Member Entries Overall"
                 RunObject = Page "Interview Member Entries";
                 RunPageLink = "Interview No" = FIELD("Interview No"),
                               "Member No" = FIELD("Member No"),
-                              "Applicant No" = FIELD("Applicant No");
+                              "Application No" = FIELD("Application No");
             }
             action("Overall-Comments")
             {
                 Image = StepInto;
                 RunObject = Page "Interview Overall Comments";
-                RunPageLink = "Applicant No" = FIELD("Applicant No"),
+                RunPageLink = "Application No" = FIELD("Application No"),
                               "Member No" = FIELD("Member No");
             }
         }

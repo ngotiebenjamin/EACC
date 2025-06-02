@@ -1201,9 +1201,12 @@ EdLevel: Integer;
         Body += 'Requisition Reason: ' + InterviewingCommittee."Requisition Purpose" + '<br>';
         Body += 'Committee Sitting Dates: Start Date: ' + Format(InterviewingCommittee."Start Date") + '- End Date: ' + Format(InterviewingCommittee."End Date") + '<br>';
         Body += 'Committee Members: <br>';
+        InterviewingCommitteeMembers.Reset();
+        InterviewingCommitteeMembers.SetRange("Interview No", CommitteeNo);
+        InterviewingCommitteeMembers.Setfilter(Role, '<>%1', InterviewingCommitteeMembers.Role::Chairperson);
         if InterviewingCommitteeMembers.FindSet() then begin
             repeat
-                Body += InterviewingCommitteeMembers."Employee Name" + ' ' + Format(InterviewingCommitteeMembers.Role) + '<br>';
+                Body += InterviewingCommitteeMembers."Employee Name" + ' <b>' + Format(InterviewingCommitteeMembers.Role) + '</b><br>';
             until InterviewingCommitteeMembers.Next() = 0;
         end;
         Body += IanSoftFactory.GetHRMailFooter(true);
@@ -1317,6 +1320,9 @@ EdLevel: Integer;
         if InterviewQuestion.FindSet() then begin
             Weight := 0;
             repeat
+                InterviewQuestion.TestField(Question);
+                InterviewQuestion.TestField(Category);
+                InterviewQuestion.TestField(Weight);
                 Weight += InterviewQuestion.Weight;
             until InterviewQuestion.Next() = 0;
             if Weight <> 100 then
@@ -1325,8 +1331,325 @@ EdLevel: Integer;
             Error('You must set interview questions for the requisition %1 before proceeding', RequisitionNo);
     end;
 
-    local Procedure SuggestCandidates(RequisitionNo:Code[20])
+    Procedure SuggestCandidates(RequisitionNo: Code[20])
     var
+        JobApplication: Record "Job Applications";
+        ApplicantsToInterview: Record "Applicants To Invite For Int.";
+        ApplicantsToInterviewb: Record "Applicants To Invite For Int.";
+        Interview: Record "Job Interview";
     begin
+        Interview.Reset();
+        Interview.SetRange("Requisition No", RequisitionNo);
+        Interview.FindFirst();
+        JobApplication.Reset();
+        JobApplication.SetRange("Requisition No", RequisitionNo);
+        JobApplication.SetRange("Job Application status", JobApplication."Job Application status"::Interview);
+        if JobApplication.FindSet() then begin
+            repeat
+                ApplicantsToInterviewb.Reset();
+                ApplicantsToInterviewb.SetRange("Interview No", Interview."Interview No");
+                ApplicantsToInterviewb.SetRange("Job Application No", JobApplication."No.");
+                if not ApplicantsToInterviewb.FindFirst() then begin
+                    ApplicantsToInterview.Init();
+                    ApplicantsToInterview."Interview No" := Interview."Interview No";
+                    ApplicantsToInterview."Job Application No" := JobApplication."No.";
+                    ApplicantsToInterview."Applicant Name" := JobApplication.FullName();
+                    ApplicantsToInterview."Email Address" := JobApplication."E-Mail";
+                    ApplicantsToInterview."Phone No" := JobApplication."Phone No.";
+                    ApplicantsToInterview."ID Number" := JobApplication."National ID";
+                    ApplicantsToInterview.Insert();
+                end;
+            until JobApplication.Next() = 0;
+
+        end else
+            Error('Could not find any job applications for requisition %1 that are in Interview status', RequisitionNo);
+    end;
+
+    Procedure GenerateInterviewSchedule(InterviewNo: Code[20])
+    var
+        JobInterview: Record "Job Interview";
+        ApplicantsToInviteForInt: Record "Applicants To Invite For Int.";
+        ApplicantsToInviteForIntb: Record "Applicants To Invite For Int.";
+        Interview: Record "Job Interview";
+        StartDate: Date;
+        EndDate: Date;
+        StartTime: Time;
+        EndTime: Time;
+        ApplicantEndTime: Time;
+        ApplicantInterviewDate: Date;
+        ApplicantStartTime: Time;
+        InterviewDuration: Duration;
+        InterviewBreaks: Duration;
+        Factory: Codeunit IanSoftFactory;
+    begin
+        Interview.Reset();
+        Interview.SetRange("Interview No", InterviewNo);
+        Interview.FindFirst();
+        StartDate := Interview."Start Date";
+        EndDate := Interview."End Date";
+        StartTime := Interview."Interview Start Time";
+        EndTime := Interview."Interview End Time";
+        // Evaluate(InterviewDuration, Format(Interview."Interview Duration"));
+        // Evaluate(InterviewBreaks, Format(Interview."Interview Breaks"));
+        InterviewDuration := Interview."Interview Duration";
+        InterviewBreaks := Interview."Interview Breaks";
+        //Generate schedule for each applicant
+        ApplicantStartTime := StartTime;
+        ApplicantInterviewDate := StartDate;
+        ApplicantsToInviteForIntb.Reset();
+        ApplicantsToInviteForIntb.SetCurrentKey("Interview Date", "To Time");
+        ApplicantsToInviteForIntb.SetAscending("Interview Date", false);
+        ApplicantsToInviteForIntb.SetAscending("To Time", false);
+        ApplicantsToInviteForIntb.SetRange("Interview No", InterviewNo);
+        ApplicantsToInviteForIntb.Setfilter("Invitation Status", '=%1', ApplicantsToInviteForIntb."Invitation Status"::Accepted);
+        if ApplicantsToInviteForIntb.FindFirst() then begin
+            ApplicantStartTime := ApplicantsToInviteForIntb."To Time" + InterviewBreaks; //Start time for next applicant
+            ApplicantInterviewDate := ApplicantsToInviteForIntb."Interview Date";
+            if ApplicantStartTime >= EndTime then begin
+                ApplicantStartTime := StartTime; //Reset to start time for next day
+                ApplicantInterviewDate := ApplicantInterviewDate + 1; //Next day
+                //check if next day is a weekend or holiday
+                while Factory.IsNonWorkingDay(ApplicantInterviewDate, false, false, false) do begin
+                    ApplicantInterviewDate := ApplicantInterviewDate + 1; //Skip non-working days
+                end;
+            end;
+        end;
+        ApplicantsToInviteForInt.Reset();
+        ApplicantsToInviteForInt.SetRange("Interview No", InterviewNo);
+        ApplicantsToInviteForInt.Setfilter("Invitation Status", '<>%1', ApplicantsToInviteForInt."Invitation Status"::Accepted);
+        if ApplicantsToInviteForInt.FindSet() then begin
+            repeat
+                ApplicantsToInviteForInt."Interview Date" := ApplicantInterviewDate;
+                ApplicantsToInviteForInt."From Time" := ApplicantStartTime;
+                ApplicantEndTime := ApplicantStartTime + InterviewDuration;
+                ApplicantsToInviteForInt."To Time" := ApplicantEndTime;
+                ApplicantsToInviteForInt.Modify();
+                //Increment time for next applicant
+                ApplicantStartTime := ApplicantEndTime + InterviewBreaks; //30 minutes interval
+                if ApplicantEndTime >= EndTime then begin
+                    ApplicantStartTime := StartTime; //Reset to start time for next day
+                    ApplicantInterviewDate := ApplicantInterviewDate + 1; //Next day
+                    //check if next day is a weekend or holiday
+                    while Factory.IsNonWorkingDay(ApplicantInterviewDate, false, false, false) do begin
+                        ApplicantInterviewDate := ApplicantInterviewDate + 1; //Skip non-working days
+                    end;
+                end;
+            until ApplicantsToInviteForInt.Next() = 0;
+        end else
+            Error('No applicants to invite for interview %1', InterviewNo);
+    end;
+
+    procedure GenerateApplicantInterviewEntries(RequisitionNo: Code[20])
+    var
+        JobInterview: Record "Job Interview";
+        ApplicantsToInviteForInt: Record "Applicants To Invite For Int.";
+        ApplicantsToInviteForIntb: Record "Applicants To Invite For Int.";
+        MemberApplicantEntries: Record "Member Applicant Entries";
+        MemberApplicantEntriesb: Record "Member Applicant Entries";
+        InterviewCommittee: Record "Interviewing Committee";
+        InterviewCommitteeMembers: Record "Interviewing Members";
+        ProfileNo: Code[20];
+        JobApplication: Record "Job Applications";
+        InterviewMemberEntries: Record "Interview Member Entries";
+        InterviewMemberEntriesb: Record "Interview Member Entries";
+        RequisitionQuestion: Record "Requisition Questions";
+    begin
+        CheckInterviewQuestions(RequisitionNo);
+        JobInterview.Reset();
+        JobInterview.SetRange("Requisition No", RequisitionNo);
+        JobInterview.FindFirst();
+
+        InterviewCommittee.Reset();
+        InterviewCommittee.SetRange("Requisition No", RequisitionNo);
+        InterviewCommittee.FindFirst();
+        if InterviewCommittee."Approval Status" <> InterviewCommittee."Approval Status"::Approved then
+            Error('Interviewing Committee for requisition %1 is not approved', RequisitionNo);
+        InterviewMemberEntriesb.Reset();
+        InterviewMemberEntriesb.SetRange("Interview No", JobInterview."Interview No");
+        if InterviewMemberEntriesb.FindSet() then
+            InterviewMemberEntriesb.DeleteAll();
+        MemberApplicantEntriesb.Reset();
+        MemberApplicantEntriesb.SetRange("Interview No", JobInterview."Interview No");
+        if MemberApplicantEntriesb.FindSet() then
+            MemberApplicantEntriesb.DeleteAll();
+
+        ApplicantsToInviteForInt.Reset();
+        ApplicantsToInviteForInt.SetRange("Interview No", JobInterview."Interview No");
+        ApplicantsToInviteForInt.SetFilter("Job Application No", '<>%1', '');
+        ApplicantsToInviteForInt.Setfilter("Invitation Status", '=%1|=%2', ApplicantsToInviteForInt."Invitation Status"::Sent, ApplicantsToInviteForInt."Invitation Status"::Accepted);
+        if ApplicantsToInviteForInt.FindSet() then begin
+            repeat
+                JobApplication.Reset();
+                JobApplication.SetRange("No.", ApplicantsToInviteForInt."Job Application No");
+                if JobApplication.FindFirst() then
+                    ProfileNo := JobApplication."Profile No"
+                else
+                    Error('Job Application %1 does not exist', ApplicantsToInviteForInt."Job Application No");
+                InterviewCommitteeMembers.Reset();
+                InterviewCommitteeMembers.SetRange("Interview No", InterviewCommittee.No);
+                if InterviewCommitteeMembers.FindSet() then begin
+                    repeat
+                        MemberApplicantEntries.Init();
+                        MemberApplicantEntries."Interview No" := InterviewCommittee.No;
+                        MemberApplicantEntries.Validate("Application No", ApplicantsToInviteForInt."Job Application No");
+                        MemberApplicantEntries."Member No" := InterviewCommitteeMembers."Commitee No";
+                        MemberApplicantEntries."Member Name" := InterviewCommitteeMembers."Employee Name";
+                        MemberApplicantEntries."Applicant Name" := JobApplication.FullName();
+                        MemberApplicantEntries."Profile No" := ProfileNo;
+                        MemberApplicantEntries.Insert();
+                        RequisitionQuestion.Reset();
+                        RequisitionQuestion.SetRange("Requisition No", RequisitionNo);
+                        if RequisitionQuestion.FindSet() then begin
+                            repeat
+                                InterviewMemberEntries.Init();
+                                InterviewMemberEntries."Interview No" := InterviewCommittee.No;
+                                InterviewMemberEntries."Application No" := ApplicantsToInviteForInt."Job Application No";
+                                InterviewMemberEntries."Profile No" := ProfileNo;
+                                InterviewMemberEntries."Member No" := InterviewCommitteeMembers."Commitee No";
+                                InterviewMemberEntries."Member Name" := InterviewCommitteeMembers."Employee Name";
+                                InterviewMemberEntries."Applicant Name" := JobApplication.FullName();
+                                InterviewMemberEntries."Position Description" := JobInterview."Job description";
+                                InterviewMemberEntries.Question := RequisitionQuestion.Question;
+                                InterviewMemberEntries.Category := RequisitionQuestion.Category;
+                                InterviewMemberEntries."Maximum Score" := RequisitionQuestion.Weight;
+                                InterviewMemberEntries.Status := InterviewMemberEntries.Status::New;
+                                InterviewMemberEntries.Insert(true);
+                            until RequisitionQuestion.Next() = 0;
+                        end;
+                    until InterviewCommitteeMembers.Next() = 0;
+                end;
+            until ApplicantsToInviteForInt.Next() = 0;
+        end;
+    end;
+
+    Procedure CalculateInterviewScore(InterviewNo: Code[20])
+    var
+        InterviewingCommittee: Record "Interviewing Committee";
+        InterviewingMembers: Record "Interviewing Members";
+        MemberApplicantEntries: Record "Member Applicant Entries";
+        ApplicantsToInviteForInt: Record "Applicants To Invite For Int.";
+        NoofMembers: Integer;
+        MemberScore: Decimal;
+        JobApplication: Record "Job Applications";
+        Interview: Record "Job Interview";
+    begin
+        InterviewingCommittee.Reset();
+        InterviewingCommittee.SetRange(No, InterviewNo);
+        InterviewingCommittee.FindFirst();
+
+        Interview.Reset();
+        Interview.SetRange("Requisition No", InterviewingCommittee."Requisition No");
+        Interview.FindFirst();
+        if InterviewingCommittee."Approval Status" <> InterviewingCommittee."Approval Status"::Approved then
+            Error('Interviewing Committee %1 is not approved', InterviewNo);
+        InterviewingMembers.Reset();
+        InterviewingMembers.SetRange("Interview No", InterviewNo);
+        if InterviewingMembers.FindSet() then
+            NoofMembers := InterviewingMembers.Count()
+        else
+            Error('Interviewing Committee %1 does not have any members assigned', InterviewNo);
+        ApplicantsToInviteForInt.Reset();
+        ApplicantsToInviteForInt.SetRange("Interview No", Interview."Interview No");
+        if ApplicantsToInviteForInt.FindSet() then begin
+            repeat
+                MemberScore := 0;
+                MemberApplicantEntries.Reset();
+                MemberApplicantEntries.SetRange("Interview No", InterviewNo);
+                MemberApplicantEntries.SetRange("Application No", ApplicantsToInviteForInt."Job Application No");
+                if MemberApplicantEntries.FindSet() then begin
+                    repeat
+                        MemberApplicantEntries.CalcFields("Total Score");
+                        MemberScore += MemberApplicantEntries."Total Score";
+                    until MemberApplicantEntries.Next() = 0;
+                end;
+                ApplicantsToInviteForInt."Interview Score" := MemberScore / NoofMembers; //Average score
+                ApplicantsToInviteForInt.Modify();
+                JobApplication.Reset();
+                JobApplication.SetRange("No.", ApplicantsToInviteForInt."Job Application No");
+                if JobApplication.FindFirst() then begin
+                    JobApplication."Interview Score" := ApplicantsToInviteForInt."Interview Score";
+                    JobApplication.Modify();
+                end else
+                    Error('Job Application %1 does not exist', ApplicantsToInviteForInt."Job Application No");
+            until ApplicantsToInviteForInt.Next() = 0;
+        end else
+            Error('No applicants to invite for interview %1', InterviewNo);
+    end;
+
+    local procedure checkDueDiligenceCriteriaExists(RequisitionNo: Code[20]): Boolean
+    var
+        DueDiligenceCriteria: Record "Due Diligence Criteria";
+    begin
+        DueDiligenceCriteria.Reset();
+        DueDiligenceCriteria.SetRange("Requisition No.", RequisitionNo);
+        if DueDiligenceCriteria.FindFirst() then
+            exit(true)
+        else
+            exit(false);
+    end;
+
+    Procedure SuggestDueDiligenceCandidates(RequisitionNo: Code[20])
+    var
+        ApplicantToInviteForInt: Record "Applicants To Invite For Int.";
+        Interview: Record "Job Interview";
+        DueDiligenceLine: Record "Due Diligence Lines";
+        DueDiligenceLineb: Record "Due Diligence Lines";
+        JobApplication: Record "Job Applications";
+        DueDiligenceMatrix: Record "Due Diligence Matrix";
+        DueDiligenceCriteria: Record "Due Diligence Criteria";
+    begin
+        Interview.Reset();
+        Interview.SetRange("Requisition No", RequisitionNo);
+        Interview.FindFirst();
+        if not checkDueDiligenceCriteriaExists(RequisitionNo) then
+            Error('Due diligence criteria for requisition %1 does not exist. Please set the criteria before proceeding', RequisitionNo);
+        ApplicantToInviteForInt.Reset();
+        ApplicantToInviteForInt.SetRange("Interview No", Interview."Interview No");
+        ApplicantToInviteForInt.SetFilter("Interview Status", '=%1', ApplicantToInviteForInt."Interview Status"::Passed);
+        if ApplicantToInviteForInt.FindSet() then begin
+            repeat
+                DueDiligenceLineb.Reset();
+                DueDiligenceLineb.SetRange("Requisition No.", RequisitionNo);
+                DueDiligenceLineb.SetRange("Job Application No.", ApplicantToInviteForInt."Job Application No");
+                if not DueDiligenceLineb.FindFirst() then begin
+                    DueDiligenceLine.Init();
+                    DueDiligenceLine."Requisition No." := RequisitionNo;
+                    DueDiligenceLine."Job Application No." := ApplicantToInviteForInt."Job Application No";
+                    DueDiligenceLine."Applicant Name" := ApplicantToInviteForInt."Applicant Name";
+                    if JobApplication.Get(ApplicantToInviteForInt."Job Application No") then
+                        DueDiligenceLine."Applicant No." := JobApplication."Profile No";
+                    DueDiligenceLine."Email Address" := ApplicantToInviteForInt."Email Address";
+                    DueDiligenceLine."Phone No" := ApplicantToInviteForInt."Phone No";
+                    DueDiligenceLine."ID Number" := ApplicantToInviteForInt."ID Number";
+                    DueDiligenceLine.Status := DueDiligenceLine.Status::New;
+                    DueDiligenceLine.Insert();
+                    DueDiligenceCriteria.Reset();
+                    DueDiligenceCriteria.SetRange("Requisition No.", RequisitionNo);
+                    if DueDiligenceCriteria.FindSet() then begin
+                        repeat
+                            DueDiligenceMatrix.Init();
+                            DueDiligenceMatrix."Requisition No." := RequisitionNo;
+                            DueDiligenceMatrix."Job Application No." := ApplicantToInviteForInt."Job Application No";
+                            DueDiligenceMatrix.Criteria := DueDiligenceCriteria.Criteria;
+                            DueDiligenceMatrix.Status := DueDiligenceMatrix.Status::New;
+                            DueDiligenceMatrix.Insert();
+                        until DueDiligenceCriteria.Next() = 0;
+                    end else
+                        Error('No due diligence criteria found for requisition %1', RequisitionNo);
+                end;
+            until ApplicantToInviteForInt.Next() = 0;
+        end else
+            Error('No applicants to invite for due diligence for interview %1', Interview."Interview No");
+    end;
+
+    Procedure RunDueDiligenceReport(RequisitionNo: Code[20])
+    var
+        DueDiligence: Record "Requisition Due Diligence";
+    begin
+        DueDiligence.Reset();
+        DueDiligence.SetRange("Requisition No.", RequisitionNo);
+        if not DueDiligence.FindFirst() then
+            Error('No due diligence records found for requisition %1', RequisitionNo);
+        Report.Run(Report::"Due Diligence Report", true, true, DueDiligence);
     end;
 }
