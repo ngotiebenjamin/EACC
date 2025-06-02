@@ -589,7 +589,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
 
         }
-        field(70041; "Probabtion Extended By"; DateFormula)
+        field(70041; "Probation Extended By"; DateFormula)
         {
 
         }

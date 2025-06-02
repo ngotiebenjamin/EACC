@@ -560,7 +560,7 @@ codeunit 52203454 "Hr Appraisal Management"
         if Employee.Get(AppraisalHeader."Employee No") then begin
             if AppraisalHeader."Probation Recomended Action" in [AppraisalHeader."Probation Recomended Action"::"Extend Probation"] then begin
                 Employee."Probation Period Extended" := true;
-                Evaluate(Employee."Probabtion Extended By", '3M');
+                Evaluate(Employee."Probation Extended By", '3M');
                 Employee."New Probation Period End Date" := CalcDate('6M-1D', Employee."Employment Date");
                 Employee.Validate("Probation Status", Employee."Probation Status"::Extended);
                 Employee.Modify(true);

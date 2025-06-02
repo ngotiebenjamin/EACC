@@ -216,7 +216,7 @@ pageextension 52203426 "Employee List Ext" extends "Employee List"
                         Clear(ProbationExtension);
                         ProbationExtension.RunModal();
                         Rec."Reasons For Extension" := ProbationExtension.IanGetReasons;
-                        Evaluate(Rec."Probabtion Extended By", ProbationExtension.IanGetExtensionPeriod());
+                        Evaluate(Rec."Probation Extended By", ProbationExtension.IanGetExtensionPeriod());
                         if Rec.Modify then
                             Message('Successfully extended');
                     end;

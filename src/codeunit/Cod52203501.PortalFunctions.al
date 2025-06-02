@@ -355,7 +355,7 @@ var
             ResponseMessage.AddText('"Service_Period":"' + Employee.GetServicePeriod + '",');
             ResponseMessage.AddText('"Period_To_Retirement":"' + Employee.GetPeriodToRetirement + '",');
             ResponseMessage.AddText('"End_of_Probation_Period":"' + Format(Employee."End of Probation Period") + '",');
-            ResponseMessage.AddText('"Probabtion_Extended_By":"' + Format(Employee."Probabtion Extended By") + '",');
+            ResponseMessage.AddText('"Probation_Extended_By":"' + Format(Employee."Probation Extended By") + '",');
             ResponseMessage.AddText('"New_Probation_Period_End_Date":"' + Format(Employee."New Probation Period End Date") + '",');
             ResponseMessage.AddText('"Reasons_For_Extension":"' + Employee."Reasons For Extension" + '",');
             ResponseMessage.AddText('"Contract_Start_Date":"' + Format(Employee."Contract Start Date") + '",');

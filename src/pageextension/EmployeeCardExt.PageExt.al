@@ -5,6 +5,42 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
     layout
     {
         //Add changes to page layout here
+        modify("Salespers./Purch. Code")
+        {
+            Visible = false;
+        }
+        modify("Social Security No.")
+        {
+            Visible = false;
+        }
+        modify(Personal)
+        {
+            Visible = false;
+        }
+        modify("Statistics Group Code")
+        {
+            Visible = false;
+        }
+        modify("Resource No.")
+        {
+            Visible = false;
+        }
+       
+        modify("Birth Date")
+        {
+            Editable = false;
+            ApplicationArea = all;
+        }
+        modify("Employment Date")
+        {
+            Editable = false;
+            ApplicationArea = all;
+        }
+        modify("E-Mail")
+        {
+            Editable = false;
+            ApplicationArea = all;
+        }
         modify(Pager)
         {
             Visible = false;
@@ -88,10 +124,12 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
             field("Driving License"; Rec."Driving License")
             {
                 Applicationarea = all;
+                Visible = false;
             }
             field("Health Conditions"; Rec."Health Conditions")
             {
                 Applicationarea = all;
+                Visible = false;
             }
         }
 
@@ -191,6 +229,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 }
                 field("Global Dimension 6 Code"; Rec."Global Dimension 6 Code")
                 {
+                    Visible = false;
                     ShowCaption = true;
                     Applicationarea = all;
                     Caption = 'Payroll Type';
@@ -282,7 +321,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Editable = false;
 
                 }
-                field("Probabtion Extended By"; Rec."Probabtion Extended By")
+                field("Probation Extended By"; Rec."Probation Extended By")
                 {
                     Applicationarea = all;
                     Editable = false;
@@ -736,7 +775,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                         Clear(ProbationExtension);
                         ProbationExtension.RunModal();
                         Rec."Reasons For Extension" := ProbationExtension.IanGetReasons;
-                        Evaluate(Rec."Probabtion Extended By", ProbationExtension.IanGetExtensionPeriod());
+                        Evaluate(Rec."Probation Extended By", ProbationExtension.IanGetExtensionPeriod());
                         if Rec.Modify then
                             Message('Successfully extended');
                     end;
