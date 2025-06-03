@@ -75,6 +75,8 @@ table 52203788 "Applicant Membership"
         ApplicantMembership.Reset();
         ApplicantMembership.SetRange("Applicant No.", "Applicant No.");
         if ApplicantMembership.FindLast() then
-            "Line No." := ApplicantMembership."Line No." + 3;
+            "Line No." := ApplicantMembership."Line No." + 1
+        else
+        "Line No." := 1;
     end;
 }

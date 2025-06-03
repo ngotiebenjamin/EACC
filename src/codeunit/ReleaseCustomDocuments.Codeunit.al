@@ -91,6 +91,7 @@ codeunit 52203482 "Release Custom Documents"
         if LeaveApp.Status = LeaveApp.Status::New then
             exit;
         LeaveApp.Status := LeaveApp.Status::New;
+        LeaveApp."Leave Status" := LeaveApp."Leave Status"::Open;
         LeaveApp.Modify(true);
 
         IanOnAfterReopenLeaveApplication(LeaveApp);

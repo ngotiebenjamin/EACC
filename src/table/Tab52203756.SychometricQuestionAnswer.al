@@ -27,6 +27,17 @@ table 52203756 "Sychometric Question Answer"
         }
       
     }
+    fieldgroups{
+        fieldgroup(Brick;Answer, Question,"Line Answer No.")
+        {
+           
+        }
+       
+        fieldgroup(DropDown; Answer,Question,"Line Answer No.")
+        {
+           
+        }
+    }
     trigger OnInsert()
     var
         SychometricQuestionAnswer: Record "Sychometric Question Answer";

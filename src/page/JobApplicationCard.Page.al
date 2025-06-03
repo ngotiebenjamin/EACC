@@ -200,7 +200,7 @@ page 52203658 "Job Application Card"
             part(Control31; "Job Applicant Membership")
             {
                 Caption = 'Membership';
-                SubPageLink = "Application No." = FIELD("No."), "Applicant No." = FIELD("Profile No");
+                SubPageLink = "Application No." = FIELD("No.");
             }
             part(Control27; "Job Application Referees")
             {

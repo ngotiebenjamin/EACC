@@ -50,6 +50,8 @@ codeunit 52203496 "Organisation Management"
         GeneralLedgerSetup: Record "General Ledger Setup";
         i: Integer;
         Reliever: Code[50];
+        ManagerNo: Code[20];
+        Supervisor2: Code[20];
     begin
         Emp.Get(EmployeeID);
         Clear(Supervisor);
@@ -57,6 +59,7 @@ codeunit 52203496 "Organisation Management"
 
         for i := 1 to 3 do begin
             Supervisor[i] := GetSupervisors(Emp."No.", Emp."Global Dimension 1 Code", Emp."Global Dimension 2 Code", Emp."Global Dimension 3 Code") [i];
+            
             if Supervisor[i] <> '' then begin
                 if CheckIfUserIsOnLeave(Supervisor[i], WorkDate, Reliever) then begin
                     Supervisor1[i] := Reliever;
@@ -64,8 +67,20 @@ codeunit 52203496 "Organisation Management"
                     Supervisor1[i] := Supervisor[i];
                 end;
             end;
-
+            if Supervisor[1] <> '' then begin
+                ManagerNo := GetEmployeeNoFromUserID(Supervisor1[1]);
+            end;
+            if Supervisor[2] <> '' then begin
+                Supervisor2 := GetEmployeeNoFromUserID(Supervisor1[2]);
+            end;
         end;
+        if Emp."Manager No." <> ManagerNo then begin
+            Emp.Validate("Manager No.", ManagerNo);
+        end;
+        if Emp."Supervisor Two" <> Supervisor2 then begin
+            Emp.Validate("Supervisor Two", Supervisor2);
+        end;
+        Emp.Modify();
         exit(Supervisor1);
     end;
        Procedure GetEmployeeSupervisorsAppraisal(EmployeeID: Code[20]): array[3] of Code[50]

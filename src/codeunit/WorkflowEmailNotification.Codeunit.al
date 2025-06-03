@@ -58,7 +58,7 @@ codeunit 52203487 "Workflow Email Notification"
                 if IanSoftFactory.IanIsWebServiceUser(UserId) then
                     Body := 'Dear ' + Format(ReceiverName) + ' <br><br> ' + ApproverName + ' Has approved a document of type ' + Format(ApprovalEntry."Document Type")
                            + ' and has been fowarded to you for further approval <br><br>' +
-                           'Log click the link below and approve <br>' + Format('http://keklf-hrm02.kwtrp.org/approvals') +
+                           'Log click the link below and approve <br>' + Format('http://10.10.100.6:7020/approvals') +
                            '<br> This is a system generated message please do not reply to it' +
                            '<br>Regards'
                 else begin
@@ -106,9 +106,16 @@ codeunit 52203487 "Workflow Email Notification"
             ReceiverName := EmployeesHR."Full Name";
             Recipients.Add(EmployeesHR."Company E-Mail");
             Subject := 'Leave Approval';
-            Body := 'Dear ' + EmployeesHR.FullName + ' <BR> Your Leave application of  ' + Format(LeaveApp."Leave Type Decription") +
-            ' Has been approved <br>' +
-            ' This is a system generated E-mail, Please do not reply to it';
+            Body := 'Dear ' + EmployeesHR.FullName + ' <BR> Your Leave application of  <b>' + Format(LeaveApp."Leave Type Decription") +
+            '</b> Has been approved <br>' ;
+             Body += '<b> Leave Details:</b><br>';
+                   Body := Body + 'Leave Application No: ' + LeaveApp."Application No" + '<br>' +
+                'Leave Type: ' + LeaveApp."Leave Type Decription" + '<br>' +
+                'Leave Start Date: ' + Format(LeaveApp."Start Date") + '<br>' +
+                'Leave Days: ' + Format(LeaveApp."Days Applied") + '<br>' +
+                'Leave End Date: ' + Format(LeaveApp."End Date") + '<br>' +
+                'Reliever: ' + Format(LeaveApp."Reliever Name") + '(' + LeaveApp.Reliever + ')' + '<br><br>'+
+            IanSoftFactory.GetHRMailFooter(true);
             IanSoftFactory.IanSendEmailWithoutAttachement(Recipients, Subject, Body);
         end;
     end;
@@ -158,7 +165,7 @@ codeunit 52203487 "Workflow Email Notification"
             if IanSoftFactory.IanIsWebServiceUser(UserId) then
                 Body := 'Dear ' + Format(ReceiverName) + ' <br><br> ' + UserIdSenderName + ' has sent a document of type ' + Format(ApprovalEntryArgument."Document Type")
                        + ' for your approval <br><br>' +
-                       'Click the link below to log in to ESS and approve <br>' + Format('http://keklf-hrm02.kwtrp.org/approvals') +
+                       'Click the link below to log in to ESS and approve <br>' + Format('http://10.10.100.6:7020/approvals') +
                        '<br> This is a system generated message please do not reply to it' +
                        '<br>Regards'
             else begin
@@ -235,7 +242,7 @@ codeunit 52203487 "Workflow Email Notification"
         Subject := 'Approval Rejection';
         Body := 'Dear ' + Format(ReceiverName) + ' <br><br> ' + SenderName + ' Has Rejected Approval request of type ' + Format(ApprovalEntry."Document Type")
                + ' .<br><br><b>Reason For rejection : <br>' + Format(ApprovalCommentLine.Comment) +
-               '<br><br>' + 'Click the link below to log in to ESS and ammend acordingly <br>' + Format('http://keklf-hrm02.kwtrp.org/') +
+               '<br><br>' + 'Click the link below to log in to ESS and ammend acordingly <br>' + Format('http://10.10.100.6:7020/') +
                '<br><br>Regards Human Resources';
         /*+' <br><br>This is a system generated message please do not replay to it';*/
         if ApprovalEntry."Document Type" in [ApprovalEntry."Document Type"::"Leave Application"] then begin

@@ -25,6 +25,17 @@ table 52203609 "Leave Ledger Entries"
         field(30; "Employee No."; Code[20])
         {
             TableRelation = Employee;
+            trigger OnValidate()
+            var
+            Emp: Record Employee;
+            begin
+                if Emp.Get(Rec."Employee No.") then begin
+                    Rec."Employee Name" := Emp.FullName();
+                    Rec."Department Code" := Emp."Global Dimension 2 Code";
+                    Rec."Global Dimension 1 Code" := Emp."Global Dimension 1 Code";
+                    Rec."Global Dimension 2 Code" := Emp."Global Dimension 2 Code";
+                end;
+            end;
         }
         field(40; "Leave Type"; Code[20])
         {

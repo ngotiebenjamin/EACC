@@ -616,6 +616,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                 begin
                     RecRef.SetTable(LeaveRecall);
                     ApprovalEntryArgument."Document No." := Format(LeaveRecall."Recall No");
+                    ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Leave Recall";
                     ApprovalEntryArgument."Current Round" := true;
                 end;
             DATABASE::"Leave Plan":
@@ -1154,17 +1155,16 @@ codeunit 52203430 "Approvals Mgmt. Ext"
     var
         UserSetup: Record "User Setup";
         HrSetup: Record "Human Resources Setup";
+        Factory: Codeunit IanSoftFactory;
     begin
       //  ApprovalEntry.Validate("Approver ID");
       ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
-        UserSetup.Reset();
-        UserSetup.SetRange("Employee No.", ApprovalEntry."Approver No");
-        if UserSetup.FindFirst() then begin
-            ApprovalEntry."Sender ID" := UserSetup."User ID";
-        end;
+      ApprovalEntry.Validate("Sender ID",Factory.GetUserId(Factory.GetEmployeeNoFromTable(ApprovalEntry."Table ID", ApprovalEntry."Document No.")));
         // if ApprovalEntry."Approver ID" = UserId then
         //     IsHandled := true;
     end;
+
+    
       local Procedure GetEmployeeNo("User Id": Code[50]):code[20]
     var
     UserSetup: Record "User Setup";

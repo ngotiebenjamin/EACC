@@ -9,7 +9,7 @@ table 52203612 "leave Recall"
         {
             Editable = true;
             NotBlank = false;
-            TableRelation = Employee where("Manager No." = field("Supervisor Code"));
+            TableRelation = Employee;//where("Manager No." = field("Supervisor Code"));
 
             trigger OnValidate()
             begin
@@ -889,7 +889,8 @@ table 52203612 "leave Recall"
 
     trigger OnDelete()
     begin
-        //TESTFIELD(Status,Status::New);
+        if Posted then
+            Error('You cannot delete a posted leave recall');
     end;
 
     trigger OnInsert()

@@ -19,6 +19,7 @@ page 52203971 "Job Applicant Membership"
                 field("Applicant No."; Rec."Applicant No.")
                 {
                     ApplicationArea = All;
+                    Visible = false;
                 }
                 field("Membership Body"; Rec."Membership Body")
                 {
@@ -49,10 +50,9 @@ page 52203971 "Job Applicant Membership"
                     ApplicationArea = All;
                   
                 }
-                field(Attached;Rec.Attached)
+                field("Line No.";Rec."Line No.")
                 {
                     ApplicationArea = All;
-                   
                 }
             }
         }

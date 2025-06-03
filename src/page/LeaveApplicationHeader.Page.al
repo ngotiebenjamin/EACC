@@ -123,6 +123,26 @@ page 52203675 "Leave Application Header"
                 field(Reliever; Rec.Reliever)
                 {
                     ApplicationArea = all;
+                    trigger OnDrillDown()
+                    var
+                    Emp: Record Employee;
+                    LeaveEmp:  Record Employee;
+                    begin
+                        LeaveEmp.Get(Rec."Employee No");
+                        if LeaveEmp."Global Dimension 2 Code" <> '' then begin
+                            Emp.Reset();
+                            Emp.SetRange("Global Dimension 2 Code", LeaveEmp."Global Dimension 2 Code");
+                            if PAGE.RunModal(Page::"Employee List All", Emp) = ACTION::LookupOK then begin
+                                Rec.Validate(Reliever, Emp."No.");
+                            end;
+                        end
+                        else begin
+                            Emp.Reset();
+                            if PAGE.RunModal(Page::"Employee List All", Emp) = ACTION::LookupOK then begin
+                                Rec.Validate(Reliever, Emp."No.");
+                            end;
+                        end;
+                    end;
                 }
                 field("Reliever Name"; Rec."Reliever Name")
                 {
@@ -427,6 +447,8 @@ page 52203675 "Leave Application Header"
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmtMsc.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmtMsc.HasOpenApprovalEntries(Rec.RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmtMsc.CanCancelApprovalForRecord(Rec.RecordId);
+        if Rec.Status <> Rec.Status::New then
+            CurrPage.Editable(false);
     end;
 
     local procedure SetControlAppearance()

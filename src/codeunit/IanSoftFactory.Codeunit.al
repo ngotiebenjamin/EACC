@@ -153,7 +153,7 @@ codeunit 52203472 IanSoftFactory
         LeaveJournal.Validate("Staff No.", EmployeeCode);
         LeaveJournal."Posting Date" := PostingDate;
         LeaveJournal."Leave Type" := LeaveType;
-        LeaveJournal.Validate("Leave Action",LeaveAction);
+        //LeaveJournal.Validate("Leave Action",LeaveAction);
         LeaveJournal."Document No." := DocNo;
         LeaveJournal."No. of Days" := NoDays;
         LeaveJournal.Description := DescriptionPar;
@@ -1693,7 +1693,8 @@ codeunit 52203472 IanSoftFactory
                 end;
             DATABASE::"Leave Recall":
                 begin
-                    if LeaveRecall.Get("DocumentNo.") then exit(LeaveRecall."Employee No");
+                    if LeaveRecall.Get("DocumentNo.") then 
+                    exit(LeaveRecall."Supervisor Code");
                 end;
             DATABASE::"Training Application":
                 begin
@@ -2078,6 +2079,46 @@ codeunit 52203472 IanSoftFactory
                 exit(true);
         end;
         exit(false);
+    end;
+
+    procedure IsHoliDay(DateToCheck: Date): Boolean
+    var
+        CompanyInformation: Record "Company Information";
+        CalendarMgmt: Codeunit "Calendar Management";
+        IsNonworking: Boolean;
+        CustomizedCalendarChange: Record "Customized Calendar Change";
+    begin
+        CompanyInformation.Get();
+        CompanyInformation.TestField("Base Calendar Code");
+        CalendarMgmt.SetSource(CompanyInformation, CustomizedCalendarChange);
+        IsNonworking := CalendarMgmt.IsNonworkingDay(DateToCheck, CustomizedCalendarChange);
+        if IsNonworking then begin
+            if (GetDay(DateToCheck) = 6) then
+                exit(false);
+            if (GetDay(DateToCheck) = 7) then
+                exit(false);
+            exit(true);
+        end;
+        exit(false);
+    end;
+
+    Procedure GetHolidays(StartDate: Date; EndDate: Date): Integer
+    var
+        DateTable: Record Date;
+        Holidays: Integer;
+        CurrDate: Date;
+    begin
+        Holidays := 0;
+        if StartDate = 0D then
+        exit(0);
+        if EndDate = 0D then
+        exit(0);
+        CurrDate := StartDate;
+        while CurrDate <= EndDate do begin
+            if IsHoliDay(CurrDate) then
+                Holidays += 1;
+            CurrDate := CurrDate + 1;
+        end;
     end;
 
     procedure GetDay(DateToCheck: Date) Day: Integer

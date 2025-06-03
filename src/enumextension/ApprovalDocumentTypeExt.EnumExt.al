@@ -63,4 +63,9 @@ enumextension 52203423 "Approval Document Type Ext" extends "Approval Document T
         Caption ='Interviewing Committee';
 
     }
+    value(50018;"Leave Recall")
+    {
+        Caption ='Leave Recall';
+
+    }
 }

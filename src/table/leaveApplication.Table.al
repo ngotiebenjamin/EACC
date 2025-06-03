@@ -127,8 +127,9 @@ table 52203602 "leave Application"
         }
         field(51; Reliever; Code[100])
         {
-            TableRelation = Employee where("Global Dimension 2 Code" =field("Global Dimension 2 Code"));
+            TableRelation = Employee ;//where("Global Dimension 2 Code" =field("Global Dimension 2 Code"));
 
+            
             trigger OnValidate()
             var
             HrLeaveJournalManagement: Codeunit "HR Leave Jnl Management";
@@ -709,7 +710,8 @@ table 52203602 "leave Application"
 
     trigger OnDelete()
     begin
-        //TESTFIELD(Status,Status::New);
+        if Rec.Status <> Rec.Status::New then
+            Error('You cannot delete a leave application that has been submitted or approved');
     end;
 
     trigger OnInsert()
@@ -880,5 +882,6 @@ table 52203602 "leave Application"
             else
                 exit(false);
     end;
+  
 }
 

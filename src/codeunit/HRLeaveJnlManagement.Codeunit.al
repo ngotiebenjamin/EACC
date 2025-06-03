@@ -292,7 +292,7 @@ codeunit 52203458 "HR Leave Jnl Management"
         LeaveApplicationb.SetFilter("end Date", '>=%1', LeaveApplication."End Date");
         LeaveApplicationb.SetFilter("Application No", '<>%1', LeaveApplication."Application No");
         if LeaveApplicationb.FindFirst() then
-            Error('Leave Application %1 overlaps with another leave application %2 ', LeaveApplicationb."Application No", LeaveApplication."Application No");
+            Error('Leave Application %1 overlaps with another leave application %2 ', LeaveApplicationb."Reference No.", LeaveApplication."Reference No.");
     end;
 
 
@@ -353,9 +353,7 @@ codeunit 52203458 "HR Leave Jnl Management"
     end;
 
 
-    Procedure GetLeaveEntryType(LeaveAction: Enum "Leave Action"): Enum "Leave Entry Type"
-    var
-        LeaveEntryType: Enum "Leave Entry Type";
+    Procedure GetLeaveEntryType(LeaveAction: Enum "Leave Action")LeaveEntryType: Enum "Leave Entry Type"
     begin
         case LeaveAction of
             Leaveaction::Entitlement,
@@ -453,15 +451,15 @@ codeunit 52203458 "HR Leave Jnl Management"
         LeaveType.Get(LeaveApplication."Leave Code");
         Emp.Get(LeaveApplication."Employee No");
         Subject := 'Leave Recall Notification';
-        Body := 'Dear ' + Emp.FullName() + ',\n' +
-                'Your leave application for ' + LeaveType.Description + ' has been recalled by your manager.\n';
-        Body += '<b> Leave Details:</b>\n';
-        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '\n' +
-                'Leave Type: ' + LeaveType.Description + '\n' +
-                'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '\n' +
-                'Leave Days: ' + Format(LeaveApplication."Days Applied") + '\n' +
-                'Leave End Date: ' + Format(LeaveApplication."End Date") + '\n' +
-                'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '\n<br>'+
+        Body := 'Dear ' + Emp.FullName() + ',<br>' +
+                'Your leave application for <b>' + LeaveType.Description + '</b> has been recalled by your manager.<br><br>';
+        Body += '<b> Leave Details:</b><br>';
+        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '<br>' +
+                'Leave Type: ' + LeaveType.Description + '<br>' +
+                'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '<br>' +
+                'Leave Days: ' + Format(LeaveApplication."Days Applied") + '<br>' +
+                'Leave End Date: ' + Format(LeaveApplication."End Date") + '<br>' +
+                'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '<br><br>'+
         Factory.GetHRMailFooter(true);
         ToRecipients.Add(Emp."Company E-Mail");
         CCRecipients.Add(Supervisor."Company E-Mail");
@@ -502,15 +500,15 @@ codeunit 52203458 "HR Leave Jnl Management"
         Emp.Get(LeaveApplication."Reliever");
         Emp2.Get(LeaveApplication."Employee No");
         Subject := 'Leave Recall Notification';
-        Body := 'Dear ' + Emp.FullName() + ',\n' +
-                'leave application  ' + LeaveType.Description + 'for '+ Emp2.FullName() +  ' has been recalled.\n';
-        Body += '<b> Leave Details:</b>\n';
-        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '\n' +
-                'Leave Type: ' + LeaveType.Description + '\n' +
-                'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '\n' +
-                'Leave Days: ' + Format(LeaveApplication."Days Applied") + '\n' +
-                'Leave End Date: ' + Format(LeaveApplication."End Date") + '\n' +
-                'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '\n<br>'+
+        Body := 'Dear ' + Emp.FullName() + ',<br>' +
+                'leave application  ' + LeaveType.Description + 'for '+ Emp2.FullName() +  ' has been recalled.<br>';
+        Body += '<b> Leave Details:</b><br>';
+        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '<br>' +
+                'Leave Type: ' + LeaveType.Description + '<br>' +
+                'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '<br>' +
+                'Leave Days: ' + Format(LeaveApplication."Days Applied") + '<br>' +
+                'Leave End Date: ' + Format(LeaveApplication."End Date") + '<br>' +
+                'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '<br><br>'+
         Factory.GetHRMailFooter(true);
         ToRecipients.Add(Emp."Company E-Mail");
         // CCRecipients.Add(Supervisor."Company E-Mail");

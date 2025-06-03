@@ -81,6 +81,7 @@ table 52203611 "Leave Plan Lines"
             var
                 TempDate: Date;
                 CurrDate: Date;
+                Factory: Codeunit IanSoftFactory;
             begin
                 if "End Date" = 0D then
                     exit;
@@ -139,6 +140,7 @@ table 52203611 "Leave Plan Lines"
                         end;
                     until BaseCalendarChange.Next = 0;
                 end;
+                Holidays  := Factory.GetHolidays("Start Date", "End Date");
                 "Weekend Days" := Weekends;
                 LeaveTypes.Get("Leave Code");
                 if LeaveTypes."Inclusive of Holidays" and LeaveTypes."Inclusive of Saturday" and LeaveTypes."Inclusive of Sunday" then begin

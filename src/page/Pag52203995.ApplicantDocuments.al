@@ -31,6 +31,11 @@ page 52203995 "Applicant Documents"
                         Hyperlink(Rec.Attachment);
                     end;
                 }
+                field("Line No.";Rec."Line No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Line No. field.', Comment = '%';
+                }
             }
         }
     }

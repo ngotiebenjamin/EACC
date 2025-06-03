@@ -1,6 +1,6 @@
 table 52203763 "Application Sychometric Quiz"
 {
-    Caption = 'Application Sychometric Quiz';
+    Caption = 'Application psychometric Quiz';
     DataClassification = ToBeClassified;
     
     fields
@@ -27,7 +27,8 @@ table 52203763 "Application Sychometric Quiz"
         field(3; Answer; Text[200])
         {
             Caption = 'Answer';
-            TableRelation = "Sychometric Question Answer".Answer where(Question = field(Question));
+            // TableRelation = "Sychometric Question Answer".Answer where(Question = field(Question));
+            
         }
         field(4;"Requisition No.";Code[20])
         {

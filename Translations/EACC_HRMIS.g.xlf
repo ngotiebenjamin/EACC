@@ -744,7 +744,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Applicants To Invite For Int. - Field To Time - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 918445425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Application Sychometric Quiz</source>
+          <source>Application psychometric Quiz</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Application Sychometric Quiz - Property Caption</note>
         </trans-unit>
@@ -25523,6 +25523,11 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Documents - Control Document Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2209159308 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Applicant Documents - Control Line No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2209159308 - Action 686266459 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retrieve Document</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25634,7 +25639,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Application Qualifications - Control Level - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 918445425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Application Sychometric Quiz</source>
+          <source>Application psychometric Quiz</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Application Sychometric Quiz - Property Caption</note>
         </trans-unit>
@@ -30943,6 +30948,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Job Req. Specifications - Control Level/Examiner Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 352477462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Result Area Matrix</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Key Result Area Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 352477462 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Key Result Area Matrix - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 352477462 - Control 402132159 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code of the directorate.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Key Result Area Matrix - Control DirectorateCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 352477462 - Control 402132159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Directorate Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Key Result Area Matrix - Control DirectorateCode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1837955174 - Action 1398569542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Departmental KRAs</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33608,8 +33633,18 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sychometric Question Answers - Control Answer - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 4285961885 - Control 1899886263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Line Answer No. field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sychometric Question Answers - Control Line Answer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4285961885 - Control 1761921010 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Question field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sychometric Question Answers - Control Question - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 998352897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sychometric Questions</source>
+          <source>Psychometric Questions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sychometric Questions - Property Caption</note>
         </trans-unit>
@@ -36573,10 +36608,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Pointer - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1028528413 - Field 2601914936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
-          <source>Probabtion Extended By</source>
+        <trans-unit id="TableExtension 1028528413 - Field 1204509906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Probation Extended By</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Probabtion Extended By - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Probation Extended By - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 2585284105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Probation Period</source>
@@ -38147,6 +38182,11 @@
           <source>Interviewing Committee</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Interviewing Committee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2894187107 - EnumValue 3103314274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 736532068">
+          <source>Leave Recall</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Approval Document Type Ext - EnumValue Leave Recall - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2894187107 - EnumValue 32587538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 736532068">
           <source>New Contract</source>

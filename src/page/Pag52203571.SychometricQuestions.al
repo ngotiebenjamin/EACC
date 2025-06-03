@@ -1,7 +1,7 @@
 page 52203571 "Sychometric Questions"
 {
     ApplicationArea = All;
-    Caption = 'Sychometric Questions';
+    Caption = 'Psychometric Questions';
     PageType = List;
     SourceTable = "Sychometric Question";
     

@@ -78,8 +78,10 @@ table 52203791 "Job Applicant Membership"
         ApplicantMembership: Record "Job Applicant Membership";
     begin
         ApplicantMembership.Reset();
-        ApplicantMembership.SetRange("Applicant No.", "Application No.");
+        ApplicantMembership.SetRange("Application No.", "Application No.");
         if ApplicantMembership.FindLast() then
-            "Line No." := ApplicantMembership."Line No." + 3;
+            "Line No." := ApplicantMembership."Line No." + 1
+        else
+            "Line No." := 1;
     end;
 }

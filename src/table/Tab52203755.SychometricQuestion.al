@@ -13,6 +13,7 @@ table 52203755 "Sychometric Question"
         field(2; "Preferred Answer"; Text[200])
         {
             Caption = 'Preferred Answer';
+            TableRelation = "Sychometric Question Answer".Answer where(Question = field(Question));
         }
     }
     keys

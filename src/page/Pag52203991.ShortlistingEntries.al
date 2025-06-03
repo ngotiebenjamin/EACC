@@ -13,7 +13,13 @@ page 52203991 "Shortlisting Entries"
             {
                 field("Shortlist No"; Rec."Shortlist No")
                 {
-                    Visible = false;
+                    Editable =false;
+                    ApplicationArea = all;
+                }
+                field("Stage Code";Rec."Stage Code")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
                 }
                 field("Application No"; Rec."Application No")
                 {

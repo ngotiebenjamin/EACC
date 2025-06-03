@@ -1666,7 +1666,14 @@ codeunit 52203473 "Job Application Management"
     procedure CreateJobApplication(ProfileNo: Code[20]; RequisitionNo: Code[20])ApplicationNo: Code[20];
     var
     JobApplication: Record "Job Applications";
+        JobApplicantProfile: Record "Job Applicant Profiles";
     begin
+        JobApplicantProfile.Reset();
+        JobApplicantProfile.SetRange("No.", ProfileNo);
+        if JobApplicantProfile.FindFirst() then begin
+            JobApplicantProfile.TestField("National ID");
+            JobApplicantProfile.TestField("E-Mail");
+        end;
         JobApplication.Init();
         JobApplication."Profile No" := ProfileNo;
         JobApplication."Requisition No" := RequisitionNo;
@@ -1699,21 +1706,54 @@ codeunit 52203473 "Job Application Management"
     var
         JobApplicationB: Record "Job Applications";
     begin
-        JobApplicationB.Reset();
-        JobApplicationB.SetRange("Requisition No", JobApplication."Requisition No");
-        JobApplicationB.SetRange("National ID", JobApplication."National ID");
-        JobApplicationB.SetFilter("No.",'<>%1', JobApplication."No.");
-        if JobApplicationB.FindFirst() then
-            Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
+        // JobApplicationB.Reset();
+        // JobApplicationB.SetRange("Requisition No", JobApplication."Requisition No");
+        // JobApplicationB.SetRange("National ID", JobApplication."National ID");
+        // JobApplicationB.SetFilter("No.",'<>%1', JobApplication."No.");
+        // if JobApplicationB.FindFirst() then
+        //     Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
     end;
 
     procedure CopyProfileToJobApplication(JobApplication: Record "Job Applications")
     var
         ApplicationNo: Code[20];
         ProfileNo: Code[20];
+        JobApplicantProfile: Record "Job Applicant Profiles";
     begin
         ApplicationNo := JobApplication."No.";
-        ProfileNo := JobApplication."Profile No";
+         ProfileNo := JobApplication."Profile No";
+        JobApplicantProfile.Reset();
+        JobApplicantProfile.SetRange("No.", JobApplication."Profile No");
+        if JobApplicantProfile.FindFirst() then begin
+            JobApplication."First Name" := JobApplicantProfile."First Name";
+            JobApplication."Middle Name" := JobApplicantProfile."Middle Name";
+            JobApplication."Last Name" := JobApplicantProfile."Last Name";
+            JobApplication."National ID" := JobApplicantProfile."National ID";
+            JobApplication."E-Mail" := JobApplicantProfile."E-Mail";
+            JobApplication.Initials:= JobApplicantProfile.Initials;
+            JobApplication."E-Mail" := JobApplicantProfile."E-Mail";
+            JobApplication."Phone No." := JobApplicantProfile."Phone No.";
+            JobApplication."Birth Date" := JobApplicantProfile."Birth Date";
+            JobApplication.Gender := JobApplicantProfile.Gender;
+            JobApplication."Marital Status" := JobApplicantProfile."Marital Status";
+            JobApplication.Address := JobApplicantProfile.Address;
+            JobApplication."Address 2" := JobApplicantProfile."Address 2";
+            JobApplication."City" := JobApplicantProfile.City;
+            JobApplication."Post Code" := JobApplicantProfile."Post Code";
+            JobApplication."Country/Region Code" := JobApplicantProfile."Country/Region Code";
+            JobApplication."Alt. Address Code" := JobApplicantProfile."Alt. Address Code";
+            JobApplication."Alt. Address Start Date" := JobApplicantProfile."Alt. Address Start Date";
+            JobApplication."Alt. Address End Date" := JobApplicantProfile."Alt. Address End Date";
+            JobApplication.County := JobApplicantProfile.County;
+            JobApplication."Sub County" := JobApplicantProfile."Sub County";
+            JobApplication.Disabled := JobApplicantProfile.Disabled;
+            JobApplication."Describe Disability" := JobApplicantProfile."Describe Disability";
+            JobApplication."SHIF Number" := JobApplicantProfile."SHIF Number";
+            JobApplication."NSSF Number" := JobApplicantProfile."NSSF Number";
+            JobApplication."KRA Number" := JobApplicantProfile."KRA Number";
+            JobApplication.Modify();
+        end;
+       
         CopyApplicantRefereesToJobApplication(ApplicationNo, ProfileNo);
         CopyApplicantQualificationsToJobApplication(ApplicationNo, ProfileNo);
         CopyApplicantExperienceToJobApplication(ApplicationNo, ProfileNo);

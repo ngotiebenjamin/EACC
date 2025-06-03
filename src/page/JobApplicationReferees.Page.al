@@ -14,6 +14,10 @@ page 52203655 "Job Application Referees"
                 {
                     Applicationarea = all;
                 }
+                field("Job Applicant No"; Rec."Job Applicant No")
+                {
+                    Applicationarea = all;
+                }
                 field("First Name"; Rec."First Name")
                 {
                     Applicationarea = all;

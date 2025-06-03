@@ -167,10 +167,10 @@ table 52203482 "Employee Appraisal KRAs"
         EmployeeAppraisalKRAs.SetFilter("Line No", '>%1', Rec."Line No");
         if EmployeeAppraisalKRAs.FindSet then begin
             repeat
-                EmployeeAppraisalKRAs.TestField("Maximum Weight");
-                EmployeeAppraisalKRAs.CalcFields("Total Weigth");
-                if EmployeeAppraisalKRAs."Total Weigth" <> EmployeeAppraisalKRAs."Maximum Weight" then
-                    Error('You cannot create a new KRA until you complete the previous one');
+               // EmployeeAppraisalKRAs.TestField("Maximum Weight");
+              //  EmployeeAppraisalKRAs.CalcFields("Total Weigth");
+                // if EmployeeAppraisalKRAs."Total Weigth" <> EmployeeAppraisalKRAs."Maximum Weight" then
+                //     Error('You cannot create a new KRA until you complete the previous one');
             until EmployeeAppraisalKRAs.Next = 0;
         end;
     end;

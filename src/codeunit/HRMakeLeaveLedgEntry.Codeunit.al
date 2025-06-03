@@ -20,10 +20,14 @@ codeunit 52203463 "HR Make Leave Ledg. Entry"
         if InsCoverageLedgEntry."Leave Approval Date" = 0D then
             InsCoverageLedgEntry."Leave Approval Date" := InsCoverageLedgEntry."Posting Date";
         InsCoverageLedgEntry."Document No." := InsuranceJnlLine."Document No.";
-        if InsuranceJnlLine."Leave Entry Type" = InsuranceJnlLine."Leave Entry Type"::Negative then
-            InsCoverageLedgEntry.Quantity := -InsuranceJnlLine."No. of Days"
-        else begin
+        if InsuranceJnlLine."Leave Entry Type" = InsuranceJnlLine."Leave Entry Type"::Negative then begin
+            if InsuranceJnlLine."No. of Days" > 0 then
+            InsCoverageLedgEntry.Quantity := InsuranceJnlLine."No. of Days"*-1
+            else
             InsCoverageLedgEntry.Quantity := InsuranceJnlLine."No. of Days";
+        end
+        else begin
+            InsCoverageLedgEntry.Quantity := abs(InsuranceJnlLine."No. of Days");
         end;
         InsCoverageLedgEntry.Description := InsuranceJnlLine.Description;
         InsCoverageLedgEntry."Global Dimension 1 Code" := InsuranceJnlLine."Global Dimension 1 Code";

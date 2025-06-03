@@ -49,10 +49,9 @@ page 52203970 "Applicant Memberships"
                     end;
                   
                 }
-                field(Attached;Rec.Attached)
+                field("Line No.";Rec."Line No.")
                 {
                     ApplicationArea = All;
-                   
                 }
             }
         }
