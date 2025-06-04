@@ -1158,8 +1158,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         Factory: Codeunit IanSoftFactory;
     begin
       //  ApprovalEntry.Validate("Approver ID");
-      ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
-      ApprovalEntry.Validate("Sender ID",Factory.GetUserId(Factory.GetEmployeeNoFromTable(ApprovalEntry."Table ID", ApprovalEntry."Document No.")));
+     ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
+    ApprovalEntry.Validate("Sender ID",Factory.GetUserId(Factory.GetEmployeeNoFromTable(ApprovalEntry."Table ID", ApprovalEntry."Document No.")));
         // if ApprovalEntry."Approver ID" = UserId then
         //     IsHandled := true;
     end;

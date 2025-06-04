@@ -1419,7 +1419,14 @@ tableextension 52203427 "Employee Ext" extends Employee
     End;
 
     trigger OnModify()
+var
+Confirmmanagement: Codeunit "Confirm Management";
+       
     begin
+        if Confirmmanagement.GetResponseOrDefault('D') then begin
+            
+        end;
+
         "Last Modified Date Time" := CurrentDateTime;
         "Last Date Modified" := Today;
         if Res.ReadPermission then

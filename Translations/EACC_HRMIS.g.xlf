@@ -1069,7 +1069,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field EY Appraisal Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1630641999 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Appraisee Level,Supervisor Level,Supersor Two,Agreement Level,Closed,Nullified</source>
+          <source> ,Appraisee Level,Supervisor Level,Supervisor Two,Agreement Level,Closed,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field EY Appraisal Status - Property OptionCaption</note>
         </trans-unit>
@@ -1134,7 +1134,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Goal Setting Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1977024553 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Supervisor Level,Supersor Two Manager,Closed,Nullified</source>
+          <source>New,Supervisor Level,Supervisor Two,Closed,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field Goal Setting Status - Property OptionCaption</note>
         </trans-unit>
@@ -1224,7 +1224,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field MY Appraisal Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2612061366 - Field 3508335687 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Appraisee Level,Supervisor Level,Supersor Two,Closed,Agreement Level,Nullified</source>
+          <source> ,Appraisee Level,Supervisor Level,Supervisor Two,Closed,Agreement Level,Nullified</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Header - Field MY Appraisal Status - Property OptionCaption</note>
         </trans-unit>
@@ -12299,7 +12299,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Requisition Period - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2197010885 - Field 946348912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Requisition Type</source>
+          <source>Type of Advert</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Requisition - Field Requisition Type - Property Caption</note>
         </trans-unit>
@@ -34882,6 +34882,31 @@
           <source> - </source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip portal - NamedType Spacer</note>
+        </trans-unit>
+        <trans-unit id="Report 2486719086 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payslip</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip Portal 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2486719086 - NamedType 186949322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Account is not Setup for Payroll Use. Contact System Administrator.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip Portal 2 - NamedType PemissionDenied</note>
+        </trans-unit>
+        <trans-unit id="Report 2486719086 - NamedType 1131161918" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Setup %1 not found.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip Portal 2 - NamedType UserNotFound</note>
+        </trans-unit>
+        <trans-unit id="Report 2486719086 - Control 364029991 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the Payroll Period to be used for the Payslip.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip Portal 2 - Control PayPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2486719086 - Control 364029991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip Portal 2 - Control PayPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1298112818 - NamedType 4102208217" size-unit="char" translate="yes" xml:space="preserve">
           <source>Department:</source>

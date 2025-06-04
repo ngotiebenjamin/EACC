@@ -646,6 +646,10 @@ codeunit 52203473 "Job Application Management"
         ExceedstwoThirdsTxt: Text[250];
     begin
 
+        if HrJobApplication."Accept Offer Letter" = false then begin
+            Error('Applicant must accept the offer letter before transferring employee details');
+            exit;
+        end;
         if not CheckCandidatePassedDueDiligence(HrJobApplication) then begin
             Error('Candidate %1 has not passed due diligence', HrJobApplication."Full Name");
             exit;
@@ -1706,12 +1710,12 @@ codeunit 52203473 "Job Application Management"
     var
         JobApplicationB: Record "Job Applications";
     begin
-        // JobApplicationB.Reset();
-        // JobApplicationB.SetRange("Requisition No", JobApplication."Requisition No");
-        // JobApplicationB.SetRange("National ID", JobApplication."National ID");
-        // JobApplicationB.SetFilter("No.",'<>%1', JobApplication."No.");
-        // if JobApplicationB.FindFirst() then
-        //     Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
+        JobApplicationB.Reset();
+        JobApplicationB.SetRange("Requisition No", JobApplication."Requisition No");
+        JobApplicationB.SetRange("National ID", JobApplication."National ID");
+        JobApplicationB.SetFilter("No.",'<>%1', JobApplication."No.");
+        if JobApplicationB.FindFirst() then
+            Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
     end;
 
     procedure CopyProfileToJobApplication(JobApplication: Record "Job Applications")

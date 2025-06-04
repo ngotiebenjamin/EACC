@@ -42,7 +42,7 @@ page 52203970 "Applicant Memberships"
                   field("Document Link";Rec."Document Link")
                 {
                     ApplicationArea = All;
-                    Editable = false;
+                    //Editable = false;
                     trigger OnDrillDown()
                     begin
                         Hyperlink(Rec."Document Link");

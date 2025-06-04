@@ -952,7 +952,7 @@ table 52203580 "Job Applications"
                     Rec."Job Applying For" := JobRequisition."Job Description";
                 end;
                 
-                JobApplicationManagement.ValidateApplicationNo(Rec);
+                //JobApplicationManagement.ValidateApplicationNo(Rec);
                 JobApplicationManagement.InitsychometricQuestions(Rec);
 
             end;

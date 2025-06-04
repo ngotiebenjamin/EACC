@@ -96,6 +96,10 @@ page 52203658 "Job Application Card"
                 {
                     Applicationarea = all;
                 }
+                field("Accept Offer Letter";Rec."Accept Offer Letter")
+                {
+                    Applicationarea = all;
+                }
             }
             group(Communication)
             {

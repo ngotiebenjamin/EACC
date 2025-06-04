@@ -51,7 +51,7 @@ page 52203973 "Job Applicant Referees"
                 {
                     ApplicationArea = All;
                     Caption = 'Attachment';
-                    Editable = false;
+                 //   Editable = false;
                     trigger OnDrillDown()
                     begin
                         Hyperlink(Rec.Attachment);

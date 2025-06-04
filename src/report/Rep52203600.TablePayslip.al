@@ -4,7 +4,7 @@ report 52203600 TablePayslip
       RDLCLayout = './ssrs/TablePayslip.rdl';
     dataset
     {
-           dataitem("Payroll Salary Card"; "Payroll Salary Card")
+        dataitem("Payroll Salary Card"; "Payroll Salary Card")
         {
             RequestFilterFields = "Employee Code";
             
@@ -330,5 +330,15 @@ report 52203600 TablePayslip
         HRDates: Codeunit "HR Dates";
         PeriodToRetirement:Text;
         HumanResSetup: Record "Human Resources Setup";
+        trigger OnInitReport()
+        var
+        PayrollPeriods: Record "Payroll Periods";
+        begin
+            PayrollPeriods.Reset();
+            PayrollPeriods.SetCurrentKey("Start Date");
+            PayrollPeriods.SetRange(Closed, false);
+            if PayrollPeriods.FindFirst() then 
+                PayPeriod := PayrollPeriods."Start Date";
+        end;
 }
 

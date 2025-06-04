@@ -58,7 +58,7 @@ page 52203657 "Job Applicant Work Exp."
                 {
                     ApplicationArea = All;
                     Caption = 'Attachment';
-                    Editable = false;
+                    //Editable = false;
                     trigger OnDrillDown()
                     begin
                         Hyperlink(Rec.Attachment);

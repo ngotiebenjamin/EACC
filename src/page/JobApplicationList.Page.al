@@ -17,7 +17,7 @@ page 52203659 "Job Application List"
                 {
                     Applicationarea = all;
                 }
-                field("Full Name"; Rec."Full Name")
+                field("Full Name"; Rec.FullName())
                 {
                     Applicationarea = all;
                 }

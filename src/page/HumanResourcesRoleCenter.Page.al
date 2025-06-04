@@ -38,12 +38,7 @@ page 52203621 "HR Role Center"
                 ApplicationArea = all;
 
             }
-            part(Control1905989608; "Active Grants")
-            {
-                //AccessByPermission = TableData "Donor List" = R;
-                ApplicationArea = all;
-                Visible = false;
-            }
+        
             part(Control1; "Trailing Sales Orders Chart")
             {
                 //AccessByPermission = TableData "Sales Shipment Header" = R;

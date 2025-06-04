@@ -121,7 +121,7 @@ Dear </Value>
                   <TextRun>
                     <Value>,     
 
-RE:	LETTER OF OFFER FOR EMPLOYMENT (LOCAL RESIDENT) 
+RE:	LETTER OF OFFER FOR EMPLOYMENT
 
 We are pleased to inform you that you have been offered employment to the post of </Value>
                     <Style>
@@ -145,7 +145,7 @@ We are pleased to inform you that you have been offered employment to the post o
                     </Style>
                   </TextRun>
                   <TextRun>
-                    <Value> within our Programme on the Terms and Conditions stated in this letter: 
+                    <Value> with the commission on the Terms and Conditions stated in this letter: 
 
 You will be working in the  </Value>
                     <Style>
@@ -239,13 +239,7 @@ Your consolidated salary to this post will be KSh.</Value>
                   <TextRun>
                     <Value>. Deductions for PAYE, NSSF, SHIF and HELB will be made at source.  
 
-The contract is offered for a period of (Duration of contract in years) fixed term. Your probation period is for three (3) months, during this period you are subject to one week’s notice. Upon confirmation, you will be subject to 3 months’ notice.  
-
-A gratuity equivalent to 10% of the total consolidated gross salary earned over the period is, in accordance with the contract terms, paid to the employee.  
-
-Medical benefits for yourself, spouse and children up to the age of 21 years will be provided under the provisions of the programme’s Medical Scheme. 
-
-You will be subject to the Programme’s regulations now in force and which may be amended from time to time. The comprehensive terms and conditions of service will be made available to you when you take up the appointment. 
+ 
 
 Please confirm in writing if you accept this offer and when you will be able to report for duty. 
 
@@ -359,7 +353,7 @@ Head of Human Resources
             <Value>=Fields!HRMSignature.Value</Value>
             <MIMEType>image/png</MIMEType>
             <Sizing>FitProportional</Sizing>
-            <Top>6.99527in</Top>
+            <Top>5.86333in</Top>
             <Left>0.22792in</Left>
             <Height>0.57639in</Height>
             <Width>1.22917in</Width>
@@ -381,21 +375,6 @@ Head of Human Resources
           <Height>2.00695in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
-          <ReportItems>
-            <Image Name="Image1">
-              <Source>Embedded</Source>
-              <Value>LetterHead</Value>
-              <Sizing>Fit</Sizing>
-              <Left>0.18229in</Left>
-              <Height>2.00695in</Height>
-              <Width>7.70833in</Width>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
-          </ReportItems>
           <Style>
             <Border>
               <Style>None</Style>

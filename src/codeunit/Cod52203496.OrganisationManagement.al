@@ -22,6 +22,8 @@ codeunit 52203496 "Organisation Management"
         GeneralLedgerSetup: Record "General Ledger Setup";
         HRJobs: Record "HR Jobs";
     begin
+        if JobPosition = '' then
+            exit('');
         HRJobs.Get(JobPosition);
         GeneralLedgerSetup.Get();
         if GlobalDimension3Code <> '' then begin
@@ -153,7 +155,12 @@ codeunit 52203496 "Organisation Management"
         if GlobalDimension1Code <> '' then begin
             DimensionValue.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", GlobalDimension1Code);
             Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue.Code);
-             Supervisors[2] := GetExecutiveHead();
+            Supervisors[2] := GetExecutiveHead();
+            if Supervisors[1] = GetUserId(EmpNo) then begin
+                Supervisors[1] := GetExecutiveHead();
+                Supervisors[2] := '';
+               // Supervisors[2] := GetBoardChair();
+            end;
             exit(Supervisors);
         end;
         if GlobalDimension1Code = '' then begin

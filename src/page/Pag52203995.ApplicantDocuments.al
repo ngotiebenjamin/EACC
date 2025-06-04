@@ -23,7 +23,7 @@ page 52203995 "Applicant Documents"
                 }
                 field(Attachment; Rec.Attachment)
                 {
-                    Editable = false;
+                    //Editable = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Attachment field.', Comment = '%';
                     trigger OnDrillDown()

@@ -26,19 +26,10 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
             Visible = false;
         }
        
-        modify("Birth Date")
-        {
-            Editable = false;
-            ApplicationArea = all;
-        }
-        modify("Employment Date")
-        {
-            Editable = false;
-            ApplicationArea = all;
-        }
+       
         modify("E-Mail")
         {
-            Editable = false;
+            //Editable = false;
             ApplicationArea = all;
         }
         modify(Pager)
@@ -178,6 +169,11 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
         {
             group("Job Details")
             {
+                field("EmploymentDate";Rec."Employment Date")
+                {
+                    Applicationarea = all;
+                   
+                }
                 field("Posting Group";Rec."Employee Posting Group")
                 {
                     Applicationarea = all;

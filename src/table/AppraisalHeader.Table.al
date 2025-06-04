@@ -145,7 +145,7 @@ table 52203432 "Appraisal Header"
         }
         field(10; "Goal Setting Status"; Option)
         {
-            OptionCaption = 'New,Supervisor Level,Supersor Two Manager,Closed,Nullified';
+            OptionCaption = 'New,Supervisor Level,Supervisor Two,Closed,Nullified';
             OptionMembers = New,"Supervisor Level","Supervisor Two",Closed,Nullified;
         }
         field(11; "Appraisal Start Date"; Date)
@@ -156,7 +156,7 @@ table 52203432 "Appraisal Header"
         }
         field(13; "EY Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two,Agreement Level,Closed,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supervisor Two,Agreement Level,Closed,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified;
         }
         field(14; "No. Series"; Code[20])
@@ -200,7 +200,7 @@ table 52203432 "Appraisal Header"
         }
         field(23; "MY Appraisal Status"; Option)
         {
-            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supersor Two,Closed,Agreement Level,Nullified';
+            OptionCaption = ' ,Appraisee Level,Supervisor Level,Supervisor Two,Closed,Agreement Level,Nullified';
             OptionMembers = " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified;
         }
         field(24; Department; Code[50])

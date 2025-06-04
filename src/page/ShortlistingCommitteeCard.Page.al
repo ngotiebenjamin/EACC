@@ -156,7 +156,7 @@ page 52203836 "Shortlisting Committee Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                Visible = CEOApprovalVisible;
+              //  Visible = CEOApprovalVisible;
                 ToolTip = 'Approve the shortlisting process.';
 
                 trigger OnAction()
@@ -177,7 +177,7 @@ page 52203836 "Shortlisting Committee Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                Visible = CEOApprovalVisible;
+               // Visible = CEOApprovalVisible;
                 ToolTip = 'Reject the shortlisting process.';
 
                 trigger OnAction()
@@ -427,26 +427,27 @@ page 52203836 "Shortlisting Committee Card"
             SubmitVisible := true
         else
             SubmitVisible := false;
-        case Rec.Status of
-            Rec.Status::Rejected,
-            Rec.Status::Draft:
-                begin
-                    SubmitVisible := true;
-                    CEOApprovalVisible := false;
-                end;
-            Rec.Status::Submitted:
-                begin
-                    CEOApprovalVisible := true;
-                    SubmitVisible := false;
-                    CurrPage.Editable(false);
-                end;
-            Rec.Status::Approved:
-                begin
-                    OpenEditable := false;
-                    CEOApprovalVisible := false;
-                    CurrPage.Editable(false);
-                end;
-        end;
+            OpenEditable := true;
+        // case Rec.Status of
+        //     Rec.Status::Rejected,
+        //     Rec.Status::Draft:
+        //         begin
+        //             SubmitVisible := true;
+        //             CEOApprovalVisible := false;
+        //         end;
+        //     Rec.Status::Submitted:
+        //         begin
+        //             CEOApprovalVisible := true;
+        //             SubmitVisible := false;
+        //             CurrPage.Editable(false);
+        //         end;
+        //     Rec.Status::Approved:
+        //         begin
+        //             OpenEditable := false;
+        //             CEOApprovalVisible := false;
+        //             CurrPage.Editable(false);
+        //         end;
+        // end;
 
         // OpenEditable := true;
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);

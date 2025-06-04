@@ -137,6 +137,14 @@ codeunit 52203428 "Appraisal Status Change"
         end;
     end;
 
+    local Procedure SupervisorTwoAvailable(AppraisalHeader: Record "Appraisal Header"): Boolean
+    begin
+        if AppraisalHeader."Supervisor Two" <> '' then
+            exit(true)
+        else
+            exit(false);
+    end;
+
     //[Scope('Personalization')]
     procedure IanSendGoalSettingToOverview(AppraisalNo: Code[20]; EmployeeNo: Code[20]; SendEmail: Boolean; ApprovalURL: Text): Boolean
     var
@@ -150,6 +158,10 @@ codeunit 52203428 "Appraisal Status Change"
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             IanCheckCalenderDates(AppraisalHeader, true, false, false, IanSoftFactory.IanIsWebServiceUser(UserId));
+            if not SupervisorTwoAvailable(AppraisalHeader) then begin
+                IanApproveGoalSetting(AppraisalNo, EmployeeNo, SendEmail);
+                exit;
+            end;
             AppraisalHeader."Goal Setting Status" := AppraisalHeader."Goal Setting Status"::"Supervisor Two";
             AppraisalHeader."Objective Line Approval" := CreateDateTime(Today, Time);
             if AppraisalHeader.Modify(true) then begin
@@ -363,6 +375,10 @@ codeunit 52203428 "Appraisal Status Change"
             AppraisalHeader.TestField("SupervisorOne MidYear Comments");
             IanCheckCalenderDates(AppraisalHeader, false, true, false, IanSoftFactory.IanIsWebServiceUser(UserId));
             IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, true);
+            if not SupervisorTwoAvailable(AppraisalHeader) then begin
+                IanApproveMYAppraisal(AppraisalNo, EmployeeNo, SendEmail, ApprovalURL);
+                exit;
+            end;
             AppraisalHeader."MY Appraisal Status" := AppraisalHeader."MY Appraisal Status"::"Supervisor Two";
             AppraisalHeader."Mid Year Line Approval" := CreateDateTime(Today, Time);
             if AppraisalHeader.Modify(true) then begin
@@ -725,6 +741,7 @@ codeunit 52203428 "Appraisal Status Change"
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             IanCheckCalenderDates(AppraisalHeader, false, false, true, IanSoftFactory.IanIsWebServiceUser(UserId));
+
             IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, false);
             if AppraisalHeader."New Employee" then begin
                 if AppraisalHeader."Probation Recomended Action" in [AppraisalHeader."Probation Recomended Action"::" "] then
@@ -732,6 +749,10 @@ codeunit 52203428 "Appraisal Status Change"
             end;
             if AppraisalHeader."Is Long Term" or AppraisalHeader."Is Short Term" then
                 IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, true);
+            if not SupervisorTwoAvailable(AppraisalHeader) then begin
+                IanApproveEYAppraisal(AppraisalNo, EmployeeNo, SendEmail, ApprovalURL);
+                exit;
+            end;
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Supervisor Two";
             AppraisalHeader."End Year Line Approval" := CreateDateTime(Today, Time);
             AppraisalHeader.TestField("Supervisor Overall Comments");
@@ -938,6 +959,10 @@ codeunit 52203428 "Appraisal Status Change"
             end;
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::Closed;
             AppraisalHeader."End Year Supersor Two Approval" := CreateDateTime(Today, Time);
+            if not SupervisorTwoAvailable(AppraisalHeader) then begin
+                AppraisalHeader."Supervisor Two Comments" := AppraisalHeader."Supervisor Overall Comments";
+                AppraisalHeader."Supervisor Two" := AppraisalHeader."Supervisor No";
+            end;
             AppraisalHeader.TestField("Supervisor Two Comments");
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
@@ -1252,8 +1277,8 @@ codeunit 52203428 "Appraisal Status Change"
                         // if IsToOverview then
                         //     if not EmployeeAppraisalBehaviour.Agree then
                         //         Error('The employee has disagreed on Behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
-                        if EmployeeAppraisalBehaviour."Overall Remarks" = '' then
-                            Error('Supervisor remark must have a value');
+                        // if EmployeeAppraisalBehaviour."Overall Remarks" = '' then
+                        //     Error('Supervisor remark must have a value');
                     until EmployeeAppraisalBehaviour.Next = 0;
                 end;
             end;

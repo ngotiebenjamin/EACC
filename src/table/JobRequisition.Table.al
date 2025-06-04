@@ -59,7 +59,7 @@ table 52203584 "Job Requisition"
         }
         field(6; "Requisition Type"; Option)
         {
-            
+         Caption = 'Type of Advert';   
             OptionCaption = ' ,Internal,External,Both';
             OptionMembers = " ",Internal,External,Both;
         }

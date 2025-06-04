@@ -59,7 +59,7 @@ page 52203654 "Job Applicant Qualifications"
                 field("Attachement path"; Rec."Attachment path")
                 {
                     Applicationarea = all;
-                    Editable = false;
+                    //Editable = false;
                     trigger OnDrillDown()
                     begin
                         Hyperlink(Rec."Attachment path");
