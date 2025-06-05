@@ -1027,10 +1027,14 @@ codeunit 52203471 "Hr Training Management"
         Emp: Record Employee;
         Sup: Record Employee;
         IanSoftFactory: Codeunit IanSoftFactory;
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
     begin
         TrainingNeed.Reset();
         TrainingNeed.Get(TrainingNeedNo);
         OnbeforeSendTrainingNeedToLineManager(TrainingNeed);
+        IF ApprovalsMgmtExt.CheckTrainingNeedApprovalsWorkflowEnabled(TrainingNeed) then
+                        ApprovalsMgmtExt.OnSendTrainingNeedForApproval(TrainingNeed);
+        exit;
         TrainingNeed.Status := TrainingNeed.Status::"Pending Approval";
         TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Supervisor;
         TrainingNeed.Validate("Employee No");
@@ -1380,11 +1384,15 @@ codeunit 52203471 "Hr Training Management"
         IanSoftFactory: Codeunit IanSoftFactory;
         TrainingCalendar: Record "Training Calender";
         TrainingNeedLine: Record "Training Group Lines";
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
     begin
         TrainingNeed.Reset();
         TrainingNeed.Get(TrainingNeedNo);
         TrainingNeed.TestField("Employee No");
         OnbeforeRequestGroupTrainingApproval(TrainingNeed);
+        if ApprovalsMgmtExt.CheckGroupTrainingApprovalsWorkflowEnabled(TrainingNeed) then
+                       ApprovalsMgmtExt.OnSendGroupTrainingForApproval(TrainingNeed);
+                       exit;
         TrainingNeed.Status := TrainingNeed.Status::"Pending Approval";
         TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Supervisor;
         TrainingNeed.Validate("Employee No");

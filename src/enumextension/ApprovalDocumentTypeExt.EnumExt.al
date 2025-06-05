@@ -61,11 +61,21 @@ enumextension 52203423 "Approval Document Type Ext" extends "Approval Document T
     value(50017;"Interviewing Committee")
     {
         Caption ='Interviewing Committee';
-
     }
     value(50018;"Leave Recall")
     {
         Caption ='Leave Recall';
-
+    }
+    value(50019;"Staff-Board Allowance")
+    {
+        Caption ='Commissioners & Short Term Personnel Pay';
+    }
+    value(50020;"Training Need")
+    {
+        Caption ='Training Need';
+    }
+    value(50021;"Group Training")
+    {
+        Caption ='Group Training';
     }
 }

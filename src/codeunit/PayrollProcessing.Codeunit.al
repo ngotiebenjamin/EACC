@@ -1247,6 +1247,7 @@ codeunit 52203476 "Payroll Processing"
 
         fnUpdateP9Table(strEmpCode, curBasicPay, curTotAllowances, 0, 0, curDefinedContrib, curOOI, curGrossPay, curTaxablePay, curTaxCharged,
                         curInsuranceReliefAmount, curReliefPersonal, curPAYE, curNSSF, curSHIF, curTotalDeductions, curNetPay, SelectedPeriod);
+        CheckAthirdRule(strEmpCode, SelectedPeriod, curGrossPay, curNetPay);
 
     end;
 
@@ -2308,11 +2309,14 @@ codeunit 52203476 "Payroll Processing"
         Emp.SetRange("No.", EmpNo);
         Emp.SetRange("Pay Period Filter", PayPeriod);
         Emp.findfirst();
-        IF Emp."Type of Employee" = Emp."Type of Employee"::Seconded THEN
-        exit;
+        // IF Emp."Type of Employee" = Emp."Type of Employee"::Seconded THEN begin
+        // exit;
+        // end;
         Emp.CalcFields("Basic Pay", "Gross Pay", "Taxable Pay", "Regular Pay");
         payrollTransactionCodes.Reset();
         PayrollTransactionCodes.SetRange(Statutory, true);
+        IF Emp."Type of Employee" = Emp."Type of Employee"::Seconded THEN
+            PayrollTransactionCodes.SetRange("Applies To Secondary Employee", true);
         PayrollTransactionCodes.SetRange("Transaction Type",PayrollTransactionCodes."Transaction Type"::Deduction);
         if PayrollTransactionCodes.FindSet() then begin
             repeat
@@ -3215,6 +3219,15 @@ codeunit 52203476 "Payroll Processing"
         GrossPay := GetGradeAllowances(Grade, EmpPostingGroup, BasicPay);
         EmployerDeductions := GetEmployerDeductions(BasicPay, GrossPay);
         exit(GrossPay + EmployerDeductions);
+    end;
+
+    Procedure CheckAthirdRule(EmpNo: Code[20]; PayrollPeriod: Date; GrossPay: Decimal; NetPay: Decimal)
+    var
+        Emp: Record Employee;
+    begin
+        Emp.Get(EmpNo);
+        if NetPay < ((1 / 3) * GrossPay) then
+            error('The total deductions for employee %1[%3] in the payroll period %2 exceeds 2/3 of the gross pay. Please review the deductions and normalize. Gross Pay [%4] : Net Pay [%5]', Emp.FullName(), PayrollPeriod, EmpNo, GrossPay, NetPay);
     end;
 }
 

@@ -1677,6 +1677,8 @@ codeunit 52203472 IanSoftFactory
         EmployeeExit: Record "Employee Exit";
         PayrollPeriod: Record "Payroll Periods";
         EmployeeOvertime: Record "Employee Overtime Application";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
     begin
         case TableID of
             DATABASE::"Request Header":
@@ -1733,6 +1735,15 @@ codeunit 52203472 IanSoftFactory
                 begin
                     if EmployeeOvertime.Get("DocumentNo.") then
                         exit(EmployeeOvertime."Employee No");
+                end;
+            Database::"Training Need":
+            begin
+                if TrainingNeed.Get("DocumentNo.") then
+                    exit(TrainingNeed."Employee No");
+            end;
+            Database::"Group Training Header":
+                begin
+                    if GroupTraining.Get("DocumentNo.") then exit(GroupTraining."Employee No");
                 end;
         end;
     end;

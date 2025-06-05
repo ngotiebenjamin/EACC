@@ -25,6 +25,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode());
                 end;
             WorkflowResponseHandling.CreateApprovalRequestsCode:
                 begin
@@ -44,6 +46,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode());
                 end;
             WorkflowResponseHandling.SendApprovalRequestForApprovalCode:
                 begin
@@ -63,6 +67,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendShortlistingCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode());
                 end;
             WorkflowResponseHandling.OpenDocumentCode:
                 begin
@@ -82,6 +88,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelCommitteeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelShortlistingCommitteeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelTrainingNeedApprovalRequestCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelGroupTrainingApprovalRequestCode());
                 end;
             WorkflowResponseHandling.CancelAllApprovalRequestsCode:
                 begin
@@ -101,6 +109,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelCommitteeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelShortlistingCommitteeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode);
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelTrainingNeedApprovalRequestCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelGroupTrainingApprovalRequestCode());
                 end;
         end;
     end;
@@ -124,6 +134,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
         CommitteeHeader: Record "Committee Header";
         ShortlistingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -218,6 +230,18 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     ReleaseCustomDocuments.IanPerformManualReleaseInterviewingCommittee(InterviewingCommittee);
                     Handled := true;
                 end;
+            DATABASE::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    ReleaseCustomDocuments.IanPerformManualReleaseTrainingNeed(TrainingNeed);
+                    Handled := true;
+                end;
+            DATABASE::"Group Training Header":
+                begin
+                    RecRef.SetTable(GroupTraining);
+                    ReleaseCustomDocuments.IanPerformManualReleaseGroupTraining(GroupTraining);
+                    Handled := true;
+                end;
         end;
     end;
 
@@ -240,6 +264,8 @@ codeunit 52203489 "Workflow Response Handling Ext"
         CommitteeHeader: Record "Committee Header";
         ShortlistingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee"; 
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -339,6 +365,18 @@ codeunit 52203489 "Workflow Response Handling Ext"
                 begin
                     RecRef.SetTable(InterviewingCommittee);
                     ReleaseCustomDocuments.IanPerformManualReopenInterviewingCommittee(InterviewingCommittee);
+                    Handled := true;
+                end;
+            DATABASE::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    ReleaseCustomDocuments.IanPerformManualReopenTrainingNeed(TrainingNeed);
+                    Handled := true;
+                end;
+            DATABASE::"Group Training Header":
+                begin
+                    RecRef.SetTable(GroupTraining);
+                    ReleaseCustomDocuments.IanPerformManualReopenGroupTraining(GroupTraining);
                     Handled := true;
                 end;
         end;

@@ -52,6 +52,11 @@ page 52203770 "Payroll Transaction Code Card"
                     ApplicationArea = All;
                    Visible = DeductionVisible;
                 }
+                field("Applies To Secondary Employee";Rec."Applies To Secondary Employee")
+                {
+                    ApplicationArea = All;
+                   
+                }
                 field("Non-Cash Benefit"; Rec."Non-Cash Benefit")
                 {
                     ApplicationArea = All;

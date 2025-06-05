@@ -74,14 +74,14 @@ table 52203501 "Employee Exit"
                 if FinalDuesCalculation.FindSet then
                     FinalDuesCalculation.DeleteAll;
 
-                if "Date of Exit" < Today then
-                    Error('Exit date cannot be less than today');
+                // if "Date of Exit" < Today then
+                //     Error('Exit date cannot be less than today');
 
-                if "Date of Exit" > "Expiry of Notice" then
-                    Error('You cannot exit after expiry of your notice');
+                // if "Date of Exit" > "Expiry of Notice" then
+                //     Error('You cannot exit after expiry of your notice');
 
-                if "Date of Exit" < "Date Of Notice" then
-                    Error('Date of exit cannot be less than date of exit');
+                // if "Date of Exit" < "Date Of Notice" then
+                //     Error('Date of exit cannot be less than date of exit');
 
 
                 if "Date of Exit" < "Expiry of Notice" then

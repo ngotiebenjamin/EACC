@@ -9,4 +9,8 @@ enumextension 52203425 "Workflow Approver Type Ext" extends "Workflow Approver T
     {
         Caption = 'Leave';
     }
+    value(52203425;Training)
+    {
+        Caption = 'Training';
+    }
 }

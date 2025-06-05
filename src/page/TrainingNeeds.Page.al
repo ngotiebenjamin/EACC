@@ -61,7 +61,7 @@ page 52203885 "Training Needs"
                 // {
                 //     Applicationarea = all;
                 // }
-                field(Status;Rec."Approval Status")
+                field(Status;Rec.Status)
                 {
                     Applicationarea = all;
                 }
@@ -94,7 +94,8 @@ page 52203885 "Training Needs"
                 Applicationarea = all;
                 Caption = 'Approve';
                 Image = Approve;
-                Visible = ApproveVisible;
+               // Visible = ApproveVisible;
+               Visible = false;
                  Promoted = true;
                 PromotedCategory = Process;
                 trigger OnAction()
@@ -110,9 +111,10 @@ page 52203885 "Training Needs"
                 Applicationarea = all;
                 Caption = 'Reject';
                 Image = Reject;
-                Visible = RejectVisible;
+               // Visible = RejectVisible;
                  Promoted = true;
                 PromotedCategory = Process;
+                Visible =false;
                 trigger OnAction()
                 begin
                     if Rec.Status = Rec.Status::"Pending Approval" then begin

@@ -511,6 +511,7 @@ page 52203873 "Training Application Card"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Visible = SendToLineVisible;
+                Caption = 'Send To supervisor';
 
                 trigger OnAction()
                 begin

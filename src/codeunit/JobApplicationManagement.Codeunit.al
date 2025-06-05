@@ -2129,5 +2129,38 @@ codeunit 52203473 "Job Application Management"
         end;
     end;
 
+    Procedure GetStaffShortlistingCommittee(EmpNo: Code[20])Res: Text
+    var
+        ShortlistingCommittee: Record "Shortlisting Committee";
+        ShortlistingCommitteeMembers: Record "Shortlisting Members";
+        JObj: JsonObject;
+        JArray: JsonArray;
+        JToken: JsonToken;
+    begin
+        Clear(JObj);
+        Clear(JArray);
+        Clear(Res);
+        ShortlistingCommitteeMembers.Reset();
+        ShortlistingCommitteeMembers.SetRange("Commitee No", EmpNo);
+        if ShortlistingCommitteeMembers.FindSet() then begin
+            repeat
+              Clear(JObj);
+                JObj.Add('Committee No', ShortlistingCommitteeMembers."ShortList No");
+                JObj.Add('Member No', ShortlistingCommitteeMembers."Commitee No");
+                JObj.Add('Member Name', ShortlistingCommitteeMembers."Employee Name");
+                JObj.Add('Member Role',format(ShortlistingCommitteeMembers.Role));
+                JArray.Add(JObj);
+            until ShortlistingCommitteeMembers.Next() = 0;
+            JArray.WriteTo(Res);
+        end
+        else begin
+            Clear(JObj);
+            JObj.Add('Success', 'Officer does not belong to any shortlisting committee');
+            JArray.Add(JObj);
+            JArray.WriteTo(Res);
+        end;
+        exit(Res);
+    end;
+
 }
 

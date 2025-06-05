@@ -299,18 +299,93 @@ codeunit 52203496 "Organisation Management"
                         ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, i, Approvers[i], WorkflowStepArgument);
                        // i := i + 1;
                     end;
-                    // foreach Approver in Approvers do begin
-                    //     if Approver = '' then begin
-                    //         Sequence += 1;
-                    //         ApprovalsMgmt.MakeApprovalEntry(ApprovalEntryArgument, Sequence, Approver, WorkflowStepArgument);
-                    //     end;
-                    // end;
                 end;
             WorkflowStepArgument."Approver Type"::Leave:
                 begin
                     CreateLeaveApprovalRequests(WorkflowStepArgument, ApprovalEntryArgument);
                 end;
+            WorkflowStepArgument."Approver Type"::Training:
+            begin
+                CreateTrainingApprovalRequests(WorkflowStepArgument, ApprovalEntryArgument);
+            end;
         end;
+    end;
+    local procedure CreateTrainingApprovalRequests(WorkflowStepArgument: Record "Workflow Step Argument"; ApprovalEntryArgument: Record "Approval Entry")
+    var
+        TrainingApplication: Record "Training Application";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        Employee: Record Employee;
+        ApprovalsMgt: Codeunit "Approvals Mgmt.";
+        CompanyInfo: Record "Company Information";
+        RecRef: RecordRef;
+        Factory: Codeunit IanSoftFactory;
+        Supervisor: array[3] of Code[50];
+        i : Integer;
+        begin
+        RecRef := ApprovalEntryArgument."Record ID to Approve".GetRecord();
+        Case RecRef.Number of
+            Database::"Training Application":
+                begin
+                    RecRef.SetTable(TrainingApplication);
+                    TrainingApplication.Reset();
+                    TrainingApplication.SetRange("Application No", ApprovalEntryArgument."Document No.");
+                    TrainingApplication.FindFirst();
+                    TrainingApplication.TestField("Application No");
+                    Clear(Supervisor);
+                    //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                    for i := 1 to 3 do begin
+                        Supervisor[i] := GetEmployeeSupervisors(TrainingApplication."Employee No") [i];
+                    end;
+                    ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
+                    ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetTrainingHRO, WorkflowStepArgument);
+                end;
+            Database::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    TrainingNeed.Reset();
+                    TrainingNeed.SetRange("Document No", ApprovalEntryArgument."Document No.");
+                    TrainingNeed.FindFirst();
+                    TrainingNeed.TestField("Document No");
+                    Clear(Supervisor);
+                    //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                    for i := 1 to 3 do begin
+                        Supervisor[i] := GetEmployeeSupervisors(TrainingNeed."Employee No") [i];
+                    end;
+                    ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
+                  ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetTrainingHRO, WorkflowStepArgument);
+                end;
+            Database::"Group Training Header":
+                begin
+                    RecRef.SetTable(GroupTraining);
+                    GroupTraining.Reset();
+                    GroupTraining.SetRange("Group Training No", ApprovalEntryArgument."Document No.");
+                    GroupTraining.FindFirst();
+                    GroupTraining.TestField("Group Training No");
+                    Clear(Supervisor);
+                    //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
+                    for i := 1 to 3 do begin
+                           Supervisor[i] := GetEmployeeSupervisors(GroupTraining."Employee No") [i];
+                     end;
+                    ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
+                    ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, GetTrainingHRO, WorkflowStepArgument);
+                end;
+       end;
+    end;
+
+    local procedure GetTrainingHRO(): Code[50]
+    var
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Factory: Codeunit IanSoftFactory;
+    begin
+        HumanResourcesSetup.Get();
+        if HumanResourcesSetup."Training HRO" <> '' then begin
+            exit(Factory.GetUserId(HumanResourcesSetup."Training HRO"));
+        end
+        else
+        Error('Training HRO is not set in Human Resources Setup');
+        exit('');
     end;
 
      Local Procedure CreateLeaveApprovalRequests(WorkflowStepArgument: Record "Workflow Step Argument"; ApprovalEntryArgument: Record "Approval Entry")

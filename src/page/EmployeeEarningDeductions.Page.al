@@ -13,6 +13,7 @@ page 52203530 "Employee Earning & Deductions"
         {
             repeater(Group)
             {
+                FreezeColumn =Amount;
                 field("Transaction Code"; Rec."Transaction Code")
                 {
                     Applicationarea = all;
@@ -98,5 +99,6 @@ page 52203530 "Employee Earning & Deductions"
     begin
         Rec.CalcFields("Employee Name");
     end;
+    
 }
 

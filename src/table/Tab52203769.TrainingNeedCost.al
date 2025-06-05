@@ -29,7 +29,7 @@ table 52203769 "Training Need Cost"
         }
         field(4; "Line No"; Integer)
         {
-            AutoIncrement = true;
+           // AutoIncrement = true;
             
         }
         field(5; Editable; Boolean)
@@ -71,6 +71,7 @@ table 52203769 "Training Need Cost"
     var
     NoSeries: Codeunit "No. Series";
     HumanResourceSetup: Record "Human Resources Setup";
+    TrainingNeedCost: Record "Training Need Cost";
     begin
         HumanResourceSetup.Get();
         if Rec."Training Calendar"=''then begin
@@ -80,6 +81,12 @@ table 52203769 "Training Need Cost"
         if TrainingCalender.FindFirst() then
             Validate("Training Calendar", TrainingCalender."Calender Code");
         end;
+        TrainingNeedCost.Reset();
+        TrainingNeedCost.SetRange("Need No.", Rec."Need No.");
+        if TrainingNeedCost.FindLast() then
+            Rec."Line No" := TrainingNeedCost."Line No" + 1
+        else
+            Rec."Line No" := 1;
     end;
     var
     TrainingCalender: Record "Training Calender";

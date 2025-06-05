@@ -1423,9 +1423,9 @@ var
 Confirmmanagement: Codeunit "Confirm Management";
        
     begin
-        if Confirmmanagement.GetResponseOrDefault('D') then begin
+        // if Confirmmanagement.GetResponseOrDefault('D') then begin
             
-        end;
+        // end;
 
         "Last Modified Date Time" := CurrentDateTime;
         "Last Date Modified" := Today;

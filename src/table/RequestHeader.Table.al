@@ -81,11 +81,11 @@ table 52203678 "Request Header"
             OptionCaption = 'Self,Other';
             OptionMembers = Self,Other;
         }
-        field(5; "Request Type"; Option)
+        field(5; "Request Type"; Enum "Request Type")
         {
             DataClassification = CustomerContent;
-            OptionCaption = ' ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance,Car Loan,Mortgage';
-            OptionMembers = " ",Imprest,Surrender,Claim,"Petty Cash","Staff_Board Allowance","Re-imbursement","Salary Advance","Car Loan",Mortgage;
+            // OptionCaption = ' ,Imprest,Surrender,Claim,Petty Cash,Commissioner & Short Term Staff Pay,Re-imbursement,Salary Advance,Car Loan,Mortgage';
+            // OptionMembers = " ",Imprest,Surrender,Claim,"Petty Cash","Staff_Board Allowance","Re-imbursement","Salary Advance","Car Loan",Mortgage;
 
             trigger OnValidate()
             begin

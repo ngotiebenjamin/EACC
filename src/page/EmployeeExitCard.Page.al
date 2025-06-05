@@ -256,6 +256,7 @@ page 52203534 "Employee Exit Card"
                 Caption = 'Attachments';
                 Image = Attach;
                 Promoted = true;
+                Visible = false;
                 PromotedCategory = Category9;
                 ToolTip = 'Add a file as an attachment. You can attach images as well as documents.';
 

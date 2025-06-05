@@ -752,8 +752,8 @@ EdLevel: Integer;
         ShortlistingCommittee.FindFirst();
         IF ShortlistingCommittee."Approval Status" <> ShortlistingCommittee."Approval Status"::Approved then
             Error('Shortlisting Committee %1 is not approved', ShortlistingCommitteeNo);
-        if not CustomDocumentAttachment.HasAttachment(ShortlistingCommittee.RecordId.TableNo, ShortlistingCommittee.No,AttachmentDocumentType::"Shortlisting Committee") then
-            Error('Shortlisting Committee %1 does not have any attachments. Please attach the committee minutes to proceed', ShortlistingCommitteeNo);
+        // if not CustomDocumentAttachment.HasAttachment(ShortlistingCommittee.RecordId.TableNo, ShortlistingCommittee.No,AttachmentDocumentType::"Shortlisting Committee") then
+        //     Error('Shortlisting Committee %1 does not have any attachments. Please attach the committee minutes to proceed', ShortlistingCommitteeNo);
         ShortlistingCommittee.Status := ShortlistingCommittee.Status::Submitted;
         ShortlistingCommittee.Modify(true);
         NotifyCEOOnShortlistingSubmission(ShortlistingCommittee);
@@ -1065,8 +1065,8 @@ EdLevel: Integer;
         InterviewingCommittee.FindFirst();
         IF InterviewingCommittee."Approval Status" <> InterviewingCommittee."Approval Status"::Approved then
             Error('Interviewing Committee %1 is not approved', InterviewingCommitteeNo);
-        if not CustomDocumentAttachment.HasAttachment(InterviewingCommittee.RecordId.TableNo, InterviewingCommittee.No, AttachmentDocumentType::"Interview Committee") then
-            Error('Interviewing Committee %1 does not have any attachments. Please attach the committee minutes to proceed', InterviewingCommitteeNo);
+        // if not CustomDocumentAttachment.HasAttachment(InterviewingCommittee.RecordId.TableNo, InterviewingCommittee.No, AttachmentDocumentType::"Interview Committee") then
+        //     Error('Interviewing Committee %1 does not have any attachments. Please attach the committee minutes to proceed', InterviewingCommitteeNo);
         InterviewingCommittee.Status := InterviewingCommittee.Status::Submitted;
         InterviewingCommittee.Modify(true);
         NotifyCEOOnInterviewSubmission(InterviewingCommittee);

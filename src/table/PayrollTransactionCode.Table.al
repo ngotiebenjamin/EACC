@@ -383,6 +383,10 @@ table 52203664 "Payroll Transaction Code"
         //    OptionMembers = " ",Basic,House,Transport,Leave,"Over Time","Directors Fee","Lump Sum Payment","Other Allowance","Non-Cash Benefit",Meals,"Health Insurance","Pension Contribution","Post Retirement Medical Scheme","Housing Levy","Mortgage Interest","Taxable Pay",PAYE,"Insurance Relief","Precalc Paye";
         // OptionCaption = ' ,Basic,House,Transport,Leave,Over Time,Directors Fee,Lump Sum Payment,Other Allowance,Non-Cash Benefit,Meals,Health Insurance,Pension Contribution,Post Retirement Medical Scheme,Housing Levy,Mortgage Interest,Taxable Pay,PAYE,Insurance Relief,Precalc Paye';
         }
+        field(3900973;"Applies To Secondary Employee"; Boolean)
+        {
+            Description = 'Does this transaction apply to secondary employment';
+        }
         
     }
 

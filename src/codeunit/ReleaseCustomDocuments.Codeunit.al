@@ -1051,6 +1051,90 @@ codeunit 52203482 "Release Custom Documents"
     begin
     end;
     /**********************************End Interviewing Committee **********************************/
+    /**********************************Training Need **********************************/
+    local procedure IanReopenTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+        IanOnBeforeReopenTrainingNeed(TrainingNeed);
+        if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::New then
+            exit;
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::New;
+        TrainingNeed.Modify(true);
+        IanOnAfterReopenTrainingNeed(TrainingNeed);
+    end;
+    procedure IanPerformManualReleaseTrainingNeed(var TrainingNeed: Record "Training Need")
+    var
+        PrepaymentMgt: Codeunit "Prepayment Mgt.";
+    begin
+        IanOnBeforeReleaseTrainingNeed(TrainingNeed);
+        TrainingNeed."Approval Status" := TrainingNeed."Approval Status"::Approved;
+        TrainingNeed.Modify(true);
+        IanOnAfterReleaseTrainingNeed(TrainingNeed);
+    end;
+    procedure IanPerformManualReopenTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+        if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::Approved then
+            Error(Text003);
+        IanReopenTrainingNeed(TrainingNeed);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReleaseTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReleaseTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+    end;
+    /**********************************End Training Need **********************************/
+    /**********************************Group Training **********************************/
+    local procedure IanReopenGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+        IanOnBeforeReopenGroupTraining(GroupTraining);
+        if GroupTraining."Approval Status" = GroupTraining."Approval Status"::New then
+            exit;
+        GroupTraining."Approval Status" := GroupTraining."Approval Status"::New;
+        GroupTraining.Modify(true);
+        IanOnAfterReopenGroupTraining(GroupTraining);
+    end;
+    procedure IanPerformManualReleaseGroupTraining(var GroupTraining: Record "Group Training Header")
+    var
+        PrepaymentMgt: Codeunit "Prepayment Mgt.";
+    begin
+        IanOnBeforeReleaseGroupTraining(GroupTraining);
+        GroupTraining."Approval Status" := GroupTraining."Approval Status"::Approved;
+        GroupTraining.Modify(true);
+        IanOnAfterReleaseGroupTraining(GroupTraining);
+    end;
+    procedure IanPerformManualReopenGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+        if GroupTraining."Approval Status" = GroupTraining."Approval Status"::Approved then
+            Error(Text003);
+        IanReopenGroupTraining(GroupTraining);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReleaseGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReleaseGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+    end;
+    /**********************************End Group Training **********************************/
 
     // [EventSubscriber(ObjectType::Codeunit, 1535, 'IanOnAfterRejectDocument', '', false, false)]
     // local procedure IanRejectContractRenewal(var ApprovalEntry: Record "Approval Entry")

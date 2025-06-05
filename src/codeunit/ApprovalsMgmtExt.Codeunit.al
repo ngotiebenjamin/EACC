@@ -527,9 +527,48 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         exit(true);
     end;
     /******************************************Interview Commitee******************************************/
+    /******************************************Training Need**********************************************/
+    [IntegrationEvent(false, false)]
+    procedure OnSendTrainingNeedForApproval(var TrainingNeed: Record "Training Need")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    procedure OnCancelTrainingNeedApprovalRequest(var TrainingNeed: Record "Training Need")
+    begin
+    end;
+    procedure IsTrainingNeedWorkflowEnabled(var TrainingNeed: Record "Training Need"): Boolean
+    begin
+        exit(WorkflowManagement.CanExecuteWorkflow(TrainingNeed, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode));
+    end;
+    procedure CheckTrainingNeedApprovalsWorkflowEnabled(var TrainingNeed: Record "Training Need"): Boolean
+    begin
+        if not IsTrainingNeedWorkflowEnabled(TrainingNeed) then
+            Error(NoWorkflowEnabledErr);
 
+        exit(true);
+    end;
+    /******************************************Training Need**********************************************/
+    /******************************************Group Training**********************************************/
+    [IntegrationEvent(false, false)]
+    procedure OnSendGroupTrainingForApproval(var GroupTraining: Record "Group Training Header")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    procedure OnCancelGroupTrainingApprovalRequest(var GroupTraining: Record "Group Training Header")
+    begin
+    end;
+    procedure IsGroupTrainingWorkflowEnabled(var GroupTraining: Record "Group Training Header"): Boolean
+    begin
+        exit(WorkflowManagement.CanExecuteWorkflow(GroupTraining, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode));
+    end;
+    procedure CheckGroupTrainingApprovalsWorkflowEnabled(var GroupTraining: Record "Group Training Header"): Boolean
+    begin
+        if not IsGroupTrainingWorkflowEnabled(GroupTraining) then
+            Error(NoWorkflowEnabledErr);
 
-
+        exit(true);
+    end;
+    /******************************************Group Training**********************************************/
     //#region PopulateApprovalEntryArgument
     // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnPopulateApprovalEntryArgument', '', true, true)]
     local procedure FnClearSender(var RecRef: RecordRef; var ApprovalEntryArgument: Record "Approval Entry")
@@ -572,6 +611,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         CommitteeHeader: Record "Committee Header";
         ShortlistingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
     begin
         case RecRef.Number of
             //Begining of korir addition
@@ -670,6 +711,12 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                                 ApprovalEntryArgument."Document No." := Format(RequestHeader."No.");
                                 ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Salary Advance";
                                 ApprovalEntryArgument."Current Round" := true;
+                            end;
+                            RequestHeader."Request Type"::"Staff_Board Allowance":
+                            begin
+                                ApprovalEntryArgument."Document No." := Format(RequestHeader."No.");
+                                ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Staff-Board Allowance";
+                                ApprovalEntryArgument."Current Round" := true;
                             end
                         else begin
                             ApprovalEntryArgument."Document No." := Format(RequestHeader."No.");
@@ -699,6 +746,20 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Interviewing Committee";
                     ApprovalEntryArgument."Current Round" := true;
                 end;
+            DATABASE::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    ApprovalEntryArgument."Document No." := Format(TrainingNeed."Document No");
+                    ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Training Need";
+                    ApprovalEntryArgument."Current Round" := true;
+                end;
+            DATABASE::"Group Training Header":
+                begin
+                    RecRef.SetTable(GroupTraining);
+                    ApprovalEntryArgument."Document No." := Format(GroupTraining."Group Training No");
+                    ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Group Training";
+                    ApprovalEntryArgument."Current Round" := true;
+                end;
         //End of korir addition Account Openning Header
         end;
     end;
@@ -722,6 +783,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         CommitteeHeader: Record "Committee Header";
         ShortlistingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
     begin
         RecRef.GetTable(Variant);
         case RecRef.Number of
@@ -831,6 +894,20 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     InterviewingCommittee.Modify(true);
                     IsHandled := true;
                 end;
+            DATABASE::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    TrainingNeed.Validate(Status, TrainingNeed.Status::"Pending Approval");
+                    TrainingNeed.Modify(true);
+                    IsHandled := true;
+                end;
+            DATABASE::"Group Training Header":
+                begin
+                    RecRef.SetTable(GroupTraining);
+                    GroupTraining.Validate(Status, GroupTraining.Status::"Pending Approval");
+                    GroupTraining.Modify(true);
+                    IsHandled := true;
+                end;
         end;
     end;
 
@@ -910,6 +987,8 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         CommitteeHeader: Record "Committee Header";
         ShortlistingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         DateString: Date;
@@ -1003,6 +1082,16 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     InterviewingCommittee.Get(DocNo);
                     ReleaseCustomDocuments.IanPerformManualReleaseInterviewingCommittee(InterviewingCommittee);
                 end;
+            DATABASE::"Training Need":
+                begin
+                    TrainingNeed.Get(DocNo);
+                    ReleaseCustomDocuments.IanPerformManualReleaseTrainingNeed(TrainingNeed);
+                end;
+            DATABASE::"Group Training Header":
+                begin
+                    GroupTraining.Get(DocNo);
+                    ReleaseCustomDocuments.IanPerformManualReleaseGroupTraining(GroupTraining);
+                end;
         end;
     end;
 
@@ -1024,6 +1113,9 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         CommiteeHeader: Record "Committee Header";
         ShortlistingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
+
     begin
         case RecRef.Number of
             DATABASE::"Request Header":
@@ -1131,6 +1223,18 @@ codeunit 52203430 "Approvals Mgmt. Ext"
                     Details := STRSUBSTNO(
                              'Interviewing Committee %1 : %2', InterviewingCommittee."Requisition Purpose", InterviewingCommittee."No. of Members");
                 END;
+            Database::"Training Need":
+            begin
+                RecRef.SETTABLE(TrainingNeed);
+                Details := STRSUBSTNO(
+                         'Training Need for %1 : %2 : -Start Date %3 End Date %4', TrainingNeed."Employee Name", TrainingNeed."Training Title", TrainingNeed."Expected Start Date",TrainingNeed."Expected End Date");
+            end;
+            DATABASE::"Group Training Header":
+                begin
+                    RecRef.SETTABLE(GroupTraining);
+                    Details := STRSUBSTNO(
+                             'Group Training %1 : Start Date %2 : End Date %3 ', GroupTraining."Training Title", GroupTraining."Expected Start Date", GroupTraining."Expected End Date");
+                end;
         end;
         //Message(Details);
     end;
@@ -1156,10 +1260,19 @@ codeunit 52203430 "Approvals Mgmt. Ext"
         UserSetup: Record "User Setup";
         HrSetup: Record "Human Resources Setup";
         Factory: Codeunit IanSoftFactory;
+        NewUserId: Code[50];
+        EmpNo: Code[20];
     begin
       //  ApprovalEntry.Validate("Approver ID");
+     EmpNo := Factory.GetEmployeeNoFromTable(ApprovalEntry."Table ID", ApprovalEntry."Document No.");
+     if EmpNo <> '' then begin
+        NewUserId :=Factory.GetUserId(EmpNo);
+        ApprovalEntry.Validate("Sender ID",NewUserId);
+     end
+     else
      ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
-    ApprovalEntry.Validate("Sender ID",Factory.GetUserId(Factory.GetEmployeeNoFromTable(ApprovalEntry."Table ID", ApprovalEntry."Document No.")));
+     
+    
         // if ApprovalEntry."Approver ID" = UserId then
         //     IsHandled := true;
     end;

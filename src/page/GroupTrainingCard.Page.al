@@ -4,7 +4,7 @@ page 52203583 "Group Training Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "Group Training Header";
-
+     PromotedActionCategories = 'New,Process,Reports,Request Approval,Approval';
 
     layout
     {
@@ -178,9 +178,41 @@ page 52203583 "Group Training Card"
                 trigger OnAction()
                 begin
                     if Rec.Status = Rec.Status::New then begin
-                        TrainingManagement.RequestGroupTrainingApproval(Rec);
+                       // TrainingManagement.RequestGroupTrainingApproval(Rec);
+                       if ApprovalsMgmtExt.CheckGroupTrainingApprovalsWorkflowEnabled(Rec) then
+                       ApprovalsMgmtExt.OnSendGroupTrainingForApproval(Rec);
                     end else
                         Message('You can only request approval for new training needs.');
+                end;
+            }
+             action("&Approvals")
+                {
+                    ApplicationArea = Basic;
+                    Caption = '&Approvals';
+                    Image = Approvals;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+
+                    trigger OnAction()
+                    begin
+                        ApprovalsMgmt.OpenApprovalEntriesPage(Rec.RecordId);
+                    end;
+                }
+            action("Cancel Approval Request")
+            {
+                Applicationarea = all;
+                Caption = 'Cancel Approval Request';
+                Image = Cancel;
+                 Enabled = CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
+                Promoted = true;
+                PromotedCategory = Process;
+                trigger OnAction()
+                begin
+                    if Rec.Status = Rec.Status::"Pending Approval" then begin
+                        if ApprovalsMgmtExt.CheckGroupTrainingApprovalsWorkflowEnabled(Rec) then
+                        ApprovalsMgmtExt.OnCancelGroupTrainingApprovalRequest(Rec);
+                    end else
+                        Message('You can only cancel approval requests that are pending approval.');
                 end;
             }
             action(Approve)
@@ -215,6 +247,78 @@ page 52203583 "Group Training Card"
                         Message('You can only reject training needs that are pending approval.');
                 end;
             }
+              group(Approval)
+            {
+                Caption = 'Approval';
+                action(ApproveCommittee)
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Approve';
+                    Image = Approve;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Approve the requested changes.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+
+                    trigger OnAction()
+                    begin
+                        ApprovalsMgmt.ApproveRecordApprovalRequest(Rec.RecordId);
+                    end;
+                }
+                action(RejectCommitteeApproval)
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Reject';
+                    Image = Reject;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Reject the approval request.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+
+                    trigger OnAction()
+                    begin
+                        ApprovalsMgmt.RejectRecordApprovalRequest(Rec.RecordId);
+                    end;
+                }
+                action(Delegate)
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Delegate';
+                    Image = Delegate;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedOnly = true;
+                    ToolTip = 'Delegate the approval to a substitute approver.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+
+                    trigger OnAction()
+                    begin
+                        ApprovalsMgmt.DelegateRecordApprovalRequest(Rec.RecordId);
+                    end;
+                }
+                action(Comment)
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Comments';
+                    Image = ViewComments;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedOnly = true;
+                    ToolTip = 'View or add comments for the record.';
+                    Visible = OpenApprovalEntriesExistForCurrUser;
+
+                    trigger OnAction()
+                    var
+                        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+                    begin
+                        ApprovalsMgmt.GetApprovalComment(Rec);
+                    end;
+                }
+            }
         }
     }
     var
@@ -222,18 +326,36 @@ page 52203583 "Group Training Card"
         SendApprovalVisible: Boolean;
         ApproveVisible: Boolean;
         RejectVisible: Boolean;
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
+        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+         OpenApprovalEntriesExistCurrUser: Boolean;
+        OpenApprovalEntriesExist: Boolean;
+        OpenApprovalEntriesExistForCurrUser: Boolean;
+        CanCancelApprovalForRecord: Boolean;
+        CanRequestApprovalForFlow: Boolean;
+        CanCancelApprovalForFlow: Boolean;
+        QuestionsEditable: Boolean;
+        PageEditable: Boolean;
+        Shortlisting: Codeunit "Shortlisting Management";
+        SubmitVisible: Boolean;
+        CEOApprovalVisible: Boolean;
+        OpenEditable: Boolean;
+        ApprovedVisible: Boolean;
 
     trigger OnOpenPage()
     begin
-        SetControlVisibility();
+        SetControlAppearance();
+        // SetControlVisibility();
     end;
-    // trigger OnAfterGetCurrRecord()
-    // begin
-    //     SetControlVisibility();
-    // end;
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetControlAppearance();
+       // SetControlVisibility();
+    end;
     trigger OnAfterGetRecord()
     begin
-        SetControlVisibility();
+        SetControlAppearance();
+        //SetControlVisibility();
     end;
 
     local Procedure SetControlVisibility()
@@ -251,6 +373,20 @@ page 52203583 "Group Training Card"
         if Rec.Status = Rec.Status::Approved then begin
             CurrPage.Editable(false);
         end;
+    end;
+
+     local procedure SetControlAppearance()
+    var
+        ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+        DocumentErrorsMgt: Codeunit "Document Errors Mgt.";
+        WorkflowWebhookMgt: Codeunit "Workflow Webhook Management";
+        ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
+    begin
+          OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);
+        WorkflowWebhookMgt.GetCanRequestAndCanCancel(Rec.RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        CanRequestApprovalForFlow := ApprovalsMgmtExt.HasApprovalEntries(Rec.RecordId);
     end;
 }
 

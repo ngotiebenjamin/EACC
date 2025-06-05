@@ -35,11 +35,15 @@ table 52203766 "Loan Product Type"
             OptionCaption = 'Amortised,Straight Line,Reducing Balance';
             OptionMembers = Amortised,"Straight Line","Reducing Balance";
         }
-        field(8;"Request Type"; Option)
+        field(8;"Request Type"; Enum "Request Type")
         {
-                       OptionCaption = ' ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance,Car Loan,Mortgage';
-            OptionMembers = " ",Imprest,Surrender,Claim,"Petty Cash","Staff_Board Allowance","Re-imbursement","Salary Advance","Car Loan",Mortgage;
+            DataClassification = CustomerContent;
+            Caption = 'Request Type';
         }
+        // {
+        //                OptionCaption = ' ,Imprest,Surrender,Claim,Petty Cash,Staff_Board Allowance,Re-imbursement,Salary Advance,Car Loan,Mortgage';
+        //     OptionMembers = " ",Imprest,Surrender,Claim,"Petty Cash","Staff_Board Allowance","Re-imbursement","Salary Advance","Car Loan",Mortgage;
+        // }
     }
     keys
     {

@@ -20,6 +20,13 @@ codeunit 52203436 "Close Payroll Period"
     begin
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Release Custom Documents", 'IanOnAfterReleasePayroll', '', false, false)]
+    local procedure IanReleasePayroll(PayrollPeriods: Record "Payroll Periods")
+    begin
+        IanOnClosePayrollPeriod(PayrollPeriods);
+    end;
+    
+
     [EventSubscriber(ObjectType::Codeunit, codeunit::"Close Payroll Period", 'IanOnClosePayrollPeriod', '', false, false)]
     local procedure IanTransferTransactions(PayrollPeriods: Record "Payroll Periods")
     var

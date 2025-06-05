@@ -77,6 +77,7 @@ page 52203767 "Payroll Periods"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                // Visible =false;
 
                 trigger OnAction()
                 begin

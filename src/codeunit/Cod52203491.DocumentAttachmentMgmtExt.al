@@ -66,6 +66,7 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         FieldRef: FieldRef;
         RecNo: Code[20];
         LineNo: Integer;
+        RequestType: Enum "Request Type";
     begin
         case RecRef.Number of
             DATABASE::"Bank Acc. Reconciliation":
@@ -106,7 +107,42 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     DocumentAttachment.SetRange("No.", RecNo);
                     DocumentAttachment.SetRange("Document Type", Enum::"Attachment Document Type"::"Interview Committee");
                 end;
+                Database::"Request Header":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                    FieldRef := RecRef.Field(5);
+                    RequestType := FieldRef.Value;
+                    DocumentAttachment.SetRange("Document Type", GetRequestHeaderDocumentType(RequestType));
+                end;
         end;
+    end;
+
+    local Procedure GetRequestHeaderDocumentType(RequestType: Enum "Request Type")AttachmentDocumentType: Enum "Attachment Document Type"
+    var
+    begin
+        case RequestType of
+            RequestType::Imprest:
+                AttachmentDocumentType := AttachmentDocumentType::Imprest;
+            RequestType::Surrender:
+                AttachmentDocumentType := AttachmentDocumentType::Surrender;
+            RequestType::Claim:
+                AttachmentDocumentType := AttachmentDocumentType::Claim;
+            RequestType::"Petty Cash":
+                AttachmentDocumentType := AttachmentDocumentType::"Petty Cash";
+            RequestType::"Staff_Board Allowance":
+                AttachmentDocumentType := AttachmentDocumentType::"Staff-Board Allowance";
+            RequestType::"Re-imbursement":
+                AttachmentDocumentType := AttachmentDocumentType::"Re-imbursement";
+            RequestType::"Salary Advance":
+                AttachmentDocumentType := AttachmentDocumentType::"Salary Advance";
+            RequestType::"Car Loan":
+                AttachmentDocumentType := AttachmentDocumentType::"Car Loan";
+            RequestType::Mortgage:
+                AttachmentDocumentType := AttachmentDocumentType::Mortgage;
+        end;
+        exit(AttachmentDocumentType);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Document Attachment", 'OnAfterInitFieldsFromRecRef', '', false, false)]
@@ -116,6 +152,7 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         RecNo: Code[20];
         LineNo: Integer;
         AttachmentDocumentType: Enum "Attachment Document Type";
+        RequestType: Enum "Request Type";
     begin
         DocumentAttachment.Validate("Table ID", RecRef.Number);
         case RecRef.Number of
@@ -150,6 +187,15 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     RecNo := FieldRef.Value;
                     DocumentAttachment.Validate("No.", RecNo);
                     DocumentAttachment.Validate("Document Type", AttachmentDocumentType::"Interview Committee");
+                end;
+                Database::"Request Header":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                    FieldRef := RecRef.Field(5);
+                    RequestType := FieldRef.Value;
+                    DocumentAttachment.Validate("Document Type", GetRequestHeaderDocumentType(RequestType));
                 end;
         end;
     end;
