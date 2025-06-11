@@ -163,13 +163,14 @@ page 52203956 "Allowance Request Card"
         area(factboxes)
         {
             
-            // part(Attachments; "Document Attachment Factbox")
-            // {
-            //     ApplicationArea = All;
-            //     Caption = 'Attachments';
-            //     SubPageLink = "Table ID" = CONST(52203649),
-            //                   "No." = FIELD("No.");
-            // }
+            part(Attachments; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = CONST(Database::"Request Header"),
+                "Document Type" = CONST("Staff-Board Allowance"),
+                              "No." = FIELD("No.");
+            }
         }
     }
 
@@ -499,6 +500,7 @@ page 52203956 "Allowance Request Card"
         Board_StaffAllowanceMgmt: Codeunit "Board_Staff Allowance Mgmt";
         RequestHeader: Record "Request Header";
         ApprovalEntry: Record "Approval Entry";
+        AttachmentDocumentType: Enum "Attachment Document Type";
 
     local procedure IanControlAppearance()
     begin

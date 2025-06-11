@@ -901,24 +901,6 @@ codeunit 52203428 "Appraisal Status Change"
             IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, false);
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Agreement Level";
             if AppraisalHeader.Modify(true) then begin
-                EmployeeAppraisalKPIs.Reset();
-                EmployeeAppraisalKPIs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
-                EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
-                if EmployeeAppraisalKPIs.FindSet then begin
-                    repeat
-                        EmployeeAppraisalKPIs.Agree := true;
-                        EmployeeAppraisalKPIs.Modify(true);
-                    until EmployeeAppraisalKPIs.Next = 0;
-                end;
-                // EmployeeAppraisalBehaviour.Reset();
-                // EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
-                // EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");
-                // if EmployeeAppraisalBehaviour.FindSet then begin
-                //     repeat
-                //         EmployeeAppraisalBehaviour.Agree := true;
-                //         EmployeeAppraisalBehaviour.Modify(true);
-                //     until EmployeeAppraisalBehaviour.Next = 0;
-                // end;
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
 
@@ -1261,9 +1243,9 @@ codeunit 52203428 "Appraisal Status Change"
                         if EmployeeAppraisalKPIs."End Year Supervisor Comments" = ' ' then
                             Error('Comment must have a value forKRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
-                        if IsToOverview then
-                            if not EmployeeAppraisalKPIs.Agree then
-                                Error('The employee has disagreed on KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        // if IsToOverview then
+                        //     if not EmployeeAppraisalKPIs.Agree then
+                        //         Error('The employee has disagreed on KPI [%1]', EmployeeAppraisalKPIs.Objective);
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
                 EmployeeAppraisalBehaviour.Reset();

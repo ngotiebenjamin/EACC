@@ -294,7 +294,7 @@ report 52203426 "Appraisal Report New Employee"
                     column(AppraiserRating_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."Appraiser Rating")
                     {
                     }
-                    column(Agree_EmployeeAppraisalKPIs; "Employee Appraisal KPIs".Agree)
+                    column(Agree_EmployeeAppraisalKPIs; "Employee Appraisal KPIs".Agreement)
                     {
                     }
                     column(DisagreementComments_EmployeeAppraisalKPIs; "Employee Appraisal KPIs"."Disagreement Comments")

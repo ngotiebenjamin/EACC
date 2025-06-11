@@ -1062,14 +1062,14 @@ codeunit 52203471 "Hr Training Management"
 
         TrainingNeed.Reset();
         TrainingNeed.Get(TrainingNeedNo);
-        if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::HR then
-            HR := true
-        else
-            HR := false;
-        if HR then
-            HRApproveTrainingNeed(TrainingNeedNo, UrLToSend)
-        else
-            LineManagerApproveTrainingNeed(TrainingNeedNo, UrLToSend);
+        // if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::HR then
+        //     HR := true
+        // else
+        //     HR := false;
+        // if HR then
+        HRApproveTrainingNeed(TrainingNeedNo, UrLToSend)
+        // else
+        //     LineManagerApproveTrainingNeed(TrainingNeedNo, UrLToSend);
     end;
 
     local Procedure LineManagerApproveTrainingNeed(TrainingNeedNo: Code[20]; UrLToSend: Text)
@@ -1411,6 +1411,18 @@ codeunit 52203471 "Hr Training Management"
     local procedure OnbeforeRequestGroupTrainingApproval(TrainingNeed: Record "Group Training Header")
     begin
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", IanOnAfterReleaseGroupTraining, '', false, false)]
+    local procedure IanOnAfterReleaseGroupTraining(var GroupTraining: Record "Group Training Header")
+    begin
+        ApproveGroupTrainingNeed(GroupTraining);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Custom Documents", IanOnAfterReleaseTrainingNeed, '', false, false)]
+    local procedure IanOnAfterReleaseTrainingNeed(var TrainingNeed: Record "Training Need")
+    begin
+        ApproveTrainingNeed(TrainingNeed);
+    end;
     Procedure ApproveGroupTrainingNeed(TrainingNeed: Record "Group Training Header")
     var
         PageManagement: Codeunit "Page Management";
@@ -1429,14 +1441,14 @@ codeunit 52203471 "Hr Training Management"
     begin
         TrainingNeed.Reset();
         TrainingNeed.Get(TrainingNeedNo);
-        if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::HR then
-            HR := true
-        else
-            HR := false;
-        if HR then
-            HRApproveGroupTrainingNeed(TrainingNeedNo, UrLToSend)
-        else
-            LineManagerApproveGroupTrainingNeed(TrainingNeedNo, UrLToSend);
+        // if TrainingNeed."Approval Status" = TrainingNeed."Approval Status"::HR then
+        //     HR := true
+        // else
+        //     HR := false;
+        // if HR then
+        HRApproveGroupTrainingNeed(TrainingNeedNo, UrLToSend)
+        // else
+        //     LineManagerApproveGroupTrainingNeed(TrainingNeedNo, UrLToSend);
     end;
 
     local Procedure LineManagerApproveGroupTrainingNeed(TrainingNeedNo: Code[20]; UrLToSend: Text)

@@ -47,7 +47,7 @@ page 52203515 "Employee Appraisal KPI's NE"
                 {
                     Applicationarea = all;
                 }
-                field(Agree; Rec.Agree)
+                field(Agree; Rec.Agreement)
                 {
                     Applicationarea = all;
                 }

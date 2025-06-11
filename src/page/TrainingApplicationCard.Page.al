@@ -40,7 +40,7 @@ page 52203873 "Training Application Card"
                 }
                 field("Employee No"; Rec."Employee No")
                 {
-                    Editable = false;
+                   // Editable = false;
                     ApplicationArea = all;
                 }
                 field("Employee Name"; Rec."Employee Name")
@@ -60,7 +60,7 @@ page 52203873 "Training Application Card"
                 }
                 field(Status; Rec.Status)
                 {
-                    Editable = false;
+                  //  Editable = false;
                     ApplicationArea = all;
                 }
                 field("Start Date"; Rec."Start Date")

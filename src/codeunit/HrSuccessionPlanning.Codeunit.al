@@ -810,15 +810,15 @@ codeunit 52203470 "Hr Succession Planning"
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Agreement Level";
             if AppraisalHeader.Modify(true) then begin
-                EmployeeAppraisalKPIs.Reset();
-                EmployeeAppraisalKPIs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
-                EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
-                if EmployeeAppraisalKPIs.FindSet then begin
-                    repeat
-                        EmployeeAppraisalKPIs.Agree := true;
-                        EmployeeAppraisalKPIs.Modify(true);
-                    until EmployeeAppraisalKPIs.Next = 0;
-                end;
+                // EmployeeAppraisalKPIs.Reset();
+                // EmployeeAppraisalKPIs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
+                // EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
+                // if EmployeeAppraisalKPIs.FindSet then begin
+                //     repeat
+                //         EmployeeAppraisalKPIs.Agree := true;
+                //         EmployeeAppraisalKPIs.Modify(true);
+                //     until EmployeeAppraisalKPIs.Next = 0;
+                // end;
                 // EmployeeAppraisalBehaviour.Reset();
                 // EmployeeAppraisalBehaviour.SetRange("Appraisal Code", AppraisalHeader."Appraisal No");
                 // EmployeeAppraisalBehaviour.SetRange("Employee No", AppraisalHeader."Employee No");

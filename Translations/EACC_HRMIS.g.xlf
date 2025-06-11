@@ -19943,6 +19943,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Approval Entries - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2590085546 - Field 337701178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Document Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Request Header - Field Attachment Document Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2590085546 - Field 3469674396 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Balance</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25442,6 +25447,11 @@
           <source>Credit Account Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Card - Control Paying Bank Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4237147527 - Control 1225782422 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Card - Control Attachments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4237147527 - Action 803889193 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approve the requested changes.</source>
@@ -34082,6 +34092,11 @@
           <source>Reject</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training Application Card - Action Reject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 54549650 - Action 2608370294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send To supervisor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Training Application Card - Action Send To Line Manager - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3210161672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Training Cost Setup</source>

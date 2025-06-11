@@ -65,7 +65,7 @@ page 52203913 "Employee Appraisal KPIs API"
                 {
                     Applicationarea = all;
                 }
-                field(Agree; Rec.Agree)
+                field(Agree; Rec.Agreement)
                 {
                     Applicationarea = all;
                 }

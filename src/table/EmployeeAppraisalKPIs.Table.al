@@ -139,7 +139,7 @@ table 52203481 "Employee Appraisal KPIs"
                 end;
             end;
         }
-        field(11; Agree; Boolean)
+        field(11; Agreement;Enum "Agreement Scale")
         {
            
 

@@ -52,7 +52,7 @@ page 52203584 "Group Trainings"
                 {
                     Applicationarea = all;
                 }
-                field(Status;Rec."Approval Status")
+                field(Status;Rec.Status)
                 {
                     Applicationarea = all;
                     Caption = 'Status';

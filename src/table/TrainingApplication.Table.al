@@ -336,11 +336,11 @@ table 52203713 "Training Application"
             "Application No" := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Training Application Nos", Today, true);
         end;
 
-        if UserSetup.Get(UserId) then begin
-            UserSetup.TestField("Employee No.");
-            "Employee No" := UserSetup."Employee No.";
-            Validate("Employee No");
-        end;
+        // if UserSetup.Get(UserId) then begin
+        //     UserSetup.TestField("Employee No.");
+        //     "Employee No" := UserSetup."Employee No.";
+        //     Validate("Employee No");
+        // end;
         TrainingCalender.Reset();
         TrainingCalender.SetRange(Closed, false);
         TrainingCalender.SetRange("Current Period", true);

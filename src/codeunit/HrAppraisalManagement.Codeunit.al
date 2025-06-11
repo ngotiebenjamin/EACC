@@ -522,7 +522,7 @@ codeunit 52203454 "Hr Appraisal Management"
                         EmployeeAppraisalKPIs[2].Objective := EmplAppraisalKPIs[1].Objective;
                         EmployeeAppraisalKPIs[2].Weight := EmplAppraisalKPIs[1].Weight;
                         EmployeeAppraisalKPIs[2]."Appraisal No" := NextProbationNo;
-                        EmployeeAppraisalKPIs[2].Agree := true;
+                        EmployeeAppraisalKPIs[2].Agreement := EmployeeAppraisalKPIs[2].Agreement::Entirely;
                         EmployeeAppraisalKPIs[2].Insert;
 
 
@@ -716,7 +716,7 @@ codeunit 52203454 "Hr Appraisal Management"
                         EmployeeAppraisalKPIs[2].Objective := EmplAppraisalKPIs[1].Objective;
                         EmployeeAppraisalKPIs[2].Weight := EmplAppraisalKPIs[1].Weight;
                         EmployeeAppraisalKPIs[2]."Appraisal No" := NextProbationNo;
-                        EmployeeAppraisalKPIs[2].Agree := true;
+                        EmployeeAppraisalKPIs[2].Agreement := EmployeeAppraisalKPIs[2].Agreement::Entirely;
                         EmployeeAppraisalKPIs[2].Insert;
 
 
@@ -821,7 +821,7 @@ codeunit 52203454 "Hr Appraisal Management"
                         EmployeeAppraisalKPIs[2].Objective := EmplAppraisalKPIs[1].Objective;
                         EmployeeAppraisalKPIs[2].Weight := EmplAppraisalKPIs[1].Weight;
                         EmployeeAppraisalKPIs[2]."Appraisal No" := NextProbationNo;
-                        EmployeeAppraisalKPIs[2].Agree := true;
+                        EmployeeAppraisalKPIs[2].Agreement := EmployeeAppraisalKPIs[2].Agreement::Entirely;
                         EmployeeAppraisalKPIs[2].Insert;
 
 
@@ -1066,6 +1066,45 @@ codeunit 52203454 "Hr Appraisal Management"
         TargetSettingGuide := AppraisalCalender.GetTargetSettingGuide();
     end else
         TargetSettingGuide := '';
+    end;
+
+     local Procedure CheckCalenderPeriod(AppraisalHeader: Record "Appraisal Header")
+    var
+        AppraisalCalender: Record "Appraisal Calender";
+    begin
+        AppraisalCalender.Reset();
+        AppraisalCalender.SetRange("Calendar Code", AppraisalHeader."Appraisal Period");
+        if AppraisalCalender.findfirst() then begin
+            case AppraisalHeader."Goal Setting Status" of
+                AppraisalHeader."Goal Setting Status"::New,
+                AppraisalHeader."Goal Setting Status"::"Supervisor Two",
+                AppraisalHeader."Goal Setting Status"::"Supervisor Level":
+                    begin
+                        if AppraisalCalender."Goal Setting End Date" < Today then
+                            Error('Goal Setting End Date for the period %1 has passed', AppraisalCalender."Calendar Description");
+                    end;
+            end;
+            case AppraisalHeader."MY Appraisal Status" of
+                AppraisalHeader."MY Appraisal Status"::"Appraisee Level",
+                AppraisalHeader."MY Appraisal Status"::"Agreement Level",
+                AppraisalHeader."MY Appraisal Status"::"Supervisor Two",
+                AppraisalHeader."MY Appraisal Status"::"Supervisor Level":
+                    begin
+                        if AppraisalCalender."Mid Year Appraisal End Date" < Today then
+                            Error('Mid Year Appraisal End Date for the period %1 has passed', AppraisalCalender."Calendar Description");
+                    end;
+            end;
+            case AppraisalHeader."EY Appraisal Status" of
+                AppraisalHeader."EY Appraisal Status"::"Appraisee Level",
+                AppraisalHeader."EY Appraisal Status"::"Agreement Level",
+                AppraisalHeader."EY Appraisal Status"::"Supervisor Two",
+                AppraisalHeader."EY Appraisal Status"::"Supervisor Level":
+                    begin
+                        if AppraisalCalender."EY Appraisal End Date" < Today then
+                            Error('End Date for the EY appraisal period %1 has passed', AppraisalCalender."Calendar Description");
+                    end;
+            end;
+        end;
     end;
 }
 

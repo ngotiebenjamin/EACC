@@ -654,6 +654,9 @@ table 52203678 "Request Header"
             CalcFormula = Sum("Request Lines"."Net Allowance Amount" WHERE("Request No" = FIELD("No.")));
             FieldClass = FlowField;
         }
+        field(75; "Attachment Document Type"; Enum "Attachment Document Type")
+        {
+        }
     }
 
     keys
@@ -685,24 +688,28 @@ table 52203678 "Request Header"
                 "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Salary Advance Nos.", Today, true);
                 "Year of Application" := Date2DMY(Today, 3);
                 Validate("Loan Type");
+                        Rec."Attachment Document Type" := "Attachment Document Type"::"Salary Advance";
             end;
                 "Request Type"::Mortgage:
                     begin
                         HumanResourcesSetup.Get;
                         HumanResourcesSetup.TestField("Mortgage Application Nos");
                         "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Mortgage Application Nos", Today, true);
+                        Rec."Attachment Document Type" := "Attachment Document Type"::Mortgage;
                     end;
                 "Request Type"::"Car Loan":
                     begin
                         HumanResourcesSetup.Get;
                         HumanResourcesSetup.TestField("Car Loan Nos");
                         "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Car Loan Nos", Today, true);
+                        Rec."Attachment Document Type" := "Attachment Document Type"::"Car Loan";
                     end;
                     "Request Type"::"Staff_Board Allowance":
                     begin
                         HumanResourcesSetup.Get;
                         HumanResourcesSetup.TestField("Staff Board Allowance Nos");
                         "No." := NoSeriesManagement.GetNextNo(HumanResourcesSetup."Staff Board Allowance Nos", Today, true);
+                            Rec."Attachment Document Type" := "Attachment Document Type"::"Staff-Board Allowance";
                     end;
             end;
 
