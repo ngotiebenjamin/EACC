@@ -75,7 +75,8 @@ page 52203621 "HR Role Center"
                     {
                          ApplicationArea = all;
                         Caption = 'Dimensions';
-                        RunObject = Page Dimensions;  
+                        RunObject = Page "Dimensions Ext";  
+                  
                     }
             action("Portal Approvals")
             {
@@ -87,6 +88,8 @@ page 52203621 "HR Role Center"
                 Caption = 'Document Types';
                 RunObject = page "Document Types";
             }
+         
+          
          
         }
         area(sections)
@@ -505,6 +508,7 @@ page 52203621 "HR Role Center"
                     
                     action(Locations)
                     {
+                        Visible = false;
                        ApplicationArea = all;
                         Caption = 'Locations';
                         RunObject = Page "Dimension Value List"; 
@@ -512,9 +516,21 @@ page 52203621 "HR Role Center"
                     }
                     action("Sitting Locations")
                     {
+                         Visible = false;
                         ApplicationArea = all;
                         Caption = 'Sitting Locations';
                         RunObject = Page "Stting Locations";
+                    }
+                }
+                group(JobReports)
+                {
+                    Caption ='Reports';
+                    action("Establishment Report")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Establishment Report';
+                        Image = Document;
+                        RunObject = report "Establishment Report";
                     }
                 }
 
@@ -669,9 +685,16 @@ page 52203621 "HR Role Center"
                 group(RecruitmentSetup)
                 {
                     Caption ='Setup';
-                    action("Sychometric Questions")
+                    action("Psychometric Questions")
                     {
+                         ApplicationArea = all;
                         RunObject = Page "Sychometric Questions";
+                    }
+                    action("Academic Institutions")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Academic Institutions';
+                        RunObject = Page "Academic Institutions";
                     }
                 }
             }

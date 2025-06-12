@@ -9,7 +9,16 @@ table 52203612 "leave Recall"
         {
             Editable = true;
             NotBlank = false;
-            TableRelation = Employee;//where("Manager No." = field("Supervisor Code"));
+            TableRelation = Employee where("Manager No." = field("Supervisor Code"));
+            trigger OnLookup()
+            var
+            Emp: Record Employee;
+            begin
+                Emp.Reset();
+                Emp.SetRange(Status, Emp.Status::Active);
+                Emp.SetRange("Manager No.", Rec."Supervisor Code");
+                
+            end;
 
             trigger OnValidate()
             begin

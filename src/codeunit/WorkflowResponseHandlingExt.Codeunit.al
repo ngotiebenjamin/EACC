@@ -27,6 +27,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode());
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SetStatusToPendingApprovalCode, WorkflowEventHandling.RunWorkflowOnSendRecruitmentPlanForApprovalCode());
                 end;
             WorkflowResponseHandling.CreateApprovalRequestsCode:
                 begin
@@ -48,6 +49,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode());
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CreateApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnSendRecruitmentPlanForApprovalCode());
                 end;
             WorkflowResponseHandling.SendApprovalRequestForApprovalCode:
                 begin
@@ -69,6 +71,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendTrainingNeedForApprovalCode());
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendGroupTrainingForApprovalCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.SendApprovalRequestForApprovalCode, WorkflowEventHandling.RunWorkflowOnSendRecruitmentPlanForApprovalCode());
                 end;
             WorkflowResponseHandling.OpenDocumentCode:
                 begin
@@ -90,6 +93,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelTrainingNeedApprovalRequestCode());
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelGroupTrainingApprovalRequestCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.OpenDocumentCode, WorkflowEventHandling.RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode());
                 end;
             WorkflowResponseHandling.CancelAllApprovalRequestsCode:
                 begin
@@ -111,6 +115,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelInterviewCommitteeApprovalRequestCode);
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelTrainingNeedApprovalRequestCode());
                     WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelGroupTrainingApprovalRequestCode());
+                    WorkflowResponseHandling.AddResponsePredecessor(WorkflowResponseHandling.CancelAllApprovalRequestsCode, WorkflowEventHandling.RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode());
                 end;
         end;
     end;
@@ -136,6 +141,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
         InterviewingCommittee: Record "Interviewing Committee";
         TrainingNeed: Record "Training Need";
         GroupTraining: Record "Group Training Header";
+        RecruitmentPlan: Record "Recruitment Plan";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -242,6 +248,12 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     ReleaseCustomDocuments.IanPerformManualReleaseGroupTraining(GroupTraining);
                     Handled := true;
                 end;
+            DATABASE::"Recruitment Plan":
+            begin
+                RecRef.SetTable(RecruitmentPlan);
+                ReleaseCustomDocuments.IanPerformManualReleaseRecruitmentPlan(RecruitmentPlan);
+                Handled := true;
+            end;
         end;
     end;
 
@@ -266,6 +278,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
         InterviewingCommittee: Record "Interviewing Committee"; 
         TrainingNeed: Record "Training Need";
         GroupTraining: Record "Group Training Header";
+        RecruitmentPlan: Record "Recruitment Plan";
     begin
         case RecRef.Number of
             DATABASE::"HR Jobs":
@@ -377,6 +390,12 @@ codeunit 52203489 "Workflow Response Handling Ext"
                 begin
                     RecRef.SetTable(GroupTraining);
                     ReleaseCustomDocuments.IanPerformManualReopenGroupTraining(GroupTraining);
+                    Handled := true;
+                end;
+            DATABASE::"Recruitment Plan":
+                begin
+                    RecRef.SetTable(RecruitmentPlan);
+                    ReleaseCustomDocuments.IanPerformManualReopenRecruitmentPlan(RecruitmentPlan);
                     Handled := true;
                 end;
         end;
@@ -513,6 +532,27 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     DocumentNo := Format(FieldRef.Value);
                     IsHandled := true;
                 end;
+            Database::"Training Need":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Group Training Header":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
+            Database::"Recruitment Plan":
+                begin
+                    DocumentType := RecRef.Caption;
+                    FieldRef := RecRef.Field(1);
+                    DocumentNo := Format(FieldRef.Value);
+                    IsHandled := true;
+                end;
         end;
     end;
     /*************Customize notification report mail*****************************/
@@ -552,9 +592,11 @@ codeunit 52203489 "Workflow Response Handling Ext"
         EmployeeExit: Record "Employee Exit";
         ShortListingCommittee: Record "Shortlisting Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed: Record "Training Need";
+        GroupTraining: Record "Group Training Header";
+        RecruitmentPlan: Record "Recruitment Plan";
         EmployeeNo: Code[20];
         EmployeeName: Text[80];
-
     begin
         case RecRef.Number of
             Database::"Leave Application":
@@ -680,6 +722,32 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     Field1Value := InterviewingCommittee."No";
                     Field2Label := 'Details';
                     Field2Value := StrSubstNo('Committee Name: %1; Role: %2', InterviewingCommittee."Requisition Purpose", '');
+                end;
+            Database::"Training Need":
+                begin
+                    RecRef.SetTable(TrainingNeed);
+                    Field1Label := 'Training Need No.';
+                    Field1Value := TrainingNeed."Document No";
+                    Field2Label := 'Details';
+                    Field2Value := StrSubstNo('Training Title: %1; Expected Start Date: %2; Expected End Date: %3', TrainingNeed."Training Title", format(TrainingNeed."Expected Start Date", 0, 0), format(TrainingNeed."Expected End Date", 0, 0));
+                end;
+            Database::"Group Training Header":
+                begin
+                    RecRef.SetTable(GroupTraining);
+                    Field1Label := 'Group Training No.';
+                    Field1Value := GroupTraining."Group Training No";
+                    Field2Label := 'Details';
+                    GroupTraining.CalcFields("Estimated Cost");
+                    Field2Value := StrSubstNo('Training Title: %1;Expected Start Date: %2;Expected End Date: %3; Estimated Cost: %4', GroupTraining."Training Title", format(GroupTraining."Expected Start Date", 0, 0), format(GroupTraining."Expected End Date", 0, 0), format(GroupTraining."Estimated Cost"));
+                end;
+            Database::"Recruitment Plan":
+                begin
+                    RecRef.SetTable(RecruitmentPlan);
+                    Field1Label := 'Recruitment Plan No.';
+                    Field1Value := RecruitmentPlan."Budget Code";
+                    Field2Label := 'Details';
+                    RecruitmentPlan.CalcFields("Total Cost");
+                    Field2Value := StrSubstNo('Description: %1; Total Cost: %2', RecruitmentPlan.Description, format(RecruitmentPlan."Total Cost"));
                 end;
         end;
     End;

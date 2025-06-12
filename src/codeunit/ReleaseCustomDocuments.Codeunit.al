@@ -1135,6 +1135,48 @@ codeunit 52203482 "Release Custom Documents"
     begin
     end;
     /**********************************End Group Training **********************************/
+    /**********************************Recruitment Plan **********************************/
+    local procedure IanReopenRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+        IanOnBeforeReopenRecruitmentPlan(RecruitmentPlan);
+        if RecruitmentPlan."Approval Status" = RecruitmentPlan."Approval Status"::Open then
+            exit;
+        RecruitmentPlan."Approval Status" := RecruitmentPlan."Approval Status"::Open;
+        RecruitmentPlan.Modify(true);
+        IanOnAfterReopenRecruitmentPlan(RecruitmentPlan);
+    end;
+    procedure IanPerformManualReleaseRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    var
+        PrepaymentMgt: Codeunit "Prepayment Mgt.";
+    begin
+        IanOnBeforeReleaseRecruitmentPlan(RecruitmentPlan);
+        RecruitmentPlan."Approval Status" := RecruitmentPlan."Approval Status"::Approved;
+        RecruitmentPlan.Modify(true);
+        IanOnAfterReleaseRecruitmentPlan(RecruitmentPlan);
+    end;
+    procedure IanPerformManualReopenRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+        if RecruitmentPlan."Approval Status" = RecruitmentPlan."Approval Status"::Approved then
+            Error(Text003);
+        IanReopenRecruitmentPlan(RecruitmentPlan);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReleaseRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReleaseRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnBeforeReopenRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure IanOnAfterReopenRecruitmentPlan(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+    end;
+    /**********************************End Recruitment Plan **********************************/
 
     // [EventSubscriber(ObjectType::Codeunit, 1535, 'IanOnAfterRejectDocument', '', false, false)]
     // local procedure IanRejectContractRenewal(var ApprovalEntry: Record "Approval Entry")

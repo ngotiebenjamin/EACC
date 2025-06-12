@@ -31,6 +31,13 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
         {
             //Editable = false;
             ApplicationArea = all;
+            ShowMandatory = true;
+        }
+        modify("Company E-Mail")
+        {
+            //Editable = false;
+            ApplicationArea = all;
+            ShowMandatory = true;
         }
         modify(Pager)
         {
@@ -96,7 +103,7 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
             field("National ID"; Rec."National ID")
             {
                 Applicationarea = all;
-
+                ShowMandatory = true;
             }
             field("Passport Number"; Rec."Passport Number")
             {
@@ -172,12 +179,14 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 field("EmploymentDate";Rec."Employment Date")
                 {
                     Applicationarea = all;
+                    ShowMandatory = true;
                    
                 }
                 field("Posting Group";Rec."Employee Posting Group")
                 {
                     Applicationarea = all;
                     Caption ='Employee Category';
+                    ShowMandatory = true;
                 }
                 field(Grade; Rec.Grade)
                 {
@@ -449,16 +458,18 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
             field("KRA Number"; Rec."KRA Number")
             {
                 Applicationarea = all;
+                ShowMandatory = true;
 
             }
             field("SHIF Number"; Rec."SHIF Number")
             {
                 Applicationarea = all;
-
+                ShowMandatory = true;
             }
             field("NSSF Number"; Rec."NSSF Number")
             {
                 Applicationarea = all;
+                ShowMandatory = true;
 
             }
             field("Bank Code"; Rec."Bank Code")

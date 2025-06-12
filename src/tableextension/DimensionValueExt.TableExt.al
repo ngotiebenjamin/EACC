@@ -43,6 +43,11 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         //     FieldClass = FlowField;
         //     // CalcFormula = Count(Employee where())
         // }
+        modify(Blocked)
+        {
+            Caption = 'Deactivated';
+            ToolTip = 'Indicates whether the dimension value is deactivated.';
+        }
        
     }
 }

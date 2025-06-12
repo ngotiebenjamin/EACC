@@ -145,6 +145,10 @@ page 52203653 "Job Applicant Profile Card"
                 {
                     Applicationarea = all;
                 }
+                field("Applicant Type";Rec."Applicant Type")
+                {
+                    Applicationarea = all;
+                }
             }
             part(Control27;"Job Applicant Referees")
             {

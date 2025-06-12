@@ -42,9 +42,17 @@ page 52203642 "Interviewing Committee Card"
                     Applicationarea = all;
                 }
             }
+            field(Recommendation;Rec.Recommendation)
+            {
+                ApplicationArea = All;
+                Caption = 'Committee Recommendation';
+                ToolTip = 'Recommendation for the interview committee.';
+                Editable = QuestionsEditable;
+                MultiLine =true;
+            }
             part(Control8; "Interviewing Committee Members")
             {
-                Editable = PageEditable;
+               // Editable = PageEditable;
                 ApplicationArea = All;
                 SubPageLink = "Interview No" = FIELD(No);
             }

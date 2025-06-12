@@ -50,7 +50,7 @@ table 52203570 "Interview Member Entries"
             trigger OnValidate()
             begin
                 if Score > "Maximum Score" then
-                Error('Maximum score is %1',Rec."Maximum Score");
+                Error('Interview Score %1 cannot be more than the Maximum score is %2',Rec.Score,Rec."Maximum Score");
             end;
         }
         field(11; "Maximum Score"; Decimal)

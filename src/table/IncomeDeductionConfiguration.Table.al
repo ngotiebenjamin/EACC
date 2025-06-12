@@ -88,8 +88,8 @@ table 52203557 "Income/Deduction Configuration"
         {
             Caption ='Employee Category';
             TableRelation = "Employee Posting Group";
-            Editable = false;
         }
+       
     }
 
     keys
@@ -97,6 +97,8 @@ table 52203557 "Income/Deduction Configuration"
         key(Key1; Scale, "Transaction Code", Step, "Employee Posting group")
         {
         }
+      
+       
 
     }
 

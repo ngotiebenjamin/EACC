@@ -13,7 +13,23 @@ table 52203569 "Interviewing Members"
             TableRelation = Employee."No.";
 
             trigger OnValidate()
+            var
+            InterviewingCommittee: Record "Interviewing Committee";
+            ConfirmManagement: Codeunit "Confirm Management";
             begin
+                InterviewingCommittee.Reset();
+                InterviewingCommittee.SetRange(No, "Interview No");
+                if InterviewingCommittee.FindFirst() then begin
+                    if InterviewingCommittee.Status = InterviewingCommittee.Status::Approved then begin
+                        if not ConfirmManagement.GetResponseOrDefault(StrSubstNo('The committee for interview %1 has already been approved. Do you want to continue and change member?', "Interview No"),
+                            false) then
+                            if Rec."Commitee No" <> '' then
+                            Rec."Commitee No" := xRec."Commitee No"
+                            else
+                             Rec.Delete();
+                        exit;
+                    end;
+                end;
                 if Employee.Get("Commitee No") then begin
                     Designation := Employee."Job Description";
                     "Employee Name" := Employee.FullName();

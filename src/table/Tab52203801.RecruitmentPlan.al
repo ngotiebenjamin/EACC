@@ -20,6 +20,11 @@ table 52203801 "Recruitment Plan"
             fieldclass = FlowField;
             CalcFormula = Sum("Job Requisition"."Requisition Est. Cost" where("Budget Code" = field("Budget Code")));
         }
+        field(4;"Approval Status"; Enum "App Status")
+        {
+            Caption = 'Approval Status';
+           
+        }
     }
     keys
     {

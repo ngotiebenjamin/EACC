@@ -387,6 +387,11 @@ table 52203664 "Payroll Transaction Code"
         {
             Description = 'Does this transaction apply to secondary employment';
         }
+        field(39003974; Blocked; Boolean)
+        {
+           Caption = 'Obsolete';
+           Description = 'This transaction code is obsolete and should not be used in new transactions.';
+        }
         
     }
 

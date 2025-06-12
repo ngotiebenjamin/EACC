@@ -28,6 +28,7 @@ page 52203626 "Income/Deduction Configuration"
                 {
                     Applicationarea = all;
                 }
+              
             }
         }
     }

@@ -1,6 +1,8 @@
 table 52203539 "Group Training Header"
 {
-
+    Caption = 'Group Training';
+    LookupPageId = "Group Trainings";
+    DrillDownPageId = "Group Trainings";
     fields
     {
         field(1; "Group Training No"; Code[20])
@@ -211,6 +213,12 @@ table 52203539 "Group Training Header"
                 end;
             end;
         }
+        field(42;"Estimated Cost"; Decimal)
+        {
+            CalcFormula = Sum("Training Need Cost".Amount WHERE("Need No." = FIELD("Group Training No")));
+            Editable = false;
+            FieldClass = FlowField;
+        }                         
 
     }
 

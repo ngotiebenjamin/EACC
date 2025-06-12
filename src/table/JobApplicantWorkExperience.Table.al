@@ -67,9 +67,22 @@ table 52203579 "Job Applicant Work Experience"
         {
         }
     }
-
-    fieldgroups
+     fieldgroups
     {
     }
+    trigger OnInsert()
+    var
+    WorkExperience: Record "Job Applicant Work Experience";
+    begin
+        WorkExperience.Reset();
+        WorkExperience.SetRange("Job Application No", "Job Application No");
+        WorkExperience.SetRange("Job Applicant No", "Job Applicant No");
+        if WorkExperience.FindLast() then
+            "Line No" := WorkExperience."Line No" + 1
+        else
+            "Line No" := 1;
+    end;
+
+   
 }
 

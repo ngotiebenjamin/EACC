@@ -262,6 +262,7 @@ codeunit 52203476 "Payroll Processing"
         SHIFAmount: Decimal;
         HousingLevyAmount: Decimal;
          GratuityAmount: Decimal;  GratuityPaye: Decimal;
+        GradeAmount: Decimal;
     begin
         if HREmp2.Get(strEmpCode) then
             HREmp2.TestField("Employee Posting Group");
@@ -331,6 +332,9 @@ codeunit 52203476 "Payroll Processing"
                                , CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Income, true,P10TransactionType::Basic);
 
             //Get Earnings
+            GetEarningsPerGrade(strEmpCode, SelectedPeriod);
+            RemoveEmployeeAllowancesPerDimension(strEmpCode, SelectedPeriod);
+            GetEmployeeAllowancesPerDimension(strEmpCode, SelectedPeriod);
             prEmployeeTransactions.Reset;
             prEmployeeTransactions.SetRange(prEmployeeTransactions."Employee Code", strEmpCode);
             prEmployeeTransactions.SetRange(prEmployeeTransactions."Period Month", intMonth);
@@ -345,6 +349,9 @@ codeunit 52203476 "Payroll Processing"
                     prTransactionCodes.SetRange(prTransactionCodes."Transaction Code", prEmployeeTransactions."Transaction Code");
                     prTransactionCodes.SetRange(prTransactionCodes."Transaction Type", prTransactionCodes."Transaction Type"::Income);
                     if prTransactionCodes.FindFirst() then begin
+                        if prTransactionCodes.Blocked then
+                            prEmployeeTransactions.Delete()
+                        else begin
                         curTransAmount := 0;
                         curTransBalance := 0;
                         strTransDescription := '';
@@ -359,12 +366,15 @@ codeunit 52203476 "Payroll Processing"
                         end else begin
                             curTransAmount := prEmployeeTransactions.Amount;
                         end;
-                        if GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code", SelectedPeriod) > 0 then begin
-                            curTransAmount := (GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code", SelectedPeriod));
-                            curTransAmount := PayrollRounding(curTransAmount);
-                            prEmployeeTransactions.Amount := curTransAmount;
-                            prEmployeeTransactions.Modify(true);
-                        end;
+                            // GradeAmount := 0;
+                            // GradeAmount := GetEmployeeAmountFromGrade(strEmpCode, prTransactionCodes."Transaction Code", SelectedPeriod);
+                            // if GradeAmount > 0 then begin
+                            //     curTransAmount := GradeAmount;
+                        //     curTransAmount := PayrollRounding(curTransAmount);
+                        //     prEmployeeTransactions.Amount := curTransAmount;
+                        //     prEmployeeTransactions.Modify(true);
+                        // end;
+
 
                         if prTransactionCodes."Balance Type" = prTransactionCodes."Balance Type"::None then
                             curTransBalance := 0;
@@ -458,6 +468,7 @@ codeunit 52203476 "Payroll Processing"
                         strTransDescription, curTransAmount, curTransBalance, intMonth, intYear, prEmployeeTransactions.Membership,
                         prEmployeeTransactions."Reference No", SelectedPeriod, Dept, JournalAc, JournalPostAs::Debit, JournalPostingType, '',
                         prTransactionCodes."coop parameters", false, PostInGlobal::ERP, TransactionType::Income, prTransactionCodes."Show on Payroll Summary",prTransactionCodes."P10 Transaction Type");
+                    end;
                     end;
                 until prEmployeeTransactions.Next = 0;
             end;
@@ -972,6 +983,9 @@ codeunit 52203476 "Payroll Processing"
                 prTransactionCodes.SetRange(prTransactionCodes."Transaction Code", prEmployeeTransactions."Transaction Code");
                 prTransactionCodes.SetRange(prTransactionCodes."Transaction Type", prTransactionCodes."Transaction Type"::"Company Deduction");
                 if prTransactionCodes.Find('-') then begin
+                    if prTransactionCodes.Blocked then
+                        prEmployeeTransactions.Delete()
+                    else begin
                     curTransAmount := 0;
                     curTransBalance := 0;
                     strTransDescription := '';
@@ -1004,6 +1018,7 @@ codeunit 52203476 "Payroll Processing"
                      JournalAc, JournalPostAs::Credit, JournalPostingType, prEmployeeTransactions."Loan Number",
                      prTransactionCodes."coop parameters", true, PostInGlobal::ERP, TransactionType::"Company Deduction", prTransactionCodeB."Show on Payroll Summary",prTransactionCodeB."P10 Transaction Type");
                 end;
+                end;
             until prEmployeeTransactions.Next = 0;
         end;
         //Calculate Company Deductions Korir
@@ -1023,6 +1038,9 @@ codeunit 52203476 "Payroll Processing"
                 prTransactionCodes.SetRange(prTransactionCodes."Transaction Code", prEmployeeTransactions."Transaction Code");
                 prTransactionCodes.SetRange(prTransactionCodes."Transaction Type", prTransactionCodes."Transaction Type"::Deduction);
                 if prTransactionCodes.Find('-') then begin
+                    if prTransactionCodes.Blocked then
+                        prEmployeeTransactions.Delete()
+                    else begin
                     curTransAmount := 0;
                     curTransBalance := 0;
                     strTransDescription := '';
@@ -1197,6 +1215,7 @@ codeunit 52203476 "Payroll Processing"
                         //Added Dann
 
                     end;
+                    END;
                 end;
 
             until prEmployeeTransactions.Next = 0;
@@ -3221,6 +3240,60 @@ codeunit 52203476 "Payroll Processing"
         exit(GrossPay + EmployerDeductions);
     end;
 
+    Procedure GetEarningsPerGrade(EmpNo: Code[20]; PayrollPeriod: Date)
+    var
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollEmployeeTransactionb: Record "Payroll Employee Transaction";
+       IncomeDeductionConfiguration: Record "Income/Deduction Configuration";
+       IncomeDeductionConfigurationb: Record "Income/Deduction Configuration";
+        Emp: Record Employee;
+        begin
+        Emp.Get(EmpNo);
+        IncomeDeductionConfiguration.Reset();
+        IncomeDeductionConfiguration.SetRange(Scale, Emp.Grade);
+        IncomeDeductionConfiguration.SetRange("Employee Posting group", Emp."Employee Posting Group");
+        IncomeDeductionConfiguration.SetRange(Type, IncomeDeductionConfiguration.Type::Income);
+        if IncomeDeductionConfiguration.FindSet() then begin
+            repeat
+            if IncomeDeductionConfiguration.Step <> '' then begin
+                if Emp.Pointer = IncomeDeductionConfiguration.Step then begin
+                    PayrollEmployeeTransaction.Reset();
+                    PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+                    PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+                    PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
+                    if PayrollEmployeeTransaction.FindFirst() then begin
+                        PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                        PayrollEmployeeTransaction.Modify();
+                    end else begin
+                        PayrollEmployeeTransaction.Init();
+                        PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
+                        PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
+                        PayrollEmployeeTransaction.Validate("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
+                        PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                        PayrollEmployeeTransaction.Insert(true);
+                    end;
+                end;
+            end else begin
+                PayrollEmployeeTransaction.Reset();
+                PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+                PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+                PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
+                if PayrollEmployeeTransaction.FindFirst() then begin
+                    PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                    PayrollEmployeeTransaction.Modify();
+                end else begin
+                    PayrollEmployeeTransaction.Init();
+                    PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
+                    PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
+                    PayrollEmployeeTransaction.Validate("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
+                    PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                    PayrollEmployeeTransaction.Insert(true);
+                end;
+            end;
+            until IncomeDeductionConfiguration.Next() = 0;
+        end;
+        end;
+
     Procedure CheckAthirdRule(EmpNo: Code[20]; PayrollPeriod: Date; GrossPay: Decimal; NetPay: Decimal)
     var
         Emp: Record Employee;
@@ -3228,6 +3301,118 @@ codeunit 52203476 "Payroll Processing"
         Emp.Get(EmpNo);
         if NetPay < ((1 / 3) * GrossPay) then
             error('The total deductions for employee %1[%3] in the payroll period %2 exceeds 2/3 of the gross pay. Please review the deductions and normalize. Gross Pay [%4] : Net Pay [%5]', Emp.FullName(), PayrollPeriod, EmpNo, GrossPay, NetPay);
+    end;
+
+    Procedure RemoveEmployeeAllowancesPerDimension(EmpNo: Code[20]; PayrollPeriod: Date)
+    var
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        DimensionIncomeConfiguration: Record "Dimension Income Configuration";
+        DimensionIncomeConfigurationb: Record "Dimension Income Configuration";
+        Dimension: Record Dimension;
+        DimensionValue: Record "Dimension Value";
+    begin
+        Dimension.Reset();
+        Dimension.SetRange(Blocked, false);
+        if Dimension.FindSet() then begin
+            repeat
+                DimensionValue.Reset();
+                DimensionValue.SetRange("Dimension Code", Dimension."Code");
+                DimensionValue.SetRange(Blocked, false);
+                if DimensionValue.FindSet() then begin
+                    repeat
+                        DimensionIncomeConfiguration.Reset();
+                        DimensionIncomeConfiguration.SetRange("Dimension Code", Dimension."Code");
+                        DimensionIncomeConfiguration.SetRange("Dimension Value", DimensionValue."Code");
+                        if DimensionIncomeConfiguration.FindSet() then begin
+                            repeat
+                                PayrollEmployeeTransaction.Reset();
+                                PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+                                PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+                                PayrollEmployeeTransaction.SetRange("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                                if PayrollEmployeeTransaction.FindFirst() then begin
+                                    PayrollEmployeeTransaction.Delete(true);
+                                end;
+                            until DimensionIncomeConfiguration.Next() = 0;
+                        end;
+                    until DimensionValue.Next() = 0;
+                end;
+            until Dimension.Next() = 0;
+        end;
+    end;
+
+    Procedure GetEmployeeAllowancesPerDimension(EmpNo: Code[20]; PayrollPeriod: Date)
+    var
+        Emp: Record Employee;
+        Dimension: Record Dimension;
+        DimensionValue: Record "Dimension Value";
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollEmployeeTransactionb: Record "Payroll Employee Transaction";
+        DimensionIncomeConfiguration: Record "Dimension Income Configuration";
+        DimensionIncomeConfigurationb: Record "Dimension Income Configuration";
+    begin
+        Emp.Get(EmpNo);
+        Dimension.Reset();
+        Dimension.SetRange(Blocked, false);
+        if Dimension.FindSet() then begin
+            repeat
+                DimensionValue.Reset();
+                DimensionValue.SetRange("Dimension Code", Dimension."Code");
+                DimensionValue.SetRange(Blocked, false);
+                if DimensionValue.FindSet() then begin
+                    repeat
+                        DimensionIncomeConfiguration.Reset();
+                        DimensionIncomeConfiguration.SetRange("Dimension Code", Dimension."Code");
+                        DimensionIncomeConfiguration.SetRange("Dimension Value", DimensionValue."Code");
+                        DimensionIncomeConfiguration.SetRange("Employee Posting group", Emp."Employee Posting Group");
+                        IF DimensionValue."Global Dimension No." = 1 THEN
+                            DimensionIncomeConfiguration.SetRange("Dimension Value", Emp."Global Dimension 1 Code");
+                        IF DimensionValue."Global Dimension No." = 2 THEN
+                            DimensionIncomeConfiguration.SetRange("Dimension Value", Emp."Global Dimension 2 Code");
+                        IF DimensionValue."Global Dimension No." = 3 THEN
+                            DimensionIncomeConfiguration.SetRange("Dimension Value", Emp."Global Dimension 3 Code");
+                        if DimensionIncomeConfiguration.FindSet() then begin
+                            repeat
+                                IF DimensionIncomeConfiguration.Grade <> '' then begin
+                                    if Emp.Grade = DimensionIncomeConfiguration.Grade then begin
+                                        PayrollEmployeeTransaction.Reset();
+                                        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+                                        PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+                                        PayrollEmployeeTransaction.SetRange("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                                        if PayrollEmployeeTransaction.FindFirst() then begin
+                                            PayrollEmployeeTransaction.Validate(Amount, DimensionIncomeConfiguration.Amount);
+                                            PayrollEmployeeTransaction.Modify();
+                                        end else begin
+                                            PayrollEmployeeTransaction.Init();
+                                            PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
+                                            PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
+                                            PayrollEmployeeTransaction.Validate("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                                            PayrollEmployeeTransaction.Validate(Amount, DimensionIncomeConfiguration.Amount);
+                                            PayrollEmployeeTransaction.Insert(true);
+                                        end;
+                                    end
+                                end else begin
+                                    PayrollEmployeeTransactionb.Reset();
+                                    PayrollEmployeeTransactionb.SetRange("Employee Code", EmpNo);
+                                    PayrollEmployeeTransactionb.SetRange("Payroll Period", PayrollPeriod);
+                                    PayrollEmployeeTransactionb.SetRange("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                                    if PayrollEmployeeTransactionb.FindFirst() then begin
+                                        PayrollEmployeeTransactionb.Validate(Amount, DimensionIncomeConfiguration.Amount);
+                                        PayrollEmployeeTransactionb.Modify();
+                                    end else begin
+                                        PayrollEmployeeTransactionb.Init();
+                                        PayrollEmployeeTransactionb.Validate("Employee Code", EmpNo);
+                                        PayrollEmployeeTransactionb.Validate("Payroll Period", PayrollPeriod);
+                                        PayrollEmployeeTransactionb.Validate("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                                        PayrollEmployeeTransactionb.Validate(Amount, DimensionIncomeConfiguration.Amount);
+                                        PayrollEmployeeTransactionb.Insert(true);
+                                    end;
+                                end;
+                            until DimensionIncomeConfiguration.Next() = 0;
+                        end;
+                    until DimensionValue.Next() = 0;
+                end;
+            until Dimension.Next() = 0;
+        end;
     end;
 }
 

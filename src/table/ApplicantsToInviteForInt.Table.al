@@ -86,7 +86,10 @@ table 52203429 "Applicants To Invite For Int."
         {
             OptionMembers = New,Passed,Failed,Nullified;
             OptionCaption = ' ,Passed,Failed,Nullified';
-
+        }
+        field(13;Recommended; Boolean)
+        {
+            Caption = 'Recommended';
         }
     }
 

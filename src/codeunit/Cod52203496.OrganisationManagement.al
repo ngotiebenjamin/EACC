@@ -2,7 +2,7 @@ codeunit 52203496 "Organisation Management"
 {
     trigger OnRun()
     begin
-        Message('Hello World');
+        GetAllEmployeesSupervisedByEmp('E0260');
     end;
 
     procedure GetEmployeeDesignation(EmployeeID: Code[20]): Text
@@ -846,5 +846,73 @@ codeunit 52203496 "Organisation Management"
         end;
     end;
 
+    Procedure GetAllEmployeesDirectlySupervisedByEmp(EmpNo: Code[20])Res: Text
+    var
+        Emp: Record Employee;
+        JObj: JsonObject;
+        JArray: JsonArray;
+        ParentObj: JsonObject;
+        begin
+        Clear(JObj);
+        Clear(JArray);
+        Clear(Res);
+        Emp.Reset();
+        Emp.SetRange("Manager No.", EmpNo);
+        Emp.SetRange(Status, Emp.Status::Active);
+        if Emp.FindSet() then begin
+            repeat
+                Clear(JObj);
+                JObj.Add('Employee Code', Emp."No.");
+                JObj.Add('Employee Name', Emp.FullName());
+                JObj.Add('Job Title', Emp."Job Title");
+                JObj.Add('Division', Emp."Global Dimension 1 Code");
+                JObj.Add('Department', Emp."Global Dimension 2 Code");
+                JArray.Add(JObj);
+            until Emp.Next() = 0;
+        end;
+        JArray.WriteTo(Res);
+        exit(Res);
+        end;
+        //  Get the employees supervised by the employee and those supervised by the supervisors below him using organisation structure
+        //e.g if emp is a top level manager, get all employees supervised by him and those supervised by the supervisors below him
+        Procedure GetAllEmployeesSupervisedByEmp(EmpNo: Code[20])Res: Text
+    var
+        Emp: Record Employee;
+        DirectEmp: Record Employee;
+        JObj: JsonObject;
+        JArray: JsonArray;
+        JArr: JsonArray;
+        ArrText: Text;
+        begin
+        Clear(JObj);
+        Clear(JArray);
+        Clear(JArr);
+        DirectEmp.Reset();
+        DirectEmp.SetRange("Manager No.", EmpNo);
+        DirectEmp.SetRange(Status, DirectEmp.Status::Active);
+        if DirectEmp.FindSet() then begin
+            repeat
+                Clear(Emp);
+                Emp.Get(DirectEmp."No.");
+                Clear(JObj);
+                JObj.Add('Employee Code', Emp."No.");
+                JObj.Add('Employee Name', Emp.FullName());
+                JObj.Add('Job Title', Emp."Job Title");
+                JObj.Add('Division', Emp."Global Dimension 1 Code");
+                JObj.Add('Department', Emp."Global Dimension 2 Code");
+                 Clear(JArr);
+                 ArrText := '';
+                 ArrText := GetAllEmployeesDirectlySupervisedByEmp(Emp."No.");
+                if ArrText <> '[]' then begin
+                    JArr.ReadFrom(ArrText);
+                end;
+                if JArr.Count() > 0 then
+                JArray.Add(JArr);
+                JArray.Add(JObj);
+            until DirectEmp.Next() = 0;
+        end;
+        JArray.WriteTo(Res);
+        exit(Res);
+    end;
 
 }

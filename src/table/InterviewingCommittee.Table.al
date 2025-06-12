@@ -81,6 +81,10 @@ table 52203568 "Interviewing Committee"
             FieldClass =flowfield;
             CalcFormula = count("Interviewing Members" where("Interview No"=field(No)));
         }
+        field(15;Recommendation;Text[1050])
+        {
+            
+        }
     }
 
     keys

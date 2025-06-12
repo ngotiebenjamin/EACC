@@ -183,6 +183,10 @@ page 52203658 "Job Application Card"
                 {
                     Applicationarea = all;
                 }
+                field("Applicant Type";Rec."Applicant Type")
+                {
+                    Applicationarea = all;
+                }
             }
              part(Control33; "Application Qualifications")
             {

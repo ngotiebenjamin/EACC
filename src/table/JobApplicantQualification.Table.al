@@ -1,6 +1,6 @@
 table 52203577 "Job Applicant Qualification"
 {
-    Caption = 'Employee Qualification';
+    Caption = 'Job Applicant Qualification';
     DataCaptionFields = "Job Applicant No";
     DrillDownPageID = "Qualified Employees";
     LookupPageID = "Employee Qualifications";
@@ -64,6 +64,23 @@ table 52203577 "Job Applicant Qualification"
         field(8; Institution; Text[100])
         {
             Caption = 'Institution';
+            TableRelation = "Academic Institution".Institution;
+            ValidateTableRelation = false; // Allow empty Institution
+            trigger OnValidate()
+            var
+                AcademicInstitution: Record "Academic Institution";
+                AcademicInstitutionb: Record "Academic Institution";
+            begin
+                if Rec.Institution <> '' then begin
+                    AcademicInstitution.Reset();
+                    AcademicInstitution.SetRange(Institution, Rec.Institution);
+                    IF not AcademicInstitution.FindFirst() then begin
+                        AcademicInstitutionb.Init();
+                        AcademicInstitutionb.Institution := Rec.Institution;
+                        AcademicInstitutionb.Insert(true);
+                    end;
+                end;
+            end;
         }
         field(9; Cost; Decimal)
         {
@@ -140,6 +157,10 @@ table 52203577 "Job Applicant Qualification"
                     Rec."To Date" := 0D; // Clear "To Date" if ongoing
             end;
         }
+        field(23;"Certificate No."; Code[50])
+        {
+            Caption = 'Certificate No.';
+        }
     }
 
     keys
@@ -160,6 +181,18 @@ table 52203577 "Job Applicant Qualification"
     begin
         if Comment then
             Error(Text000);
+    end;
+
+    trigger OnInsert()
+    var
+    Qualification: Record "Job Applicant Qualification";
+    begin
+        Qualification.Reset();
+        Qualification.SetRange("Job Applicant No", Rec."Job Applicant No");
+        if Qualification.FindLast() then
+            Rec."Line No." := Qualification."Line No." + 1
+        else
+            Rec."Line No." := 1;
     end;
 
     var

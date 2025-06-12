@@ -2364,10 +2364,10 @@
                   <Width>1.87846in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1in</Width>
+                  <Width>0.70833in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.70833in</Width>
+                  <Width>0.70139in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -2584,14 +2584,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox49">
+                        <Textbox Name="Textbox45">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Phone No</Value>
+                                  <Value>Interview Score</Value>
                                   <Style>
                                     <FontFamily>Footlight MT Light</FontFamily>
                                     <FontWeight>Bold</FontWeight>
@@ -2601,7 +2601,7 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox49</rd:DefaultName>
+                          <rd:DefaultName>Textbox45</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -2636,14 +2636,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox45">
+                        <Textbox Name="Textbox30">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Interview Score</Value>
+                                  <Value>Recommended</Value>
                                   <Style>
                                     <FontFamily>Footlight MT Light</FontFamily>
                                     <FontWeight>Bold</FontWeight>
@@ -2653,7 +2653,7 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox45</rd:DefaultName>
+                          <rd:DefaultName>Textbox30</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -2901,24 +2901,27 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Phone_No">
+                        <Textbox Name="Interview_Score">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Phone_No.Value</Value>
+                                  <Value>=Fields!Interview_Score.Value</Value>
                                   <Style>
                                     <FontFamily>Footlight MT Light</FontFamily>
                                     <FontSize>9pt</FontSize>
+                                    <Format>n2</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Phone_No</rd:DefaultName>
+                          <rd:DefaultName>Interview_Score</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -2953,18 +2956,17 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Interview_Score">
+                        <Textbox Name="Recommended">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Interview_Score.Value</Value>
+                                  <Value>=Fields!Recommended.Value</Value>
                                   <Style>
                                     <FontFamily>Footlight MT Light</FontFamily>
                                     <FontSize>9pt</FontSize>
-                                    <Format>n2</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2973,7 +2975,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Interview_Score</rd:DefaultName>
+                          <rd:DefaultName>Recommended</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -3042,7 +3044,7 @@
             </SortExpressions>
             <Top>4.5014in</Top>
             <Height>0.5in</Height>
-            <Width>7.125in</Width>
+            <Width>6.82639in</Width>
             <ZIndex>4</ZIndex>
             <Style>
               <Border>
@@ -3054,10 +3056,10 @@
         <Height>5.0014in</Height>
         <Style />
       </Body>
-      <Width>7.125in</Width>
+      <Width>6.82639in</Width>
       <Page>
         <PageFooter>
-          <Height>0.26389in</Height>
+          <Height>0.39583in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -3288,6 +3290,9 @@ End Function
         </Field>
         <Field Name="Interview_ScoreFormat">
           <DataField>Interview_ScoreFormat</DataField>
+        </Field>
+        <Field Name="Recommended">
+          <DataField>Recommended</DataField>
         </Field>
       </Fields>
       <Query>

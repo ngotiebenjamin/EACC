@@ -3,6 +3,7 @@ codeunit 52203473 "Job Application Management"
 
     trigger OnRun()
     begin
+        CreateJobApplication('003','005');
     end;
 
     local procedure "****************Qualification Functions***********************"()
@@ -1706,7 +1707,7 @@ codeunit 52203473 "Job Application Management"
             Error('Job Application with No. %1 does not exist', ApplicationNo);
         end;
 
-    procedure ValidateApplicationNo(JobApplication: Record "Job Applications")
+    procedure ValidateApplicationNo(var JobApplication: Record "Job Applications")
     var
         JobApplicationB: Record "Job Applications";
     begin
@@ -1718,7 +1719,7 @@ codeunit 52203473 "Job Application Management"
             Error('You have already applied for the job %1, %2 ',JobApplication."Job Applying For", JobApplication."Reference No");
     end;
 
-    procedure CopyProfileToJobApplication(JobApplication: Record "Job Applications")
+    procedure CopyProfileToJobApplication(var JobApplication: Record "Job Applications")
     var
         ApplicationNo: Code[20];
         ProfileNo: Code[20];
@@ -1755,6 +1756,7 @@ codeunit 52203473 "Job Application Management"
             JobApplication."SHIF Number" := JobApplicantProfile."SHIF Number";
             JobApplication."NSSF Number" := JobApplicantProfile."NSSF Number";
             JobApplication."KRA Number" := JobApplicantProfile."KRA Number";
+            JobApplication."Applicant Type" := JobApplicantProfile."Applicant Type";
             JobApplication.Modify();
         end;
        
@@ -1896,6 +1898,8 @@ codeunit 52203473 "Job Application Management"
                 JobApplicationQualifications.Sector := JobApplicantQualifications.Sector;
                 JobApplicationQualifications.Attainment := JobApplicantQualifications.Attainment;
                 JobApplicationQualifications.Specialization := JobApplicantQualifications.Specialization;
+                JobApplicationQualifications.Ongoing := JobApplicantQualifications.Ongoing;
+                JobApplicationQualifications."Certificate No." := JobApplicantQualifications."Certificate No.";
                 JobApplicationQualifications.Insert(true);
             until JobApplicantQualifications.Next = 0;
         end;

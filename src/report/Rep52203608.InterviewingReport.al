@@ -138,6 +138,9 @@ report 52203608 "Interviewing Report"
                     column(Interview_Score;"Interview Score")
                     {
                     }
+                    column(Recommended;Format(Recommended))
+                    {
+                    }
 
                 }
             }

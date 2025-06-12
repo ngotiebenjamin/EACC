@@ -1060,6 +1060,12 @@ table 52203580 "Job Applications"
         {
             
         }
+         field(90025;"Applicant Type";Option)
+        {
+            Caption = 'Applicant Type';
+            OptionCaption = 'External,Internal';
+            OptionMembers = External, "Internal";
+        }
     }
 
     keys

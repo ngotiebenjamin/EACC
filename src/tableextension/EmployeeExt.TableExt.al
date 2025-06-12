@@ -9,6 +9,14 @@ tableextension 52203427 "Employee Ext" extends Employee
             var
                 EmployeePostingGroup: Record "Employee Posting Group";
                 begin
+                    if GuiAllowed then
+                        if Rec."Employee Status" = Rec."Employee Status"::New then
+                            if xRec."Employee Posting Group" <> '' then
+                                if xRec."Employee Posting Group" <> Rec."Employee Posting Group" then
+                                    if not Confirm('Are you sure you want to change the Employee Posting Group of this employee?', false) then begin
+                                        "Employee Posting Group" := xRec."Employee Posting Group";
+                                        exit;
+                                    end;
                     Rec."Nature Of Employment" :=EmployeePostingGroup."Nature Of Employment";
                 end;
         }
@@ -20,6 +28,16 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             trigger OnAfterValidate()
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Birth Date" <> 0D then
+                            if xRec."Birth Date" <> Rec."Birth Date" then
+                                if not Confirm('Are you sure you want to change the Birth Date of this employee?', false) then begin
+                                    "Birth Date" := xRec."Birth Date";
+                                    exit;
+                                end;
+                if "Birth Date" = 0D then
+                    exit;
                 if CalcDate('-18Y', Today) < "Birth Date" then
                     Error('An employee Must be 18 Years and Above');
             end;
@@ -28,6 +46,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             trigger OnAfterValidate()
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Global Dimension 1 Code" <> '' then
+                            if xRec."Global Dimension 1 Code" <> Rec."Global Dimension 1 Code" then
+                                if not Confirm('Are you sure you want to change the Global Dimension 1 Code of this employee?', false) then begin
+                                    "Global Dimension 1 Code" := xRec."Global Dimension 1 Code";
+                                    exit;
+                                end;
                 DimensionValue.Reset();
                 DimensionValue.SetRange(Code, "Global Dimension 1 Code");
                 DimensionValue.SetRange("Global Dimension No.", 1);
@@ -47,7 +73,14 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                    "Global Dimension No." = CONST(2));
             trigger OnAfterValidate()
             begin
-
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Global Dimension 2 Code" <> '' then
+                            if xRec."Global Dimension 2 Code" <> Rec."Global Dimension 2 Code" then
+                                if not Confirm('Are you sure you want to change the Global Dimension 2 Code of this employee?', false) then begin
+                                    "Global Dimension 2 Code" := xRec."Global Dimension 2 Code";
+                                    exit;
+                                end;
                 DimensionValue.Reset();
                 DimensionValue.SetRange(Code, "Global Dimension 2 Code");
                 DimensionValue.SetRange("Global Dimension No.", 2);
@@ -63,6 +96,15 @@ tableextension 52203427 "Employee Ext" extends Employee
             TableRelation = "HR Jobs" where(Status = const(Approved));
             trigger OnAfterValidate()
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Job Title" <> '' then
+                            if xRec."Job Title" <> Rec."Job Title" then
+                                if not Confirm('Are you sure you want to change the Job Title of this employee?', false) then begin
+                                    "Job Title" := xRec."Job Title";
+                                    exit;
+                                end;
+             
                 if hrJobs.Get("Job Title") then begin
                     "Job Description" := hrJobs."Job Description";
                     Designation := OrganisationManagement.GenerateDesignation("Job Title", "Global Dimension 1 Code", "Global Dimension 2 Code", "Global Dimension 3 Code");
@@ -107,6 +149,14 @@ tableextension 52203427 "Employee Ext" extends Employee
                 AppraisalHeader: Record "Appraisal Header";
                 Employee1, Employee : Record Employee;
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Manager No." <> '' then
+                            if xRec."Manager No." <> Rec."Manager No." then
+                                if not Confirm('Are you sure you want to change the Supervisor One of this employee?', false) then begin
+                                    "Manager No." := xRec."Manager No.";
+                                    exit;
+                                end;    
                 if Employee.Get("Manager No.") then begin
                     "Supervisor One Name" := Employee.FullName();
                     AppraisalHeader.Reset();
@@ -132,7 +182,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(70001; "National ID"; Code[10])
         {
-
+            
 
             trigger OnValidate()
             var
@@ -143,10 +193,20 @@ tableextension 52203427 "Employee Ext" extends Employee
                 KeyLen: Integer;
                 i: Integer;
             begin
-                if "National ID" = '' then
+                IF guiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."National ID" <> '' then
+                            if xRec."National ID" <> "National ID" then
+                                if not Confirm('Are you sure you want to change the National ID of this employee?', false) then begin
+                                    "National ID" := xRec."National ID";
+                                    exit;
+                                end;
+                if Rec."National ID" = '' then
                     exit;
+
                 Employee.Reset();
                 Employee.SetRange("National ID", Rec."National ID");
+                Employee.SetRange(Status, Employee.Status::Active);
                 if Employee.FindFirst() then
                     Error('%1 has this ID number', Employee."Full Name");
 
@@ -196,8 +256,17 @@ tableextension 52203427 "Employee Ext" extends Employee
             var
                 EmployeePayrollScales: record "Employee Payroll Scales";
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec.Grade <> '' then
+                            if xRec.Grade <> Rec.Grade then
+                                if not Confirm('Are you sure you want to change the Grade of this employee?', false) then begin
+                                    Grade := xRec.Grade;
+                                    exit;
+                                end;
+                if Grade = '' then
+                    exit;
                 if EmployeePayrollScales.Get(Grade) then begin
-
                     "Notice Period" := EmployeePayrollScales."Notice Period";
                     if "Long Term" then
                         "Inpatient Ward Entitlement" := EmployeePayrollScales."Inpatient Ward Entitlement";
@@ -227,6 +296,14 @@ tableextension 52203427 "Employee Ext" extends Employee
             // OptionMembers = " ",Contract,Permanent,Board,Secondary;
             trigger OnValidate()
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Nature Of Employment" <> xRec."Nature Of Employment"::" " then
+                            if xRec."Nature Of Employment" <> Rec."Nature Of Employment" then
+                                if not Confirm('Are you sure you want to change the Terms of Employment of this employee?', false) then begin
+                                    "Nature Of Employment" := xRec."Nature Of Employment";
+                                    exit;
+                                end;
                 case Rec."Nature Of Employment" of
                     Rec."Nature Of Employment"::Contract:
                     Rec."Type of Employee" := Rec."Type of Employee"::Contract;
@@ -256,11 +333,20 @@ tableextension 52203427 "Employee Ext" extends Employee
                 KeyLen: Integer;
                 i: Integer;
             begin
+                IF guiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."SHIF Number" <> '' then
+                            if xRec."SHIF Number" <> "SHIF Number" then
+                                if not Confirm('Are you sure you want to change the SHIF number of this employee?', false) then begin
+                                    "SHIF Number" := xRec."SHIF Number";
+                                    exit;
+                                end;
                 if "SHIF Number" = '' then
                     exit;
 
                 Employee.Reset();
                 Employee.SetRange("SHIF Number", Rec."SHIF Number");
+                Employee.SetRange(Status, Employee.Status::Active);
                 if Employee.FindFirst() then
                     Error('%1 has this SHIF number', Employee."Full Name");
 
@@ -303,11 +389,21 @@ tableextension 52203427 "Employee Ext" extends Employee
                 KeyLen: Integer;
                 i: Integer;
             begin
+                IF guiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."NSSF Number" <> '' then
+                            if xRec."NSSF Number" <> "NSSF Number" then
+                                if not Confirm('Are you sure you want to change the NSSF number of this employee?', false) then begin
+                                    "NSSF Number" := xRec."NSSF Number";
+                                    exit;
+                                end;
+
                 if "NSSF Number" = '' then
                     exit;
 
                 Employee.Reset();
                 Employee.SetRange("NSSF Number", Rec."NSSF Number");
+                Employee.SetRange(Status, Employee.Status::Active);
                 if Employee.FindFirst() then
                     Error('%1 has this nssf number', Employee."Full Name");
 
@@ -349,12 +445,20 @@ tableextension 52203427 "Employee Ext" extends Employee
                 KeyLen: Integer;
                 i: Integer;
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."KRA Number" <> '' then
+                            if xRec."KRA Number" <> "KRA Number" then
+                                if not Confirm('Are you sure you want to change the KRA number of this employee?', false) then begin
+                                    "KRA Number" := xRec."KRA Number";
+                                    exit;
+                                end;
+
                 if "KRA Number" = '' then
                     exit;
-
-
                 Employee.Reset();
                 Employee.SetRange("KRA Number", Rec."KRA Number");
+                Employee.SetRange(Status, Employee.Status::Active);
                 if Employee.FindFirst() then
                     Error('%1 has this kra number', Employee."Full Name");
 
@@ -406,6 +510,13 @@ tableextension 52203427 "Employee Ext" extends Employee
             Caption = 'Enabled Differently(PWD)';
             trigger OnValidate()
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec.Disabled <> Rec.Disabled then
+                            if not Confirm('Are you sure you want to change the Disability status of this employee?', false) then begin
+                                Disabled := xRec.Disabled;
+                                exit;
+                            end;
                 if not Disabled then
                     "Disability Id" := '';
             end;
@@ -577,6 +688,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                     exit;
                 Employee.Reset();
                 Employee.SetRange("Passport Number", Rec."Passport Number");
+                Employee.SetRange(Status, Employee.Status::Active);
                 if Employee.FindFirst() then
                     Error('%1 has this passport number', Employee."Full Name");
             end;
@@ -757,9 +869,16 @@ tableextension 52203427 "Employee Ext" extends Employee
                 IncomeDeductionConfigurationb: record "Income/Deduction Configuration";
                 PayrollEmployeeTransactionb: record "Payroll Employee Transaction";
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec.Pointer <> '' then
+                            if xRec.Pointer <> Rec.Pointer then
+                                if not Confirm('Are you sure you want to change the Salary Step of this employee?', false) then begin
+                                    Pointer := xRec.Pointer;
+                                    exit;
+                                end;
                 if Grade = '' then
                     exit;
-
                 if (Rec.Pointer <> xRec.Pointer) and (xRec.Pointer <> '') then begin
                     if not Confirm('You are about to change the grade of Employee ' + Format("No." + ':' + "Full Name") +
                                     '\ The impact of doing this will be \' +
@@ -957,6 +1076,17 @@ tableextension 52203427 "Employee Ext" extends Employee
             var
                 KenyaBankCodes: Record "Kenya Bank Codes";
             begin
+                if GuiAllowed then
+                    if Rec."Employee Status" = Rec."Employee Status"::New then
+                        if xRec."Bank Code" <> '' then
+                            if xRec."Bank Code" <> Rec."Bank Code" then
+                                if not Confirm('Are you sure you want to change the Bank of this employee?', false) then begin
+                                    "Bank Code" := xRec."Bank Code";
+                                    exit;
+                                end;
+
+                if "Bank Code" = '' then
+                    exit;
                 if KenyaBankCodes.Get("Bank Code") then
                     "Bank Name" := KenyaBankCodes."Bank Name";
             end;

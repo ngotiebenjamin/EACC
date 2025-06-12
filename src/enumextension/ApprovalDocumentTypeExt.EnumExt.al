@@ -78,4 +78,8 @@ enumextension 52203423 "Approval Document Type Ext" extends "Approval Document T
     {
         Caption ='Group Training';
     }
+    value(50022;"Recruitment Plan")
+    {
+        Caption ='Recruitment Plan';
+    }
 }

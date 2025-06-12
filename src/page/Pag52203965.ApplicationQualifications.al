@@ -31,6 +31,11 @@ page 52203965 "Application Qualifications"
                 {
                     Applicationarea = all;
                 }
+                field("Certificate No.";Rec."Certificate No.")
+                {
+                    Caption = 'Certificate No.';
+                    Applicationarea = all;
+                }
                 field(Attainment; Rec.Attainment)
                 {
                     Caption = 'Attainment';
@@ -45,6 +50,10 @@ page 52203965 "Application Qualifications"
                     Applicationarea = all;
                 }
                 field("To Date"; Rec."To Date")
+                {
+                    Applicationarea = all;
+                }
+                field(Ongoing; Rec.Ongoing)
                 {
                     Applicationarea = all;
                 }

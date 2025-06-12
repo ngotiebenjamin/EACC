@@ -59,6 +59,10 @@ page 52203434 "Applicants To Invite"
                 {
                     Applicationarea = all;
                 }
+                field(Recommended;Rec.Recommended)
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }

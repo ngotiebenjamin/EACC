@@ -27,6 +27,11 @@ page 52203654 "Job Applicant Qualifications"
                 {
                     Applicationarea = all;
                 }
+                field("Certificate No.";Rec."Certificate No.")
+                {
+                    Caption = 'Certificate No.';
+                    Applicationarea = all;
+                }
                 field(Attainment; Rec.Attainment)
                 {
                     Caption = 'Attainment';

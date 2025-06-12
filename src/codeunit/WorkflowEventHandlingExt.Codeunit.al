@@ -79,6 +79,8 @@ codeunit 52203488 "Workflow Event Handling Ext"
         CancelTrainingNeedApprovalTxt: Label 'An approval request for Training Need is cancelled';
         CreateGroupTrainingApprovalTxt: Label 'An approval request for Group Training is created';
         CancelGroupTrainingApprovalTxt: Label 'An approval request for Group Training is cancelled';
+        CreateRecruitmentPlanApprovalTxt: Label 'An approval request for Recruitment Plan is created';
+        CancelRecruitmentPlanApprovalTxt: Label 'An approval request for Recruitment Plan is cancelled';
     local procedure "******************Hr Jobs*********************"()
     begin
     end;
@@ -621,6 +623,32 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
     end;
     /*************************************Group Training**********************************/
+    /*************************************Recruitment Plan**********************************/
+    procedure RunWorkflowOnSendRecruitmentPlanForApprovalCode(): Code[128]
+    begin
+        exit(UpperCase('RunWorkflowOnSendRecruitmentPlanForApproval'));
+    end;
+    procedure RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode(): Code[128]
+    begin
+        exit(UpperCase('RunWorkflowOnCancelRecruitmentPlanApprovalRequest'));
+    end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnSendRecruitmentPlanForApproval', '', false, false)]
+    procedure RunWorkflowOnSendRecruitmentPlanForApproval(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+        OnBeforesendRecruitmentPlanForApproval(RecruitmentPlan);
+        WorkflowManagement.HandleEvent(RunWorkflowOnSendRecruitmentPlanForApprovalCode, RecruitmentPlan);
+    end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt. Ext", 'OnCancelRecruitmentPlanApprovalRequest', '', false, false)]
+    procedure RunWorkflowOnCancelRecruitmentPlanApprovalRequest(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+        WorkflowManagement.HandleEvent(RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode, RecruitmentPlan);
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforesendRecruitmentPlanForApproval(var RecruitmentPlan: Record "Recruitment Plan")
+    begin
+
+    end;
+    /*************************************Recruitment Plan**********************************/
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling", 'OnAddWorkflowEventsToLibrary', '', false, false)]
     procedure CreateEventsLibrary()
@@ -679,6 +707,9 @@ codeunit 52203488 "Workflow Event Handling Ext"
 
         WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnSendGroupTrainingForApprovalCode, DATABASE::"Group Training Header", CreateGroupTrainingApprovalTxt, 0, false);
         WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnCancelGroupTrainingApprovalRequestCode, DATABASE::"Group Training Header", CancelGroupTrainingApprovalTxt, 0, false);
+
+        WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnSendRecruitmentPlanForApprovalCode, DATABASE::"Recruitment Plan", CreateRecruitmentPlanApprovalTxt, 0, false);
+        WorkflowEventHandling.AddEventToLibrary(RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode, DATABASE::"Recruitment Plan", CancelRecruitmentPlanApprovalTxt, 0, false);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling", 'OnAddWorkflowEventPredecessorsToLibrary', '', false, false)]
@@ -715,6 +746,8 @@ codeunit 52203488 "Workflow Event Handling Ext"
                 WorkflowEventHandling.AddEventPredecessor(RunWorkflowOnCancelTrainingNeedApprovalRequestCode, RunWorkflowOnSendTrainingNeedForApprovalCode);
             RunWorkflowOnCancelGroupTrainingApprovalRequestCode:
                 WorkflowEventHandling.AddEventPredecessor(RunWorkflowOnCancelGroupTrainingApprovalRequestCode, RunWorkflowOnSendGroupTrainingForApprovalCode);
+            RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode:
+                WorkflowEventHandling.AddEventPredecessor(RunWorkflowOnCancelRecruitmentPlanApprovalRequestCode, RunWorkflowOnSendRecruitmentPlanForApprovalCode);
             WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode:
                 begin
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendLeaveAppForApprovalCode);
@@ -734,6 +767,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendTrainingNeedForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendGroupTrainingForApprovalCode);
+                    WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode, RunWorkflowOnSendRecruitmentPlanForApprovalCode);
                 end;
             WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode:
                 begin
@@ -754,6 +788,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendTrainingNeedForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendGroupTrainingForApprovalCode);
+                    WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnRejectApprovalRequestCode, RunWorkflowOnSendRecruitmentPlanForApprovalCode);
                 end;
             WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode:
                 begin
@@ -774,6 +809,7 @@ codeunit 52203488 "Workflow Event Handling Ext"
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendInterviewCommitteeForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendTrainingNeedForApprovalCode);
                     WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendGroupTrainingForApprovalCode);
+                    WorkflowEventHandling.AddEventPredecessor(WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode, RunWorkflowOnSendRecruitmentPlanForApprovalCode);
                 end;
         end;
     end;

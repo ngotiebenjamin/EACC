@@ -976,6 +976,12 @@ table 52203576 "Job Applicant Profiles"
         {
             TableRelation = Tribes.Tribe;
         }
+        field(9008;"Applicant Type";Option)
+        {
+            Caption = 'Applicant Type';
+            OptionCaption = 'External,Internal';
+            OptionMembers = External, "Internal";
+        }
     }
 
     keys

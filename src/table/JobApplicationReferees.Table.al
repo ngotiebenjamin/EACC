@@ -57,5 +57,18 @@ table 52203578 "Job Application Referees"
     fieldgroups
     {
     }
+    trigger OnInsert()
+    var
+        JobApplicationReferee: Record "Job Application Referees";
+    begin
+        JobApplicationReferee.Reset();
+        JobApplicationReferee.SetRange("Application No", Rec."Application No");
+        JobApplicationReferee.SetRange("Job Applicant No", Rec."Job Applicant No");
+        if JobApplicationReferee.FindLast() then begin
+            Rec."Line No" := JobApplicationReferee."Line No" + 1;
+        end else begin
+            Rec."Line No" := 1;
+        end;
+    end;
 }
 

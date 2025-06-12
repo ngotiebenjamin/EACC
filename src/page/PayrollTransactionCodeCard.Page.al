@@ -245,6 +245,10 @@ page 52203770 "Payroll Transaction Code Card"
                 {
                     ApplicationArea = All;
                 }
+                field(Blocked;Rec.Blocked)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

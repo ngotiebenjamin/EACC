@@ -46,6 +46,24 @@ table 52203781 "Job Application Qualification"
         field(8; Institution; Text[100])
         {
             Caption = 'Institution';
+            TableRelation = "Academic Institution".Institution;
+            ValidateTableRelation = false; // Allow empty Institution
+            trigger OnValidate()
+            var
+                AcademicInstitution: Record "Academic Institution";
+                AcademicInstitutionb: Record "Academic Institution";
+            begin
+                if Rec."Academic Qualification" <> '' then begin
+                    AcademicInstitution.Reset();
+                    AcademicInstitution.SetRange(Institution, Rec.Institution);
+                    IF not AcademicInstitution.FindFirst() then begin
+                        AcademicInstitutionb.Init();
+                        AcademicInstitutionb.Institution := Rec.Institution;
+                        AcademicInstitutionb.Insert(true);
+                    end;
+                end;
+            end;
+
         }
         field(9; Cost; Decimal)
         {
@@ -101,6 +119,19 @@ table 52203781 "Job Application Qualification"
           field(22; "Job Application No"; Code[20])
         {
          
+        }
+        field(23; "Certificate No."; Text[50])
+        {
+            Caption = 'Certificate No.';
+        }
+        field(24; Ongoing; Boolean)
+        {
+            Caption = 'Ongoing';
+            trigger OnValidate()
+            begin
+                if Rec.Ongoing then
+                    Rec."To Date" := 0D; // Clear "To Date" if ongoing
+            end;
         }
         
     }

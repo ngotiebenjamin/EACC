@@ -1,12 +1,14 @@
 page 52203501 "Dimension Values C"
 {
     Caption = 'Dimension Values';
+    DeleteAllowed = false;
     DataCaptionFields = "Dimension Code";
     DelayedInsert = true;
-    PageType = list;
+    PageType = listpart;
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Dimension Value";
+    SourceTableView = sorting(Code, "Global Dimension No.") where(Blocked = const(false));
 
     layout
     {
@@ -20,6 +22,7 @@ page 52203501 "Dimension Values C"
                 field("Dimension Code"; Rec."Dimension Code")
                 {
                     ApplicationArea = all;
+                    Visible = false;
                 }
                 field("Code"; Rec.Code)
                 {
@@ -38,6 +41,7 @@ page 52203501 "Dimension Values C"
                 field("Global Dimension No."; Rec."Global Dimension No.")
                 {
                     ApplicationArea = all;
+                    Visible = false;
                 }
                 field("Dimension Value Type"; Rec."Dimension Value Type")
                 {
@@ -46,22 +50,22 @@ page 52203501 "Dimension Values C"
                 }
                 field("Dimension 1 Link Code"; Rec."Dimension 1 Link Code")
                 {
-                    Visible = true;
+                    Visible = Dim1Visible;
                     ApplicationArea = all;
                 }
                 field("Dimension 2 Link Code"; Rec."Dimension 2 Link Code")
                 {
-                    Visible = true;
+                    Visible = Dim2Visible;
                     ApplicationArea = all;
                 }
                 field("Dimension 3 Link Code"; Rec."Dimension 3 Link Code")
                 {
-                    Visible = true;
+                    Visible = false;
                     ApplicationArea = all;
                 }
                 field("Dimension 4 Link Code"; Rec."Dimension 4 Link Code")
                 {
-                    Visible = true;
+                    Visible = false;
                     ApplicationArea = all;
                 }
                 field(Blocked; Rec.Blocked)
@@ -73,7 +77,7 @@ page 52203501 "Dimension Values C"
                 {
                     ApplicationArea = Dimensions;
                     ToolTip = 'Specifies an account interval or a list of account numbers. The entries of the account will be totaled to give a total balance. How entries are totaled depends on the value in the Account Type field.';
-
+                    Visible = false;
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         DimVal: Record "Dimension Value";
@@ -105,31 +109,40 @@ page 52203501 "Dimension Values C"
                 }
             }
         }
-        area(factboxes)
-        {
-            systempart(Control1900383207; Links)
-            {
-                ApplicationArea = RecordLinks;
-                Visible = false;
-            }
-            systempart(Control1905767507; Notes)
-            {
-                ApplicationArea = Notes;
-                Visible = false;
-            }
-        }
+
     }
 
     actions
     {
-        area(Navigation)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'F&unctions';
                 Image = "Action";
+                action("Income/Deduction Configuration")
+                {
+                    ApplicationArea = Dimensions;
+                    Caption = 'Income/Deduction Configuration';
+                    Image = Payment;
+                    ToolTip = 'Open the Income/Deduction Configuration page to configure income and deduction codes for this dimension value.';
+                    trigger OnAction()
+                    var
+                    IncomeDeductionConfiguarion: Page "Dimension Income Configuration" ;
+                    RecIncomeDeductionConfiguarion: Record "Dimension Income Configuration";
+                    begin
+                         RecIncomeDeductionConfiguarion.Reset();
+                            RecIncomeDeductionConfiguarion.SetRange("Dimension Code", Rec."Dimension Code");
+                        RecIncomeDeductionConfiguarion.SetRange("Dimension Value", Rec.Code);
+                        IncomeDeductionConfiguarion.SetTableView(RecIncomeDeductionConfiguarion);
+                        IncomeDeductionConfiguarion.RunModal();
+                    end;
+                    // RunObject = page "Income/Deduction Configuration";
+                    // RunPageLink= "Dimension Code" = field("Dimension Code"), "Dimension Value" = field(Code);
+                }
                 action("Indent Dimension Values")
                 {
+                    Visible = false;
                     ApplicationArea = Dimensions;
                     Caption = 'Indent Dimension Values';
                     Image = Indent;
