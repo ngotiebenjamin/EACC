@@ -1,6 +1,6 @@
-report 52203613 "Appraisal  Report"
+report 52203613 "Appraisal Report"
 {
-    Caption = 'Appraisal  Report';
+    Caption = 'Appraisal Report';
     RDLCLayout = './ssrs/AppraisalReport.rdl';
 
     dataset

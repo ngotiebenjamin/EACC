@@ -1251,10 +1251,10 @@ page 52203621 "HR Role Center"
                         Caption = 'Appraisal list';
                         RunObject = Report "Appraisal List";
                     }
-                    action("Appraisal  Report")
+                    action("Appraisal Report")
                     {
                         ApplicationArea = All;
-                        RunObject = Report "Appraisal  Report";
+                        RunObject = Report "Appraisal Report";
                     }
                     action("Performance history")
                     {
@@ -1524,10 +1524,7 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'NSSF Report';
-
-
                         RunObject = report "NSSF Report";
-                        
                     }
                     action("SHIF Report")
                     {

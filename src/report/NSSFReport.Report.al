@@ -3,35 +3,39 @@ report 52203529 "NSSF Report"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/NSSF Report.rdlc';
+    RDLCLayout = './ssrs/NSSF Report.rdl';
 
     dataset
     {
         dataitem(Employee; Employee)
         {
             RequestFilterFields = "No.";
-            column(CompanyName; CompanyInformation.Name)
+              column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
             {
             }
-            column(CompanyPicture; CompanyInformation.Picture)
+            column(CompanyAddress2; CompanyAddr[2])
             {
             }
-            column(CompanyAddress; CompanyInformation.Address)
+            column(CompanyAddress3; CompanyAddr[3])
             {
             }
-            column(CompanyPhone; CompanyInformation."Phone No.")
+            column(CompanyAddress4; CompanyAddr[4])
             {
             }
-            column(CompanyLocation; CompanyInformation.Location)
+            column(CompanyAddress5; CompanyAddr[5])
             {
             }
-            column(CompanyEmail; CompanyInformation."E-Mail")
+            column(CompanyAddress6; CompanyAddr[6])
             {
             }
-            column(CompanyWebsite; CompanyInformation."E-Mail")
+            column(CompanyAddress7; CompanyAddr[7])
             {
             }
-            column(CompanyPostCode; CompanyInformation."Post Code")
+            column(CompanyAddress8; CompanyAddr[8])
             {
             }
             column(KRANumber_Employee; Employee."KRA Number")
@@ -40,7 +44,7 @@ report 52203529 "NSSF Report"
             column(NationalID_Employee; Employee."National ID")
             {
             }
-            column(EmpName; EmpName)
+            column(EmpName; FullName())
             {
             }
             column(SNo; SNo)
@@ -85,6 +89,10 @@ report 52203529 "NSSF Report"
             column(VoluntaryAmount; VoluntaryAmount)
             {
             }
+            column(Gross_Pay;"Gross Pay")
+            {
+        
+            }
 
             trigger OnAfterGetRecord()
             begin
@@ -101,23 +109,27 @@ report 52203529 "NSSF Report"
                 NSSFEmployerAmount := 0;
 
                 VoluntaryAmount := 0;
-
-                PrPeriodTrans.Reset();
-                PrPeriodTrans.SetRange("Employee Code", Employee."No.");
-                PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
-                if PrPeriodTrans.FindSet then
+                PayrollTransactionCode.Reset();
+                PayrollTransactionCode.SetRange("coop parameters", PayrollTransactionCode."coop parameters"::"NSSF");
+                if PayrollTransactionCode.FindSet() then begin
                     repeat
-                        if PrPeriodTrans."Transaction Code" = 'NSSF' then begin
-                            NSSFEmployeeAmount := PrPeriodTrans.Amount;
+                        PrPeriodTrans.Reset();
+                        PrPeriodTrans.SetRange("Employee Code", Employee."No.");
+                        PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
+                        PrPeriodTrans.SetRange("Transaction Code", PayrollTransactionCode."Transaction Code");
+                        if PrPeriodTrans.FindFirst() then begin
+                            if PayrollTransactionCode.Statutory then
+                                NSSFEmployeeAmount += PrPeriodTrans.Amount
+                            else
+                                VoluntaryAmount += PrPeriodTrans.Amount;
                         end;
-                        if PayrollEmployerTransaction.Get(Employee."No.", 'NSSF', PayrollPeriod) then begin
-                            NSSFEmployerAmount := PayrollEmployerTransaction.Amount;
+                        if PayrollEmployerTransaction.Get(Employee."No.", PayrollTransactionCode."Transaction Code", PayrollPeriod) then begin
+                            if PayrollTransactionCode.Statutory then
+                                NSSFEmployerAmount += PayrollEmployerTransaction.Amount;
                         end;
-                        if PrPeriodTrans."Transaction Code" = 'NSSFVC01' then begin
-                            VoluntaryAmount := PrPeriodTrans.Amount;
-                        end;
-                    until PrPeriodTrans.Next = 0;
-
+                    until PayrollTransactionCode.Next() = 0;
+                end;
+                CalcFields("Gross Pay","Net Pay");
                 if NSSFEmployeeAmount = 0 then
                     CurrReport.Skip;
             end;
@@ -128,6 +140,7 @@ report 52203529 "NSSF Report"
                 CompanyInformation.CalcFields(Picture);
                 if PayrollPeriod = 0D then
                     Error('You must specify the payroll period');
+                SetRange("Pay Period Filter", PayrollPeriod);
             end;
         }
     }
@@ -159,12 +172,16 @@ report 52203529 "NSSF Report"
 
     trigger OnPreReport()
     begin
-        CompanyInfo.Get;
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
+        PeriodName :=Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3)); ;
+        if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
     end;
 
     var
-        CompanyInfo: Record "Company Information";
         EmpName: Text;
         HrEmp: Record Employee;
         SNo: Integer;
@@ -182,6 +199,14 @@ report 52203529 "NSSF Report"
         NSSFEmployeeAmount: Decimal;
         NSSFEmployerAmount: Decimal;
         PayrollEmployerTransaction: Record "Payroll Employer Transaction";
+        PayrollTransactionCode: Record "Payroll Transaction Code";
         VoluntaryAmount: Decimal;
+           ResponsibilityCenter: Record "Responsibility Center";
+        CompanyInfo: Record "Company Information";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
+  
 }
 

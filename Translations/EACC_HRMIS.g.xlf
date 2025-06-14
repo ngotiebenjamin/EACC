@@ -35428,10 +35428,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Applicant Profile - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 457456029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Appraisal  Report</source>
+        <trans-unit id="Report 307171069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Appraisal Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Appraisal  Report - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Appraisal Report - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3353859117 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>
