@@ -17983,6 +17983,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Lines - Field SHIF - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3720443391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Parent Transaction</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Parent Transaction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3720443391 - Field 2588032914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Parent Transaction - Field Account Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3720443391 - Field 4274826855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L Account</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Parent Transaction - Field G/L Account - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3720443391 - Field 901333115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Parent Transaction - Field Transaction Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3720443391 - Field 2651420757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Parent Transaction - Field Transaction Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3720443391 - Field 3773776616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Parent Transaction - Field Transaction Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3718543988 - Field 2426285721 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>PAYE Tier</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18822,6 +18852,11 @@
           <source>P10 Transaction Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Transaction Code - Field P10 Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 333681744 - Field 3521988919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parent Transaction Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Transaction Code - Field Parent Transaction Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 333681744 - Field 1261616359 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>PAYE</source>
@@ -32613,6 +32648,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Action Process Current - Method OnAction - NamedType Text000</note>
         </trans-unit>
+        <trans-unit id="Page 632447786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Parent Transactions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Parent Transactions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 632447786 - Control 2588032914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Account Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Parent Transactions - Control Account Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 632447786 - Control 4274826855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the G/L Account field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Parent Transactions - Control G/L Account - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 632447786 - Control 901333115 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Transaction Code field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Parent Transactions - Control Transaction Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 632447786 - Control 2651420757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Transaction Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Parent Transactions - Control Transaction Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 632447786 - Control 3773776616 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Transaction Type field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Parent Transactions - Control Transaction Type - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3599690466 - Control 1042119751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Posting Dimension</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -32627,6 +32692,11 @@
           <source>GL Employer Account</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Transaction Code Card - Control GL Employee Account - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1854357060 - Control 3521988919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the parent transaction code for this transaction.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Transaction Code Card - Control Parent Transaction Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1854357060 - Control 3238190395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting to Subledger</source>
