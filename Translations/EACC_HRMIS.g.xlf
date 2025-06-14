@@ -29863,6 +29863,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Posted Allowances List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 4203808991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bank Remmitance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Bank Remmitance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 165880641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earnings &amp; Deductions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action EarningsDeductions - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 644357069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Detailed Variance</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35433,6 +35443,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Appraisal Report - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 4203808991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bank Remmitance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Bank Remmitance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 4203808991 - Control 857707789 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the bank code for the report.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Bank Remmitance - Control BankCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 4203808991 - Control 857707789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bank Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Bank Remmitance - Control BankCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 4203808991 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the payroll period for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Bank Remmitance - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 4203808991 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Bank Remmitance - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3353859117 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35477,6 +35512,21 @@
           <source>Due Diligence Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Due Diligence Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 165880641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EarningsDeductions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 165880641 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the payroll period for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductions - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 165880641 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductions - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 114811473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Gender Analysis</source>

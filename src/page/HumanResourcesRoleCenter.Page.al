@@ -1475,6 +1475,13 @@ page 52203621 "HR Role Center"
                 }
                 group("Payroll Reports")
                 {
+                    action(EarningsDeductions)
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Earnings & Deductions';
+                        RunObject = report EarningsDeductions;
+                    }
+
                     action("Payroll Deductions Report")
                     {
                         ApplicationArea = all;
@@ -1548,10 +1555,13 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Net Pay Report';
-
-
-                        RunObject = report "Net Pay";
-                        
+                        RunObject = report "Net Pay"; 
+                    }
+                    action("Bank Remmitance")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Bank Remmitance';
+                        RunObject = report "Bank Remmitance";
                     }
                     action("Payroll Summary Company")
                     {

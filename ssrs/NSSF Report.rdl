@@ -11,127 +11,6 @@
       <rd:DataSourceID>c451c91b-5178-4e94-b78d-c51747acaea4</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="CompanyPicture">
-          <DataField>CompanyPicture</DataField>
-        </Field>
-        <Field Name="CompanyAddress1">
-          <DataField>CompanyAddress1</DataField>
-        </Field>
-        <Field Name="CompanyAddress2">
-          <DataField>CompanyAddress2</DataField>
-        </Field>
-        <Field Name="CompanyAddress3">
-          <DataField>CompanyAddress3</DataField>
-        </Field>
-        <Field Name="CompanyAddress4">
-          <DataField>CompanyAddress4</DataField>
-        </Field>
-        <Field Name="CompanyAddress5">
-          <DataField>CompanyAddress5</DataField>
-        </Field>
-        <Field Name="CompanyAddress6">
-          <DataField>CompanyAddress6</DataField>
-        </Field>
-        <Field Name="CompanyAddress7">
-          <DataField>CompanyAddress7</DataField>
-        </Field>
-        <Field Name="CompanyAddress8">
-          <DataField>CompanyAddress8</DataField>
-        </Field>
-        <Field Name="KRANumber_Employee">
-          <DataField>KRANumber_Employee</DataField>
-        </Field>
-        <Field Name="NationalID_Employee">
-          <DataField>NationalID_Employee</DataField>
-        </Field>
-        <Field Name="EmpName">
-          <DataField>EmpName</DataField>
-        </Field>
-        <Field Name="SNo">
-          <DataField>SNo</DataField>
-        </Field>
-        <Field Name="Pension">
-          <DataField>Pension</DataField>
-        </Field>
-        <Field Name="PensionFormat">
-          <DataField>PensionFormat</DataField>
-        </Field>
-        <Field Name="Paye">
-          <DataField>Paye</DataField>
-        </Field>
-        <Field Name="PayeFormat">
-          <DataField>PayeFormat</DataField>
-        </Field>
-        <Field Name="TotalAllowances">
-          <DataField>TotalAllowances</DataField>
-        </Field>
-        <Field Name="TotalAllowancesFormat">
-          <DataField>TotalAllowancesFormat</DataField>
-        </Field>
-        <Field Name="BasicPay">
-          <DataField>BasicPay</DataField>
-        </Field>
-        <Field Name="BasicPayFormat">
-          <DataField>BasicPayFormat</DataField>
-        </Field>
-        <Field Name="PayrollPeriod">
-          <DataField>PayrollPeriod</DataField>
-        </Field>
-        <Field Name="TaxablePay">
-          <DataField>TaxablePay</DataField>
-        </Field>
-        <Field Name="TaxablePayFormat">
-          <DataField>TaxablePayFormat</DataField>
-        </Field>
-        <Field Name="No_EmployeesHR">
-          <DataField>No_EmployeesHR</DataField>
-        </Field>
-        <Field Name="PeriodName">
-          <DataField>PeriodName</DataField>
-        </Field>
-        <Field Name="NetPay">
-          <DataField>NetPay</DataField>
-        </Field>
-        <Field Name="NetPayFormat">
-          <DataField>NetPayFormat</DataField>
-        </Field>
-        <Field Name="EmployeeAmount">
-          <DataField>EmployeeAmount</DataField>
-        </Field>
-        <Field Name="EmployeeAmountFormat">
-          <DataField>EmployeeAmountFormat</DataField>
-        </Field>
-        <Field Name="EmployerAmount">
-          <DataField>EmployerAmount</DataField>
-        </Field>
-        <Field Name="EmployerAmountFormat">
-          <DataField>EmployerAmountFormat</DataField>
-        </Field>
-        <Field Name="NSSFNumber_Employee">
-          <DataField>NSSFNumber_Employee</DataField>
-        </Field>
-        <Field Name="VoluntaryAmount">
-          <DataField>VoluntaryAmount</DataField>
-        </Field>
-        <Field Name="VoluntaryAmountFormat">
-          <DataField>VoluntaryAmountFormat</DataField>
-        </Field>
-        <Field Name="Gross_Pay">
-          <DataField>Gross_Pay</DataField>
-        </Field>
-        <Field Name="Gross_PayFormat">
-          <DataField>Gross_PayFormat</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1566,12 +1445,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -1611,4 +1484,125 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>ad83cbef-ca3e-421e-8ff6-b64eb699d5f5</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyPicture">
+          <DataField>CompanyPicture</DataField>
+        </Field>
+        <Field Name="CompanyAddress1">
+          <DataField>CompanyAddress1</DataField>
+        </Field>
+        <Field Name="CompanyAddress2">
+          <DataField>CompanyAddress2</DataField>
+        </Field>
+        <Field Name="CompanyAddress3">
+          <DataField>CompanyAddress3</DataField>
+        </Field>
+        <Field Name="CompanyAddress4">
+          <DataField>CompanyAddress4</DataField>
+        </Field>
+        <Field Name="CompanyAddress5">
+          <DataField>CompanyAddress5</DataField>
+        </Field>
+        <Field Name="CompanyAddress6">
+          <DataField>CompanyAddress6</DataField>
+        </Field>
+        <Field Name="CompanyAddress7">
+          <DataField>CompanyAddress7</DataField>
+        </Field>
+        <Field Name="CompanyAddress8">
+          <DataField>CompanyAddress8</DataField>
+        </Field>
+        <Field Name="KRANumber_Employee">
+          <DataField>KRANumber_Employee</DataField>
+        </Field>
+        <Field Name="NationalID_Employee">
+          <DataField>NationalID_Employee</DataField>
+        </Field>
+        <Field Name="EmpName">
+          <DataField>EmpName</DataField>
+        </Field>
+        <Field Name="SNo">
+          <DataField>SNo</DataField>
+        </Field>
+        <Field Name="Pension">
+          <DataField>Pension</DataField>
+        </Field>
+        <Field Name="PensionFormat">
+          <DataField>PensionFormat</DataField>
+        </Field>
+        <Field Name="Paye">
+          <DataField>Paye</DataField>
+        </Field>
+        <Field Name="PayeFormat">
+          <DataField>PayeFormat</DataField>
+        </Field>
+        <Field Name="TotalAllowances">
+          <DataField>TotalAllowances</DataField>
+        </Field>
+        <Field Name="TotalAllowancesFormat">
+          <DataField>TotalAllowancesFormat</DataField>
+        </Field>
+        <Field Name="BasicPay">
+          <DataField>BasicPay</DataField>
+        </Field>
+        <Field Name="BasicPayFormat">
+          <DataField>BasicPayFormat</DataField>
+        </Field>
+        <Field Name="PayrollPeriod">
+          <DataField>PayrollPeriod</DataField>
+        </Field>
+        <Field Name="TaxablePay">
+          <DataField>TaxablePay</DataField>
+        </Field>
+        <Field Name="TaxablePayFormat">
+          <DataField>TaxablePayFormat</DataField>
+        </Field>
+        <Field Name="No_EmployeesHR">
+          <DataField>No_EmployeesHR</DataField>
+        </Field>
+        <Field Name="PeriodName">
+          <DataField>PeriodName</DataField>
+        </Field>
+        <Field Name="NetPay">
+          <DataField>NetPay</DataField>
+        </Field>
+        <Field Name="NetPayFormat">
+          <DataField>NetPayFormat</DataField>
+        </Field>
+        <Field Name="EmployeeAmount">
+          <DataField>EmployeeAmount</DataField>
+        </Field>
+        <Field Name="EmployeeAmountFormat">
+          <DataField>EmployeeAmountFormat</DataField>
+        </Field>
+        <Field Name="EmployerAmount">
+          <DataField>EmployerAmount</DataField>
+        </Field>
+        <Field Name="EmployerAmountFormat">
+          <DataField>EmployerAmountFormat</DataField>
+        </Field>
+        <Field Name="NSSFNumber_Employee">
+          <DataField>NSSFNumber_Employee</DataField>
+        </Field>
+        <Field Name="VoluntaryAmount">
+          <DataField>VoluntaryAmount</DataField>
+        </Field>
+        <Field Name="VoluntaryAmountFormat">
+          <DataField>VoluntaryAmountFormat</DataField>
+        </Field>
+        <Field Name="Gross_Pay">
+          <DataField>Gross_Pay</DataField>
+        </Field>
+        <Field Name="Gross_PayFormat">
+          <DataField>Gross_PayFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

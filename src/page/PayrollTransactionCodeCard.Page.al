@@ -143,6 +143,11 @@ page 52203770 "Payroll Transaction Code Card"
                 {
                     ApplicationArea = All;
                 }
+                field("Parent Transaction Code";Rec."Parent Transaction Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the parent transaction code for this transaction.';
+                }
                 field("GL Account"; Rec."GL Account")
                 {
                     ApplicationArea = All;

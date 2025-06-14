@@ -834,7 +834,7 @@ codeunit 52203476 "Payroll Processing"
                     TSubGroupOrder := 5;
                     fnUpdatePeriodTrans(strEmpCode, 'PRECALC', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
                     curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
-                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, true,P10TransactionType::"Precalc Paye");
+                    '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::ERP, TransactionType::Deduction, false,P10TransactionType::"Precalc Paye");
                 end;
             end;
             curTaxablePay := PayrollRounding(curTaxablePay);
@@ -1055,8 +1055,8 @@ codeunit 52203476 "Payroll Processing"
                         curTransAmount := prEmployeeTransactions.Amount;
                     end;
 
-                    if prTransactionCodes."Special Transactions" in [prTransactionCodes."Special Transactions"::"Imprest Recovery"] then
-                        prEmployeeTransactions.TestField("Imprest No");
+                    // if prTransactionCodes."Special Transactions" in [prTransactionCodes."Special Transactions"::"Imprest Recovery"] then
+                    //     prEmployeeTransactions.TestField("Imprest No");
 
                     //**************************If "deduct Premium" is not ticked and the type is insurance- Dennis*****
                     // if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::"Life Insurance") then begin

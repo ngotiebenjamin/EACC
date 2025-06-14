@@ -41,7 +41,7 @@ report 52203566 "Post Payroll"
 
         if PostingDate = 0D then
             Error('You must specify the posting date');
-            PostPayroll.PostPayroll(SelectedPeriod);
+            PostPayroll.PostPayroll(SelectedPeriod, PostingDate);
             exit;
         JournalTemplate := 'GENERAL';
         JournalBatch := 'PAYROLL';

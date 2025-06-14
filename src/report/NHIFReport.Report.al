@@ -3,35 +3,39 @@ report 52203527 "SHIF Report"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/SHIF Report.rdlc';
+    RDLCLayout = './ssrs/SHIF Report.rdl';
 
     dataset
     {
         dataitem(Employee; Employee)
         {
             RequestFilterFields = "No.", "Global Dimension 6 Code";
-            column(CompanyName; CompanyInformation.Name)
+               column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
             {
             }
-            column(CompanyPicture; CompanyInformation.Picture)
+            column(CompanyAddress2; CompanyAddr[2])
             {
             }
-            column(CompanyAddress; CompanyInformation.Address)
+            column(CompanyAddress3; CompanyAddr[3])
             {
             }
-            column(CompanyPhone; CompanyInformation."Phone No.")
+            column(CompanyAddress4; CompanyAddr[4])
             {
             }
-            column(CompanyLocation; CompanyInformation.Location)
+            column(CompanyAddress5; CompanyAddr[5])
             {
             }
-            column(CompanyEmail; CompanyInformation."E-Mail")
+            column(CompanyAddress6; CompanyAddr[6])
             {
             }
-            column(CompanyWebsite; CompanyInformation."E-Mail")
+            column(CompanyAddress7; CompanyAddr[7])
             {
             }
-            column(CompanyPostCode; CompanyInformation."Post Code")
+            column(CompanyAddress8; CompanyAddr[8])
             {
             }
             column(KRANumber_Employee; Employee."KRA Number")
@@ -97,13 +101,20 @@ report 52203527 "SHIF Report"
                 NetPay := 0;
                 SHIFAmount := 0;
 
+                 PayrollTransactionCode.Reset();
+                  PayrollTransactionCode.SetRange("coop parameters", PayrollTransactionCode."coop parameters"::SHIF);
+                  IF  PayrollTransactionCode.FindSet() THEN BEGIN
+                  REPEAT
                 PrPeriodTrans.Reset();
                 PrPeriodTrans.SetRange("Employee Code", Employee."No.");
                 PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
+                PrPeriodTrans.SetRange("Transaction Code", PayrollTransactionCode."Transaction Code");
                 if PrPeriodTrans.FindSet then
                     repeat
-                        if PrPeriodTrans."Transaction Code" = 'SHIF' then SHIFAmount := PrPeriodTrans.Amount;
+                        SHIFAmount += PrPeriodTrans.Amount;
                     until PrPeriodTrans.Next = 0;
+                    UNTIL PayrollTransactionCode.Next() = 0;
+                    END;
 
 
                 if SHIFAmount = 0 then
@@ -152,8 +163,13 @@ report 52203527 "SHIF Report"
 
     trigger OnPreReport()
     begin
-        CompanyInfo.Get;
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
+        PeriodName := Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3));
+          if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
     end;
 
     var
@@ -175,5 +191,11 @@ report 52203527 "SHIF Report"
         SHIFAmount: Decimal;
         IncludeInactiveEmployees: Boolean;
         EmployerPin: Code[50];
+          ResponsibilityCenter: Record "Responsibility Center";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
+        PayrollTransactionCode: Record "Payroll Transaction Code";
 }
 

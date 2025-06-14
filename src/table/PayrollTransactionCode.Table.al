@@ -106,7 +106,7 @@ table 52203664 "Payroll Transaction Code"
         field(37; "coop parameters"; Option)
         {
             Caption = 'Other Categorization';
-            OptionMembers = "none",shares,loan,"loan Interest","Emergency loan","Emergency loan Interest","School Fees loan","School Fees loan Interest",Welfare,Pension,NSSF,Overtime,"Benevolent Fund";
+            OptionMembers = "none",shares,loan,"loan Interest","Emergency loan","Emergency loan Interest","School Fees loan","School Fees loan Interest",Welfare,Pension,NSSF,Overtime,"Benevolent Fund",SHIF;
         }
         field(38; "IsCoop/LnRep"; Boolean)
         {
@@ -391,6 +391,19 @@ table 52203664 "Payroll Transaction Code"
         {
            Caption = 'Obsolete';
            Description = 'This transaction code is obsolete and should not be used in new transactions.';
+        }
+        field(39003975;"Parent Transaction Code"; Code[20])
+        {
+            Description = 'Parent Transaction Code';
+            TableRelation = "Payroll Parent Transaction"."Transaction Code";
+            trigger OnValidate()
+            var
+                ParentTransaction: Record "Payroll Parent Transaction";
+            begin
+                if ParentTransaction.Get("Parent Transaction Code") then begin
+                    Rec."GL Account" := ParentTransaction."G/L Account";
+                end;
+            end;
         }
         
     }
