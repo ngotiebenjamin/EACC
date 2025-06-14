@@ -82,6 +82,24 @@ page 52203436 "Appraisal Calendar Card"
                     Editable = false;
                     Applicationarea = all;
                 }
+                field("Strategic Plan"; Rec."Strategic Plan")
+                {
+                    Applicationarea = all;
+                }
+            }
+            part(Direcorates; "Appraisal Dimension Values")
+            {
+                Editable =false;
+                ApplicationArea = All;
+                Caption = 'Directorates';
+                SubPageLink = "Global Dimension No." = const(1),"Appraisal Calendar" = field("Calendar Code"),Blocked = const(false);
+            }
+            part(StrategicObjectives; "Strategic Objectives Subform")
+            {
+                Editable = false;
+                ApplicationArea = All;
+                Caption = 'Strategic Objectives';
+                SubPageLink = "Strategic Objective Code" = field("Strategic Plan");
             }
             group(TargetSettingGuideGrp)
             {
@@ -100,6 +118,7 @@ page 52203436 "Appraisal Calendar Card"
                 }
             }
         }
+
     }
 
     actions

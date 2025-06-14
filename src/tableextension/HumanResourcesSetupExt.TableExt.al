@@ -508,6 +508,26 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
             TableRelation = Employee."No.";
         }
+        field(500150;"Sup One Target Setting Period"; DateFormula)
+        {
+           Caption = 'Supervisor One Target Setting Period';
+        }
+        field(500151;"Sup Two Target Setting Period"; DateFormula)
+        {
+           Caption = 'Supervisor Two Target Setting Period';
+        }
+        field(500152;"Sup One Appraisal Period"; DateFormula)
+        {
+           Caption = 'Supervisor One Appraisal Period';
+        }
+        field(500153;"Sup Two Appraisal Period"; DateFormula)
+        {
+           Caption = 'Supervisor Two Appraisal Period';
+        }
+        field(500154;"Employee Agreement Period"; DateFormula)
+        {
+           Caption = 'Employee Agreement Period';
+        }
     }
     var
         AppraisalRatings: Record "Appraisal Ratings";

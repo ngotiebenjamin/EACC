@@ -50,7 +50,12 @@ page 52203437 "Appraisal Calender"
                     Editable = PageFieldEditable;
                     Applicationarea = all;
                 }
-                field("Previous Calender"; Rec."Previous Calender") { }
+                field("Previous Calender"; Rec."Previous Calender") { ApplicationArea = All;}
+                field("Strategic Plan";Rec."Strategic Plan")
+                {
+                    Editable = PageFieldEditable;
+                    Applicationarea = all;
+                }
             }
         }
     }

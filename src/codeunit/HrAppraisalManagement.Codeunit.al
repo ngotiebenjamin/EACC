@@ -73,6 +73,14 @@ codeunit 52203454 "Hr Appraisal Management"
     local procedure IanOnAfterInitializeAppraisal(AppraisalCalendar: Record "Appraisal Calender")
     begin
     end;
+    [EventSubscriber(ObjectType::Codeunit, codeunit::"Hr Appraisal Management", 'IanOnAfterInitializeAppraisal', '', false, false)]
+    local procedure MarkAsInitialized(AppraisalCalendar: Record "Appraisal Calender")
+    begin
+        if AppraisalCalendar.Initialized then
+            exit;
+        AppraisalCalendar.Initialized := true;
+        AppraisalCalendar.Modify(true);
+    end;
 
     local procedure IanCreateAppraisalheader(AppraisalCalendar: Record "Appraisal Calender"; EmployeeNo: Code[50]): Code[20]
     var
@@ -267,11 +275,36 @@ codeunit 52203454 "Hr Appraisal Management"
         Department: Code[20];
         Directorate: Code[20];
         Emp: Record Employee;
+        StrategicObjectives: Record "Strategic Objectives";
+        AppCalendar: Record "Appraisal Calender";
     begin
         Emp.Get(EmployeeCode);
         Department := Emp."Global Dimension 2 Code";
         Directorate := Emp."Global Dimension 1 Code";
+        IF (Department <> '') and (Directorate <> '') THEN begin
+            AppCalendar.Get(AppraisalCalendar);
+            StrategicObjectives.Reset();
+            StrategicObjectives.SetRange("Strategic Objective Code", AppCalendar."Strategic Plan");
+            if StrategicObjectives.FindSet() then begin
+                repeat
+                EmployeeAppraisalKRAs.Reset();
+                EmployeeAppraisalKRAs.SetRange("Employee No", EmployeeCode);
+                EmployeeAppraisalKRAs.SetRange("Appraisal No", AppraisalCode);
+                EmployeeAppraisalKRAs.SetRange(KRA, StrategicObjectives."Strategic Objective");
+                if not EmployeeAppraisalKRAs.FindFirst() then begin
+                    EmployeeAppraisalKRAs.Init;
+                    EmployeeAppraisalKRAs."Line No" := IanFindLastLineInKRALines(EmployeeCode, AppraisalCode) + 1;
+                    EmployeeAppraisalKRAs.KRA := StrategicObjectives."Strategic Objective";
+                    EmployeeAppraisalKRAs."Appraisal No" := AppraisalCode;
+                    EmployeeAppraisalKRAs."Employee No" := EmployeeCode;
+                    EmployeeAppraisalKRAs.Validate("Employee No");
+                    EmployeeAppraisalKRAs.Insert;
+                end;
+                until StrategicObjectives.Next = 0;
+                exit;
+            end
 
+        end;
         KRAList.Reset();
         KRAList.SetRange("Appraisal Calendar", AppraisalCalendar);
         IF (Department <> '') and (Directorate <>'') THEN begin
@@ -955,6 +988,7 @@ codeunit 52203454 "Hr Appraisal Management"
         CurrentEmpAppraisalKRAs.Reset();
         CurrentEmpAppraisalKRAs.SetRange("Employee No", PrevAppraisalHeader."Employee No");
         CurrentEmpAppraisalKRAs.SetRange("Appraisal No", PrevAppraisalHeader."Appraisal No");
+        CurrentEmpAppraisalKRAs.SetRange("Not Applicable", false);
         if CurrentEmpAppraisalKRAs.FindSet() then begin
             repeat
                 NewEmpAppraisalKRAs.Init();

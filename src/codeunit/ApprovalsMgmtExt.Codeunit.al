@@ -1314,8 +1314,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
      if EmpNo <> '' then begin
         NewUserId :=Factory.GetUserId(EmpNo);
         ApprovalEntry.Validate("Sender ID",NewUserId);
-     end
-     else
+     end;
      ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
      
     

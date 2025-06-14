@@ -136,6 +136,16 @@ table 52203430 "Appraisal Calender"
         {
             
         }
+        field(23;"Strategic Plan"; Code[50])
+        {
+            Caption = 'Strategic Plan';
+            TableRelation = "Strategic Objective"."Strategic Objective";
+        }
+        field(24;Initialized; Boolean)
+        {
+            Caption = 'Initialized';
+            Editable = false;
+        }
     }
 
     keys

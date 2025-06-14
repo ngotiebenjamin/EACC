@@ -32,14 +32,18 @@ table 52203595 "KRA List"
 
     keys
     {
-        key(Key1; "Appraisal Calendar","Global Dimension 1 Code","Entry No")
+        key(Key1; "Appraisal Calendar","Global Dimension 1 Code",Department,"Entry No")
         {
         }
+       
     }
 
     fieldgroups
     {
-        fieldgroup(DropDown; Department, "KRA Description")
+        fieldgroup(DropDown;"Appraisal Calendar","Global Dimension 1 Code", Department, "KRA Description")
+        {
+        }
+        fieldgroup(Brick;"Appraisal Calendar","Global Dimension 1 Code", Department, "KRA Description")
         {
         }
     }
@@ -48,6 +52,7 @@ table 52203595 "KRA List"
     KRAs: Record "KRA List";
     begin
         KRAs.Reset();
+        KRAs.SetCurrentKey("Entry No");
         KRAs.SetRange("Appraisal Calendar",Rec."Appraisal Calendar");
         if KRAs.FindLast() then
             Rec."Entry No" := KRAs."Entry No" + 1

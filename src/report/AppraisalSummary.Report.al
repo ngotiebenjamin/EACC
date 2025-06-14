@@ -3,7 +3,7 @@ report 52203429 "Appraisal Summary"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Appraisal Summary.rdlc';
+    RDLCLayout = './ssrs/Appraisal Summary.rdl';
     ProcessingOnly = false;
 
     dataset
@@ -11,30 +11,38 @@ report 52203429 "Appraisal Summary"
         dataitem("Appraisal Header"; "Appraisal Header")
         {
             RequestFilterFields = "Employee No", "Global Dimension 2 Code";
-            column(CompanyName; CompanyInformation.Name)
+             column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
             {
             }
-            column(CompanyPicture; CompanyInformation.Picture)
+            column(CompanyAddress2; CompanyAddr[2])
             {
             }
-            column(CompanyAddress; CompanyInformation.Address)
+            column(CompanyAddress3; CompanyAddr[3])
             {
             }
-            column(CompanyPhone; CompanyInformation."Phone No.")
+            column(CompanyAddress4; CompanyAddr[4])
             {
             }
-            column(CompanyLocation; CompanyInformation."Location Code")
+            column(CompanyAddress5; CompanyAddr[5])
             {
             }
-            column(CompanyEmail; CompanyInformation."E-Mail")
+            column(CompanyAddress6; CompanyAddr[6])
             {
             }
-            column(CompanyWebsite; CompanyInformation."E-Mail")
+            column(CompanyAddress7; CompanyAddr[7])
             {
             }
-            column(CompanyPostCode; CompanyInformation."Post Code")
+            column(CompanyAddress8; CompanyAddr[8])
             {
             }
+             column(MidYearAvailable; MidYearAvailable)
+            {
+            }
+           
             column(AppliedFilters; AppliedFilters)
             {
             }
@@ -260,6 +268,7 @@ report 52203429 "Appraisal Summary"
             column(LineManagerMidYearComments_AppraisalHeader; "Appraisal Header"."SupervisorOne MidYear Comments")
             {
             }
+           
             dataitem(Employee; Employee)
             {
                 DataItemLink = "No." = FIELD("Employee No");
@@ -622,6 +631,14 @@ report 52203429 "Appraisal Summary"
                 {
                 }
             }
+            trigger OnAfterGetRecord()
+            begin
+                MidYearAvailable := false;
+                if AppraisalPeriod.Get("Appraisal Header"."Appraisal Period") then begin
+                    if AppraisalPeriod."Appraisal Frequency" = AppraisalPeriod."Appraisal Frequency"::"Bi-Annually" then
+                        MidYearAvailable := true;
+                end;
+            end;
 
             trigger OnPreDataItem()
             begin
@@ -649,9 +666,25 @@ report 52203429 "Appraisal Summary"
     labels
     {
     }
-
+  trigger OnPreReport()
+       var
+    begin
+        if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
+    end;
     var
         CompanyInformation: Record "Company Information";
         AppliedFilters: Text;
+        MidYearAvailable: Boolean;
+        AppraisalPeriod: Record "Appraisal Calender";
+        ResponsibilityCenter: Record "Responsibility Center";
+        CompanyInfo: Record "Company Information";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
 }
 

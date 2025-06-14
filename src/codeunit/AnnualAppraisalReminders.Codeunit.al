@@ -5,29 +5,134 @@ codeunit 52203426 "Annual Appraisal Reminders"
     var
         Employee: Record Employee;
     begin
-        /*AppraisalHeader.Reset();
-        AppraisalHeader.SETRANGE("Is Long Term",TRUE);
-        AppraisalHeader.SETRANGE("MY Start Date",TODAY);
-        IF AppraisalHeader.FINDSET THEN
-          BEGIN
-            REPEAT
-              IanSendMidYearReviewReminder(AppraisalHeader."Employee No",AppraisalHeader."MY Start Date",AppraisalHeader."MY End Date");
-            UNTIL AppraisalHeader.NEXT=0;
-          END;*/
+        SendReminderToSetObjectives();
 
-        Employee.Reset();
-        Employee.SetRange("Type of Employee", Employee."Type of Employee"::Contract);
-        Employee.SetRange(Status, Employee.Status::Active);
-        if Employee.FindSet then begin
-            repeat
-                IanSendEndYearReviewReminder(Employee."No.", AppraisalHeader."EY Start Date", AppraisalHeader."EY End Date");
-            until Employee.Next = 0;
-        end;
+
 
     end;
 
     var
         AppraisalHeader: Record "Appraisal Header";
+
+    Procedure SendReminderToSetObjectives()
+    var
+        AppraisalCalendar: Record "Appraisal Calender";
+        Emp: Record Employee;
+        AppraisalHeader: Record "Appraisal Header";
+        HrNotificationSetup: Record "Hr Notification Setup";
+        ListofPeriods: List of [Text];
+        Periods: Text;
+        DateToSend: Date;
+        period: Text;
+        Items: Text;
+        PeriodText: Text;
+    begin
+        PeriodText := '';
+        HrNotificationSetup.Get();
+        PeriodText := HrNotificationSetup."Target Setting Reminder";
+        ListofPeriods := PeriodText.Split(',');
+        AppraisalCalendar.Reset();
+        AppraisalCalendar.SetRange(Closed, false);
+        AppraisalCalendar.SetRange(initialized, true);
+        if AppraisalCalendar.FindSet() then begin
+            repeat
+                foreach period in ListofPeriods do begin
+                    DateToSend := CalcDate(Period, AppraisalCalendar."Period Start Date");
+                    if DateToSend = Today then begin
+                        AppraisalHeader.Reset();
+                        AppraisalHeader.SetRange("Calender Code", AppraisalCalendar."Calendar Code");
+                        AppraisalHeader.SetRange("Goal Setting Status", AppraisalHeader."Goal Setting Status"::New);
+                        if AppraisalHeader.FindSet() then begin
+                            repeat
+                                if Emp.Get(AppraisalHeader."Employee No") then begin
+                                    if Emp."Company E-Mail" <> '' then
+                                        IanSendObjectiveReminder(Emp, AppraisalCalendar."Calendar Description", AppraisalCalendar."Goal Setting End Date");
+                                end;
+                            until AppraisalHeader.Next() = 0;
+                        end;
+                    end;
+                end;
+            until AppraisalCalendar.Next() = 0;
+        end;
+    end;
+
+    Procedure RemindHRToInitializeAppraisal()
+    var
+        AppraisalCalendar: Record "Appraisal Calender";
+        HrNotificationSetup: Record "Hr Notification Setup";
+        ListofPeriods: List of [Text];
+        Periods: Text;
+        DateToSend: Date;
+        period: Text;
+        PeriodText: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+        UserSetUp: Record "User Setup";
+        ToRecepient: List of [Text];
+        CCRecepient: List of [Text];
+        BCCRecepient: List of [Text];
+        Mail: Codeunit Email;
+        EmailMessage: Codeunit "Email Message";
+        Body: Text;
+        Subject: Text;
+    begin
+        HrNotificationSetup.Get();
+        PeriodText := HrNotificationSetup."App Initialization Reminder";
+        ListofPeriods := PeriodText.Split(',');
+        AppraisalCalendar.Reset();
+        AppraisalCalendar.SetRange(Closed, false);
+        AppraisalCalendar.SetRange(initialized, false);
+        if AppraisalCalendar.FindSet() then begin
+            repeat
+                foreach period in ListofPeriods do begin
+                    DateToSend := CalcDate(period, AppraisalCalendar."Period Start Date");
+                    if DateToSend = Today then begin
+                        UserSetUp.Reset();
+                        UserSetUp.SetRange("Perfomance Management", true);
+                        UserSetUp.SetFilter("E-Mail", '<>%1','');
+                        if UserSetUp.FindSet() then begin
+                            repeat
+                                if UserSetUp."User ID" <> '' then begin
+                                    ToRecepient.add(UserSetUp."E-Mail");
+                                end;
+                            until UserSetUp.Next() = 0;
+                        end;
+                        Subject := 'Appraisal Initialization Reminder';
+                        Body := 'Dear HR';
+                        Body += 'This is to remind you to initialize the appraisal for the performance period ' + AppraisalCalendar."Calendar Description" +
+                              ' which starts on ' + IanSoftFactory.FormatDateWithOrdinal(AppraisalCalendar."Period Start Date") +
+                              ' and ends on ' + IanSoftFactory.FormatDateWithOrdinal(AppraisalCalendar."Period End Date");
+                        Body += IanSoftFactory.GetHRMailFooter(true);
+                        EmailMessage.Create(ToRecepient, Subject, Body, true);
+                        Mail.Send(EmailMessage);
+                    end;
+                end;
+            until AppraisalCalendar.Next() = 0;
+        END;
+    end;
+
+    local procedure IanSendObjectiveReminder(Emp: Record Employee; AppraisalCalendar: Text[70]; EndDate: Date)
+    var
+        CCRecepient: List of [Text];
+        BCCRecepient: List of [Text];
+        ToRecepient: List of [Text];
+        Mail: Codeunit Email;
+        EmailMessage: Codeunit "Email Message";
+        Body: Text;
+        Subject: Text;
+        IanSoftFactory: Codeunit IanSoftFactory;
+    begin
+        Clear(CCRecepient);
+        Clear(BCCRecepient);
+        Clear(ToRecepient);
+        ToRecepient.Add(Emp."Company E-Mail");
+        Subject := 'Target Setting Reminder';
+        Body := 'Dear ' + Format(Emp."First Name") +
+              '<br><br> This is to remind you that the target setting for the performance period ' + AppraisalCalendar + ' is ongoing and ends on ' + IanSoftFactory.FormatDateWithOrdinal(EndDate) +
+              '<br><br>Kindly set your targets on the Employee Self Service Portal (ESS) under Performance Management.';
+        Body += IansoftFactory.GetHRMailFooter(true);
+        EmailMessage.Create(ToRecepient, Subject, Body, true);
+        Mail.Send(EmailMessage);
+    end;
 
     local procedure IanSendMidYearReviewReminder(EmpNo: Code[20]; StartDate: Date; EndDate: Date)
     var

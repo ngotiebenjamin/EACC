@@ -1,7 +1,8 @@
 table 52203767 "Strategic Objective"
 {
     Caption = 'Strategic Objectives';
-    DataClassification = ToBeClassified;
+   LookupPageId = "Strategic Objectives";
+   DrillDownPageId = "Strategic Objective";
     
     fields
     {
@@ -23,6 +24,21 @@ table 52203767 "Strategic Objective"
         key(PK; "Strategic Objective")
         {
             Clustered = true;
+        }
+    }
+    fieldgroups{
+        fieldgroup(Brick;
+            "Strategic Objective",
+            Description,
+            Outline)
+        {
+            Caption = 'Brick';
+        }
+        fieldgroup(Dropdown;
+            "Strategic Objective",
+            Description,Outline)
+        {
+            Caption = 'Dropdown';
         }
     }
 }

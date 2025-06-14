@@ -1,7 +1,7 @@
 page 52203940 "Strategic Objective"
 {
     ApplicationArea = All;
-    Caption = 'Strategic Objective';
+    Caption = 'Strategic Plan';
     PageType = Card;
     SourceTable = "Strategic Objective";
     
@@ -19,11 +19,13 @@ page 52203940 "Strategic Objective"
                 }
                 field(Description; Rec.Description)
                 {
+                    MultiLine = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Description field.', Comment = '%';
                 }
                 field(Outline; Rec.Outline)
                 {
+                    MultiLine = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Outline field.', Comment = '%';
                 }

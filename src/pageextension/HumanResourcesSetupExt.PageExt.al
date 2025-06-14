@@ -84,6 +84,26 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
             {
                 ApplicationArea = all;
             }
+            field("Sup One Target Setting Period";Rec."Sup One Target Setting Period")
+            {
+                ApplicationArea = All;
+            }
+            field("Sup Two Target Setting Period";Rec."Sup Two Target Setting Period")
+            {
+                ApplicationArea = All;
+            }
+            field("Sup One Appraisal Period";Rec."Sup One Appraisal Period")
+            {
+                ApplicationArea = All;
+            }
+            field("Sup Two Appraisal Period";Rec."Sup Two Appraisal Period")
+            {
+                ApplicationArea = All;
+            }
+            field("Employee Agreement Period";Rec."Employee Agreement Period")
+            {
+                ApplicationArea = All;
+            }
             field("Dependant Age Limit"; Rec."Dependant Age Limit")
             {
                 ApplicationArea = all;

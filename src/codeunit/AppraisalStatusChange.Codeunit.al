@@ -30,6 +30,8 @@ codeunit 52203428 "Appraisal Status Change"
         EmployeeAppraisalCompetence: Record "Employee Appraisal Competence";
         EmployeeAppraisalBehaviour: Record "Employee Appraisal Behaviour";
         AreasofFurtherDevelopment: Record "Areas of Further Development";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Deadline: Date;
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
@@ -42,6 +44,7 @@ codeunit 52203428 "Appraisal Status Change"
                     EmployeeAppraisalKRAs.Reset();
                     EmployeeAppraisalKRAs.SetRange("Employee No", EmployeeNo);
                     EmployeeAppraisalKRAs.SetRange("Appraisal No", AppraisalNo);
+                    EmployeeAppraisalKRAs.SetRange("Not Applicable", false);
                     if EmployeeAppraisalKRAs.FindSet then begin
                         repeat
                             EmployeeAppraisalKRAs.CalcFields("Total Weigth");
@@ -72,13 +75,17 @@ codeunit 52203428 "Appraisal Status Change"
                     EmployeeAppraisalKRAs.SetFilter(KRA, '<>%1', '');
                     if not EmployeeAppraisalKRAs.FindFirst() then
                         Error('You cannot submit blank objectives');
-
+                    HumanResourcesSetup.Get;
+                    Deadline := (CalcDate(HumanResourcesSetup."Sup One Target Setting Period", DT2Date(AppraisalHeader."Objective Submition")));
                     if Employee.Get(AppraisalHeader."Supervisor No") then begin
                         Recepient.Add(Employee."Company E-Mail");
                         Subject := 'Goal Setting Approval';
                         Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Employee Name") +
                               ' has sent their appraisal goal setting for approval. <br>Kindly follow the Link below to approve: <br>' +
-                              Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                              Format(ApprovalURL) + ' <br>';
+                        if Deadline <> 0D then
+                            Body += 'Please note that the deadline for this approval is ' + IanSoftFactory.FormatDateWithOrdinal(Deadline) + '. <br><br>';
+                        Body += IanSoftFactory.GetHRMailFooter(true);
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
                     end;
                     if Employee.Get(AppraisalHeader."Employee No") then begin
@@ -154,6 +161,8 @@ codeunit 52203428 "Appraisal Status Change"
         Recepient: list of [Text];
         Body: Text;
         Subject: Text;
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Deadline: Date;
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
@@ -169,12 +178,16 @@ codeunit 52203428 "Appraisal Status Change"
                     if EmployeesHR.Get(AppraisalHeader."Supervisor Two") then begin
 
                         Recepient.Add(EmployeesHR."Company E-Mail");
-
+                        HumanResourcesSetup.Get;
+                        Deadline := (CalcDate(HumanResourcesSetup."Sup Two Target Setting Period",DT2Date(AppraisalHeader."Objective Line Approval")));
 
                         Subject := 'Goal Setting Approval';
                         Body := 'Dear ' + Format(AppraisalHeader."Supervisor[2] Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor Name") +
                               ' has sent appraisal goal setting belonging to ' + Format(AppraisalHeader."Employee Name") + ' for further approval. <br>Kindly follow the Link below to approve: <br>' +
-                              Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                              Format(ApprovalURL) + ' <br><br>';
+                              if Deadline <> 0D then
+                            Body +=  'Please note that the deadline for this approval is ' + IanSoftFactory.FormatDateWithOrdinal(Deadline) + '. <br><br>' ;
+                            Body += IanSoftFactory.GetHRMailFooter(true);
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
                     end;
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
@@ -599,6 +612,8 @@ codeunit 52203428 "Appraisal Status Change"
         Recepient: list of [Text];
         Body: Text;
         Subject: Text;
+        HumanResourcesSetup: Record "Human Resources Setup";
+        Deadline: Date;
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
@@ -620,26 +635,32 @@ codeunit 52203428 "Appraisal Status Change"
                             Subject := 'Probation Appraisal';
                             Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Employee Name") +
                                 ' has sent their probation appraisal for approval. <br>Kindly follow the Link below to approve: <br>' +
-                                Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                Format(ApprovalURL) + ' <br>';
                         end;
                         if AppraisalHeader."Is Perfomance Improvement" then begin
                             Subject := 'Perfomance Improvement Appraisal';
                             Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Employee Name") +
                                 ' has sent their Perfomance appraisal for approval. <br>Kindly follow the Link below to approve: <br>' +
-                                Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                Format(ApprovalURL) + ' <br><br>';
                         end;
                         if AppraisalHeader."Is Short Term" then begin
                             Subject := 'Short term appraisal';
                             Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Employee Name") +
-                                ' has sent their short term appraisal for approval. <br>Kindly follow the Link below to approve: <br>' +
-                                Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                ' has sent their short term appraisal for approval. <br>' +
+                                Format(ApprovalURL) + ' <br>';
+     
                         end;
                         if AppraisalHeader."Is Long Term" then begin
                             Subject := 'End Year Appraisal Approval';
                             Body := 'Dear ' + Format(AppraisalHeader."Supervisor Name") + ' <br><br>' + Format(AppraisalHeader."Employee Name") +
                                   ' has sent their End Year appraisal for approval. <br>Kindly follow the Link below to approve: <br>' +
-                                  Format(ApprovalURL) + ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                  Format(ApprovalURL) + '<br>';
+                                                         HumanResourcesSetup.Get;
+                            Deadline := (CalcDate(HumanResourcesSetup."Sup One Appraisal Period",DT2Date(AppraisalHeader."End Year Submition")));
+                            if Deadline <> 0D then
+                                Body += 'Please note that the deadline for this approval is ' + IanSoftFactory.FormatDateWithOrdinal(Deadline) + '. <br><br>';
                         end;
+                        Body += IanSoftFactory.GetHRMailFooter(true);
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
                     end;
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
@@ -657,20 +678,25 @@ codeunit 52203428 "Appraisal Status Change"
                             Subject := 'Perfomance Improvement Appraisal';
                             Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' +
                                 ' You have successfully submitted your perfomance improvement appraisal to ' + Format(AppraisalHeader."Supervisor Name") +
-                                ' for assesment <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                ' for assesment <br>';
                         end;
                         if AppraisalHeader."Is Short Term" then begin
                             Subject := 'Short term appraisal';
                             Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' +
                                 ' You have successfully submitted your appraisal to ' + Format(AppraisalHeader."Supervisor Name") +
-                                ' for assesment <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                ' for assesment <br>';
                         end;
                         if AppraisalHeader."Is Long Term" then begin
                             Subject := 'End Year Appraisal Approval';
                             Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' +
                                   ' You have successfully submitted your appraisal to ' + Format(AppraisalHeader."Supervisor Name") +
-                                  ' for assesment <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
+                                  ' for assesment <br>';
+                                                         HumanResourcesSetup.Get;
+                            Deadline := (CalcDate(HumanResourcesSetup."Sup One Appraisal Period",DT2Date(AppraisalHeader."End Year Submition")));
+                            if Deadline <> 0D then
+                                Body += 'Please note that the deadline for this approval is ' + IanSoftFactory.FormatDateWithOrdinal(Deadline) + '. <br><br>';
                         end;
+                        Body += IanSoftFactory.GetHRMailFooter(true);
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
                     end;
                 end;
@@ -900,6 +926,7 @@ codeunit 52203428 "Appraisal Status Change"
             IanCheckCalenderDates(AppraisalHeader, false, false, true, IanSoftFactory.IanIsWebServiceUser(UserId));
             IanOnBeforeSendAppraisalToSupervisor(AppraisalHeader, false, false);
             AppraisalHeader."EY Appraisal Status" := AppraisalHeader."EY Appraisal Status"::"Agreement Level";
+            AppraisalHeader."EY Submission for Agreement" := CurrentDateTime();
             if AppraisalHeader.Modify(true) then begin
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
@@ -1041,8 +1068,11 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetRange(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.TestField("Appraisee Self Rating");
-                        EmployeeAppraisalKPIs.TestField("Employee Comments");
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                            EmployeeAppraisalKPIs.TestField("Appraisee Self Rating");
+                            EmployeeAppraisalKPIs.TestField("Employee Comments");
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
             end;
@@ -1081,10 +1111,14 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Employee Comments" = '' then
                             Error('Comment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
             end;
@@ -1098,10 +1132,13 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
-                            Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
-                        if EmployeeAppraisalKPIs."Employee Comments" = '' then
-                            Error('Comments must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                            if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
+                                Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                            if EmployeeAppraisalKPIs."Employee Comments" = '' then
+                                Error('Comments must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
 
@@ -1124,12 +1161,15 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Appraiser Rating" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."End Year Supervisor Comments" = '' then
                             Error('C must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."End Year Supervisor Comments" = '' then
                             Error('Supervisor comments must have a value for KPI %1', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
             end;
@@ -1143,10 +1183,13 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Employee Comments" = '' then
                             Error('Comments must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
 
@@ -1174,14 +1217,17 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Assesment" = '' then
                             Error('Assesment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Comments" = ' ' then
                             Error('Comment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
-                        // if IsToOverview then
-                        //     EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
+                            // if IsToOverview then
+                            //     EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
                 EmployeeAppraisalBehaviour.Reset();
@@ -1206,14 +1252,17 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Assesment" = '' then
                             Error('Assesment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Comments" = ' ' then
                             Error('Comment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
-                        // if IsToOverview then
-                        //     EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
+                            // if IsToOverview then
+                            //     EmployeeAppraisalKPIs.TestField("Mid Year Agreement", true);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
                 EmployeeAppraisalBehaviour.Reset();
@@ -1237,15 +1286,18 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Appraiser Rating" = '' then
                             Error('Assesment must have a value forKRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."End Year Supervisor Comments" = ' ' then
                             Error('Comment must have a value forKRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
-                        // if IsToOverview then
-                        //     if not EmployeeAppraisalKPIs.Agree then
-                        //         Error('The employee has disagreed on KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                            // if IsToOverview then
+                            //     if not EmployeeAppraisalKPIs.Agree then
+                            //         Error('The employee has disagreed on KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
                 EmployeeAppraisalBehaviour.Reset();
@@ -1273,12 +1325,15 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                             Error('Assesment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Employee Comments" = '' then
                             Error('Comment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
 
@@ -1303,10 +1358,13 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Assesment" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Comments" = '' then
                             Error('Comments must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
             end;
@@ -1318,10 +1376,13 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
+                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
+                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Assesment" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Comments" = '' then
                             Error('Comments must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
+                        end;
                     until EmployeeAppraisalKPIs.Next = 0;
                 end;
             end;

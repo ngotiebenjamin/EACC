@@ -7,7 +7,7 @@ table 52203768 "Strategic Objectives"
     {
         field(1; "Strategic Objective Code"; Code[50])
         {
-            Caption = 'Strategic Objective Code';
+            Caption = 'Strategic Plan Code';
         }
         field(2; "Entry No."; Integer)
         {

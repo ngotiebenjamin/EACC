@@ -512,6 +512,22 @@ table 52203432 "Appraisal Header"
         {
             Caption ='GS Supervisor Two Rejection Comment';
         }
+         field(88; "EY Submission for Agreement"; DateTime)
+        {
+            
+        }
+        field(89; "MY Submission for Agreement"; DateTime)
+        {
+            
+        }
+        field(90;"Employee Agreement Date"; DateTime)
+        {
+            Caption ='Employee Agreement Date';
+        }
+        field(91;"Agreement Comments"; Text[250])
+        {
+            Caption ='Agreement Comments';
+        }
     }
 
     keys

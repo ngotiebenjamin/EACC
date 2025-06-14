@@ -107,8 +107,11 @@ page 52203765 "Payroll List"
                 var
                     Text000: Label '@1@@@@@@@@@@@@@@@@@@@@@';
                     IsSecondary: Boolean;
+                    LessThanAThird: Boolean;
+                    AthirdCount: Integer;
+                    Emp: Record Employee;
                 begin
-
+AthirdCount := 0;
           PayrollPeriods.Reset;
                     PayrollPeriods.SetRange(PayrollPeriods.Closed, false);
                     if PayrollPeriods.Find('-') then begin
@@ -134,7 +137,7 @@ page 52203765 "Payroll List"
                     if PayrollEmployeeP9TaxInfo.FindSet then
                         PayrollEmployeeP9TaxInfo.DeleteAll;
 
-                    if PRSalaryCard.Get(Rec."No.") then begin
+                   // if PRSalaryCard.Get(Rec."No.") then begin
                         Employee.Reset;
                         Employee.SetFilter("Employee Status", '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
                         Employee.SetFilter("Nature Of Employment", '<>%1', Employee."Nature Of Employment"::board);
@@ -150,14 +153,20 @@ page 52203765 "Payroll List"
                                     ProcessPayroll.fnProcesspayroll(Employee."No.", Employee."Employment Date"
                                     , PRSalaryCard."Basic Pay", PRSalaryCard."Pays PAYE", PRSalaryCard."Pays NSSF", PRSalaryCard."Pays SHIF"
                                     , SelectedPeriod, SelectedPeriod, '', '', Employee."Termination Date", true,
-                                    Employee."Global Dimension 1 Code", PRSalaryCard."Insurance Certificate?", IsSecondary);
-                                end else begin
-
+                                    Employee."Global Dimension 1 Code", PRSalaryCard."Insurance Certificate?", IsSecondary,LessThanAThird);
+                                    if LessThanAThird then
+                                        AthirdCount += 1;
                                 end;
                             until Employee.Next = 0;
                             ProgressWindow.Close;
                         end;
                         Commit;
+                    //end;
+                    if AthirdCount > 0 then begin
+                        Emp.Reset();
+                        Emp.SetRange("Pay Period Filter", SelectedPeriod);
+                        Emp.SetRange("Employee Status", Employee."Employee Status"::Active);
+                        Report.Run(Report::"Less than a third", true, false, Emp);
                     end;
                     Commit;
                     //END;
@@ -218,6 +227,8 @@ page 52203765 "Payroll List"
                 var
                     Text000: Label '@1@@@@@@@@@@@@@@@@@@@@@';
                     IsSecondary: Boolean;
+                    LessThanAThird: Boolean;
+                    Emp: Record Employee;
                 begin
                     
                     PayrollPeriods.Reset;
@@ -255,14 +266,22 @@ page 52203765 "Payroll List"
                                     ProcessPayroll.fnProcesspayroll(Employee."No.", Employee."Employment Date"
                                     , PRSalaryCard."Basic Pay", PRSalaryCard."Pays PAYE", PRSalaryCard."Pays NSSF", PRSalaryCard."Pays SHIF"
                                     , SelectedPeriod, SelectedPeriod, '', '', Employee."Termination Date", true,
-                                    Employee."Global Dimension 1 Code", PRSalaryCard."Insurance Certificate?", IsSecondary);
+                                    Employee."Global Dimension 1 Code", PRSalaryCard."Insurance Certificate?", IsSecondary,LessThanAThird);
                                 end else begin
 
                                 end;
                             until Employee.Next = 0;
                             ProgressWindow.Close;
                         end;
+                        
                         Commit;
+                        if LessThanAThird then begin
+                            Emp.Reset();
+                            Emp.SetRange("Pay Period Filter", SelectedPeriod);
+                            Emp.SetRange("Employee Status", Employee."Employee Status"::Active);
+                            Emp.SetRange("No.", Rec."No.");
+                            Report.Run(Report::"Less than a third", true, false, Emp);
+                        end;
                     end;                    
                 end;
             }

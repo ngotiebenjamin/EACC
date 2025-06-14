@@ -1409,7 +1409,11 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71051; "Basic Pay"; Decimal)
         {
-            CalcFormula = lookup("Payroll Salary Card"."Basic Pay" where("Employee Code" = field("No.")));
+           // CalcFormula = lookup("Payroll Salary Card"."Basic Pay" where("Employee Code" = field("No.")));
+             CalcFormula = sum("Payroll Period Transaction".Amount WHERE("Employee Code" = field("No.")
+                                                                      , "Transaction Code" = filter('BPAY')
+                                                                      , "Payroll Period" = field("Pay Period Filter")
+                                                                      ));
             FieldClass = FlowField;
         }
         field(71052; "Gross Pay"; Decimal)

@@ -62,6 +62,11 @@ page 52203645 "Interview Member Entries"
                     //ShowCaption = false;
                    // Visible = false;
                 }
+                field("Line No";Rec."Line No")
+                {
+                    Applicationarea = all;
+                  
+                }
             }
         }
     }

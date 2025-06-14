@@ -1,7 +1,7 @@
 page 52203938 "Departmental KRAs"
 {
     ApplicationArea = All;
-    Caption = 'Departmental KRAs';
+    Caption = 'Departmental Key Result Areas';
     PageType = List;
     SourceTable = "KRA List";
     PopulateAllFields = true;
@@ -15,15 +15,18 @@ page 52203938 "Departmental KRAs"
                   field("Appraisal Calendar";Rec."Appraisal Calendar")
                 {
                     Applicationarea = all;
+                    Editable = false;
                 }
                
                 field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                 {
                     Applicationarea = all;
+                    Editable = false;
                 }
                 field(Department; Rec.Department)
                 {
                     Applicationarea = all;
+                    Editable = false;
                 }
                 field("KRA Description"; Rec."KRA Description")
                 {

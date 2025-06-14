@@ -38,6 +38,11 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         {
             TableRelation = Employee."No." WHERE("Employee Status" = const(Active));
         }
+        field(70008;"Appraisal Calendar"; Code[40])
+        {
+            TableRelation = "Appraisal Calender"."Calendar Code";
+            FieldClass = FlowFilter;
+        }
         // field(70007; "No. of Employees"; Integer)
         // {
         //     FieldClass = FlowField;
@@ -49,5 +54,13 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
             ToolTip = 'Indicates whether the dimension value is deactivated.';
         }
        
+    }
+    keys
+    {
+        key(Key10;"Dimension 1 Link Code")
+        {
+
+        }
+        
     }
 }

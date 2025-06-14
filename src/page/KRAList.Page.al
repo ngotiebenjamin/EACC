@@ -4,6 +4,8 @@ page 52203667 "KRA List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "KRA List";
+    Caption = 'Key Result Areas';
+    PopulateAllFields = true;
 
     layout
     {
@@ -14,6 +16,7 @@ page 52203667 "KRA List"
                  field("Entry No"; Rec."Entry No")
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("Appraisal Calendar";Rec."Appraisal Calendar")
                 {
@@ -27,7 +30,6 @@ page 52203667 "KRA List"
                 field(Department; Rec.Department)
                 {
                     Applicationarea = all;
-                    Visible =false;
                 }
                 field("KRA Description"; Rec."KRA Description")
                 {

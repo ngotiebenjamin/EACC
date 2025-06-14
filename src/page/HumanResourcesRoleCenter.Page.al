@@ -1251,6 +1251,11 @@ page 52203621 "HR Role Center"
                         Caption = 'Appraisal list';
                         RunObject = Report "Appraisal List";
                     }
+                    action("Appraisal  Report")
+                    {
+                        ApplicationArea = All;
+                        RunObject = Report "Appraisal  Report";
+                    }
                     action("Performance history")
                     {
                         ApplicationArea = all;
@@ -1591,10 +1596,7 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Less than a third';
-
-
-                        RunObject = report "Create EFT File";
-                        
+                        RunObject = report "Less than a third"; 
                     }
                     action("Gratuity Report")
                     {

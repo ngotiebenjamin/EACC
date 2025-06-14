@@ -11,6 +11,10 @@ page 52203615 "Hr Notification Setup"
         {
             group(General)
             {
+                field("Target Setting Reminder";Rec."Target Setting Reminder")
+                {
+                    Applicationarea = all;
+                }
                 field("Probation Dismisal"; Rec."Probation Dismisal")
                 {
                     Applicationarea = all;

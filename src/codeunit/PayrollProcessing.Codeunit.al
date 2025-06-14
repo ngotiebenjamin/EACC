@@ -183,7 +183,7 @@ codeunit 52203476 "Payroll Processing"
     end;
 
     [Scope('Onprem')]
-    procedure fnProcesspayroll(strEmpCode: Code[20]; dtDOE: Date; curBasicPay: Decimal; blnPaysPaye: Boolean; blnPaysNssf: Boolean; blnPaysNhif: Boolean; SelectedPeriod: Date; dtOpenPeriod: Date; Membership: Text[30]; ReferenceNo: Text[30]; dtTermination: Date; blnGetsPAYERelief: Boolean; Dept: Code[20]; blnInsuranceCertificate: Boolean; blnsIsSecondaryEmployee: Boolean)
+    procedure fnProcesspayroll(strEmpCode: Code[20]; dtDOE: Date; curBasicPay: Decimal; blnPaysPaye: Boolean; blnPaysNssf: Boolean; blnPaysNhif: Boolean; SelectedPeriod: Date; dtOpenPeriod: Date; Membership: Text[30]; ReferenceNo: Text[30]; dtTermination: Date; blnGetsPAYERelief: Boolean; Dept: Code[20]; blnInsuranceCertificate: Boolean; blnsIsSecondaryEmployee: Boolean;var LessThanAThird:Boolean)
     var
         strTableName: Text[50];
         curTransAmount: Decimal;
@@ -1266,7 +1266,7 @@ codeunit 52203476 "Payroll Processing"
 
         fnUpdateP9Table(strEmpCode, curBasicPay, curTotAllowances, 0, 0, curDefinedContrib, curOOI, curGrossPay, curTaxablePay, curTaxCharged,
                         curInsuranceReliefAmount, curReliefPersonal, curPAYE, curNSSF, curSHIF, curTotalDeductions, curNetPay, SelectedPeriod);
-        CheckAthirdRule(strEmpCode, SelectedPeriod, curGrossPay, curNetPay);
+       LessThanAThird:= LessthanathirdRule(strEmpCode, SelectedPeriod, curBasicPay, curNetPay);
 
     end;
 
@@ -3294,13 +3294,15 @@ codeunit 52203476 "Payroll Processing"
         end;
         end;
 
-    Procedure CheckAthirdRule(EmpNo: Code[20]; PayrollPeriod: Date; GrossPay: Decimal; NetPay: Decimal)
+    Procedure LessthanathirdRule(EmpNo: Code[20]; PayrollPeriod: Date; GrossPay: Decimal; NetPay: Decimal):Boolean
     var
         Emp: Record Employee;
     begin
         Emp.Get(EmpNo);
         if NetPay < ((1 / 3) * GrossPay) then
-            error('The total deductions for employee %1[%3] in the payroll period %2 exceeds 2/3 of the gross pay. Please review the deductions and normalize. Gross Pay [%4] : Net Pay [%5]', Emp.FullName(), PayrollPeriod, EmpNo, GrossPay, NetPay);
+           exit(true)
+        else
+           exit(false);
     end;
 
     Procedure RemoveEmployeeAllowancesPerDimension(EmpNo: Code[20]; PayrollPeriod: Date)
