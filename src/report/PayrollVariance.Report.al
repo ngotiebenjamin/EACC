@@ -3,7 +3,7 @@ report 52203561 "Payroll Variance"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Payroll Variance.rdlc';
+    RDLCLayout = './ssrs/Payroll Variance.rdl';
 
     dataset
     {
@@ -38,40 +38,34 @@ report 52203561 "Payroll Variance"
             column(PercentageVariance; "Percentage Variance")
             {
             }
-            column(CompanyName; CompanyInformation.Name)
+           column(CompanyPicture; CompanyInfo.Picture)
             {
-            }
-            column(CompanyAddress; CompanyInformation.Address)
-            {
-            }
-            column(CompanyCity; CompanyInformation.City)
-            {
-            }
-            column(CompanyPhoneNo; CompanyInformation."Phone No.")
-            {
-            }
-            column(CompanyPicture; CompanyInformation.Picture)
-            {
-            }
-            column(CompanyPostCode; CompanyInformation."Post Code")
-            {
-            }
-            column(CompanyFaxNo; CompanyInformation."Fax No.")
-            {
-            }
-            column(CompanyWedAddress; CompanyInformation."E-Mail")
-            {
-            }
-            column(CompanyPhoneNo2; CompanyInformation."Phone No. 2")
-            {
-            }
-            column(CompanyCounty; CompanyInformation.County)
-            {
-            }
-            column(CompanyEmail; CompanyInformation."E-Mail")
-            {
-            }
 
+            }
+            column(CompanyAddress1; CompanyAddr[1])
+            {
+            }
+            column(CompanyAddress2; CompanyAddr[2])
+            {
+            }
+            column(CompanyAddress3; CompanyAddr[3])
+            {
+            }
+            column(CompanyAddress4; CompanyAddr[4])
+            {
+            }
+            column(CompanyAddress5; CompanyAddr[5])
+            {
+            }
+            column(CompanyAddress6; CompanyAddr[6])
+            {
+            }
+            column(CompanyAddress7; CompanyAddr[7])
+            {
+            }
+            column(CompanyAddress8; CompanyAddr[8])
+            {
+            }
             trigger OnAfterGetRecord()
             begin
                 Variance := 0;
@@ -122,8 +116,7 @@ report 52203561 "Payroll Variance"
 
             trigger OnPreDataItem()
             begin
-                CompanyInformation.Get;
-                CompanyInformation.CalcFields(Picture);
+              
             end;
         }
     }
@@ -159,12 +152,34 @@ report 52203561 "Payroll Variance"
     {
     }
 
-    trigger OnPreReport()
+     trigger OnPreReport()
     begin
-        if PeriodFilter = 0D then Error('Please specify period filter');
+        if PeriodFilter = 0D then Error('Please Specify the payroll period');
+        PeriodName := Format(PeriodFilter, 0, '<Month Text>') + ' ' + Format(Date2DMY(PeriodFilter, 3));
+        ;
+        if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
     end;
-
-    var
+    trigger OnInitReport()
+    begin
+          PayrollPeriods.Reset();
+            PayrollPeriods.SetCurrentKey("Start Date");
+            PayrollPeriods.SetRange(Closed, false);
+            if PayrollPeriods.FindFirst() then 
+                PeriodFilter:= PayrollPeriods."Start Date";
+    end;
+        var
+        CompanyInfo: Record "Company Information";
+        ResponsibilityCenter: Record "Responsibility Center";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
+         PeriodName: Text;
+        PayrollPeriods: Record "Payroll Periods";
         PRPeriodTrans: Record "Payroll Period Transaction";
         PeriodFilter: Date;
         Amount: Decimal;

@@ -3,35 +3,39 @@ report 52203562 "Pension Report"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Pension Report.rdlc';
+    RDLCLayout = './ssrs/Pension Report.rdl';
 
     dataset
     {
         dataitem(Employee; Employee)
         {
             RequestFilterFields = "No.";
-            column(CompanyName; CompanyInformation.Name)
+            column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
             {
             }
-            column(CompanyPicture; CompanyInformation.Picture)
+            column(CompanyAddress2; CompanyAddr[2])
             {
             }
-            column(CompanyAddress; CompanyInformation.Address)
+            column(CompanyAddress3; CompanyAddr[3])
             {
             }
-            column(CompanyPhone; CompanyInformation."Phone No.")
+            column(CompanyAddress4; CompanyAddr[4])
             {
             }
-            column(CompanyLocation; CompanyInformation.Location)
+            column(CompanyAddress5; CompanyAddr[5])
             {
             }
-            column(CompanyEmail; CompanyInformation."E-Mail")
+            column(CompanyAddress6; CompanyAddr[6])
             {
             }
-            column(CompanyWebsite; CompanyInformation."E-Mail")
+            column(CompanyAddress7; CompanyAddr[7])
             {
             }
-            column(CompanyPostCode; CompanyInformation."Post Code")
+            column(CompanyAddress8; CompanyAddr[8])
             {
             }
             column(KRANumber_Employee; Employee."KRA Number")
@@ -55,7 +59,15 @@ report 52203562 "Pension Report"
             column(TotalAllowances; TotalAllowances)
             {
             }
-            column(BasicPay; BasicPay)
+            column(BasicPay; "Basic Pay")
+            {
+            }
+
+            column(Employment_Date; EmpDate)
+            {
+
+            }
+            column(Birth_Date; "Birth Date")
             {
             }
             column(PayrollPeriod; PayrollPeriod)
@@ -73,6 +85,9 @@ report 52203562 "Pension Report"
             column(NetPay; NetPay)
             {
             }
+            column(NSSF_No;"NSSF Number")
+            {
+            }
             column(EmployeeAmount; NSSFEmployeeAmount)
             {
             }
@@ -88,8 +103,14 @@ report 52203562 "Pension Report"
                 if not IncludeInactiveEmployees then
                     Employee.SetFilter("Employee Status", '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
                 SNo += 1;
-                EmpName := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
-                BasicPay := 0;
+                EmpName := FullName();
+                EmpDate := Employee."Employment Date";
+                Emp.Reset();
+                Emp.SetCurrentKey("Employment Date");
+                Emp.SetRange("National ID", Employee."National ID");
+                if Emp.FindFirst() then
+                    EmpDate := Emp."Employment Date";
+                CalcFields("Basic Pay", "Net Pay", "Gross Pay");
                 TotalAllowances := 0;
                 Paye := 0;
                 Pension := 0;
@@ -97,18 +118,26 @@ report 52203562 "Pension Report"
                 NetPay := 0;
                 NSSFEmployeeAmount := 0;
                 NSSFEmployerAmount := 0;
-                PrPeriodTrans.Reset();
-                PrPeriodTrans.SetRange("Employee Code", Employee."No.");
-                PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
-                if PrPeriodTrans.FindSet then
+                PayrollTransactionCode.Reset();
+                PayrollTransactionCode.SetRange("coop parameters", PayrollTransactionCode."coop parameters"::"NSSF");
+                if PayrollTransactionCode.FindSet() then begin
                     repeat
-                        if PayrollTransactionCode.Get(PrPeriodTrans."Transaction Code") then begin
-                            if (PayrollTransactionCode."Special Transactions" in [PayrollTransactionCode."Special Transactions"::"Defined Contribution"]) and not (
-                            PrPeriodTrans."Transaction Code" in ['NSSFVC0', 'NSSFVC01']) then begin
-                                NSSFEmployeeAmount := PrPeriodTrans.Amount;
-                            end;
+                        PrPeriodTrans.Reset();
+                        PrPeriodTrans.SetRange("Employee Code", Employee."No.");
+                        PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
+                        PrPeriodTrans.SetRange("Transaction Code", PayrollTransactionCode."Transaction Code");
+                        if PrPeriodTrans.FindFirst() then begin
+                            if PayrollTransactionCode.Statutory then
+                                NSSFEmployeeAmount += PrPeriodTrans.Amount
+                            else
+                                VoluntaryAmount += PrPeriodTrans.Amount;
                         end;
-                    until PrPeriodTrans.Next = 0;
+                        if PayrollEmployerTransaction.Get(Employee."No.", PayrollTransactionCode."Transaction Code", PayrollPeriod) then begin
+                            if PayrollTransactionCode.Statutory then
+                                NSSFEmployerAmount += PayrollEmployerTransaction.Amount;
+                        end;
+                    until PayrollTransactionCode.Next() = 0;
+                end;
 
                 if NSSFEmployeeAmount = 0 then
                     CurrReport.Skip;
@@ -116,10 +145,9 @@ report 52203562 "Pension Report"
 
             trigger OnPreDataItem()
             begin
-                CompanyInformation.Get;
-                CompanyInformation.CalcFields(Picture);
                 if PayrollPeriod = 0D then
                     Error('You must specify the payroll period');
+                SetRange("Pay Period Filter", PayrollPeriod);
             end;
         }
     }
@@ -143,10 +171,6 @@ report 52203562 "Pension Report"
                 }
             }
         }
-
-        actions
-        {
-        }
     }
 
     labels
@@ -155,8 +179,22 @@ report 52203562 "Pension Report"
 
     trigger OnPreReport()
     begin
-        CompanyInfo.Get;
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
+        PeriodName := Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3));
+        ;
+        if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
+    end;
+     trigger OnInitReport()
+    begin
+          PayrollPeriods.Reset();
+            PayrollPeriods.SetCurrentKey("Start Date");
+            PayrollPeriods.SetRange(Closed, false);
+            if PayrollPeriods.FindFirst() then 
+                PayrollPeriod:= PayrollPeriods."Start Date";
     end;
 
     var
@@ -181,5 +219,14 @@ report 52203562 "Pension Report"
         VoluntaryPension: Decimal;
         IncludeInactiveEmployees: Boolean;
         PayrollTransactionCode: Record "Payroll Transaction Code";
+        VoluntaryAmount: Decimal;
+        EmpDate: Date;
+        Emp: Record Employee;
+        ResponsibilityCenter: Record "Responsibility Center";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
+        
 }
 

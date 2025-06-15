@@ -171,6 +171,14 @@ report 52203527 "SHIF Report"
             FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
         end;
     end;
+    trigger OnInitReport()
+    begin
+        PayrollPeriods.Reset();
+            PayrollPeriods.SetCurrentKey("Start Date");
+            PayrollPeriods.SetRange(Closed, false);
+            if PayrollPeriods.FindFirst() then 
+                PayrollPeriod:= PayrollPeriods."Start Date";
+    end;
 
     var
         CompanyInfo: Record "Company Information";

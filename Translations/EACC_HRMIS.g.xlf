@@ -29903,6 +29903,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Bank Remmitance - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2003186575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Detailed Variance Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Detailed Variance - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 165880641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Earnings &amp; Deductions</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30017,6 +30022,11 @@
           <source>Pension Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Pension Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 1661251372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Per Item Listing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Per Item Listing - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 583401398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>SHIF Report</source>
@@ -35578,6 +35588,61 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Shortlisting Report - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2003186575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Detailed Variance Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 2820589166 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to hide the details of the transactions.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control HideDetails - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 2820589166 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hide Details</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control HideDetails - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the payroll period for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 477982176 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the previous payroll period for comparison.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control PreviousPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 477982176 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Previous Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control PreviousPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 1702099299 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the transaction code for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control TransactionCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 1702099299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control TransactionCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 2488568158 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of transaction to be included in the report.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control TransType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2003186575 - Control 2488568158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Detailed Variance - Control TransType - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2334721956 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Due Diligence Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -36337,6 +36402,41 @@
           <source>Payroll Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Pension Report - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Per Item Listing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the payroll period for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Control 1702099299 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the transaction code for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Control TransactionCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Control 1702099299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Control TransactionCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Control 2488568158 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of transaction to be included in the report.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Control TransType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1661251372 - Control 2488568158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Per Item Listing - Control TransType - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3386507883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processing Only Report</source>

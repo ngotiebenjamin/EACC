@@ -1481,6 +1481,12 @@ page 52203621 "HR Role Center"
                         Caption = 'Earnings & Deductions';
                         RunObject = report EarningsDeductions;
                     }
+                    action("Per Item Listing")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Per Item Listing';
+                        RunObject = report "Per Item Listing";
+                    }
 
                     action("Payroll Deductions Report")
                     {
@@ -1627,17 +1633,20 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Variance Report';
-
-
                         RunObject = report "Payroll Variance";
+                    }
+                    action("Detailed Variance")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Detailed Variance Report';
+                        RunObject = report "Detailed Variance";
                         
                     }
                     action("Get Detailed Variance")
                     {
+                        Visible = false;
                         ApplicationArea = all;
                         Caption = 'Get Detailed Variance';
-
-
                         RunObject = report "Get Detailed Variance";
                         
                     }
