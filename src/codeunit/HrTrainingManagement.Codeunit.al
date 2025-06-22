@@ -1824,6 +1824,7 @@ codeunit 52203471 "Hr Training Management"
             repeat
                 TrainingPlanLine.Status := TrainingPlanLine.Status::Approved;
                 TrainingPlanLine.Modify(true);
+                ApplyTrainingFromTrainingPlan(TrainingPlanLine);
                 PlanLineCount += 1;
             until TrainingPlanLine.Next = 0;
         end;

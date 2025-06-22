@@ -68,7 +68,7 @@ table 52203481 "Employee Appraisal KPIs"
                 EmployeeAppraisalKRAs.SetAutoCalcFields("Agreed Rating");
                 EmployeeAppraisalKRAs.Reset();
                 EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal No");
-                EmployeeAppraisalKRAs.SetRange("Not Applicable", false);
+                EmployeeAppraisalKRAs.SetRange(Applicable, true);
                 if EmployeeAppraisalKRAs.FindSet then begin
                     repeat
                         EmployeeAppraisalKRAs.CalcFields("Agreed Rating");
@@ -181,7 +181,7 @@ table 52203481 "Employee Appraisal KPIs"
                 EmployeeAppraisalKRAs.SetAutoCalcFields("Mid Year Score");
                 EmployeeAppraisalKRAs.Reset();
                 EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal No");
-                EmployeeAppraisalKRAs.SetRange("Not Applicable", false);
+                EmployeeAppraisalKRAs.SetRange(Applicable, false);
                 if EmployeeAppraisalKRAs.FindSet then begin
                     repeat
                         TotalOverallRating += EmployeeAppraisalKRAs."Mid Year Score";
@@ -239,7 +239,7 @@ table 52203481 "Employee Appraisal KPIs"
                 EmployeeAppraisalKPIs.SETRANGE("Employee No",Rec."Employee No");
                 EmployeeAppraisalKPIs.SETRANGE("KRA Line No",Rec."KRA Line No");
                 EmployeeAppraisalKPIs.SetFilter("Line No",'<>%1',Rec."Line No");
-                //EmployeeAppraisalKPIs.SetRange("Not Applicable",false);
+                //EmployeeAppraisalKPIs.SetRange(Applicable,false);
                 IF EmployeeAppraisalKPIs.FINDSET() THEN
                  BEGIN
                  repeat
@@ -371,11 +371,11 @@ table 52203481 "Employee Appraisal KPIs"
         {
            
         }
-        field(38;"Not Applicable";Boolean)
+        field(38;Applicable;Boolean)
         {
             Caption = 'Not Applicable';
            FieldClass = FlowField;
-            CalcFormula = lookup("Employee Appraisal KRAs"."Not Applicable" where ("Appraisal No" = field("Appraisal No"), "Line No" = field("KRA Line No")));
+            CalcFormula = lookup("Employee Appraisal KRAs".Applicable where ("Appraisal No" = field("Appraisal No"), "Line No" = field("KRA Line No")));
         }
     }
 

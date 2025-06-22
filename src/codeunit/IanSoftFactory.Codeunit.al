@@ -2349,7 +2349,28 @@ codeunit 52203472 IanSoftFactory
         else
             Error('There is no budget for the date %1', BudgetDate);
     end;
-        
+    
 
+    Procedure ConvertTextToCamelCase(InputText: Text): Text;
+    var
+    CamelCaseText: Text;
+                Words: array[5] of Text;
+                ListWordText: List of [Text];
+                i: Integer;
+                Word: Text;
+                begin
+                    Clear(ListWordText);
+                ListWordText.Add(InputText); // Add the input text to the list
+                ListWordText := InputText.Split(' '); // Or other delimiters
+
+                CamelCaseText := '';
+                foreach Word in ListWordText do begin
+                    if Word <> '' then begin
+                        if CopyStr(Word, 1, 1) <> '(' then
+                            CamelCaseText += UpperCase(CopyStr(Word, 1, 1)) + LowerCase(CopyStr(Word, 2)) + ' ';
+                    end;
+                end;
+                exit(CamelCaseText);
+                end;
 }
 

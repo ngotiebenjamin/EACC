@@ -200,7 +200,8 @@ page 52203675 "Leave Application Header"
                part("Attached Documents"; "Document Attachment Factbox")
             {
                 ApplicationArea = All;
-                SubPageLink = "Table ID" = CONST(52203602),
+                SubPageLink = "Table ID" = CONST(Database::"leave Application"),
+                "Document Type" = const("Leave Application"),
                               "No." = FIELD("Application No");
             }
             systempart(Control1900383207; Links)

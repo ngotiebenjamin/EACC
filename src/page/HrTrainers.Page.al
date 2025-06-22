@@ -1,10 +1,10 @@
 page 52203619 "Hr Trainers"
 {
-    CardPageID = "Hr Trainers Card";
-    DeleteAllowed = false;
-    Editable = false;
-    InsertAllowed = false;
-    ModifyAllowed = false;
+    //CardPageID = "Hr Trainers Card";
+    // DeleteAllowed = false;
+    // Editable = false;
+    // InsertAllowed = false;
+    // ModifyAllowed = false;
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;

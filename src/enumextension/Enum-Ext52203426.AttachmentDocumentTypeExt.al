@@ -45,5 +45,17 @@ enumextension 52203426 "Attachment Document Type Ext" extends "Attachment Docume
     {
         Caption = 'Staff Claim';
     }
+    value(52203435;"Training Need")
+    {
+        Caption = 'Training Need';
+    }
+    value(52203436; "Training Application")
+    {
+        Caption = 'Training Request';
+    }
+    value(52203437;"Leave Application")
+    {
+
+    }
 
 }

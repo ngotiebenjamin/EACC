@@ -183,7 +183,7 @@ table 52203612 "leave Recall"
         field(57; "Leave Code"; Code[20])
         {
             
-            InitValue = 'ANNUAL';
+            InitValue = 'AL';
             TableRelation = "Leave Types".Code;
 
             trigger OnValidate()

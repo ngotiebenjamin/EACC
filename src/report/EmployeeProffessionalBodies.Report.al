@@ -77,7 +77,7 @@ report 52203469 "Employee Proffessional Bodies"
                 column(LineNo_EmployeeProffesionalBodies; "Employee Proffesional Bodies"."Line No.")
                 {
                 }
-                column(BodyCode_EmployeeProffesionalBodies; "Employee Proffesional Bodies"."Body Code")
+                column(BodyCode_EmployeeProffesionalBodies; "Employee Proffesional Bodies"."Membership Body")
                 {
                 }
                 column(FromDate_EmployeeProffesionalBodies; "Employee Proffesional Bodies"."From Date")
@@ -95,7 +95,7 @@ report 52203469 "Employee Proffessional Bodies"
                 column(Comment_EmployeeProffesionalBodies; "Employee Proffesional Bodies".Comment)
                 {
                 }
-                column(MembershipNumber_EmployeeProffesionalBodies; "Employee Proffesional Bodies"."Membership Number")
+                column(MembershipNumber_EmployeeProffesionalBodies; "Employee Proffesional Bodies"."Membership No")
                 {
                 }
 

@@ -30,10 +30,16 @@ page 52203667 "KRA List"
                 field(Department; Rec.Department)
                 {
                     Applicationarea = all;
+                    Visible = false;
                 }
                 field("KRA Description"; Rec."KRA Description")
                 {
                     Applicationarea = all;
+                }
+                field(Weight;Rec.Weight)
+                {
+                    Applicationarea = all;
+                    ToolTip = 'Weight of the Key Result Area';
                 }
             }
         }

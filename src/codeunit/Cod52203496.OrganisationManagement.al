@@ -137,8 +137,7 @@ codeunit 52203496 "Organisation Management"
             Supervisors[2]:= GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
             if Supervisors[1] = GetUserId(EmpNo) then begin
                 Supervisors[1] := GetDimensionHead(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
-                DimensionValueb.Get(GeneralLedgerSetup."Shortcut Dimension 1 Code", DimensionValue."Dimension 1 Link Code");
-                Supervisors[2]:= GetDimensionHead(GlobalDimension1Code, DimensionValueb.Code);
+                Supervisors[2] := GetExecutiveHead();
             end;
             exit(Supervisors);
         end;
@@ -915,4 +914,83 @@ codeunit 52203496 "Organisation Management"
         exit(Res);
     end;
 
+    Procedure ChangeManagers(DimensionCode: Code[20]; DimensionValue: Code[20]; CurrHead: Code[20]; NewHead: Code[20])
+    var
+        AppraisalHeader: Record "Appraisal Header";
+        AppraisalHeaderb: Record "Appraisal Header";
+        Emp: Record Employee;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        GeneralLedgerSetup.Get();
+        Emp.Reset();
+        if GeneralLedgerSetup."Shortcut Dimension 1 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 1 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 2 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 2 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 3 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 3 Code", DimensionValue);
+        Emp.SetRange(Status, Emp.Status::Active);
+        Emp.SetRange("Manager No.", CurrHead);
+        if Emp.FindSet() then begin
+            repeat
+                Emp.Validate("Manager No.", NewHead);
+                Emp.Modify();
+            until Emp.Next() = 0;
+        end;
+
+        Emp.Reset();
+        if GeneralLedgerSetup."Shortcut Dimension 1 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 1 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 2 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 2 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 3 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 3 Code", DimensionValue);
+        Emp.SetRange(Status, Emp.Status::Active);
+        Emp.SetRange("Supervisor Two", CurrHead);
+        if Emp.FindSet() then begin
+            repeat
+                Emp.Validate("Supervisor Two", NewHead);
+                Emp.Modify();
+            until Emp.Next() = 0;
+        end;
+
+        AppraisalHeader.Reset();
+        AppraisalHeader.SetRange("Goal Setting Status", AppraisalHeader."Goal Setting Status"::New);
+        AppraisalHeader.SetRange("Supervisor No", CurrHead);
+        if AppraisalHeader.FindSet() then begin
+            repeat
+                AppraisalHeader.Validate("Supervisor No", NewHead);
+                AppraisalHeader.Modify();
+            until AppraisalHeader.Next() = 0;
+        end;
+        AppraisalHeaderb.Reset();
+        AppraisalHeaderb.Setfilter("Goal Setting Status", '%1|%2', AppraisalHeaderb."Goal Setting Status"::New, AppraisalHeaderb."Goal Setting Status"::"Supervisor Level");
+        AppraisalHeaderb.SetRange("Supervisor Two", CurrHead);
+        if AppraisalHeaderb.FindSet() then begin
+            repeat
+                AppraisalHeaderb.Validate("Supervisor Two", NewHead);
+                AppraisalHeaderb.Modify();
+            until AppraisalHeaderb.Next() = 0;
+        end;
+
+        AppraisalHeader.Reset();
+        AppraisalHeader.SetRange("EY Appraisal Status", AppraisalHeader."EY Appraisal Status"::"Appraisee Level");
+        AppraisalHeader.SetRange("Supervisor No", CurrHead);
+        if AppraisalHeader.FindSet() then begin
+            repeat
+                AppraisalHeader.Validate("Supervisor No", NewHead);
+                AppraisalHeader.Modify();
+            until AppraisalHeader.Next() = 0;
+        end;
+        AppraisalHeaderb.Reset();
+        AppraisalHeaderb.Setfilter("EY Appraisal Status", '%1|%2|%3', AppraisalHeaderb."EY Appraisal Status"::"Appraisee Level", AppraisalHeaderb."EY Appraisal Status"::"Supervisor Level", AppraisalHeaderb."EY Appraisal Status"::"Agreement Level");
+        AppraisalHeaderb.SetRange("Supervisor Two", CurrHead);
+        if AppraisalHeaderb.FindSet() then begin
+            repeat
+                AppraisalHeaderb.Validate("Supervisor Two", NewHead);
+                AppraisalHeaderb.Modify();
+            until AppraisalHeaderb.Next() = 0;
+        end;
+
+    end;
 }

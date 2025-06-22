@@ -6,7 +6,7 @@ page 52203905 "Approved Job Requisitions"
     PageType = list;
     UsageCategory = Lists;
     SourceTable = "Job Requisition";
-    SourceTableView = WHERE(Status = filter(Advertised|Approved|"Non Responsive"));
+    SourceTableView = WHERE(Status = filter(Advertised|Approved|"Non Responsive"|Closed));
     Editable = false;
     DeleteAllowed = false;
 

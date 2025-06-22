@@ -38,6 +38,17 @@ page 52203501 "Dimension Values C"
                     StyleExpr = Emphasize;
                     ToolTip = 'Specifies a descriptive name for the dimension value.';
                 }
+                field("Headed By";Rec."Headed By")
+                {
+                    ApplicationArea = Dimensions;
+                    ToolTip = 'Specifies the employee who is responsible for the dimension value.';
+                }
+                field("Headed By Name"; Rec."Headed By Name")
+                {
+                    Caption ='Name';
+                    ApplicationArea = Dimensions;
+                    ToolTip = 'Specifies the name of the employee who is responsible for the dimension value.';
+                }
                 field("Global Dimension No."; Rec."Global Dimension No.")
                 {
                     ApplicationArea = all;

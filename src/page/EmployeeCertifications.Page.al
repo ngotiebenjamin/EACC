@@ -11,27 +11,65 @@ page 52203901 "Employee Certifications"
         {
             repeater("Certifications")
             {
-                field("Employee No"; Rec."Employee No")
+                field("Employee No.";Rec."Employee No.")
                 {
-                    ApplicationArea = All;
-                    Visible = isSoap;
+                    Applicationarea = all;
                 }
-                field("Entry No"; Rec."Entry No")
+                field("Qualification"; Rec.Qualification)
                 {
-                    ApplicationArea = all;
-                    Visible = isSoap;
+                    Caption = 'Qualification';
+                    Applicationarea = all;
                 }
-                field("Completion Date"; Rec."Completion Date")
+               
+                field("Professional Examiner"; Rec."Professional Examiner")
                 {
-                    ApplicationArea = all;
+                    Caption = 'Professional Examiner';
+                    Applicationarea = all;
                 }
-                field("Training Description"; Rec."Training Description")
+                field(Institution;Rec.Institution)
                 {
-                    ApplicationArea = all;
+                    Caption = 'Institution';
+                    Applicationarea = all;
                 }
-                field("Training Institution"; Rec."Training Institution")
+                field("Certificate No";Rec."Certificate No")
                 {
-                    ApplicationArea = all;
+                    Caption = 'Certificate No.';
+                    Applicationarea = all;
+                }
+                field("Date Attained"; Rec."Date Attained")
+                {
+                    Applicationarea = all;
+                }
+                field("From Date"; Rec."From Date")
+                {
+                    Applicationarea = all;
+                }
+                field("To Date"; Rec."To Date")
+                {
+                    Applicationarea = all;
+                }
+                field(Ongoing;Rec.Ongoing)
+                {
+                    Caption = 'Ongoing';
+                    Applicationarea = all;
+                }
+                field(Specialization; Rec.Specialization)
+                {
+                    Caption = 'Specialization';
+                    Applicationarea = all;
+                }
+                field("Attachement path"; Rec."Attachment path")
+                {
+                    Editable = false;
+                    Applicationarea = all;
+                    trigger OnDrillDown()
+                    begin
+                        Hyperlink(Rec."Attachment path");
+                    end;
+                }
+                field("Line No."; Rec."Line No.")
+                {
+                    Applicationarea = all;
                 }
             }
         }

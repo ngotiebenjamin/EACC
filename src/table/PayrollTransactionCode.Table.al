@@ -254,10 +254,9 @@ table 52203664 "Payroll Transaction Code"
         field(39003948; "Salary Recovery"; Boolean)
         {
         }
-        field(39003949; "P10 Allowance Type"; Option)
+        field(39003949; "P10 Allowance Type"; Enum "P10 Transaction Type")
         {
-            OptionCaption = ' ,House,Transport,Leave,Over Time,Directors Fee';
-            OptionMembers = " ",House,Transport,Leave,"Over Time","Directors Fee";
+     
         }
         field(39003950; "Subject To Suspension"; Boolean)
         {
@@ -379,9 +378,6 @@ table 52203664 "Payroll Transaction Code"
         }
         field(39003972; "P10 Transaction Type"; Enum "P10 Transaction Type")
         {
-
-        //    OptionMembers = " ",Basic,House,Transport,Leave,"Over Time","Directors Fee","Lump Sum Payment","Other Allowance","Non-Cash Benefit",Meals,"Health Insurance","Pension Contribution","Post Retirement Medical Scheme","Housing Levy","Mortgage Interest","Taxable Pay",PAYE,"Insurance Relief","Precalc Paye";
-        // OptionCaption = ' ,Basic,House,Transport,Leave,Over Time,Directors Fee,Lump Sum Payment,Other Allowance,Non-Cash Benefit,Meals,Health Insurance,Pension Contribution,Post Retirement Medical Scheme,Housing Levy,Mortgage Interest,Taxable Pay,PAYE,Insurance Relief,Precalc Paye';
         }
         field(3900973;"Applies To Secondary Employee"; Boolean)
         {

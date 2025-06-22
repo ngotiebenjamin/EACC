@@ -10,6 +10,8 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
         TrainingEvaluation: Record "Training Evaluation";
         ShortlistingCommittee: Record "ShortListing Committee";
         InterviewingCommittee: Record "Interviewing Committee";
+        TrainingNeed:Record "Training Need";
+        GroupTraining:Record "Group Training Header";
     begin
         case DocumentAttachment."Table ID" of
           
@@ -57,6 +59,18 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     if InterviewingCommittee.Get(DocumentAttachment."No.") then
                         RecRef.GetTable(InterviewingCommittee);
                 end;
+                Database::"Training Need":
+                begin
+                    RecRef.Open(DATABASE::"Training Need");
+                    if TrainingNeed.Get(DocumentAttachment."No.") then
+                        RecRef.GetTable(TrainingNeed);
+                end;
+                Database::"Group Training Header":
+                begin
+                    RecRef.Open(DATABASE::"Group Training Header");
+                    if GroupTraining.Get(DocumentAttachment."No.") then
+                        RecRef.GetTable(GroupTraining);
+                end;
         end;
     end;
 
@@ -83,9 +97,10 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                 end;
                 Database::"Training Application":
                 begin
-                       FieldRef := RecRef.Field(1);
+                    FieldRef := RecRef.Field(1);
                     RecNo := FieldRef.Value;
                     DocumentAttachment.SetRange("No.", RecNo);
+                    DocumentAttachment.SetRange("Document Type", Enum::"Attachment Document Type"::"Training Application");
                 end;
                 Database::"Training Evaluation":
                 begin
@@ -115,6 +130,20 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     FieldRef := RecRef.Field(5);
                     RequestType := FieldRef.Value;
                     DocumentAttachment.SetRange("Document Type", GetRequestHeaderDocumentType(RequestType));
+                end;
+                Database::"Training Need":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                    DocumentAttachment.SetRange("Document Type", Enum::"Attachment Document Type"::"Training Need");
+                end;
+                Database::"Group Training Header":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.SetRange("No.", RecNo);
+                    DocumentAttachment.SetRange("Document Type", Enum::"Attachment Document Type"::"Training Need");
                 end;
         end;
     end;
@@ -196,6 +225,20 @@ codeunit 52203491 "Document Attachment Mgmt Ext"
                     FieldRef := RecRef.Field(5);
                     RequestType := FieldRef.Value;
                     DocumentAttachment.Validate("Document Type", GetRequestHeaderDocumentType(RequestType));
+                end;
+                Database::"Training Need":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                    DocumentAttachment.Validate("Document Type", AttachmentDocumentType::"Training Need");
+                end;
+                Database::"Group Training Header":
+                begin
+                    FieldRef := RecRef.Field(1);
+                    RecNo := FieldRef.Value;
+                    DocumentAttachment.Validate("No.", RecNo);
+                    DocumentAttachment.Validate("Document Type", AttachmentDocumentType::"Training Need");
                 end;
         end;
     end;

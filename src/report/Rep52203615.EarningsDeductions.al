@@ -41,13 +41,6 @@ report 52203615 EarningsDeductions
             column(FullName;FullName)
             {
             }
-            column(OtherEarnings;OtherEarnings)
-            {
-         
-            }
-            column(OtherDeductions;OtherDeductions)
-            {
-            }
             column(KRA_Number;"KRA Number")
             {
             }
@@ -72,7 +65,7 @@ report 52203615 EarningsDeductions
             dataitem(Earnings;"Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
-                DataItemTableView =sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type"=const(Income),"Show in Summary"=const(true));
+                DataItemTableView =sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type"=const(Income));
                 DataItemLinkReference =Employee;
                 column(Earning_Transaction_Code;"Transaction Code")
                 {
@@ -93,7 +86,7 @@ report 52203615 EarningsDeductions
             dataitem(Deductions;"Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
-                DataItemTableView =sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type"=const(Deduction),"Show in Summary"=const(true));
+                DataItemTableView =sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type"=const(Deduction));
                 DataItemLinkReference =Employee;
                 column(Deduction_Transaction_Code;"Transaction Code")
                 {
@@ -116,32 +109,6 @@ report 52203615 EarningsDeductions
                 if "Basic Pay" <= 0 then
                 CurrReport.Skip();
                 SNo += 1;
-                OtherEarnings := 0;
-                OtherDeductions := 0;
-                PayrollPeriodTransaction.Reset();
-                PayrollPeriodTransaction.SetRange("Employee Code", Employee."No.");
-                PayrollPeriodTransaction.SetRange("Payroll Period", PayrollPeriod);
-                PayrollPeriodTransaction.SetRange("Transaction Type", PayrollPeriodTransaction."Transaction Type"::Income);
-                PayrollPeriodTransaction.SetRange("Show in Summary", false);
-                if PayrollPeriodTransaction.FindSet() then begin
-                    repeat
-                    if PayrollPeriodTransaction."Transaction Code" <> 'GPAY' then
-                    if PayrollPeriodTransaction."Transaction Code" <> 'NPAY'then
-                    if PayrollTransaction.Get(PayrollPeriodTransaction."Transaction Code") then
-                        OtherEarnings += PayrollPeriodTransaction.Amount;
-                    until PayrollPeriodTransaction.Next() = 0;
-                end;
-                PayrollPeriodTransactionB.Reset();
-                PayrollPeriodTransactionB.SetRange("Employee Code", Employee."No.");
-                PayrollPeriodTransactionB.SetRange("Payroll Period", PayrollPeriod);
-                PayrollPeriodTransactionB.SetRange("Transaction Type", PayrollPeriodTransactionB."Transaction Type"::Deduction);
-                PayrollPeriodTransactionB.SetRange("Show in Summary", false);
-                if PayrollPeriodTransactionB.FindSet() then begin
-                    repeat
-                    if PayrollTransaction.Get(PayrollPeriodTransactionB."Transaction Code") then
-                        OtherDeductions += PayrollPeriodTransactionB.Amount;
-                    until PayrollPeriodTransactionB.Next() = 0;
-                end;
                 if PayrollPeriodTransactionB.Get("No.",'TOT-DED',Date2DMY(PayrollPeriod,2),Date2DMY(PayrollPeriod,3),'','') then begin
                     TotalDeductions := PayrollPeriodTransactionB.Amount;
                 end else begin
@@ -204,8 +171,6 @@ report 52203615 EarningsDeductions
         PayrollTransaction: Record "Payroll Transaction Code";
         PeriodName: Text;
         PayrollPeriod: Date;
-        OtherEarnings: Decimal;
-        OtherDeductions: Decimal;
         TotalDeductions: Decimal;
         SNo: Integer;
 }

@@ -274,6 +274,7 @@ codeunit 52203434 "Close Leave Period"
         LeaveTypes.Get(LeaveType);
         Emp.Reset();
         Emp.SetRange(Status, Emp.Status::Active);
+        Emp.Setfilter("No.",'<>%1','2015151');
         if Emp.FindSet() then begin
             Name := StrSubstNo('%1 for %2 %3', LeaveType, LeaveCalendar, EMp.FullName());
             Window.Open('Assigning #1#################################################################');

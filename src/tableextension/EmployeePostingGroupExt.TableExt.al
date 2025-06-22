@@ -50,6 +50,22 @@ tableextension 52203428 "Employee Posting Group Ext" extends "Employee Posting G
         {
             Caption = 'Terms of Employment';
         }
+        field(50010;Description;Text[100])
+        {
+            Caption = 'Description';
+          
+        }
 
+    }
+     fieldgroups
+    {
+        addlast(DropDown;Code,Description)
+        {
+
+        }
+        addlast(Brick;Code,Description)
+        {
+           
+        }
     }
 }

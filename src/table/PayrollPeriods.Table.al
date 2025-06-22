@@ -85,6 +85,14 @@ table 52203661 "Payroll Periods"
 
     fieldgroups
     {
+        fieldgroup(Brick;"Period Name","Start Date")
+        {
+
+        }
+        fieldgroup(DropDown;"Period Name","Start Date")
+        {
+            
+        }
     }
 }
 

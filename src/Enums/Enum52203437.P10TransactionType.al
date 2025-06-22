@@ -102,6 +102,10 @@ enum 52203437 "P10 Transaction Type"
     {
         Caption = 'Personal Relief';
     }
+    value(25;"Car Benefit")
+    {
+        Caption = 'Car Benefit';
+    }
     
    
 }

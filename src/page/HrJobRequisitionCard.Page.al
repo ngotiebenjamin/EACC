@@ -105,6 +105,10 @@ page 52203593 "Hr Job Requisition Card"
                 {
                     Applicationarea = all;
                 }
+                field("Closing Time"; Rec."Closing Time")
+                {
+                    Applicationarea = all;
+                }
                 field("Reporting Date"; Rec."Reporting Date")
                 {
                     Applicationarea = all;

@@ -204,8 +204,20 @@ page 52203873 "Training Application Card"
                 ApplicationArea = All;
                 Caption = 'Attachments';
                 SubPageLink = "Table ID" = const(Database::"Training Application"),
+                "Document Type" = const("Training Application"),
                               "No." = field("Application No");
             }
+             systempart(Control1900383207; Links)
+            {
+                ApplicationArea = all;
+              
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = all;
+                Visible = true;
+            }
+
         }
     }
 

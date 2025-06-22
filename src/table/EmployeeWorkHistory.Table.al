@@ -40,9 +40,9 @@ table 52203520 "Employee Work History"
                     Error('You cannot select a future date');
             end;
         }
-        field(7; "Work Done"; Text[100])
+        field(7; "Job Description"; Text[200])
         {
-            Caption = 'Description';
+            Caption = 'Responsibility';
         }
         field(8; "Institution/Company"; Text[100])
         {
@@ -64,24 +64,37 @@ table 52203520 "Employee Work History"
         }
         field(13; "Position Held"; Text[200])
         {
-            DataClassification = CustomerContent;
+            
         }
-        field(14; "Key Experience"; Text[200])
+        field(14;"Job Responsibility"; Text[250])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(15; "Salary on Leaving"; Decimal)
         {
-            DataClassification = CustomerContent;
+            
         }
         field(16; "Reason For Leaving"; Text[200])
         {
-            DataClassification = CustomerContent;
+            
         }
         field(17; Comments; Text[200])
         {
-            DataClassification = CustomerContent;
+            
         }
+        field(18; "Sector"; Text[50])
+        {
+            Caption = 'Sector';
+        }
+        field(19; "Currently Working Here"; Boolean)
+        {
+          
+        }
+        field(20;"Allowed To Contact Employer"; Boolean)
+        {
+            Caption = 'Allowed To Contact Employer';
+        }
+
     }
 
     keys

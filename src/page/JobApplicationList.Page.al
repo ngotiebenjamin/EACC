@@ -25,7 +25,11 @@ page 52203659 "Job Application List"
                 {
                     Applicationarea = all;
                 }
-                field("E-Mail";Rec."E-Mail")
+                field("Reference No"; Rec."Reference No")
+                {
+                    Applicationarea = all;
+                }
+                field(Position;Rec.Position)
                 {
                     Applicationarea = all;
                 }
@@ -33,6 +37,11 @@ page 52203659 "Job Application List"
                 {
                     Applicationarea = all;
                 }
+                field("E-Mail";Rec."E-Mail")
+                {
+                    Applicationarea = all;
+                }
+                
                 field("Profile No"; Rec."Profile No")
                 {
                     Applicationarea = all;
@@ -41,8 +50,9 @@ page 52203659 "Job Application List"
                 {
                     Applicationarea = all;
                 }
-                field(Qualifications; QualificationDetails)
+                field(Qualifications; Rec.QualificationDetails)
                 {
+                    Visible = false;
                     Applicationarea = all;
                 }
             }
@@ -54,7 +64,6 @@ page 52203659 "Job Application List"
       
     }
 
-    var
-        QualificationDetails: Text;
+   
 }
 

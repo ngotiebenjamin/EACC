@@ -647,6 +647,13 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                 ApplicationArea = all;
                 Image = Translations;
                 RunObject = Page "Employee Certifications";
+                RunPageLink = "Employee No." = FIELD("No.");
+            }
+            action("Referees")
+            {
+                ApplicationArea = all;
+                Image = ReferenceData;
+                RunObject = Page "Employee Referees";
                 RunPageLink = "Employee No" = FIELD("No.");
             }
             action("Trainings")

@@ -97,6 +97,16 @@ report 52203487 "Generate P10 File"
         OverTimeAllowance: Decimal;
         DirectorsFeeAllowance: Decimal;
         LeaveAllowance: Decimal;
+    trigger OnInitReport()
+    var
+        PayrollPeriods: Record "Payroll Periods";
+     begin
+        PayrollPeriods.Reset();
+        PayrollPeriods.SetCurrentKey("Start Date");
+        PayrollPeriods.SetRange(Closed, false);
+        if PayrollPeriods.FindFirst() then 
+            PayrollPeriod := PayrollPeriods."Start Date";
+    end;
 
     local procedure IanGetEmpName(EmpCode: Code[20]): Text
     var

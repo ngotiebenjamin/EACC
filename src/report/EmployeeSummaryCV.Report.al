@@ -113,7 +113,7 @@ report 52203477 "Employee Summary CV"
                 column(ToDate_EmployeeWorkHistory; "Employee Work History"."To Date")
                 {
                 }
-                column(WorkDone_EmployeeWorkHistory; "Employee Work History"."Work Done")
+                column(WorkDone_EmployeeWorkHistory; "Employee Work History"."Job Responsibility")
                 {
                 }
                 column(InstitutionCompany_EmployeeWorkHistory; "Employee Work History"."Institution/Company")
@@ -128,7 +128,7 @@ report 52203477 "Employee Summary CV"
                 column(PositionHeld_EmployeeWorkHistory; "Employee Work History"."Position Held")
                 {
                 }
-                column(KeyExperience_EmployeeWorkHistory; "Employee Work History"."Key Experience")
+                column(KeyExperience_EmployeeWorkHistory; "Employee Work History"."Job Responsibility")
                 {
                 }
                 column(SalaryonLeaving_EmployeeWorkHistory; "Employee Work History"."Salary on Leaving")

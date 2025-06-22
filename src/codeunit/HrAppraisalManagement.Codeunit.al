@@ -42,7 +42,7 @@ codeunit 52203454 "Hr Appraisal Management"
         Employee.SetFilter("Employee Status", '=%1', Employee."Employee Status"::Active);
         Employee.SetRange("Probation Status", Employee."Probation Status"::Confirmed);
         Employee.Setfilter("Manager No.",'<>%1','');
-       // Employee.SetRange("Long Term", true);
+
         if Employee.FindSet then begin
             All := Employee.Count;
             Current := 0;
@@ -297,7 +297,9 @@ codeunit 52203454 "Hr Appraisal Management"
                     EmployeeAppraisalKRAs.KRA := StrategicObjectives."Strategic Objective";
                     EmployeeAppraisalKRAs."Appraisal No" := AppraisalCode;
                     EmployeeAppraisalKRAs."Employee No" := EmployeeCode;
+                    EmployeeAppraisalKRAs."Maximum Weight" := StrategicObjectives."Weight";
                     EmployeeAppraisalKRAs.Validate("Employee No");
+                    EmployeeAppraisalKRAs.Applicable := true;
                     EmployeeAppraisalKRAs.Insert;
                 end;
                 until StrategicObjectives.Next = 0;
@@ -335,7 +337,9 @@ codeunit 52203454 "Hr Appraisal Management"
                     EmployeeAppraisalKRAs.KRA := KRAList."KRA Description";
                     EmployeeAppraisalKRAs."Appraisal No" := AppraisalCode;
                     EmployeeAppraisalKRAs."Employee No" := EmployeeCode;
+                    EmployeeAppraisalKRAs."Maximum Weight" := KRAList.Weight;
                     EmployeeAppraisalKRAs.Validate("Employee No");
+                    EmployeeAppraisalKRAs.Applicable := true;
                     EmployeeAppraisalKRAs.Insert;
                 end;
             until KRAList.Next = 0;
@@ -988,7 +992,7 @@ codeunit 52203454 "Hr Appraisal Management"
         CurrentEmpAppraisalKRAs.Reset();
         CurrentEmpAppraisalKRAs.SetRange("Employee No", PrevAppraisalHeader."Employee No");
         CurrentEmpAppraisalKRAs.SetRange("Appraisal No", PrevAppraisalHeader."Appraisal No");
-        CurrentEmpAppraisalKRAs.SetRange("Not Applicable", false);
+        CurrentEmpAppraisalKRAs.SetRange(Applicable, true);
         if CurrentEmpAppraisalKRAs.FindSet() then begin
             repeat
                 NewEmpAppraisalKRAs.Init();
@@ -998,6 +1002,7 @@ codeunit 52203454 "Hr Appraisal Management"
                 NewEmpAppraisalKRAs.KRA := CurrentEmpAppraisalKRAs.KRA;
                 NewEmpAppraisalKRAs."Perfomance Level" := CurrentEmpAppraisalKRAs."Perfomance Level";
                 NewEmpAppraisalKRAs."Perfomance Comment" := CurrentEmpAppraisalKRAs."Perfomance Comment";
+                NewEmpAppraisalKRAs.Applicable := true;
                 if NewEmpAppraisalKRAs.Insert() then
                     CopyKPIs(CurrentEmpAppraisalKRAs, NewAppraisalHeader);
             until CurrentEmpAppraisalKRAs.Next() = 0;

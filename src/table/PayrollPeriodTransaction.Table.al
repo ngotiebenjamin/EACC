@@ -76,6 +76,19 @@ table 52203662 "Payroll Period Transaction"
         field(19; "GL Account"; Code[20])
         {
             TableRelation = "G/L Account";
+            ValidateTableRelation =false;
+            trigger OnValidate()
+            var
+            GLAccount: Record "G/L Account";
+
+            begin
+                if Not GLAccount.Get("GL Account") then begin
+                    GLAccount.Init();
+                    GLAccount."No." := "GL Account";
+                    GLAccount.Insert();
+                end;
+
+            end;
         }
         field(20; "Company Deduction"; Boolean)
         {
@@ -212,10 +225,10 @@ table 52203662 "Payroll Period Transaction"
         field(39003906; "Post To Journal"; Boolean)
         {
         }
-        field(39003907; "P10 Allowance Type"; Option)
+        field(39003907; "P10 Allowance Type";Enum "P10 Transaction Type")
         {
-            OptionCaption = ' ,House,Transport,Leave,Over Time,Directors Fee';
-            OptionMembers = " ",House,Transport,Leave,"Over Time","Directors Fee";
+            // OptionCaption = ' ,House,Transport,Leave,Over Time,Directors Fee';
+            // OptionMembers = " ",House,Transport,Leave,"Over Time","Directors Fee";
         }
         field(39003908; "Payment Held"; Boolean)
         {
@@ -340,12 +353,12 @@ table 52203662 "Payroll Period Transaction"
 
     trigger OnRename()
     begin
-        PRPayrollPeriods.Reset();
-        if PRPayrollPeriods.Get("Payroll Period") then begin
-            if PRPayrollPeriods.Closed = true then begin
-                Error(Text001, 'RENAME', "Payroll Period");
-            end;
-        end;
+        // PRPayrollPeriods.Reset();
+        // if PRPayrollPeriods.Get("Payroll Period") then begin
+        //     if PRPayrollPeriods.Closed = true then begin
+        //         Error(Text001, 'RENAME', "Payroll Period");
+        //     end;
+        // end;
     end;
 
     var

@@ -585,7 +585,7 @@ codeunit 52203476 "Payroll Processing"
             curDefinedContrib := curNSSF; //(curNSSF + curPensionStaff + curNonTaxable) - curMorgageReliefAmount
             curTransAmount := curDefinedContrib;
             //error('%1',curTransAmount);
-            strTransDescription := 'Defined Contributions';
+            strTransDescription := 'Contribution Benefit';
             TGroup := 'TAX CALCULATIONS';
             TGroupOrder := 6;
             TSubGroupOrder := 1;
@@ -962,9 +962,9 @@ codeunit 52203476 "Payroll Processing"
             PAYETransaction.findfirst();
             if curPAYE < 0 then curTransAmount := 0;
             strTransDescription := PAYETransaction."Transaction Name";
-            TGroup := 'STATUTORIES';
-            TGroupOrder := 7;
-            TSubGroupOrder := 3;
+            TGroup := 'DEDUCTION';
+            TGroupOrder := 8;
+            TSubGroupOrder := 0;
             fnUpdatePeriodTrans(strEmpCode, PAYETransaction."Transaction Code", TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
              curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
              TaxAccount, JournalPostAs::Credit, JournalPostingType::"G/L Account", '', CoopParameters::none, true, PostInGlobal::ERP, TransactionType::Deduction, true,P10TransactionType::"PAYE");

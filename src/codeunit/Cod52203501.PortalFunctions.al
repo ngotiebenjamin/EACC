@@ -508,6 +508,25 @@ var
         exit('Success');
     end;
 
+    local Procedure GetDocumentTypeFromRecId(RecId: RecordId): Enum "Attachment Document Type"
+    var
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+    begin
+        RecRef := RecId.GetRecord;
+        FieldRef := RecRef.Field(1);
+        case RecRef.Number of
+            Database::"Training Need":
+                exit(Enum::"Attachment Document Type"::"Training Need");
+            Database::"Training Application":
+                exit(Enum::"Attachment Document Type"::"Training Application");
+            Database::"Leave Application":
+                exit(Enum::"Attachment Document Type"::"Leave Application");
+            Database::"Group Training Header":
+                exit(Enum::"Attachment Document Type"::"Training Need");
+        end;
+    end;
+
     Procedure RetrieveDocument(RecId: RecordId) ResponseMessage: BigText;
     var
         RecRef: RecordRef;
@@ -573,5 +592,21 @@ var
         exit(OrganisationMgt.GetLeaveApplications(Calendar, EmpNo));
     end;
 
+      procedure CalculateMonthlyPayment(LoanAmount: Decimal; InterestRate: Decimal; MonthsToPay: Integer)MonthlyPayment: Decimal
+    var
+        MonthlyRate: Decimal;
+        NumberOfPayments: Integer;
+        
+    begin
+        MonthlyRate := (InterestRate / 100 )/ 12;
+        NumberOfPayments := MonthsToPay;
 
+        if MonthlyRate = 0 then
+            MonthlyPayment := LoanAmount / NumberOfPayments
+        else
+            MonthlyPayment := LoanAmount * (MonthlyRate * Power(1 + MonthlyRate, NumberOfPayments)) /
+                              (Power(1 + MonthlyRate, NumberOfPayments) - 1);
+
+        exit(MonthlyPayment);
+    end;
 }

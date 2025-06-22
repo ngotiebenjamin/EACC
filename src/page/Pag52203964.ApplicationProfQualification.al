@@ -42,6 +42,11 @@ page 52203964 "Application Prof Qualification"
                     Caption = 'Specialization';
                     Applicationarea = all;
                 }
+                field("Certificate No.";Rec."Certificate No.")
+                {
+                    Caption = 'Certificate No.';
+                    Applicationarea = all;
+                }
                 field("Attachement path"; Rec."Attachment path")
                 {
                     Applicationarea = all;

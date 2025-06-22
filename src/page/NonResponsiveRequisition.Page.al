@@ -6,7 +6,7 @@ page 52203740 "Non Responsive Requisition"
     Applicationarea = all;
     SourceTable = "Job Requisition";
     SourceTableView = WHERE(Status = CONST("Non Responsive"));
-
+    DeleteAllowed = false;
     layout
     {
         area(content)
@@ -17,11 +17,19 @@ page 52203740 "Non Responsive Requisition"
                 {
                     Applicationarea = all;
                 }
+                field("Reference No"; Rec."Reference No")
+                {
+                    Applicationarea = all;
+                }
                 field("Job Id"; Rec."Job Id")
                 {
                     Applicationarea = all;
                 }
                 field("Job Description"; Rec."Job Description")
+                {
+                    Applicationarea = all;
+                }
+                 field(Position;Rec.Position)
                 {
                     Applicationarea = all;
                 }

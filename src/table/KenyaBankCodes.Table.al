@@ -8,11 +8,11 @@ table 52203591 "Kenya Bank Codes"
         field(1;"Bank Code";Code[10])
         {
 
-            trigger OnValidate()
-            begin
-                  if StrLen("Bank Code")<2 then
-                  "Bank Code":='0'+''+"Bank Code";
-            end;
+            // trigger OnValidate()
+            // begin
+            //       if StrLen("Bank Code")<2 then
+            //       "Bank Code":='0'+''+"Bank Code";
+            // end;
         }
         field(2;"Bank Name";Text[130])
         {

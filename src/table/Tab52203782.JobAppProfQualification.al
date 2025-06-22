@@ -69,6 +69,10 @@ table 52203782 "Job App Prof Qualification"
             Caption = 'Job Application No.';
           
         }
+        field(13;"Certificate No."; Code[20])
+        {
+            Caption = 'Certificate No.';
+        }
     }
     keys
     {

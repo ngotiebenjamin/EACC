@@ -563,7 +563,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false),
                                                                      "Leave Entry Type" = FILTER(<> Earned)));
             FieldClass = FlowField;
@@ -572,7 +572,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('MAT'),
+                                                                     "Leave Type" = CONST('ML'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }
@@ -588,7 +588,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('PAT'),
+                                                                     "Leave Type" = CONST('PT'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }
@@ -620,7 +620,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }
@@ -1004,7 +1004,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false),
                                                                      "Leave Action" = CONST(Reimbursement)));
             FieldClass = FlowField;
@@ -1013,7 +1013,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false),
                                                                      "Leave Action" = FILTER(Entitlement|"Opening Balance")));
             FieldClass = FlowField;
@@ -1022,7 +1022,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = - Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                       "Posting Date" = FIELD("Date Filter"),
-                                                                      "Leave Type" = CONST('ANNUAL'),
+                                                                      "Leave Type" = CONST('AL'),
                                                                       Closed = CONST(false),
                                                                       "Leave Action" = CONST(Application)));
             FieldClass = FlowField;
@@ -1374,7 +1374,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false),
                                                                      "Leave Entry Type" = FILTER(Earned)));
             FieldClass = FlowField;
@@ -1390,14 +1390,14 @@ tableextension 52203427 "Employee Ext" extends Employee
         }
         field(71049; "Branch Code"; Code[20])
         {
-            TableRelation = "Kenya Bank Branches"."Branch Code" where("Bank Code" = field("Bank Code"));
+            TableRelation = "Kenya Bank Branches"."Code" where("Bank Code" = field("Bank Code"));
             trigger OnValidate()
             var
                 Branches: Record "Kenya Bank Branches";
             begin
                 Branches.Reset();
                 Branches.SetRange("Bank Code", Rec."Bank Code");
-                Branches.SetRange("Branch Code", Rec."Branch Code");
+                Branches.SetRange("Code", Rec."Branch Code");
                 if Branches.FindFirst() then
                     "Branch Name" := Branches."Branch Name";
             end;
@@ -1474,7 +1474,7 @@ tableextension 52203427 "Employee Ext" extends Employee
             FieldClass = FlowField;
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false),
                                                                      "Leave Action"= FILTER("Balance Brought Forward")));
         }
@@ -1483,7 +1483,7 @@ tableextension 52203427 "Employee Ext" extends Employee
             FieldClass = FlowField;
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false),
                                                                      "Leave Action"= FILTER(Commutted)));
         }

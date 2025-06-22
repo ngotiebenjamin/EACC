@@ -17,6 +17,11 @@ table 52203768 "Strategic Objectives"
         {
             Caption = 'Strategic Objective';
         }
+        field(4; "Weight"; Decimal)
+        {
+            Caption = 'Weight';
+            ToolTip = 'Weight of the Strategic Objective';
+        }
     }
     keys
     {

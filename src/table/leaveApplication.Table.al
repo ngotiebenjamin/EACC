@@ -172,7 +172,7 @@ table 52203602 "leave Application"
         field(57; "Leave Code"; Code[20])
         {
             
-            InitValue = 'ANNUAL';
+            InitValue = 'AL';
             TableRelation = "Leave Types".Code;
 
             trigger OnValidate()

@@ -93,11 +93,68 @@ report 52203529 "NSSF Report"
             {
         
             }
+            dataitem("Payroll Period Transaction"; "Payroll Period Transaction")
+            {
+                DataItemLinkReference = Employee;
+                DataItemTableView = sorting("Employee Code", "Payroll Period", "Transaction Code");
+                DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
+                column(Transaction_Code; "Transaction Code")
+                {
+                }
+                column(Transaction_Name; "Transaction Name")
+                {
+
+                }
+                column(Amount; Amount)
+                {
+                }
+                trigger OnAfterGetRecord()
+                begin
+                    PayrollTransactionCode.Reset();
+                    PayrollTransactionCode.SetRange("Transaction Code", "Transaction Code");
+                    PayrollTransactionCode.SetRange(Statutory,true);
+                    PayrollTransactionCode.SetRange("coop parameters", PayrollTransactionCode."coop parameters"::"NSSF");
+                    if not PayrollTransactionCode.FindFirst() then
+                        CurrReport.Skip();
+                end;
+
+                trigger OnPreDataItem()
+                begin
+
+                end;
+            }
+            dataitem("Payroll Employer Transaction";"Payroll Employer Transaction")
+            {
+                DataItemLinkReference = Employee;
+                DataItemTableView = sorting("Employee Code", "Payroll Period", "Transaction Code");
+                DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
+                column(Transaction_CodeEmployer; "Transaction Code")
+                {
+                }
+                column(Transaction_NameEmployer; "Transaction Name")
+                {
+                }
+                column(AmountEmployer; Amount)
+                {
+                }
+                trigger OnAfterGetRecord()
+                begin
+                    PayrollTransactionCode.Reset();
+                    PayrollTransactionCode.SetRange("Transaction Code", "Payroll Employer Transaction"."Transaction Code");
+                    PayrollTransactionCode.SetRange(Statutory,true);
+                    PayrollTransactionCode.SetRange("coop parameters", PayrollTransactionCode."coop parameters"::"NSSF");
+                    if not PayrollTransactionCode.FindFirst() then
+                        CurrReport.Skip();
+                end;
+
+                trigger OnPreDataItem()
+                begin
+
+                end;
+            }
 
             trigger OnAfterGetRecord()
             begin
-
-                SNo += 1;
                 EmpName := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
                 BasicPay := 0;
                 TotalAllowances := 0;
@@ -132,6 +189,7 @@ report 52203529 "NSSF Report"
                 CalcFields("Gross Pay","Net Pay");
                 if NSSFEmployeeAmount = 0 then
                     CurrReport.Skip;
+                 SNo += 1;
             end;
 
             trigger OnPreDataItem()

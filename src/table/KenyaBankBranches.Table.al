@@ -23,10 +23,10 @@ table 52203590 "Kenya Bank Branches"
 
             trigger OnValidate()
             begin
-                if StrLen("Branch Code")=1 then
-                  "Branch Code":='00'+''+"Branch Code";
-                if StrLen("Branch Code")=2 then
-                  "Branch Code":='0'+''+"Branch Code";
+                // if StrLen("Branch Code")=1 then
+                //   "Branch Code":='00'+''+"Branch Code";
+                // if StrLen("Branch Code")=2 then
+                //   "Branch Code":='0'+''+"Branch Code";
                 Code:="Bank Code"+''+"Branch Code";
             end;
         }

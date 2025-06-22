@@ -20,14 +20,14 @@ table 52203512 "Employee Proffesional Bodies"
             AutoIncrement = true;
             Caption = 'Line No.';
         }
-        field(3; "Body Code"; Code[50])
+        field(3; "Membership Body"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
             TableRelation = "Professional Bodies".Code;
 
             trigger OnValidate()
             begin
-                if Prof.Get("Body Code") then
+                if Prof.Get("Membership Body") then
                     Name := Prof.Name;
             end;
         }
@@ -57,10 +57,42 @@ table 52203512 "Employee Proffesional Bodies"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(13; "Membership Number"; Code[50])
+        field(13; "Membership No"; Code[50])
         {
-            DataClassification = CustomerContent;
+            
         }
+        field(14;"Membership Category";Text[100])
+        {
+            Caption = 'Membership Category';
+           TableRelation= "Membership Body".Body;
+           ValidateTableRelation = false;
+
+            trigger OnValidate()
+            begin
+              
+            end;
+        }
+        field(15;"Renewal Frequency"; Text[50])
+        {
+            Caption = 'Renewal Frequency';
+      
+        }
+        field(16;"Renewal Cost"; Decimal)
+        {
+            Caption = 'Renewal Cost';
+            DecimalPlaces = 2;
+        }
+        field(17;"Document Link"; Text[200])
+        {
+            Caption = 'Document Link';
+            ExtendedDatatype = URL;
+
+            trigger OnValidate()
+            begin
+
+            end;
+        }
+
     }
 
     keys

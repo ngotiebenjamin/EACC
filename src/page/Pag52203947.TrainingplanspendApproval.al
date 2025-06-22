@@ -5,7 +5,7 @@ page 52203947 "Training plans pend Approval"
     PageType = List;
     SourceTable = "Training plan";
     CardPageId = "Training Plan Pending Approval";
-    SourceTableView = where("Approval Status" = filter(HR|CEO));
+   // SourceTableView = where("Approval Status" = filter(HR|CEO));
     Editable = false;
 
     

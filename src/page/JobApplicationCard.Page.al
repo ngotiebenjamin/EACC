@@ -60,6 +60,10 @@ page 52203658 "Job Application Card"
                 {
                     Applicationarea = all;
                 }
+                field("Reference No";Rec."Reference No")
+                {
+                    Applicationarea = all;
+                }
                 field("Profile No"; Rec."Profile No")
                 {
                     Applicationarea = all;

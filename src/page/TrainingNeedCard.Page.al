@@ -145,6 +145,29 @@ page 52203884 "Training Need Card"
                 UpdatePropagation = Both;
             }
         }
+          area(factboxes)
+        {
+            
+            part(Attachments; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = CONST(Database::"Training Need"),
+                "Document Type" = CONST("Training Need"),
+                              "No." = FIELD("Document No");
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = all;
+              
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = all;
+                Visible = true;
+            }
+
+        }
     }
 
     actions

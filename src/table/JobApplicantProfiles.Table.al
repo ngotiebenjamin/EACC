@@ -783,7 +783,7 @@ table 52203576 "Job Applicant Profiles"
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }
@@ -839,7 +839,7 @@ table 52203576 "Job Applicant Profiles"
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }

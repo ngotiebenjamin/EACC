@@ -32,6 +32,11 @@ page 52203938 "Departmental KRAs"
                 {
                     Applicationarea = all;
                 }
+                field(Weight;Rec.Weight)
+                {
+                    Applicationarea = all;
+                    ToolTip = 'Weight of the Key Result Area';
+                }
             }
         }
     }

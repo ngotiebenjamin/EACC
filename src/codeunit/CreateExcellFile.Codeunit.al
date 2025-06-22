@@ -42,7 +42,7 @@ codeunit 52203441 "Create Excell File"
         FnEnterCell(1, 7, 'Account Number', '', true);
     end;
 
-    local procedure FnEnterCell(RowNo: Integer; ColumnNo: Integer; CellValue: Text[250]; NumberFormat: Text[30]; Bold: Boolean)
+    procedure FnEnterCell(RowNo: Integer; ColumnNo: Integer; CellValue: Text[250]; NumberFormat: Text[30]; Bold: Boolean)
     begin
         TempExcelBuffer.Init;
         TempExcelBuffer.Validate("Row No.", RowNo);
@@ -182,14 +182,28 @@ codeunit 52203441 "Create Excell File"
             ProgressWindow.Close;
         end;
     end;
-
+    procedure Createsheet(SheetName: Text; FileName: Text)
+    var
+        Text001: Label 'GIFI';
+    begin
+        TempExcelBuffer.CreateNewBook(SheetName);
+        TempExcelBuffer.WriteSheet(FileName, CompanyName, UserId);
+    end;
+    Procedure CloseandOpenExcelFile(SheetName: Text; FileName: Text)
+    var
+        Text001: Label 'GIFI';
+        begin
+              TempExcelBuffer.CloseBook();
+        TempExcelBuffer.SetFriendlyFilename((FileName));
+        TempExcelBuffer.OpenExcel();
+        end;
     procedure FnCreateBookExcelFile(SheetName: Text; FileName: Text)
     var
         Text001: Label 'GIFI';
     begin
         //  TempExcelBuffer.CreateBookAndOpenExcel(FileName, SheetName, Text001, CompanyName, UserId);
-        TempExcelBuffer.CreateNewBook(FileName);
-        TempExcelBuffer.WriteSheet(SheetName, CompanyName, UserId);
+        TempExcelBuffer.CreateNewBook(SheetName);
+        TempExcelBuffer.WriteSheet(FileName, CompanyName, UserId);
         TempExcelBuffer.CloseBook();
         TempExcelBuffer.SetFriendlyFilename((FileName));
         TempExcelBuffer.OpenExcel();

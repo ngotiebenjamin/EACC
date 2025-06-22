@@ -4,7 +4,7 @@ page 52203770 "Payroll Transaction Code Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = "Payroll Transaction Code";
-    DataCaptionFields = "Transaction Name";
+    DataCaptionFields = "Transaction Code","Transaction Name";
     layout
     {
         area(content)

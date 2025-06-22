@@ -109,6 +109,7 @@ table 52203482 "Employee Appraisal KRAs"
                     EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal No");
                     EmployeeAppraisalKRAs.SetRange("Employee No", Rec."Employee No");
                     EmployeeAppraisalKRAs.SetFilter("Line No", '<>%1', Rec."Line No");
+                    EmployeeAppraisalKRAs.SetRange(Applicable, true);
                     if EmployeeAppraisalKRAs.FindSet then begin
                         EmployeeAppraisalKRAs.CalcSums("Maximum Weight");
                         if (EmployeeAppraisalKRAs."Maximum Weight" + Rec."Maximum Weight") > HumanResourcesSetup."KRA Percentage" then
@@ -130,7 +131,7 @@ table 52203482 "Employee Appraisal KRAs"
                                                                                 "Appraisal No" = FIELD("Appraisal No")));
             FieldClass = FlowField;
         }
-        field(23;"Not Applicable"; Boolean)
+        field(23;Applicable; Boolean)
         {
            
         }
@@ -159,6 +160,7 @@ table 52203482 "Employee Appraisal KRAs"
 
     trigger OnInsert()
     begin
+        Applicable := true;
         EmployeeAppraisalKRAs.Reset();
         EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal No");
         EmployeeAppraisalKRAs.SetRange("Employee No", Rec."Employee No");

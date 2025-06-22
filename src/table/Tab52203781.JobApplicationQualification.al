@@ -95,8 +95,21 @@ table 52203781 "Job Application Qualification"
         }
         field(17; "Academic Qualification"; Text[150])
         {
-            
+            ValidateTableRelation = false;
             TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD(Level));
+            trigger OnValidate()
+            begin
+                if Rec."Academic Qualification" <> '' then begin
+                    Qualification.Reset();
+                    Qualification.SetRange(Qualification, Rec."Academic Qualification");
+                    if not Qualification.FindFirst() then begin
+                        Qualification.Init();
+                        Qualification.Qualification := Rec."Academic Qualification";
+                        Qualification.Level := Rec.Level;
+                        Qualification.Insert(true);
+                    end;
+                end;
+            end;
         }
         field(18; "Professional Examiner"; Text[100])
         {
@@ -157,7 +170,7 @@ table 52203781 "Job Application Qualification"
 
     var
         Text000: Label 'You cannot delete employee qualification information if there are comments associated with it.';
-        Qualification: Record Qualification;
+        Qualification: Record "Academic Qualification";
         Employee: Record "Job Applications";
 }
 

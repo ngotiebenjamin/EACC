@@ -140,6 +140,29 @@ page 52203583 "Group Training Card"
             }
 
         }
+         area(factboxes)
+        {
+            
+            part(Attachments; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = CONST(Database::"Group Training Header"),
+                "Document Type" = CONST("Training Need"),
+                              "No." = FIELD("Group Training No");
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = all;
+              
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = all;
+                Visible = true;
+            }
+
+        }
     }
 
     actions

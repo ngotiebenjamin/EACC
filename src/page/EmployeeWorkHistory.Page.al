@@ -11,7 +11,11 @@ page 52203562 "Employee Work History"
         {
             repeater(Group)
             {
-                field("Work Done"; Rec."Work Done")
+                field("Position Held"; Rec."Position Held")
+                {
+                    Applicationarea = all;
+                }
+                field("Job Description";Rec."Job Description")
                 {
                     Applicationarea = all;
                 }
@@ -27,11 +31,7 @@ page 52203562 "Employee Work History"
                 {
                     Applicationarea = all;
                 }
-                field("Position Held"; Rec."Position Held")
-                {
-                    Applicationarea = all;
-                }
-                field("Key Experience"; Rec."Key Experience")
+                field("Job Responsibility";Rec."Job Responsibility")
                 {
                     Applicationarea = all;
                 }

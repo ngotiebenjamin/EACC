@@ -44,7 +44,7 @@ codeunit 52203428 "Appraisal Status Change"
                     EmployeeAppraisalKRAs.Reset();
                     EmployeeAppraisalKRAs.SetRange("Employee No", EmployeeNo);
                     EmployeeAppraisalKRAs.SetRange("Appraisal No", AppraisalNo);
-                    EmployeeAppraisalKRAs.SetRange("Not Applicable", false);
+                    EmployeeAppraisalKRAs.SetRange(Applicable, true);
                     if EmployeeAppraisalKRAs.FindSet then begin
                         repeat
                             EmployeeAppraisalKRAs.CalcFields("Total Weigth");
@@ -1068,8 +1068,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetRange(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                             EmployeeAppraisalKPIs.TestField("Appraisee Self Rating");
                             EmployeeAppraisalKPIs.TestField("Employee Comments");
                         end;
@@ -1083,6 +1083,7 @@ codeunit 52203428 "Appraisal Status Change"
             EmployeeAppraisalKRAs.Reset();
             EmployeeAppraisalKRAs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
             EmployeeAppraisalKRAs.SetRange("Employee No", AppraisalHeader."Employee No");
+            EmployeeAppraisalKRAs.SetRange(Applicable,false);
             if EmployeeAppraisalKRAs.FindSet then begin
                 HumanResourcesSetup.Get;
                 if AppraisalHeader."New Employee" then begin
@@ -1112,8 +1113,8 @@ codeunit 52203428 "Appraisal Status Change"
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
 
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Employee Comments" = '' then
@@ -1132,8 +1133,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                             if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                                 Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                             if EmployeeAppraisalKPIs."Employee Comments" = '' then
@@ -1150,8 +1151,8 @@ codeunit 52203428 "Appraisal Status Change"
                     repeat
                         if EmployeeAppraisalBehaviour."Self Rating" = '' then
                             Error('Assesment must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
-                        if EmployeeAppraisalBehaviour."Appraisee Remark" = '' then
-                            Error('Comments must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
+                        // if EmployeeAppraisalBehaviour."Appraisee Remark" = '' then
+                        //     Error('Comments must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
                     until EmployeeAppraisalBehaviour.Next = 0;
                 end;
             end;
@@ -1161,8 +1162,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetRange("Employee No", AppraisalHeader."Employee No");
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Appraiser Rating" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."End Year Supervisor Comments" = '' then
@@ -1183,8 +1184,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Employee Comments" = '' then
@@ -1201,8 +1202,8 @@ codeunit 52203428 "Appraisal Status Change"
                     repeat
                         if EmployeeAppraisalBehaviour."Self Rating" = '' then
                             Error('Assesment must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
-                        if EmployeeAppraisalBehaviour."Appraisee Remark" = '' then
-                            Error('Comments must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
+                        // if EmployeeAppraisalBehaviour."Appraisee Remark" = '' then
+                        //     Error('Comments must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
                     until EmployeeAppraisalBehaviour.Next = 0;
                 end;
             end;
@@ -1217,8 +1218,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Assesment" = '' then
                             Error('Assesment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
@@ -1252,8 +1253,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Assesment" = '' then
                             Error('Assesment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
@@ -1286,8 +1287,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Appraiser Rating" = '' then
                             Error('Assesment must have a value forKRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
@@ -1325,8 +1326,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Appraisee Self Rating" = '' then
                             Error('Assesment must have a value for KRA [%1] KPI [%2]', IanGetKRA(EmployeeAppraisalKPIs."KRA Line No",
                                   EmployeeAppraisalKPIs."Appraisal No", EmployeeAppraisalKPIs."Employee No"), EmployeeAppraisalKPIs.Objective);
@@ -1345,8 +1346,8 @@ codeunit 52203428 "Appraisal Status Change"
                     repeat
                         if EmployeeAppraisalBehaviour."Self Rating" = '' then
                             Error('Assesment must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
-                        if EmployeeAppraisalBehaviour."Appraisee Remark" = '' then
-                            Error('Comments must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
+                        // if EmployeeAppraisalBehaviour."Appraisee Remark" = '' then
+                        //     Error('Comments must have a value for behaviour [%1]', EmployeeAppraisalBehaviour."Behaviour Name");
                     until EmployeeAppraisalBehaviour.Next = 0;
                 end;
             end;
@@ -1358,8 +1359,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Assesment" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Mid Year Appraisee Comments" = '' then
@@ -1376,8 +1377,8 @@ codeunit 52203428 "Appraisal Status Change"
                 EmployeeAppraisalKPIs.SetFilter(Objective, '<>%1', '');
                 if EmployeeAppraisalKPIs.FindSet then begin
                     repeat
-                        EmployeeAppraisalKPIs.CalcFields("Not Applicable");
-                        if EmployeeAppraisalKPIs."Not Applicable" = false then begin
+                        EmployeeAppraisalKPIs.CalcFields(Applicable);
+                        if EmployeeAppraisalKPIs.Applicable = false then begin
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Assesment" = '' then
                             Error('Assesment must have a value for KPI [%1]', EmployeeAppraisalKPIs.Objective);
                         if EmployeeAppraisalKPIs."Mid Year Supervisor Comments" = '' then

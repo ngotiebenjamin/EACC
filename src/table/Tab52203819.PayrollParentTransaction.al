@@ -42,4 +42,15 @@ table 52203819 "Payroll Parent Transaction"
             Clustered = true;
         }
     }
+    fieldgroups
+    {
+        fieldgroup(DropDown; "Transaction Code","Transaction Name", "Transaction Type")
+        {
+            Caption = 'DropDown';
+        }
+        fieldgroup(Brick; "Transaction Code", "Transaction Name", "Transaction Type", "G/L Account", "Account Name")
+        {
+            Caption = 'Details';
+        }
+    }
 }

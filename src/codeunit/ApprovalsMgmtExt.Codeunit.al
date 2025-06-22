@@ -1373,6 +1373,10 @@ codeunit 52203430 "Approvals Mgmt. Ext"
             Error(ErrorInfo.Create('Please enter the number of days for the requisition.'));
             if JobRequisition."Start Date" = 0D then
             Error(ErrorInfo.Create('Please enter the requisition start date.'));
+            if JobRequisition."End Date" = 0D then
+            Error(ErrorInfo.Create('Please enter the requisition end date.'));
+            if JobRequisition."Closing Time" =0T then
+            Error(ErrorInfo.Create('Please enter the closing time for the requisition.'));
         //  if ErrorMessageMgt.GetLastErrorID > 0 then
         //     ErrorMessageHandler.ShowErrors;
     end;

@@ -851,10 +851,15 @@ codeunit 52203473 "Job Application Management"
                 EmployeeQualification."Employee No." := NewEmployeeNo;
                 EmployeeQualification."From Date" := JobApplicantQualification."From Date";
                 EmployeeQualification."To Date" := JobApplicantQualification."To Date";
-                EmployeeQualification."Level/Examiner" := JobApplicantQualification.Level;
+                EmployeeQualification.Level := JobApplicantQualification.Level;
                 EmployeeQualification."Level/Examiner Description" := JobApplicantQualification."Professional Examiner";
                 EmployeeQualification.Description := JobApplicantQualification."Academic Qualification";
                 EmployeeQualification."Institution/Company" := JobApplicantQualification.Institution;
+                EmployeeQualification."Academic Qualification" := JobApplicantQualification."Academic Qualification";
+                EmployeeQualification."Sector" := JobApplicantQualification.Sector;
+                EmployeeQualification."Nature" := JobApplicantQualification.Nature;
+                EmployeeQualification."Professional Examiner" := JobApplicantQualification."Professional Examiner";
+                EmployeeQualification.Attainment := JobApplicantQualification.Attainment;
                 EmployeeQualification.Insert;
             until JobApplicantQualification.Next = 0;
         end;
@@ -2166,5 +2171,226 @@ codeunit 52203473 "Job Application Management"
         exit(Res);
     end;
 
+    Procedure CreateEmpJobApplication(EmpNo: Code[20]; RequisitionNo: Code[20]) ApplicationNo: Code[20]
+    var
+        Emp: Record Employee;
+        JobApplication: Record "Job Applications";
+        Genjnlline: Record "Gen. Journal Line";
+    begin
+        Emp.Get(EmpNo);
+        JobApplication.Init();
+        JobApplication."Profile No" := Emp."No.";
+        JobApplication.Validate("Requisition No", RequisitionNo);
+        JobApplication."Job Application status" := JobApplication."Job Application status"::Application;
+        JobApplication."Application Date" := Today;
+        JobApplication."National ID" := Emp."National ID";
+        JobApplication."E-Mail" := Emp."E-Mail";
+        JobApplication."Phone No." := Emp."Phone No.";
+        JobApplication."First Name" := Emp."First Name";
+        JobApplication."Middle Name" := Emp."Middle Name";
+        JobApplication."Last Name" := Emp."Last Name";
+        JobApplication."Birth Date" := Emp."Birth Date";
+        JobApplication.Gender := Emp.Gender.AsInteger();
+        JobApplication."Marital Status" := Emp."Marital Status";
+        JobApplication.Address := Emp.Address;
+        JobApplication."Address 2" := Emp."Address 2";
+        JobApplication."City" := Emp.City;
+        JobApplication."Post Code" := Emp."Post Code";
+        JobApplication."Country/Region Code" := Emp."Country/Region Code";
+        JobApplication.Title := Emp.Title;
+        JobApplication."National ID" := Emp."National ID";
+        JobApplication."Alt. Address Code" := Emp."Alt. Address Code";
+        JobApplication."Alt. Address Start Date" := Emp."Alt. Address Start Date";
+        JobApplication."Alt. Address End Date" := Emp."Alt. Address End Date";
+        JobApplication.County := Emp.County;
+        JobApplication."Sub County" := Emp."Sub-County";
+        JobApplication."National ID" := Emp."National ID";
+        JobApplication."SHIF Number" := Emp."SHIF Number";
+        JobApplication."NSSF Number" := Emp."NSSF Number";
+        JobApplication."KRA Number" := Emp."KRA Number";
+        JobApplication."Applicant Type" := JobApplication."Applicant Type"::Internal;
+        JobApplication."Job Application status" := JobApplication."Job Application status"::Application;
+        JobApplication.Disabled := Emp.Disabled;
+        JobApplication."Describe Disability" := Emp."Describe Disability";
+        JobApplication.Insert(true);
+        ValidateApplicationNo(JobApplication);
+        ApplicationNo := JobApplication."No.";
+        CopyEmployeeQualificationsToJobApplication(ApplicationNo, EmpNo);
+        CopyEmployeeExperienceToJobApplication(ApplicationNo, EmpNo);
+        CopyEmpCertificates(ApplicationNo, EmpNo);
+        CopyEmployeeRefereesToJobApplication(ApplicationNo, EmpNo);
+        CopyEmpMembershipBodies(ApplicationNo, EmpNo);
+        InitsychometricQuestions(JobApplication);
+        Commit;
+    end;
+
+    local Procedure CopyEmployeeQualificationsToJobApplication(ApplicationNo: Code[20]; EmpNo: Code[20])
+    var
+        JobApplicationQualifications: Record "Job Application Qualification";
+        JobApplicationQualificationsb: Record "Job Application Qualification";
+        EmployeeQualification: Record "Employee Qualification";
+        EmployeeQualificationb: Record "Employee Qualification";
+    begin
+        JobApplicationQualificationsb.Reset();
+        JobApplicationQualificationsb.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationQualificationsb.FindSet() then
+            JobApplicationQualificationsb.DeleteAll;
+        EmployeeQualificationb.Reset();
+        EmployeeQualificationb.SetRange("Employee No.", EmpNo);
+        if EmployeeQualificationb.FindSet() then begin
+            repeat
+                JobApplicationQualifications.Init();
+                JobApplicationQualifications."Job Application No" := ApplicationNo;
+                JobApplicationQualifications."Job Applicant No" := EmployeeQualificationb."Employee No.";
+                JobApplicationQualifications."Line No." := EmployeeQualificationb."Line No.";
+                JobApplicationQualifications.Level := EmployeeQualificationb.Level;
+                JobApplicationQualifications."From Date" := EmployeeQualificationb."From Date";
+                JobApplicationQualifications."To Date" := EmployeeQualificationb."To Date";
+                JobApplicationQualifications.Type := EmployeeQualificationb.Type;
+                JobApplicationQualifications.Description := EmployeeQualificationb.Description;
+                JobApplicationQualifications.Institution := EmployeeQualificationb."Institution/Company";
+                JobApplicationQualifications.Cost := EmployeeQualificationb.Cost;
+                JobApplicationQualifications."Course Grade" := EmployeeQualificationb."Course Grade";
+                JobApplicationQualifications."Attachment path" := EmployeeQualificationb."Attachment path";
+                JobApplicationQualifications.Nature := EmployeeQualificationb.Nature;
+                JobApplicationQualifications."Expiration Date" := EmployeeQualificationb."Expiration Date";
+                JobApplicationQualifications."Job Applicant No" := EmployeeQualificationb."Employee No.";
+                JobApplicationQualifications."Academic Qualification" := EmployeeQualificationb."Academic Qualification";
+                JobApplicationQualifications."Professional Examiner" := EmployeeQualificationb."Professional Examiner";
+                JobApplicationQualifications.Sector := EmployeeQualificationb.Sector;
+                JobApplicationQualifications.Attainment := EmployeeQualificationb.Attainment;
+                JobApplicationQualifications.Specialization := EmployeeQualificationb.Specialization;
+                JobApplicationQualifications.Ongoing := EmployeeQualificationb.Ongoing;
+                JobApplicationQualifications."Certificate No." := EmployeeQualificationb."Certificate No.";
+                JobApplicationQualifications.Insert(true);
+            until EmployeeQualificationb.Next = 0;
+        end;
+    end;
+
+    local Procedure CopyEmployeeRefereesToJobApplication(ApplicationNo: Code[20]; EmpNo: Code[20])
+    var
+        JobApplicationReferees: Record "Job Application Referees";
+        JobApplicationRefereesb: Record "Job Application Referees";
+        EmployeeReferees: Record "Employee Referees";
+        EmployeeRefereesb: Record "Employee Referees";
+    begin
+        JobApplicationRefereesb.Reset();
+        JobApplicationRefereesb.SetRange("Application No", ApplicationNo);
+        if JobApplicationRefereesb.FindSet() then
+            JobApplicationRefereesb.DeleteAll;
+        EmployeeRefereesb.Reset();
+        EmployeeRefereesb.SetRange("Employee No", EmpNo);
+        if EmployeeRefereesb.FindSet() then begin
+            repeat
+                JobApplicationReferees.Init();
+                JobApplicationReferees."Application No" := ApplicationNo;
+                JobApplicationReferees."First Name" := EmployeeRefereesb."First Name";
+                JobApplicationReferees."Middle Name" := EmployeeRefereesb."Middle Name";
+                JobApplicationReferees."Last Name" := EmployeeRefereesb."Last Name";
+                JobApplicationReferees.Instituition := EmployeeRefereesb.Instituition;
+                JobApplicationReferees.Position := EmployeeRefereesb.Position;
+                JobApplicationReferees.Email := EmployeeRefereesb.Email;
+                JobApplicationReferees."Phone No." := EmployeeRefereesb."Phone No.";
+                JobApplicationReferees."Job Applicant No" := EmpNo;
+                JobApplicationReferees."Line No" := EmployeeRefereesb."Line No";
+                JobApplicationReferees.Insert(true);
+            until EmployeeRefereesb.Next = 0;
+        end;
+    end;
+
+    local Procedure CopyEmployeeExperienceToJobApplication(ApplicationNo: Code[20]; EmpNo: Code[20])
+    var
+        JobApplicationExperience: Record "Job Applicant Work Experience";
+        JobApplicationExperienceb: Record "Job Applicant Work Experience";
+        EmployeeExperience: Record "Employee Work History";
+        EmployeeExperienceb: Record "Employee Work History";
+    begin
+        JobApplicationExperienceb.Reset();
+        JobApplicationExperienceb.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationExperienceb.FindSet() then
+            JobApplicationExperienceb.DeleteAll;
+        EmployeeExperienceb.Reset();
+        EmployeeExperienceb.SetRange("Employee No.", EmpNo);
+        if EmployeeExperienceb.FindSet() then begin
+            repeat
+                JobApplicationExperience.Init();
+                JobApplicationExperience."Job Application No" := ApplicationNo;
+                JobApplicationExperience."Job Applicant No" := EmployeeExperienceb."Employee No.";
+                JobApplicationExperience."Line No" := EmployeeExperienceb."Line No.";
+                JobApplicationExperience.Position := EmployeeExperienceb."Position Held";
+                JobApplicationExperience."Job Description" := EmployeeExperienceb."Job Description";
+                JobApplicationExperience.Institution := EmployeeExperienceb."Institution/Company";
+                JobApplicationExperience."Job Responsibility" := EmployeeExperienceb."Job Responsibility";
+                JobApplicationExperience."Start Date" := EmployeeExperienceb."From Date";
+                JobApplicationExperience."End Date" := EmployeeExperienceb."To Date";
+                JobApplicationExperience."Currently Working Here" := EmployeeExperienceb."Currently Working Here";
+                JobApplicationExperience."Allowed To Contact Employer" := EmployeeExperienceb."Allowed To Contact Employer";
+                JobApplicationExperience.Sector := EmployeeExperienceb.Sector;
+                JobApplicationExperience.Insert(true);
+            until EmployeeExperienceb.Next = 0;
+        end;
+    end;
+
+    local Procedure CopyEmpCertificates(ApplicationNo: Code[20]; EmpNo: Code[20])
+    var
+        EmployeeCertificates: Record "Employee Certifications";
+        JobApplicationCertificates: Record "Job App Prof Qualification";
+        JobApplicationCertificatesb: Record "Job App Prof Qualification";
+        begin
+        JobApplicationCertificatesb.Reset();
+        JobApplicationCertificatesb.SetRange("Job Application No", ApplicationNo);
+        if JobApplicationCertificatesb.FindSet() then
+            JobApplicationCertificatesb.DeleteAll;
+        EmployeeCertificates.Reset();
+        EmployeeCertificates.SetRange("Employee No.", EmpNo);
+        if EmployeeCertificates.FindSet() then begin
+            repeat
+                JobApplicationCertificates.Init();
+                JobApplicationCertificates."Job Application No" := ApplicationNo;
+                JobApplicationCertificates."Job Applicant No" := EmployeeCertificates."Employee No.";
+                JobApplicationCertificates."Line No." := EmployeeCertificates."Line No.";
+                JobApplicationCertificates.Qualification := EmployeeCertificates.Qualification;
+                JobApplicationCertificates."Professional Examiner" := EmployeeCertificates."Professional Examiner";
+                JobApplicationCertificates."From Date" := EmployeeCertificates."From Date";
+                JobApplicationCertificates."To Date" := EmployeeCertificates."To Date";
+                JobApplicationCertificates."Date Attained" := EmployeeCertificates."Date Attained";
+                JobApplicationCertificates."Level Achieved" := EmployeeCertificates."Level Achieved";
+                JobApplicationCertificates."Attachment path" := EmployeeCertificates."Attachment path";
+                JobApplicationCertificates.Attached := EmployeeCertificates.Attached;
+                JobApplicationCertificates.Specialization := EmployeeCertificates.Specialization;
+                JobApplicationCertificates."Certificate No.":= EmployeeCertificates."Certificate No";
+                JobApplicationCertificates.Insert(true);
+            until EmployeeCertificates.Next = 0;
+        end;
+        end;
+
+    local Procedure CopyEmpMembershipBodies(ApplicationNo: Code[20]; EmpNo: Code[20])
+    var
+    EmployeeProfessionalBodies: Record "Employee Proffesional Bodies";
+        JobApplicationMembershipBodies: Record "Job Applicant Membership";
+        JobApplicationMembershipBodiesb: Record "Job Applicant Membership";
+    begin
+        JobApplicationMembershipBodiesb.Reset();
+        JobApplicationMembershipBodiesb.SetRange("Application No.", ApplicationNo);
+        if JobApplicationMembershipBodiesb.FindSet() then
+            JobApplicationMembershipBodiesb.DeleteAll;
+        EmployeeProfessionalBodies.Reset();
+        EmployeeProfessionalBodies.SetRange("Employee No.", EmpNo);
+        if EmployeeProfessionalBodies.FindSet() then begin
+            repeat
+                JobApplicationMembershipBodies.Init();
+                JobApplicationMembershipBodies."Application No." := ApplicationNo;
+                JobApplicationMembershipBodies."Applicant No." := EmployeeProfessionalBodies."Employee No.";
+                JobApplicationMembershipBodies."Line No." := EmployeeProfessionalBodies."Line No.";
+                JobApplicationMembershipBodies."Membership Body" := EmployeeProfessionalBodies."Membership Body";
+                JobApplicationMembershipBodies."Membership No" := EmployeeProfessionalBodies."Membership No";
+                JobApplicationMembershipBodies."Membership Category" := EmployeeProfessionalBodies."Membership Category";
+                JobApplicationMembershipBodies."Renewal Frequency" := EmployeeProfessionalBodies."Renewal Frequency";
+                JobApplicationMembershipBodies."Renewal Cost" := EmployeeProfessionalBodies."Renewal Cost";
+                JobApplicationMembershipBodies."Document Link" := EmployeeProfessionalBodies."Document Link";
+                JobApplicationMembershipBodies.Insert(true);
+            until EmployeeProfessionalBodies.Next = 0;
+        end;
+    end;
 }
 

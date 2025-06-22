@@ -475,6 +475,13 @@ page 52203621 "HR Role Center"
                         RunObject = Page "Advertised Hr Job Requisition";
                         ToolTip = 'Create purchase quotes to represent your request for quotes from vendors. Quotes can be converted to purchase orders.';
                     }
+                    action("Closed Job Requisitions")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Closed Job Requisitions';
+                        RunObject = Page "Closed Hr Job Requisition";
+                        ToolTip = 'Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.';
+                    }
                     action("Non Responsive Job Requisitions")
                     {
                         ApplicationArea = all;
@@ -572,7 +579,6 @@ page 52203621 "HR Role Center"
                     Image = Item;
                     RunObject = Page "Job Application List";
                     RunPageLink = "Job Application status" = filter(Application);
-                   
                 }
                  action("Submitted Job Applications")
                 {
@@ -1241,6 +1247,7 @@ page 52203621 "HR Role Center"
                     Caption = 'Reports';
                     action("Employee Eligible for 1 point")
                     {
+                        Visible = false;
                         ApplicationArea = all;
                         Caption = 'Employee Eligible for 1 point';
                         RunObject = Report "Employee Eligible For 1 Point";
@@ -1402,7 +1409,25 @@ page 52203621 "HR Role Center"
                         Caption = 'Payroll Historical Data';
                         Visible  = false;
                         RunObject = page "Payroll Historical Data";
+                    }
+                    action("Payroll Parent Transactions")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Payroll Parent Transactions';
+                        RunObject = page "Payroll Parent Transactions";
                         
+                    }
+                    action("Kenya Bank Codes")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Kenya Bank Codes';
+                        RunObject = page "Kenya Bank Codes";
+                    }
+                    action("Bank Branch Codes")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Bank Branch Codes';
+                        RunObject = page "Bank Branch Codes";
                     }
 
                 }
@@ -1412,8 +1437,6 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'P9 Years';
-
-
                         RunObject = page "p9 Years";
                         
                     }
@@ -1480,6 +1503,12 @@ page 52203621 "HR Role Center"
                         ApplicationArea = all;
                         Caption = 'Earnings & Deductions';
                         RunObject = report EarningsDeductions;
+                    }
+                    action(EarningsDeductionsAudit)
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Earnings & Deductions Audit';
+                        RunObject = report EarningsDeductionsAudit;
                     }
                     action("Per Item Listing")
                     {
@@ -1708,6 +1737,12 @@ page 52203621 "HR Role Center"
             }
             group("Employee Benefits")
             {
+                action("Loan Calculator")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Loan Calculator';
+                    RunObject = page "Loan Calculator";
+                }
                 group("Salary Advance")
                 {
                 group("Advance Setups")

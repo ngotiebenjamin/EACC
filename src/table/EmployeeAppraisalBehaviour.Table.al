@@ -70,7 +70,7 @@ table 52203479 "Employee Appraisal Behaviour"
                 EmployeeAppraisalKRAs.SetAutoCalcFields("Agreed Rating");
                 EmployeeAppraisalKRAs.Reset();
                 EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal Code");
-                EmployeeAppraisalKRAs.SetRange("Not Applicable", false);
+                EmployeeAppraisalKRAs.SetRange(Applicable, true);
                 if EmployeeAppraisalKRAs.FindSet then begin
                     repeat
                         TotalOverallRating += EmployeeAppraisalKRAs."Agreed Rating";
@@ -248,7 +248,7 @@ table 52203479 "Employee Appraisal Behaviour"
                 EmployeeAppraisalKRAs.SetAutoCalcFields("Mid Year Score");
                 EmployeeAppraisalKRAs.Reset();
                 EmployeeAppraisalKRAs.SetRange("Appraisal No", Rec."Appraisal Code");
-                EmployeeAppraisalKRAs.SetRange("Not Applicable", false);
+                EmployeeAppraisalKRAs.SetRange(Applicable, true);
                 if EmployeeAppraisalKRAs.FindSet then begin
                     repeat
                         TotalOverallRating += EmployeeAppraisalKRAs."Mid Year Score";

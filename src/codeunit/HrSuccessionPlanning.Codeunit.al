@@ -59,6 +59,7 @@ codeunit 52203470 "Hr Succession Planning"
     var
         EmployeeQualification: Record "Employee Qualification";
         JobReqSpecifications: Record "Job Req. Specifications";
+        RequiredLevel : Text[50];
     begin
         EmployeeQualification.Reset();
         EmployeeQualification.SetRange("Employee No.", Employee."No.");
@@ -66,8 +67,8 @@ codeunit 52203470 "Hr Succession Planning"
             repeat
                 JobReqSpecifications.Reset();
                 JobReqSpecifications.SetRange("Job Id", JobID);
-                JobReqSpecifications.SetRange("Level/Examiner", EmployeeQualification."Level/Examiner");
-                JobReqSpecifications.SetRange("Education Level", EmployeeQualification."Education Level");
+                JobReqSpecifications.SetRange("Qualification Sector", EmployeeQualification.Sector);
+                JobReqSpecifications.SetRange("Education Level", EmployeeQualification.Level);
                 if JobReqSpecifications.FindFirst() then
                     exit(true)
                 else

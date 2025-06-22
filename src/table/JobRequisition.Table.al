@@ -76,8 +76,8 @@ table 52203584 "Job Requisition"
         field(9; Status; Option)
         {
             
-            OptionCaption = 'New,Pending Approval,Approved,Rejected,Advertised,Non Responsive';
-            OptionMembers = New,"Pending Approval",Approved,Rejected,Advertised,"Non Responsive";
+            OptionCaption = 'New,Pending Approval,Approved,Rejected,Advertised,Non Responsive,Closed';
+            OptionMembers = New,"Pending Approval",Approved,Rejected,Advertised,"Non Responsive",Closed;
         }
         field(10; Type; Option)
         {
@@ -366,6 +366,14 @@ table 52203584 "Job Requisition"
             Editable = false;
             Caption = 'Requisition Cost';
             DecimalPlaces = 2;
+        }
+        field(99;"Closing Time"; Time)
+        {
+            Caption = 'Closing Time';
+            trigger OnValidate()
+            begin
+             
+            end;
         }
        
     }

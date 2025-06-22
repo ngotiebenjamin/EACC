@@ -24,6 +24,7 @@ codeunit 52203502 "Post Payroll"
     GenJnlTemplate: Record "Gen. Journal Template";
     ConfirmManagement: Codeunit "Confirm Management";
     IDENTIFIER: Code[50];
+        MyAmount: Decimal;
     begin
         IF PostingDate = 0D then
         PostingDate := CalcDate('CM',PayrollPeriod);
@@ -41,6 +42,7 @@ codeunit 52203502 "Post Payroll"
         IanSoftFactory.IanDeleteGeneralJournalLines(JournalTemplate, JournalBatch);
         LineNo := 1;
         DocNo := FORMAT(PayrollPeriod);
+
         PostBasicSalary(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
         PostEarnings(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
         PostDeductions(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
@@ -132,6 +134,7 @@ codeunit 52203502 "Post Payroll"
                     until PayrollTransactions.Next() = 0;
                 end;
                 if CurTransAmount <> 0 then begin
+                    CurTransAmount := Round(CurTransAmount, 0.1, '=');
                     LineNo := LineNo + 1;
                     IansoftFactory.FnCreateGnlJournalLine(JournalTemplate, JournalBatch, format(PayrollPeriod), LineNo, AccountType::"G/L Account", ParentTransaction."G/L Account", PostingDate, CurTransAmount, Dim1, Dim2, '', ParentTransaction."Transaction Name" + '-' + format(PayrollPeriod, 0, '<month text> <year4>'), '', '');
                     InsertPayrollDetails(IDENTIFIER, PayrollPeriod, ParentTransaction."G/L Account", CurTransAmount, ParentTransaction."Transaction Name" + '-' + format(PayrollPeriod, 0, '<month text> <year4>'));
@@ -189,6 +192,7 @@ codeunit 52203502 "Post Payroll"
                 end;
                 if CurTransAmount <> 0 then begin
                     LineNo := LineNo + 1;
+                    CurTransAmount := Round(CurTransAmount, 0.1, '='); // Ensure amount is rounded to 2 decimal places
                     IansoftFactory.FnCreateGnlJournalLine(JournalTemplate, JournalBatch, format(PayrollPeriod), LineNo, AccountType::"G/L Account", ParentTransaction."G/L Account", PostingDate, CurTransAmount * -1, Dim1, Dim2, '', ParentTransaction."Transaction Name" + '-' + format(PayrollPeriod, 0, '<month text> <year4>'), '', '');
                     InsertPayrollDetails(IDENTIFIER, PayrollPeriod, ParentTransaction."G/L Account", CurTransAmount * -1, ParentTransaction."Transaction Name" + '-' + format(PayrollPeriod, 0, '<month text> <year4>'));
                 end;
@@ -247,17 +251,22 @@ codeunit 52203502 "Post Payroll"
     AccountType: Enum "Gen. Journal Account Type";
     PayrollVitalSetup: Record "Payroll Vital Setup";
     AccountNo: Code[20];
+        BasicPay: Decimal;
     begin
         PayrollVitalSetup.Get();
         PayrollVitalSetup.TestField("Basic Salary Account");
         AccountNo := PayrollVitalSetup."Basic Salary Account";
+        BasicPay := 0;
         PayrollPeriodTransaction.RESET();
         PayrollPeriodTransaction.SETRANGE("Payroll Period",PayrollPeriod);
         PayrollPeriodTransaction.SETRANGE("Transaction Code",'BPAY');
         IF PayrollPeriodTransaction.FindSet() then begin
-            PayrollPeriodTransaction.CalcSums(Amount);
+            repeat
+                /// PayrollPeriodTransaction.CalcSums(Amount);
+                BasicPay += Round(PayrollPeriodTransaction.Amount, 0.05, '>');
+            until PayrollPeriodTransaction.Next() = 0;
             LineNo := LineNo + 1;
-            IansoftFactory.FnCreateGnlJournalLine(JournalTemplate,JournalBatch,format(PayrollPeriod),LineNo,AccountType::"G/L Account",AccountNo,PostingDate,PayrollPeriodTransaction.Amount,Dim1,Dim2,'','Basic Salaries '+format(PayrollPeriod, 0, '<month text> <year4>'),'','');
+            IansoftFactory.FnCreateGnlJournalLine(JournalTemplate, JournalBatch, format(PayrollPeriod), LineNo, AccountType::"G/L Account", AccountNo, PostingDate, BasicPay, Dim1, Dim2, '', 'Basic Salaries ' + format(PayrollPeriod, 0, '<month text> <year4>'), '', '');
             InsertPayrollDetails(IDENTIFIER,PayrollPeriod,AccountNo,PayrollPeriodTransaction.Amount,'Basic Salaries '+format(PayrollPeriod, 0, '<month text> <year4>'));
         end;
         

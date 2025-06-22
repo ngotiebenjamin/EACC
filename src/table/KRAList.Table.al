@@ -28,6 +28,10 @@ table 52203595 "KRA List"
             Caption = 'Global Dimension 1 Code';
             CaptionClass = '1,2,1';
         }
+        field(6;Weight; Decimal)
+        {
+            Caption = 'Weight';
+        }
     }
 
     keys

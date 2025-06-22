@@ -17,11 +17,19 @@ page 52203446 "Approved Hr Job Requisition"
                 {
                     Applicationarea = all;
                 }
+                 field("Reference No";Rec."Reference No")
+                {
+                    Applicationarea = all;
+                }
                 field("Job Id"; Rec."Job Id")
                 {
                     Applicationarea = all;
                 }
                 field("Job Description"; Rec."Job Description")
+                {
+                    Applicationarea = all;
+                }
+                field(Position;Rec.Position)
                 {
                     Applicationarea = all;
                 }

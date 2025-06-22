@@ -770,7 +770,7 @@ table 52203580 "Job Applications"
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }
@@ -826,7 +826,7 @@ table 52203580 "Job Applications"
         {
             CalcFormula = Sum("Leave Ledger Entries".Quantity WHERE("Employee No." = FIELD("No."),
                                                                      "Posting Date" = FIELD("Date Filter"),
-                                                                     "Leave Type" = CONST('ANNUAL'),
+                                                                     "Leave Type" = CONST('AL'),
                                                                      Closed = CONST(false)));
             FieldClass = FlowField;
         }
@@ -950,6 +950,7 @@ table 52203580 "Job Applications"
                 if JobRequisition.FindFirst() then begin
                     Rec."Reference No" := JobRequisition."Reference No";
                     Rec."Job Applying For" := JobRequisition."Job Description";
+                    Rec.Position := JobRequisition.Position;
                 end;
                 
                 //JobApplicationManagement.ValidateApplicationNo(Rec);
@@ -960,7 +961,8 @@ table 52203580 "Job Applications"
         field(70059; "Profile No"; Code[20])
         {
             
-            TableRelation = "Job Applicant Profiles"."No.";
+            TableRelation = if ("Applicant Type" = const(External)) "Job Applicant Profiles"."No."
+            else if ("Applicant Type" = const("Internal")) Employee."No.";
             trigger OnValidate()
             var
             IansoftFactory: Codeunit IanSoftFactory;
@@ -1065,6 +1067,10 @@ table 52203580 "Job Applications"
             Caption = 'Applicant Type';
             OptionCaption = 'External,Internal';
             OptionMembers = External, "Internal";
+        }
+        field(90026;Position; Text[100])
+        {
+           
         }
     }
 

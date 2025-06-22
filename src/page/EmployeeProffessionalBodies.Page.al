@@ -11,23 +11,36 @@ page 52203555 "Employee Proffessional Bodies"
         {
             repeater(Group)
             {
-                field("Body Code"; Rec."Body Code")
+               field("Membership Body"; Rec."Membership Body")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
                 }
-                field(Name; Rec.Name)
+                field("Membership Category";Rec."Membership Category")
                 {
-                    Applicationarea = all;
+                    ApplicationArea = All;
+                }
+                field("Membership No";Rec."Membership No")
+                {
+                    ApplicationArea = All;
+                }
+                field("Renewal Frequency";Rec."Renewal Frequency")
+                {
+                    ApplicationArea = All;
+                }
+                field("Renewal Cost";Rec."Renewal Cost")
+                {
+                    ApplicationArea = All;
+                }
+                  field("Document Link";Rec."Document Link")
+                {
+                    ApplicationArea = All;
+                  
                 }
                 field("From Date"; Rec."From Date")
                 {
                     Applicationarea = all;
                 }
                 field("To Date"; Rec."To Date")
-                {
-                    Applicationarea = all;
-                }
-                field("Membership Number"; Rec."Membership Number")
                 {
                     Applicationarea = all;
                 }

@@ -37,17 +37,32 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         field(70007;"Headed By"; Code[20])
         {
             TableRelation = Employee."No." WHERE("Employee Status" = const(Active));
+            trigger OnValidate()
+            var
+                Emp: Record Employee;
+                OrganisationMgmt: Codeunit "Organisation Management";
+            begin
+                if Emp.Get("Headed By") then begin
+                    "Headed By Name" := Emp.FullName();
+                end else begin
+                    "Headed By Name" := '';
+                end;
+                if Rec."Headed By" <> '' then
+                    if Rec."Headed By" <> xRec."Headed By" then begin
+                        OrganisationMgmt.ChangeManagers(Rec."Dimension Code", Rec.Code, xRec."Headed By", Rec."Headed By");
+                    end;
+            end;
         }
         field(70008;"Appraisal Calendar"; Code[40])
         {
             TableRelation = "Appraisal Calender"."Calendar Code";
             FieldClass = FlowFilter;
         }
-        // field(70007; "No. of Employees"; Integer)
-        // {
-        //     FieldClass = FlowField;
-        //     // CalcFormula = Count(Employee where())
-        // }
+        field(70009; "Headed By Name"; Text[100])
+        {
+
+        }
+        
         modify(Blocked)
         {
             Caption = 'Deactivated';
@@ -63,4 +78,26 @@ tableextension 52203426 "Dimension Value Ext" extends "Dimension Value"
         }
         
     }
+
+    Procedure NoofStaff(DimensionCode: Code[20];DimensionValue:Code[20]):Integer
+    var
+    DimensionValues: Record "Dimension Value";
+    Emp:Record Employee;
+    GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        GeneralLedgerSetup.Get();
+        Emp.Reset();
+        if GeneralLedgerSetup."Shortcut Dimension 1 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 1 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 2 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 2 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 3 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 3 Code", DimensionValue)
+        else if GeneralLedgerSetup."Shortcut Dimension 4 Code" = DimensionCode then
+            Emp.SetRange("Global Dimension 4 Code", DimensionValue);
+        if Emp.FindSet() then begin
+            Exit(Emp.Count());
+        end;
+        exit(0);
+    end;
 }
