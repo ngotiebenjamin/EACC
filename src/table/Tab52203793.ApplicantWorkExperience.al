@@ -26,13 +26,13 @@ table 52203793 "Applicant Work Experience"
         {
             
         }
-        field(6; "Job Responsibility"; Text[250])
+        field(6; "Job Responsibility"; Text[1050])
         {
             
         }
         field(7; "Line No"; Integer)
         {
-            AutoIncrement = true;
+
             
         }
         field(8; "Start Date"; Date)
@@ -80,5 +80,16 @@ table 52203793 "Applicant Work Experience"
     fieldgroups
     {
     }
+    trigger OnInsert()
+    var
+    WorkExperience: Record "Applicant Work Experience";
+    begin
+        WorkExperience.Reset();
+        WorkExperience.SetRange("Applicant No", Rec."Applicant No");
+        if WorkExperience.FindLast() then
+            Rec."Line No" := WorkExperience."Line No" + 1
+        else
+            Rec."Line No" := 1; // Start with line number 1 if no previous records found
+    end;
 }
 

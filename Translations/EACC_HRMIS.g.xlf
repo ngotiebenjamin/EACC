@@ -11118,6 +11118,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Referees - Field Middle Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2304969850 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Job Applicant Referees - Field Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2304969850 - Field 3986423421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phone No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -31643,11 +31648,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Membership - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3213734380 - Action 4212045943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Test Upload</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Profile - Action Test Upload - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 52961432 - Control 1603514974 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Referees</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -31687,6 +31687,11 @@
           <source>Applicant Profile</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Profile Card - Action Applicant Profile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 52961432 - Action 521489295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parse</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Job Applicant Profile Card - Action Parse - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1690770347 - Control 81364991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Attainment</source>

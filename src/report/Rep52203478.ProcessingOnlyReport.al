@@ -2,36 +2,124 @@ report 52203478 "Processing Only Report"
 {
     ApplicationArea = All;
     Caption = 'Processing Only Report';
-    UsageCategory = ReportsAndAnalysis;
+     UsageCategory = ReportsAndAnalysis;
     ProcessingOnly = true;
-
-    Permissions = tabledata "Kenya Bank Branches" = RMID;
+    
+    Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem("Employee Appraisal KRAs";"Employee Appraisal KRAs")
+        dataitem("Payroll Period Transaction"; "Payroll Period Transaction")
         {
             trigger OnAfterGetRecord()
             var
-            BnkCode: Code[20];
-            BrnchCode: Code[20];
+            Factory: Codeunit IanSoftFactory;
             begin
-                //if StrLen("Code") = 5 then begin
-               Applicable := true;
+                Case "Transaction Code" of
+                    'BPAY':
+                        begin
+                            "Group Text" := 'ALLOWANCE';
+                            "Group Order" := 1;
+                            "Sub Group Order" := 1;
+                        end;
+                    'GPAY':
+                        begin
+                            "Group Text" := 'GROSS PAY';
+                            "Group Order" := 4;
+                            "Sub Group Order" := 1;
+                        end;
+                    'DEFCON':
+                        begin
+                             "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 1;
+                        end;
+                    'PNSR':
+                        begin
+                            "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 2;
+                        end;
+                    'PSNR':
+                        begin
+                            "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 3;
+                        end;
+                    'MORG-RLF':
+                        begin
+                             "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 9;
+                        end;
+                    'INSR':
+                        begin
+                             "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 8;
+                        end;
+                    'PRECALC':
+                        begin
+                             "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 5;
+                        end;
+                    'TXBP':
+                        begin
+                             "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 6;
+                        end;
+                    'TXCHRG':
+                        begin
+                             "Group Text" := 'TAX CALCULATIONS';
+                            "Group Order" := 6;
+                            "Sub Group Order" := 7;
+                        end;
+                    'TOT-DED':
+                        begin
+                            "Group Text" := 'DEDUCTIONS';
+                            "Group Order" := 8;
+                            "Sub Group Order" := 9;
+                        end;
+                    'NPAY':
+                        begin
+                            "Group Text" := 'NET PAY';
+                            "Group Order" := 9;
+                            "Sub Group Order" := 0;
+                        end;
+                    else begin
+                        if PayrollTransactionCode.Get("Transaction Code") then begin
+                            if PayrollTransactionCode."Transaction Type" = PayrollTransactionCode."Transaction Type"::Income then begin
+                                "Group Text" := 'ALLOWANCE';
+                                "Group Order" := 3;
+                                "Sub Group Order" := 0;
+                            end;
+                            if PayrollTransactionCode."Transaction Type" = PayrollTransactionCode."Transaction Type"::Deduction then begin
+                                "Group Text" := 'DEDUCTION';
+                                "Group Order" := 8;
+                                "Sub Group Order" := 0;
+                            end;
+                        end;
+                    end;
+                end;
                 Modify();
-                //end;
             end;
-
-           
+            trigger OnPreDataItem()
+            begin
+                setrange("Period Month",5);
+            end;
         }
     }
-
+    
     requestpage
     {
         layout
         {
             area(Content)
             {
-               
+                group(GroupName)
+                {
+                }
             }
         }
         actions
@@ -42,24 +130,22 @@ report 52203478 "Processing Only Report"
         }
     }
     var
-        NewCode: Code[20];
         ActTime: Time;
         Yesterday: Date;
-        Mystep: Text[20];
-        LeaveType: Record "Leave Types";
-        BalAmount: Decimal;
-        CurTransCode: Text[20];
-        HRJobs: Record "HR Jobs";
-
-        KenyabankCodes: Record "Kenya Bank Codes";
-        KenyaBankBranches: Record "Kenya Bank Branches";
+    Mystep: Text[20];
+        Emp: Record Employee;
         PayrollEmployeeTransaction: Record "Payroll Period Transaction";
         PayrollTransactionCode: Record "Payroll Transaction Code";
-        PPPeriodTransaction: Record "Payroll Period Transaction";
         Bal: Decimal;
-        Emp: Record Employee;
-        InitTrans: Code[20];
-   
+     local Procedure GetEmployeeNo("User Id": Code[50]):code[20]
+    var
+    UserSetup: Record "User Setup";
+    begin
+        UserSetup.Get("User Id");
+        if UserSetup."Employee No." = '' then
+            Error('Employee No. is not defined for this User Id %1.', "User Id");
+        exit(UserSetup."Employee No.");
+    end;
 
     trigger OnPostReport()
     begin

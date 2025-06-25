@@ -205,6 +205,22 @@ report 52203566 "Post Payroll"
         //     IanSoftFactory.FnOpenExcelFile(FORMAT(SelectedPeriod, 0, '<Month Text>/<Year4>'), 'Payroll Data For ' + FORMAT(SelectedPeriod));
     end;
 
+    trigger OnInitReport()
+    var
+        PayrollPeriods: Record "Payroll Periods";
+        EndMonth: Date;
+    begin
+        PayrollPeriods.RESET;
+        PayrollPeriods.SETRANGE(Closed,false);
+        if PayrollPeriods.FINDFIRST() then begin
+            SelectedPeriod := PayrollPeriods."Start Date";
+            EndMonth := CalcDate('CM', SelectedPeriod);
+        end else begin
+            SelectedPeriod := 0D;
+        end;
+    end;
+
+
     LOCAL PROCEDURE IanGetInterestAmount(LoanNo: Code[20]; EmployeeNo: Code[20]; PayrollPeriodVar: Date; LoanTransCode: code[20]): Decimal;
     VAR
         PayrollPeriodTransaction: Record "Payroll Period Transaction";

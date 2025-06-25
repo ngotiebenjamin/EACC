@@ -243,7 +243,8 @@ table 52203481 "Employee Appraisal KPIs"
                 IF EmployeeAppraisalKPIs.FINDSET() THEN
                  BEGIN
                  repeat
-                  // EmployeeAppraisalKPIs.CALCSUMS(Weight);
+                  EmployeeAppraisalKPIs.CALCfields(Applicable);
+                  if EmployeeAppraisalKPIs.Applicable then
                    TotalScore+=EmployeeAppraisalKPIs.Weight;
                     until EmployeeAppraisalKPIs.NEXT()=0;
                  END;

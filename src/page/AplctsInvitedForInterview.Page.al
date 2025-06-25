@@ -62,7 +62,7 @@ page 52203430 "Aplcts Invited For Interview"
                 Applicationarea = all;
                 trigger OnAction()
                 begin
-                    InterviewPreference.Get(rec.Preference);
+                 //   InterviewPreference.Get(rec.Preference);
                     //InterviewPreference.TESTFIELD("Send Regret Letter");
                     if not Confirm('Are you sure you want to send an regret letter to the selected applicant?') then
                         exit;
@@ -83,10 +83,10 @@ page 52203430 "Aplcts Invited For Interview"
                 var
                     Text00001: Label 'Send Via Mail,Preview,Cancel';
                 begin
-                    InterviewPreference.Get(rec.Preference);
-                    InterviewPreference.TestField("Send offer Letter");
-                    if rec."Referee Response" <> rec."Referee Response"::Positive then
-                        Error('The referee response must be positive to send the offer letter');
+                    // InterviewPreference.Get(rec.Preference);
+                    // InterviewPreference.TestField("Send offer Letter");
+                    // if rec."Referee Response" <> rec."Referee Response"::Positive then
+                    //     Error('The referee response must be positive to send the offer letter');
 
                     if not Confirm('Are you sure you want to send an offer letter to the selected applicant?') then
                         exit;
@@ -94,17 +94,17 @@ page 52203430 "Aplcts Invited For Interview"
                     SelectedOption := StrMenu(Text00001, 3, 'How do you wish to proceed?');
                     if SelectedOption = 2 then begin
                         JobRequisition.Get(rec."Requisition No");
-                        EmploymentContract.Get(JobRequisition."Contract Type");
-                        if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Short Term"] then begin
-                            JobApplications.Reset();
-                            JobApplications.SetRange("No.", Rec."No.");
-                            REPORT.Run(Report::"Offer Letter- Short Term", true, false, JobApplications);
-                        end;
-                        if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Long Term"] then begin
+                        //EmploymentContract.Get(JobRequisition."Contract Type");
+                        //if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Short Term"] then begin
+                            // JobApplications.Reset();
+                            // JobApplications.SetRange("No.", Rec."No.");
+                            // REPORT.Run(Report::"Offer Letter- Short Term", true, false, JobApplications);
+                       // end;
+                       // if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Long Term"] then begin
                             JobApplications.Reset();
                             JobApplications.SetRange("No.", Rec."No.");
                             REPORT.Run(Report::"Offer Letter", true, false, JobApplications);
-                        end;
+                       // end;
                     end;
 
                     if SelectedOption = 1 then begin

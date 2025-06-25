@@ -48,6 +48,11 @@ page 52203653 "Job Applicant Profile Card"
                     Applicationarea = all;
                 }
             }
+            field("Sample Text";"Sample Text")
+            {
+                Applicationarea = all;
+                Multiline = true;
+            }
             group(Communication)
             {
                 field(Address; rec.Address)
@@ -219,8 +224,23 @@ page 52203653 "Job Applicant Profile Card"
                 end;
 
             }
+            action(Parse)
+            {
+                 ApplicationArea = All;
+                Caption = 'Parse';
+                Promoted = true;
+                PromotedCategory = Process;
+                trigger OnAction()
+                var
+                JobApplicationManagement: Codeunit "Job Application Management";
+                begin
+                    JobApplicationManagement.GetParsedData(Rec."No.","Sample Text");
+                end;
+            }
            
         }
     }
+    var
+    "Sample Text":Text;
 }
 

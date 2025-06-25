@@ -3,7 +3,8 @@ codeunit 52203473 "Job Application Management"
 
     trigger OnRun()
     begin
-        CreateJobApplication('003','005');
+    
+        GetParsedData('002','{}' )
     end;
 
     local procedure "****************Qualification Functions***********************"()
@@ -1463,10 +1464,10 @@ codeunit 52203473 "Job Application Management"
         IanOnBeforeSendOfferLetter(HrJobApplication);
         //AttachementFilePaths.Get;
         JobRequisition.Get(HrJobApplication."Requisition No");
-        EmploymentContract.Get(JobRequisition."Contract Type");
-        if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Long Term"] then begin
-            //FileName := PortalReports.IanCreatePathWithVariable(AttachementFilePaths."Appraisal Print Outs") + HrJobApplication."No." + '' + 'OfferLetter' + '.pdf';
-            JobApplications.Reset();
+        // EmploymentContract.Get(JobRequisition."Contract Type");
+        // if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Long Term"] then begin
+        //FileName := PortalReports.IanCreatePathWithVariable(AttachementFilePaths."Appraisal Print Outs") + HrJobApplication."No." + '' + 'OfferLetter' + '.pdf';
+        JobApplications.Reset();
             JobApplications.SetRange("No.", HrJobApplication."No.");
             if JobApplications.FindFirst() then begin
                 Clear(OfferLetter);
@@ -1488,29 +1489,29 @@ codeunit 52203473 "Job Application Management"
             Mail.AddAttachment(StrSubstNo('%1 Offer Letter.pdf', HrJobApplication."Job Description"), 'pdf', DocStream);
             Email.Send(Mail);
             RecRef.Close();
-        end;
-        if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Short Term"] then begin
-            //FileName := PortalReports.IanCreatePathWithVariable(AttachementFilePaths."Appraisal Print Outs") + HrJobApplication."No." + '' + 'OfferLetter' + '.pdf';
-            Clear(OfferLetterShortTerm);
-            OfferLetterShortTerm.SetTableView(HrJobApplication);
-            //OfferLetterShortTerm.SaveAsPdf(FileName);
-            Recepients.Add(HrJobApplication."E-Mail");
-            Subject := 'OFFER LETTER';
-            Body := 'Dear ' + Format(HrJobApplication."First Name" + ' ' + HrJobApplication."Middle Name" + ' ' + HrJobApplication."Last Name") + ' <br>We are delighted to inform you that you have been selected for the position of ' +
-                  Format(HrJobApplication."Job Title") + ' that you were interviewed on.<br>The letter of offer will follow shortly.' +
-                  '<br>Yours faithfully<br>Human Resource';
-            Mail.Create(Recepients, Subject, Body, true);
-            TempBlob.CreateOutStream(Outs);
-            RecRef.Open(Database::"Job Applications");
-            fref := RecRef.field(1);
-            fref.setrange(HrJobApplication."No.");
-            Report.SaveAs(Report::"Offer Letter- Short Term", '', ReportFormat::Pdf, Outs, RecRef);
-            TempBlob.CreateInStream(DocStream);
-            Mail.AddAttachment(StrSubstNo('%1 Offer Letter.pdf', HrJobApplication."Job Description"), 'pdf', DocStream);
-            Email.Send(Mail);
-            RecRef.Close();
-        end;
-        //IanSoftFactory.IanSendEmailWithSingleAttachement(Recepients, Subject, Body, 'Offer Letter.pdf', AttachmentType::PDF, Inst);
+        //end;
+        // if EmploymentContract."Contract Type" in [EmploymentContract."Contract Type"::"Short Term"] then begin
+        //     //FileName := PortalReports.IanCreatePathWithVariable(AttachementFilePaths."Appraisal Print Outs") + HrJobApplication."No." + '' + 'OfferLetter' + '.pdf';
+        //     Clear(OfferLetterShortTerm);
+        //     OfferLetterShortTerm.SetTableView(HrJobApplication);
+        //     //OfferLetterShortTerm.SaveAsPdf(FileName);
+        //     Recepients.Add(HrJobApplication."E-Mail");
+        //     Subject := 'OFFER LETTER';
+        //     Body := 'Dear ' + Format(HrJobApplication."First Name" + ' ' + HrJobApplication."Middle Name" + ' ' + HrJobApplication."Last Name") + ' <br>We are delighted to inform you that you have been selected for the position of ' +
+        //           Format(HrJobApplication."Job Title") + ' that you were interviewed on.<br>The letter of offer will follow shortly.' +
+        //           '<br>Yours faithfully<br>Human Resource';
+        //     Mail.Create(Recepients, Subject, Body, true);
+        //     TempBlob.CreateOutStream(Outs);
+        //     RecRef.Open(Database::"Job Applications");
+        //     fref := RecRef.field(1);
+        //     fref.setrange(HrJobApplication."No.");
+        //     Report.SaveAs(Report::"Offer Letter- Short Term", '', ReportFormat::Pdf, Outs, RecRef);
+        //     TempBlob.CreateInStream(DocStream);
+        //     Mail.AddAttachment(StrSubstNo('%1 Offer Letter.pdf', HrJobApplication."Job Description"), 'pdf', DocStream);
+        //     Email.Send(Mail);
+        //     RecRef.Close();
+        // end;
+        // //IanSoftFactory.IanSendEmailWithSingleAttachement(Recepients, Subject, Body, 'Offer Letter.pdf', AttachmentType::PDF, Inst);
         IanOnAfterSendOfferLetter(HrJobApplication);
     end;
 
@@ -1706,6 +1707,7 @@ codeunit 52203473 "Job Application Management"
         if JobApplication.FindFirst() then begin
             JobApplication."Job Application status" := JobApplication."Job Application status"::Submited;
             JobApplication.Modify(true);
+            AcknowledgeJobApplication(ApplicationNo);
             exit(true);
         end else
         exit(false);
@@ -2124,7 +2126,7 @@ codeunit 52203473 "Job Application Management"
         Factory: Codeunit IanSoftFactory;
     begin
         if JobRequisition."Budget Code" = '' then begin
-            JobRequisition."Budget Code" := Factory.GetBudgetCode(WorkDate);
+            JobRequisition."Budget Code" := Factory.GetBudgetCode(Today);
             JobRequisition.Modify();
         end;
             
@@ -2391,6 +2393,266 @@ codeunit 52203473 "Job Application Management"
                 JobApplicationMembershipBodies.Insert(true);
             until EmployeeProfessionalBodies.Next = 0;
         end;
+    end;
+
+    procedure GetParsedData(ProfileNo: Code[20]; JsonData: Text): Text
+    var
+        ResultObj: JsonObject;
+        ResultToken: JsonToken;
+        ApplicantProfile: Record "Job Applicant Profiles";
+        ApplicantReferee: Record "Job Applicant Referees";
+        ApplicantWorkExperience: Record "Applicant Work Experience";
+        ApplicantQualification: Record "Job Applicant Qualification";
+        ApplicantProfessionalQualification: Record "Applicant Prof Qualification";
+        ApplicantMembership: Record "Applicant Membership";
+        jobj: JsonObject;
+        PersonalInfoObj: JsonObject;
+        RefereeObj: JsonObject;
+        WorkExperienceObj: Jsonobject;
+        QualificationObj: JsonObject;
+        ProfessionalQualificationObj: JsonObject;
+        MembershipObj:JsonObject;
+        PersonalInfoArr: JsonArray;
+        RefereeArr: JsonArray;
+        QualificationArr: JsonArray;
+        ProfessionalQualificationsArr: JsonArray;
+        WorkExperienceArr: JsonArray;
+        MembershipsArr: JsonArray;
+        PersonalInfoToken: JsonToken;
+        RefereeToken: JsonToken;
+        WorkExperienceToken: JsonToken;
+        QualificationToken: JsonToken;
+        ProfessionalQualificationToken: JsonToken;
+        membershipToken: JsonToken;
+        AppProfile: Record "Job Applicant Profiles";
+        varDate:Date;
+    begin
+        ApplicantProfile.Reset();
+        ApplicantProfile.SetRange("No.", ProfileNo);
+        if ApplicantProfile.findfirst() then begin
+      
+        Clear(ResultObj);
+       if not ResultObj.ReadFrom(JsonData) then
+       exit;
+        if ResultObj.get('personal_info', ResultToken) then begin
+            PersonalInfoObj := ResultToken.AsObject();
+            if PersonalInfoObj.Get('first_name', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."First Name" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('middle_name', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Middle Name" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('last_name', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Last Name" := PersonalInfoToken.AsValue().AsText();
+            end; 
+            // if PersonalInfoObj.Get('gender',PersonalInfoToken) then begin
+            //     ApplicantProfile."Gender" := PersonalInfoToken.AsValue().AsText();
+            // end;
+            if PersonalInfoObj.Get('birth_date', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Birth Date" := PersonalInfoToken.AsValue().AsDate();
+            end;
+            if PersonalInfoObj.Get('email', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."E-Mail" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('address', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile.Address := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('address_2', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Address 2" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('city', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile.City := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('post_code', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Post Code" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('country_region_code', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Country/Region Code" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('county', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile.County := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('sub_county', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Sub County" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('national_id', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."National ID" := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('phone_no', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile."Phone No." := PersonalInfoToken.AsValue().AsText();
+            end;
+            if PersonalInfoObj.Get('title', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile.Title := PersonalInfoToken.AsValue().AsText();
+            end;
+            // if PersonalInfoObj.Get('marital_status',PersonalInfoToken) then begin
+            // if not PersonalInfoToken.AsValue().IsNull then
+            //     ApplicantProfile."Marital Status" := PersonalInfoToken.AsValue().AsText();
+            // end;
+            if PersonalInfoObj.Get('disability', PersonalInfoToken) then begin
+                if not PersonalInfoToken.AsValue().IsNull then
+                    ApplicantProfile.Disabled := PersonalInfoToken.AsValue().AsBoolean();
+            end;
+          
+        end;
+        if ResultObj.get('qualifications', ResultToken) then begin
+            QualificationArr := ResultToken.AsArray();
+            foreach QualificationToken in QualificationArr do begin
+                ApplicantQualification.init();
+                ApplicantQualification."Job Applicant No" := ProfileNo;
+                QualificationObj := QualificationToken.AsObject();
+                if QualificationObj.Get('institution', QualificationToken) then begin
+                    if not QualificationToken.AsValue().IsNull then
+                        ApplicantQualification.Validate("Institution", QualificationToken.AsValue().AsText());
+                end;
+                if QualificationObj.Get('qualification', QualificationToken) then begin
+                    if not QualificationToken.AsValue().IsNull then
+                        ApplicantQualification.Validate("Academic Qualification", QualificationToken.AsValue().AsText());
+                end;
+                if QualificationObj.Get('level', QualificationToken) then begin
+                    if not QualificationToken.AsValue().IsNull then
+                        ApplicantQualification.Level := QualificationToken.AsValue().AsText();
+                end;
+                if QualificationObj.Get('start_date', QualificationToken) then begin
+                    if not QualificationToken.AsValue().IsNull then
+                    if evaluate(varDate,QualificationToken.AsValue().AsText()) then
+                        ApplicantQualification."From Date" := varDate;
+                end;
+                if QualificationObj.Get('end_date', QualificationToken) then begin
+                    if not QualificationToken.AsValue().IsNull then
+                     if evaluate(varDate,QualificationToken.AsValue().AsText()) then
+                        ApplicantQualification."To Date" := VarDate;
+                end;
+                if QualificationObj.Get('grade_score', QualificationToken) then begin
+                    if not QualificationToken.AsValue().IsNull then
+                    if evaluate(varDate,QualificationToken.AsValue().AsText()) then
+                        ApplicantQualification.Attainment := QualificationToken.AsValue().AsText();
+                end;
+                ApplicantQualification.insert(true);
+            end;
+        end;
+        if ResultObj.get('work_experience', ResultToken) then begin
+            WorkExperienceArr := ResultToken.AsArray();
+            foreach WorkExperienceToken in WorkExperienceArr do begin
+                ApplicantWorkExperience.init();
+                ApplicantWorkExperience."Applicant No" := ProfileNo;
+                WorkExperienceObj := WorkExperienceToken.AsObject();
+                if WorkExperienceObj.Get('position', WorkExperienceToken) then begin
+                    if not WorkExperienceToken.AsValue().IsNull then
+                        ApplicantWorkExperience.Validate(Position, WorkExperienceToken.AsValue().AsText());
+                end;
+                if WorkExperienceObj.Get('company', WorkExperienceToken) then begin
+                    if not WorkExperienceToken.AsValue().IsNull then
+                        ApplicantWorkExperience.Validate(Institution, WorkExperienceToken.AsValue().AsText());
+                end;
+                if WorkExperienceObj.Get('start_date', WorkExperienceToken) then begin
+                    if not WorkExperienceToken.AsValue().IsNull then
+                    if evaluate(varDate,WorkExperienceToken.AsValue().AsText()) then
+                        ApplicantWorkExperience."Start Date" := VarDate;
+                end;
+                if WorkExperienceObj.Get('end_date', WorkExperienceToken) then begin
+                    if not WorkExperienceToken.AsValue().IsNull then
+                    if evaluate(varDate, WorkExperienceToken.AsValue().AsText) then
+                        ApplicantWorkExperience."End Date" := VarDate;
+                end;
+                if WorkExperienceObj.Get('responsibilities', WorkExperienceToken) then begin
+                    if not WorkExperienceToken.AsValue().IsNull then
+                        ApplicantWorkExperience."Job Responsibility" := Copystr(WorkExperienceToken.AsValue().AsText(), 1, 1050);
+                end;
+                ApplicantWorkExperience.insert(true);
+            end;
+        end;
+        if ResultObj.get('referees', ResultToken) then begin
+            RefereeArr := ResultToken.AsArray();
+            foreach RefereeToken in RefereeArr do begin
+                ApplicantReferee.init();
+                ApplicantReferee."Job Applicant No" := ProfileNo;
+                RefereeObj := RefereeToken.AsObject();
+                if RefereeObj.Get('name', RefereeToken) then begin
+                    if not RefereeToken.AsValue().IsNull then
+                        ApplicantReferee.Validate(Name, RefereeToken.AsValue().AsText());
+                end;
+                if RefereeObj.Get('email', RefereeToken) then begin
+                    if not RefereeToken.AsValue().IsNull then
+                        ApplicantReferee.Validate("EMail", RefereeToken.AsValue().AsText());
+                end;
+                if RefereeObj.Get('phone', RefereeToken) then begin
+                    if not RefereeToken.AsValue().IsNull then
+                        ApplicantReferee.Validate("Phone No.", RefereeToken.AsValue().AsText());
+                end;
+                ApplicantReferee.insert(true);
+            end;
+        end;
+        if ResultObj.get('professional_qualifications', ResultToken) then begin
+            ProfessionalQualificationsArr := ResultToken.AsArray();
+            foreach ProfessionalQualificationToken in ProfessionalQualificationsArr do begin
+                ApplicantProfessionalQualification.init();
+                ApplicantProfessionalQualification."Job Applicant No" := ProfileNo;
+                ProfessionalQualificationObj := ProfessionalQualificationToken.AsObject();
+                if ProfessionalQualificationObj.Get('qualification', ProfessionalQualificationToken) then begin
+                    if not ProfessionalQualificationToken.AsValue().IsNull then
+                        ApplicantProfessionalQualification.Validate(Qualification, ProfessionalQualificationToken.AsValue().AsText());
+                end;
+                if ProfessionalQualificationObj.Get('level', ProfessionalQualificationToken) then begin
+                    if not ProfessionalQualificationToken.AsValue().IsNull then
+                        ApplicantProfessionalQualification."Level Achieved" := ProfessionalQualificationToken.AsValue().AsText();
+                end;
+                if ProfessionalQualificationObj.Get('start_date', ProfessionalQualificationToken) then begin
+                    if not ProfessionalQualificationToken.AsValue().IsNull then
+                    if evaluate(varDate,ProfessionalQualificationToken.AsValue().AsText()) then
+                        ApplicantProfessionalQualification."From Date" := VarDate;
+                end;
+                if ProfessionalQualificationObj.Get('end_date', ProfessionalQualificationToken) then begin
+                    if not ProfessionalQualificationToken.AsValue().IsNull then
+                    if evaluate(varDate,ProfessionalQualificationToken.AsValue().AsText()) then
+                        ApplicantProfessionalQualification."To Date" := VarDate;
+                end;
+                if ProfessionalQualificationObj.Get('certificate_no', ProfessionalQualificationToken) then begin
+                    if not ProfessionalQualificationToken.AsValue().IsNull then
+                        ApplicantProfessionalQualification."Certificate No" := ProfessionalQualificationToken.AsValue().AsText();
+                end;
+                ApplicantProfessionalQualification.insert(true);
+            end;
+        end;
+        if ResultObj.get('memberships', ResultToken) then begin
+            MembershipsArr := ResultToken.AsArray();
+            foreach MembershipToken in MembershipsArr do begin
+                ApplicantMembership.init();
+                ApplicantMembership."Applicant No." := ProfileNo;
+                MembershipObj := MembershipToken.AsObject();
+                if MembershipObj.Get('body', MembershipToken) then begin
+                    if not MembershipToken.AsValue().IsNull then
+                        ApplicantMembership.Validate("Membership Body", MembershipToken.AsValue().AsText());
+                end;
+                if MembershipObj.Get('category', MembershipToken) then begin
+                    if not MembershipToken.AsValue().IsNull then
+                        ApplicantMembership.Validate("Membership Category", MembershipToken.AsValue().AsText());
+                end;
+                if MembershipObj.Get('membership_no', MembershipToken) then begin
+                    if not MembershipToken.AsValue().IsNull then
+                        ApplicantMembership."Membership No" := MembershipToken.AsValue().AsText();
+                end;
+                ApplicantMembership.insert(true);
+            end;
+        end;
+        end;
+        ApplicantProfile.modify;
+        Commit;
+
     end;
 }
 

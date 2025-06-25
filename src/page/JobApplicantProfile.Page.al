@@ -40,6 +40,7 @@ page 52203652 "Job Applicant Profile"
                 {
                     Applicationarea = all;
                 }
+               
             }
         }
     }
@@ -48,19 +49,10 @@ page 52203652 "Job Applicant Profile"
     {
         area(Processing)
         {
-            action("Test Upload")
-            {
-                ApplicationArea = All;
-                Caption = 'Test Upload';
-
-                trigger OnAction()
-                var
-                    SharepointIntegration: Codeunit "Sharepoint Integration";
-                begin
-                     SharepointIntegration.UploadApplicantFile(Rec."No.");
-                end;
-            }
+            
         }
     }
+    var
+    "Sample Text":Text;
 }
 

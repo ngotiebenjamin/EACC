@@ -129,6 +129,24 @@ table 52203577 "Job Applicant Qualification"
         {
             Caption = 'Course/Program';
             TableRelation = "Academic Qualification".Qualification WHERE(Level = FIELD(Level));
+            ValidateTableRelation = false; // Allow empty Academic Qualification
+            trigger OnValidate()
+            var
+                AcademicQualification: Record "Academic Qualification";
+                AcademicQualificationb: Record "Academic Qualification";
+            begin
+                if Rec."Academic Qualification" <> '' then begin
+                    AcademicQualification.Reset();
+                    AcademicQualification.SetRange(Level, Rec.Level);
+                    AcademicQualification.SetRange(Qualification, Rec."Academic Qualification");
+                    IF not AcademicQualification.FindFirst() then begin
+                        AcademicQualificationb.Init();
+                        AcademicQualificationb.Qualification := Rec."Academic Qualification";
+                        AcademicQualificationb.Level := Rec.Level;
+                        AcademicQualificationb.Insert(true);
+                    end;
+                end;
+            end;
         }
         field(18; "Professional Examiner"; Text[100])
         {

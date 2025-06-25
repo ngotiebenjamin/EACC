@@ -1083,7 +1083,7 @@ codeunit 52203428 "Appraisal Status Change"
             EmployeeAppraisalKRAs.Reset();
             EmployeeAppraisalKRAs.SetRange("Appraisal No", AppraisalHeader."Appraisal No");
             EmployeeAppraisalKRAs.SetRange("Employee No", AppraisalHeader."Employee No");
-            EmployeeAppraisalKRAs.SetRange(Applicable,false);
+            EmployeeAppraisalKRAs.SetRange(Applicable,true);
             if EmployeeAppraisalKRAs.FindSet then begin
                 HumanResourcesSetup.Get;
                 if AppraisalHeader."New Employee" then begin

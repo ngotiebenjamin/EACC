@@ -27,6 +27,10 @@ page 52203973 "Job Applicant Referees"
                 {
                     Applicationarea = all;
                 }
+                field(Name;Rec.Name)
+                {
+                    Applicationarea = all;
+                }
                 field(Instituition; Rec.Instituition)
                 {
                     Applicationarea = all;

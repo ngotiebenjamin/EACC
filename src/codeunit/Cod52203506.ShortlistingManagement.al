@@ -1343,7 +1343,7 @@ EdLevel: Integer;
         Interview.FindFirst();
         JobApplication.Reset();
         JobApplication.SetRange("Requisition No", RequisitionNo);
-        JobApplication.SetRange("Job Application status", JobApplication."Job Application status"::Interview);
+        JobApplication.Setfilter("Job Application status",'%1|%2|%3',JobApplication."Job Application status"::Submited,JobApplication."Job Application status"::Shortlisted, JobApplication."Job Application status"::Interview);
         if JobApplication.FindSet() then begin
             repeat
                 ApplicantsToInterviewb.Reset();
