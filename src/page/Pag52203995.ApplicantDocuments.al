@@ -36,6 +36,10 @@ page 52203995 "Applicant Documents"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Line No. field.', Comment = '%';
                 }
+                field(Mandatory;Rec.Mandatory)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

@@ -17,11 +17,32 @@ table 52203811 "Applicant Document"
         {
             Caption = 'Document Type';
             TableRelation = "Recruitment Document".Document;
+            trigger OnValidate()
+            var
+                RecDocument: Record "Recruitment Document";
+                ApplicantDocument: Record "Applicant Document";
+            begin
+                if Rec."Document Type" = '' then
+                    exit;
+                ApplicantDocument.Reset();
+                ApplicantDocument.SetRange("Applicant No.",Rec."Applicant No.");
+                ApplicantDocument.SetRange("Document Type",Rec."Document Type");
+                ApplicantDocument.SetFilter("Line No.", '<>%1', Rec."Line No.");
+                if ApplicantDocument.FindFirst() then
+                    Error('Document Type %1 already exists', Rec."Document Type");
+                if RecDocument.Get("Document Type") then begin
+                    Rec.Mandatory := RecDocument.Mandatory;
+                end;
+            end;
         }
         field(4; Attachment; Text[250])
         {
             Caption = 'Attachment';
-            
+
+        }
+        field(5; Mandatory; Boolean)
+        {
+
         }
     }
     keys

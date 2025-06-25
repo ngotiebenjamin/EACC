@@ -14,6 +14,10 @@ table 52203812 "Recruitment Document"
         {
             Caption = 'Blocked';
         }
+        field(3;Mandatory;Boolean)
+        {
+            
+        }
     }
     keys
     {

@@ -16,6 +16,10 @@ page 52203996 "Recruitment Documents"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Document field.', Comment = '%';
                 }
+                field(Mandatory;Rec.Mandatory)
+                {
+                    ApplicationArea = All;
+                }
                 field(Active; Rec.Blocked)
                 {
                     ApplicationArea = All;

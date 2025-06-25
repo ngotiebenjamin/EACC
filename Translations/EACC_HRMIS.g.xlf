@@ -483,6 +483,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Document - Field Line No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3520561397 - Field 1461151337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mandatory</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Applicant Document - Field Mandatory - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1214728874 - Field 1384561781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicant No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20052,6 +20057,11 @@
           <source>Document</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Recruitment Document - Field Document - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4213217269 - Field 1461151337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mandatory</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Recruitment Document - Field Mandatory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3980669345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recruitment Plan</source>
