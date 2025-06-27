@@ -392,6 +392,9 @@ page 52203884 "Training Need Card"
         WorkflowWebhookMgt: Codeunit "Workflow Webhook Management";
         ApprovalsMgmtExt: Codeunit "Approvals Mgmt. Ext";
     begin
+        SetControlVisibility();
+        if Rec.Status = Rec.Status::New then
+            SendApprovalVisible := true;
           OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(Rec.RecordId);
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId);

@@ -15,98 +15,87 @@ report 52203478 "Processing Only Report"
             Factory: Codeunit IanSoftFactory;
             begin
                 Case "Transaction Code" of
-                    'BPAY':
-                        begin
-                            "Group Text" := 'ALLOWANCE';
-                            "Group Order" := 1;
-                            "Sub Group Order" := 1;
-                        end;
-                    'GPAY':
-                        begin
-                            "Group Text" := 'GROSS PAY';
-                            "Group Order" := 4;
-                            "Sub Group Order" := 1;
-                        end;
-                    'DEFCON':
-                        begin
-                             "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 1;
-                        end;
-                    'PNSR':
-                        begin
-                            "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 2;
-                        end;
-                    'PSNR':
-                        begin
-                            "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 3;
-                        end;
-                    'MORG-RLF':
-                        begin
-                             "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 9;
-                        end;
-                    'INSR':
-                        begin
-                             "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 8;
-                        end;
                     'PRECALC':
                         begin
-                             "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 5;
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Precalc Paye";
+                            modify();
                         end;
                     'TXBP':
                         begin
-                             "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 6;
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Taxable Pay";
+                            modify();
                         end;
                     'TXCHRG':
                         begin
-                             "Group Text" := 'TAX CALCULATIONS';
-                            "Group Order" := 6;
-                            "Sub Group Order" := 7;
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Tax Charged";
+                            modify();
                         end;
-                    'TOT-DED':
+                    'PSNR':
                         begin
-                            "Group Text" := 'DEDUCTIONS';
-                            "Group Order" := 8;
-                            "Sub Group Order" := 9;
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Personal Relief";
+                            modify();
                         end;
-                    'NPAY':
+                    'SS083':
                         begin
-                            "Group Text" := 'NET PAY';
-                            "Group Order" := 9;
-                            "Sub Group Order" := 0;
+                            "P10 Allowance Type" := "P10 Allowance Type"::PAYE;
+                            modify();
+                        end;
+                    'GRAT',
+                    'ED31':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Lump Sum Payment";
+                            modify();
+                        end;
+                    'BPAY':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::Basic;
+                            modify();
+                        end;
+                    'GPAY':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Gross Pay";
+                            modify();
+                        end;
+                    'DEFCON':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Pension Contribution";
+                            modify();
+                        end;
+                    'MORG-RL',
+                    'ED306':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Mortgage Interest";
+                            modify();
+                        end;
+                    'INSR',
+                    'ED444':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Insurance Relief";
+                            modify();
+                        end;
+                    'OOI':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Owner Occupier";
+                            modify();
+                        end;
+                    'HOSP':
+                        begin
+                            "P10 Allowance Type" := "P10 Allowance Type"::"Home Ownership";
+                            modify();
                         end;
                     else begin
                         if PayrollTransactionCode.Get("Transaction Code") then begin
-                            if PayrollTransactionCode."Transaction Type" = PayrollTransactionCode."Transaction Type"::Income then begin
-                                "Group Text" := 'ALLOWANCE';
-                                "Group Order" := 3;
-                                "Sub Group Order" := 0;
-                            end;
-                            if PayrollTransactionCode."Transaction Type" = PayrollTransactionCode."Transaction Type"::Deduction then begin
-                                "Group Text" := 'DEDUCTION';
-                                "Group Order" := 8;
-                                "Sub Group Order" := 0;
+                            if PayrollTransactionCode."P10 Allowance Type" <> PayrollTransactionCode."P10 Allowance Type"::" " then begin
+                                "P10 Allowance Type" := PayrollTransactionCode."P10 Allowance Type";
+                                Modify();
                             end;
                         end;
                     end;
                 end;
-                Modify();
+
             end;
             trigger OnPreDataItem()
             begin
-                setrange("Period Month",5);
             end;
         }
     }

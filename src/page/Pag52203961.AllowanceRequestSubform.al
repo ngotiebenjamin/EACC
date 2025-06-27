@@ -152,14 +152,16 @@ page 52203961 "Allowance Request Subform"
     actions{
         area(processing)
         {
+            group("Related")
+            {
             action("Allowance Related Transactions")
             {
                 ApplicationArea = All;
                 Caption = 'Allowance Related Transactions';
-                
                 RunObject = Page "Allowance Deductions";
                 RunPageLink = "Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No");
             }
+        }
         }
     }
 

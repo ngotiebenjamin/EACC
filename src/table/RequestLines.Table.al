@@ -258,7 +258,9 @@ table 52203679 "Request Lines"
             TableRelation = "Per Diem Rates"."Transaction Code";
             trigger OnValidate()
             begin
-                 if PerDiemRates.Get("Payroll Scale", "PD Transaction Code") and not PerDiemRates."Is Overseas" then begin
+                PerDiemRates.Reset();
+                PerDiemRates.SetRange("Transaction Code", "PD Transaction Code");
+                 if PerDiemRates.findfirst()  then begin
                     Validate("Account No",PerDiemRates."Account No");
                     Rec."Daily Rate" := PerDiemRates."Daily Rate";
                     Rec.Validate(Taxable, PerDiemRates.Taxable);
@@ -418,7 +420,9 @@ table 52203679 "Request Lines"
 
             trigger OnValidate()
             begin
-                if PerDiemRates.Get("Payroll Scale", "PD Transaction Code") and not PerDiemRates."Is Overseas" then begin
+                PerDiemRates.Reset();
+                PerDiemRates.SetRange("Transaction Code", "PD Transaction Code");
+                if PerDiemRates.FindFirst() then begin
                     Validate(Amount, ("No Days" * "Daily Rate"));
                     Validate("Tax Relief", ("Daily Tax Relief" * "No Days"));
                     Validate("Taxable Amount", ("Amount (LCY)" - "Tax Relief"));
@@ -439,11 +443,11 @@ table 52203679 "Request Lines"
 
             trigger OnValidate()
             begin
-                if PerDiemRates.get("Payroll Scale", "PD Transaction Code") then begin
+                PerDiemRates.Reset();
+                PerDiemRates.SetRange("Transaction Code", "PD Transaction Code");
+                if PerDiemRates.FindFirst() then begin
                     Validate("Tax Code");
                     Validate("No Days");
-                end;
-                if PerDiemRates.Get("Payroll Scale", "PD Transaction Code") and PerDiemRates."Is Overseas" then begin
                     Validate(Amount, (("No Days" * "Daily Rate") + ("Daily Tax Relief" * "No Days") + (("No Days" * "Daily Rate") * 100 / 100 - "Tax Percentage")));
                     Validate("Tax Relief", ("Daily Tax Relief" * "No Days"));
                     Validate("Taxable Amount", (Amount - "Tax Relief") + (("No Days" * "Daily Rate") * 100 / 100 - "Tax Percentage"));

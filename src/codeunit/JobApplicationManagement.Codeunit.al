@@ -2405,6 +2405,11 @@ codeunit 52203473 "Job Application Management"
         ApplicantQualification: Record "Job Applicant Qualification";
         ApplicantProfessionalQualification: Record "Applicant Prof Qualification";
         ApplicantMembership: Record "Applicant Membership";
+        ApplicantRefereeb: Record "Job Applicant Referees";
+        ApplicantWorkExperienceb: Record "Applicant Work Experience";
+        ApplicantQualificationb: Record "Job Applicant Qualification";
+        ApplicantProfessionalQualificationb: Record "Applicant Prof Qualification";
+        ApplicantMembershipb: Record "Applicant Membership";
         jobj: JsonObject;
         PersonalInfoObj: JsonObject;
         RefereeObj: JsonObject;
@@ -2426,6 +2431,10 @@ codeunit 52203473 "Job Application Management"
         membershipToken: JsonToken;
         AppProfile: Record "Job Applicant Profiles";
         varDate:Date;
+        ResArr: JsonArray;
+        ResObj: JsonObject;
+        ResToken: JsonToken;
+        ResText: Text;
     begin
         ApplicantProfile.Reset();
         ApplicantProfile.SetRange("No.", ProfileNo);
@@ -2510,9 +2519,13 @@ codeunit 52203473 "Job Application Management"
           
         end;
         if ResultObj.get('qualifications', ResultToken) then begin
+                ApplicantQualificationb.Reset();
+                ApplicantQualificationb.SetRange("Job Applicant No", ProfileNo);
+                if ApplicantQualificationb.FindSet() then
+                    ApplicantQualificationb.DeleteAll;
             QualificationArr := ResultToken.AsArray();
             foreach QualificationToken in QualificationArr do begin
-                ApplicantQualification.init();
+                    ApplicantQualification.init();
                 ApplicantQualification."Job Applicant No" := ProfileNo;
                 QualificationObj := QualificationToken.AsObject();
                 if QualificationObj.Get('institution', QualificationToken) then begin
@@ -2546,6 +2559,10 @@ codeunit 52203473 "Job Application Management"
             end;
         end;
         if ResultObj.get('work_experience', ResultToken) then begin
+                ApplicantWorkExperienceb.Reset();
+                ApplicantWorkExperienceb.SetRange("Applicant No", ProfileNo);
+                if ApplicantWorkExperienceb.FindSet() then
+                    ApplicantWorkExperienceb.DeleteAll;
             WorkExperienceArr := ResultToken.AsArray();
             foreach WorkExperienceToken in WorkExperienceArr do begin
                 ApplicantWorkExperience.init();
@@ -2577,6 +2594,10 @@ codeunit 52203473 "Job Application Management"
             end;
         end;
         if ResultObj.get('referees', ResultToken) then begin
+                ApplicantRefereeb.Reset();
+                ApplicantRefereeb.SetRange("Job Applicant No", ProfileNo);
+                if ApplicantRefereeb.FindSet() then
+                    ApplicantRefereeb.DeleteAll;
             RefereeArr := ResultToken.AsArray();
             foreach RefereeToken in RefereeArr do begin
                 ApplicantReferee.init();
@@ -2598,6 +2619,10 @@ codeunit 52203473 "Job Application Management"
             end;
         end;
         if ResultObj.get('professional_qualifications', ResultToken) then begin
+                ApplicantProfessionalQualificationb.Reset();
+                ApplicantProfessionalQualificationb.SetRange("Job Applicant No", ProfileNo);
+                if ApplicantProfessionalQualificationb.FindSet() then
+                    ApplicantProfessionalQualificationb.DeleteAll;
             ProfessionalQualificationsArr := ResultToken.AsArray();
             foreach ProfessionalQualificationToken in ProfessionalQualificationsArr do begin
                 ApplicantProfessionalQualification.init();
@@ -2629,6 +2654,10 @@ codeunit 52203473 "Job Application Management"
             end;
         end;
         if ResultObj.get('memberships', ResultToken) then begin
+                ApplicantMembershipb.Reset();
+                ApplicantMembershipb.SetRange("Applicant No.", ProfileNo);
+                if ApplicantMembershipb.FindSet() then
+                    ApplicantMembershipb.DeleteAll;
             MembershipsArr := ResultToken.AsArray();
             foreach MembershipToken in MembershipsArr do begin
                 ApplicantMembership.init();
@@ -2652,6 +2681,12 @@ codeunit 52203473 "Job Application Management"
         end;
         ApplicantProfile.modify;
         Commit;
+        // Clear(ResArr);
+        // Clear(ResObj);
+        // ResObj.Add('Success', 'Profile updated successfully');
+        // ResArr.Add(ResObj);
+        // ResArr.WriteTo(ResText);
+        // exit(ResText);
 
     end;
 }

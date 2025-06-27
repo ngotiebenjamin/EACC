@@ -58,8 +58,8 @@ table 52203664 "Payroll Transaction Code"
         field(18; "Special Transactions"; Option)
         {
             Description = 'Represents all Special Transactions';
-            OptionCaption = 'None,Defined Contribution,Home Ownership Savings Plan,Life Insurance,Owner Occupier Interest,Prescribed Benefit,Salary Arrears,Staff Loan (Interest Varies),Value of Quarters,Mortgage,Pension,Mortgage Relief,Imprest Recovery,NITA,Salary Adv Recovery,Gratuity,Overtime,Final Payment,Acting Allowance,Uncleared Items,Final Payent(Income)';
-            OptionMembers = "None","Defined Contribution","Home Ownership Savings Plan","Life Insurance","Owner Occupier Interest","Prescribed Benefit","Salary Arrears","Staff Loan (Interest Varies)","Value of Quarters",Mortgage,Pension,"Mortgage Relief","Imprest Recovery",NITA,"Salary Adv Recovery",Gratuity,Overtime,"Final Payment","Acting Allowance","Uncleared Items","Final Payent(Income)";
+            OptionCaption = 'None,Defined Contribution,Home Ownership Savings Plan,Life Insurance,Owner Occupier Interest,Prescribed Benefit,Salary Arrears,Staff Loan (Interest Varies),Value of Quarters,Mortgage,Pension,Mortgage Relief,Imprest Recovery,NITA,Salary Adv Recovery,Gratuity,Overtime,Final Payment,Acting Allowance,Uncleared Items,Final Payent(Income),PAYE on Gratuity';
+            OptionMembers = "None","Defined Contribution","Home Ownership Savings Plan","Life Insurance","Owner Occupier Interest","Prescribed Benefit","Salary Arrears","Staff Loan (Interest Varies)","Value of Quarters",Mortgage,Pension,"Mortgage Relief","Imprest Recovery",NITA,"Salary Adv Recovery",Gratuity,Overtime,"Final Payment","Acting Allowance","Uncleared Items","Final Payent(Income)","PAYE on Gratuity";
         }
         field(21; "Deduct Premium"; Boolean)
         {

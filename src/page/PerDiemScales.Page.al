@@ -67,6 +67,8 @@ page 52203772 "Per Diem Scales"
         {
             action("Allowance Deduction Setup")
             {
+                Promoted = true;
+                PromotedCategory = Process;
                 ApplicationArea = All;
                 Caption = 'Allowance Deduction Setup';
                 Image = Action;

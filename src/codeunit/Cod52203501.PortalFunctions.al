@@ -609,4 +609,8 @@ var
 
         exit(MonthlyPayment);
     end;
+
+    // Procedure GetApplicantProfile(ApplicantNo: Code[20])ResponseMessage: BigText
+    // var
+    // ApplicantProfile: Record job appl;
 }

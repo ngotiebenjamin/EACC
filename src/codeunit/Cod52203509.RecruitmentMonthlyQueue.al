@@ -18,7 +18,7 @@ codeunit 52203509 "Recruitment Monthly Queue"
         if DimensionValues.FindSet() then
             repeat
             VacantPosition := 0;
-                    if not HasVacantPositions(DimensionValues."Dimension Code",DimensionValues.Code, DimensionValues.Establishment, VacantPosition) then begin
+                    if  HasVacantPositions(DimensionValues."Dimension Code",DimensionValues.Code, DimensionValues.Establishment, VacantPosition) then begin
                         NotifyHeadonVacantPosition(DimensionValues, VacantPosition);
                     end;
             until DimensionValues.Next() = 0;
@@ -51,7 +51,7 @@ codeunit 52203509 "Recruitment Monthly Queue"
                 exit;
             Subject := StrSubstNo('Vacant Position Notification for %1', DimensionValues.Name);
             Body := StrSubstNo('Dear %1,<br>', Emp.FullName());
-            Body +=StrSubstNo('This is to notify you that there is  %1 vacant position in your %3 : %2', VacantPosition, DimensionValues.Name,DimensionCode);
+            Body +=StrSubstNo('This is to notify you that there is  %1 vacant position(s) in your %3 : %2', VacantPosition, DimensionValues.Name,DimensionCode);
             Body += '<br> Please make arrangements to fill the vacant positions as soon as possible.';
             Body += Factory.GetHRMailFooter(true);
             EmailMessage.Create(ToRecepient, Subject, Body,true);

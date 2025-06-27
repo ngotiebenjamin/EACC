@@ -106,6 +106,11 @@ enum 52203437 "P10 Transaction Type"
     {
         Caption = 'Car Benefit';
     }
+    value(26;"Fringe Benefit")
+    {
+        
+    }
+
     
    
 }

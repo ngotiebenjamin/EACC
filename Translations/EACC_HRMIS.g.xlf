@@ -19029,7 +19029,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Transaction Code - Field Special Transactions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 333681744 - Field 1319311882 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>None,Defined Contribution,Home Ownership Savings Plan,Life Insurance,Owner Occupier Interest,Prescribed Benefit,Salary Arrears,Staff Loan (Interest Varies),Value of Quarters,Mortgage,Pension,Mortgage Relief,Imprest Recovery,NITA,Salary Adv Recovery,Gratuity,Overtime,Final Payment,Acting Allowance,Uncleared Items,Final Payent(Income)</source>
+          <source>None,Defined Contribution,Home Ownership Savings Plan,Life Insurance,Owner Occupier Interest,Prescribed Benefit,Salary Arrears,Staff Loan (Interest Varies),Value of Quarters,Mortgage,Pension,Mortgage Relief,Imprest Recovery,NITA,Salary Adv Recovery,Gratuity,Overtime,Final Payment,Acting Allowance,Uncleared Items,Final Payent(Income),PAYE on Gratuity</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Transaction Code - Field Special Transactions - Property OptionCaption</note>
         </trans-unit>
@@ -26943,6 +26943,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Dimension Values C - Control Dimension Value Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 991632429 - Control 4071850999 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the establishment that is responsible for the dimension value.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Dimension Values C - Control Establishment - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 991632429 - Control 3709348710 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the employee who is responsible for the dimension value.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -26962,6 +26967,16 @@
           <source>Specifies which intercompany dimension value corresponds to the dimension value on the line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Dimension Values C - Control Map-to IC Dimension Value Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 991632429 - Control 2535924229 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the maximum number of employees that can be assigned to the dimension value.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Dimension Values C - Control Max No. of Employees - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 991632429 - Control 3464562339 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the minimum number of employees that must be assigned to the dimension value.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Dimension Values C - Control Minimum No. of Employees - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 991632429 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies a descriptive name for the dimension value.</source>
@@ -30222,6 +30237,11 @@
           <source>NSSF Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action NSSF Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 4233984473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>p10 File</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action P10File - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3445324483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>P9</source>

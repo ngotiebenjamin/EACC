@@ -1629,9 +1629,13 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'P9';
-
-
                         RunObject = report "P9 Report";
+                    }
+                    action("P10File")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'p10 File';
+                        RunObject = report "Generate P10 File";
                         
                     }
                     action("Less than a third")

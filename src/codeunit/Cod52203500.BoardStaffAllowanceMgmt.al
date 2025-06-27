@@ -230,6 +230,8 @@ trigger OnRun()
         TotalAmount: Decimal;
         TotalRelief: Decimal;
         TaxableAmount: Decimal;
+        TotalDeductions: Decimal;
+        AllowanceAmount: Decimal;
         AllowanceDeductionSetup: Record "Allowance Deduction Setup";
         AllowanceDeductions: Record "Allowance Deduction";
         AllowanceDeductionsb: Record "Allowance Deduction";
@@ -238,6 +240,9 @@ trigger OnRun()
         RequestLines.SETRANGE("Request No", RequestHeader."No.");
         IF RequestLines.FINDSET THEN BEGIN
             REPEAT
+            AllowanceAmount := 0;
+            TotalDeductions := 0;
+            AllowanceAmount := RequestLines.Amount;
                 AllowanceDeductions.Reset();
                 AllowanceDeductions.SETRANGE("Request No.", RequestHeader."No.");
                 AllowanceDeductions.SETRANGE("Employee No", RequestLines."Employee No");
@@ -262,10 +267,12 @@ trigger OnRun()
                         AllowanceDeductionsb."Transaction Code" := AllowanceDeductionSetup."Transaction Code";
                         AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines.Amount, AllowanceDeductionSetup);
                         AllowanceDeductionsb.Insert(true);
+                        TotalDeductions += AllowanceDeductionsb."Amount";
                       TotalRelief += AllowanceDeductionsb."Amount";
                     until AllowanceDeductionSetup.NEXT() = 0;
                 END;
                 RequestLines."Taxable Amount" := RequestLines.Amount - TotalRelief;
+                TaxAmount:=0;
                   Commit();
                 AllowanceDeductionSetup.RESET;
                 AllowanceDeductionSetup.SetCurrentKey(Tax);
@@ -284,9 +291,14 @@ trigger OnRun()
                         AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines."Taxable Amount", AllowanceDeductionSetup);
                         AllowanceDeductionsb.Amount := AllowanceDeductionsb."Amount" -2400 ;
                         AllowanceDeductionsb.Insert(true);
+                        TotalDeductions += AllowanceDeductionsb."Amount";
+                        TaxAmount += AllowanceDeductionsb."Amount";
                         Commit();
                     until AllowanceDeductionSetup.NEXT() = 0;
                 END;
+                RequestLines."Tax Amount" := TaxAmount;
+                RequestLines."Net Allowance Amount" := RequestLines.Amount - TotalDeductions;
+                RequestLines.Modify();
             UNTIL RequestLines.NEXT = 0;
         END;
     end;

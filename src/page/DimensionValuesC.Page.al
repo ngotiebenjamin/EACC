@@ -49,6 +49,23 @@ page 52203501 "Dimension Values C"
                     ApplicationArea = Dimensions;
                     ToolTip = 'Specifies the name of the employee who is responsible for the dimension value.';
                 }
+                field(Establishment;Rec.Establishment)
+                {
+                    ApplicationArea = Dimensions;
+                    ToolTip = 'Specifies the establishment that is responsible for the dimension value.';
+                }
+                field("Max No. of Employees";Rec."Max No. of Employees")
+                {
+                    Visible =false;
+                    ApplicationArea = Dimensions;
+                    ToolTip = 'Specifies the maximum number of employees that can be assigned to the dimension value.';
+                }
+                field("Minimum No. of Employees";Rec."Minimum No. of Employees")
+                {
+                    Visible =false;
+                    ApplicationArea = Dimensions;
+                    ToolTip = 'Specifies the minimum number of employees that must be assigned to the dimension value.';
+                }
                 field("Global Dimension No."; Rec."Global Dimension No.")
                 {
                     ApplicationArea = all;

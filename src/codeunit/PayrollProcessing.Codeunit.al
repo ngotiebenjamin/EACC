@@ -803,6 +803,17 @@ codeunit 52203476 "Payroll Processing"
                         end
                     until prEmployeeTransactions.Next = 0;
                 end;
+            if curFringeBenefit <> 0 then begin
+                curTransAmount := curFringeBenefit;
+                strTransDescription := 'Fringe Benefit';
+                TGroup := 'TAX CALCULATIONS';
+                TGroupOrder := 6;
+                TSubGroupOrder := 2;
+                fnUpdatePeriodTrans(strEmpCode, 'FRBEN', TGroup, TGroupOrder, TSubGroupOrder, strTransDescription,
+                curTransAmount, 0, intMonth, intYear, '', '', SelectedPeriod, Dept,
+                '', JournalPostAs::Credit, JournalPostingType::" ", '', CoopParameters::none, false, PostInGlobal::" ", TransactionType::"Company Deduction", false, P10TransactionType::"Fringe Benefit");
+
+            end;
           
             if not blnsIsSecondaryEmployee then begin
                 if curPensionStaff > curMaxPensionContrib then
