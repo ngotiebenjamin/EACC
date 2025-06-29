@@ -38,6 +38,9 @@ report 52203527 "SHIF Report"
             column(CompanyAddress8; CompanyAddr[8])
             {
             }
+            column(Mobile_Phone_No_;"Mobile Phone No.")
+            {
+            }
             column(KRANumber_Employee; Employee."KRA Number")
             {
             }

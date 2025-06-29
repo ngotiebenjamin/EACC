@@ -3,35 +3,39 @@ report 52203490 "Gratuity Report"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/Gratuity Report.rdlc';
+    RDLCLayout = './ssrs/Gratuity Report.rdl';
 
     dataset
     {
         dataitem(Employee; Employee)
         {
             RequestFilterFields = "No.";
-            column(CompanyName; CompanyInformation.Name)
+                  column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
             {
             }
-            column(CompanyPicture; CompanyInformation.Picture)
+            column(CompanyAddress2; CompanyAddr[2])
             {
             }
-            column(CompanyAddress; CompanyInformation.Address)
+            column(CompanyAddress3; CompanyAddr[3])
             {
             }
-            column(CompanyPhone; CompanyInformation."Phone No.")
+            column(CompanyAddress4; CompanyAddr[4])
             {
             }
-            column(CompanyLocation; CompanyInformation.Location)
+            column(CompanyAddress5; CompanyAddr[5])
             {
             }
-            column(CompanyEmail; CompanyInformation."E-Mail")
+            column(CompanyAddress6; CompanyAddr[6])
             {
             }
-            column(CompanyWebsite; CompanyInformation."E-Mail")
+            column(CompanyAddress7; CompanyAddr[7])
             {
             }
-            column(CompanyPostCode; CompanyInformation."Post Code")
+            column(CompanyAddress8; CompanyAddr[8])
             {
             }
             column(KRANumber_Employee; Employee."KRA Number")
@@ -148,14 +152,33 @@ report 52203490 "Gratuity Report"
     {
     }
 
-    trigger OnPreReport()
+     trigger OnPreReport()
     begin
-        CompanyInfo.Get;
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
+        PeriodName := Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3));
+          if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
     end;
-
+     trigger OnInitReport()
+        var
+        PayrollPeriods: Record "Payroll Periods";
+        begin
+            PayrollPeriods.Reset();
+            PayrollPeriods.SetCurrentKey("Start Date");
+            PayrollPeriods.SetRange(Closed, false);
+            if PayrollPeriods.FindFirst() then 
+                PayrollPeriod:= PayrollPeriods."Start Date";
+        end;
     var
         CompanyInfo: Record "Company Information";
+       ResponsibilityCenter: Record "Responsibility Center";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
         EmpName: Text;
         HrEmp: Record Employee;
         SNo: Integer;

@@ -30213,6 +30213,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Gratuity Report - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2863682209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Housing Levy</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Housing Levy - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 635689787 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Individual Allowance</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30232,6 +30237,11 @@
           <source>Net Pay Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Net Pay Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3999017888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>NITA Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action NITA Report - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 527718946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NSSF Report</source>
@@ -30307,6 +30317,11 @@
           <source>Payroll Summary Standard</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Payroll Summary Standard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2697675018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pension Contribution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Pension Contribution - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 3757406498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pension Report</source>
@@ -36163,10 +36178,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip2 - NamedType Spacer</note>
         </trans-unit>
+        <trans-unit id="Report 451625025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gratuity Contribution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Gratuity Contribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 451625025 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Gratuity Contribution - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 348716105 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Gratuity Report - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2863682209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Housing Levy</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Housing Levy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2863682209 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Housing Levy - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1187238960 - Control 2649176925 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Date</source>
@@ -36787,6 +36822,16 @@
           <source>Select the period for which you want to print the payslip.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Payslip - Control SelectedPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2697675018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pension Contribution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Pension Contribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2697675018 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Pension Contribution - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3757406498 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>

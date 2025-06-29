@@ -3,35 +3,39 @@ report 52203528 "NITA Report"
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
-    RDLCLayout = './ssrs/NITA Report.rdlc';
+    RDLCLayout = './ssrs/NITA Report.rdl';
 
     dataset
     {
         dataitem(Employee; Employee)
         {
             RequestFilterFields = "No.";
-            column(CompanyName; CompanyInformation.Name)
+            column(CompanyPicture; CompanyInfo.Picture)
+            {
+
+            }
+            column(CompanyAddress1; CompanyAddr[1])
             {
             }
-            column(CompanyPicture; CompanyInformation.Picture)
+            column(CompanyAddress2; CompanyAddr[2])
             {
             }
-            column(CompanyAddress; CompanyInformation.Address)
+            column(CompanyAddress3; CompanyAddr[3])
             {
             }
-            column(CompanyPhone; CompanyInformation."Phone No.")
+            column(CompanyAddress4; CompanyAddr[4])
             {
             }
-            column(CompanyLocation; CompanyInformation.Location)
+            column(CompanyAddress5; CompanyAddr[5])
             {
             }
-            column(CompanyEmail; CompanyInformation."E-Mail")
+            column(CompanyAddress6; CompanyAddr[6])
             {
             }
-            column(CompanyWebsite; CompanyInformation."E-Mail")
+            column(CompanyAddress7; CompanyAddr[7])
             {
             }
-            column(CompanyPostCode; CompanyInformation."Post Code")
+            column(CompanyAddress8; CompanyAddr[8])
             {
             }
             column(KRANumber_Employee; Employee."KRA Number")
@@ -79,41 +83,27 @@ report 52203528 "NITA Report"
             column(SHIFAmount; SHIFAmount)
             {
             }
+            column(NITALevy; NITALevy)
+            {
+            }
 
             trigger OnAfterGetRecord()
             begin
                 if not IncludeInactiveEmployees then
                     Employee.SetFilter("Employee Status", '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
-
+                    NITALevy := 0;
+                    NITALevy := 50;
                 SNo += 1;
-                EmpName := "First Name" + ' ' + "Middle Name" + ' ' + "Last Name";
-                BasicPay := 0;
-                TotalAllowances := 0;
-                Paye := 0;
-                Pension := 0;
-                TaxablePay := 0;
-                NetPay := 0;
-                SHIFAmount := 0;
-
-                PrPeriodTrans.Reset();
-                PrPeriodTrans.SetRange("Employee Code", Employee."No.");
-                PrPeriodTrans.SetRange("Payroll Period", PayrollPeriod);
-                if PrPeriodTrans.FindSet then
-                    repeat
-                        if PrPeriodTrans."Transaction Code" = '0062' then SHIFAmount := PrPeriodTrans.Amount;
-                    until PrPeriodTrans.Next = 0;
-
-
-                if SHIFAmount = 0 then
-                    CurrReport.Skip;
+                EmpName := FullName();
+                CalcFields("Basic Pay", "Gross Pay", "Net Pay");
+                if Employee."Net Pay" = 0 then
+                    CurrReport.Skip();
             end;
 
             trigger OnPreDataItem()
             begin
-                CompanyInformation.Get;
-                CompanyInformation.CalcFields(Picture);
-                if PayrollPeriod = 0D then
-                    Error('You must specify the payroll period');
+                SetRange("Pay Period Filter", PayrollPeriod);
+             
             end;
         }
     }
@@ -129,30 +119,45 @@ report 52203528 "NITA Report"
                 {
                     Caption = 'Payroll Period';
                     TableRelation = "Payroll Periods";
+                    ApplicationArea = All;
                 }
                 field("Include Inactive Employees"; IncludeInactiveEmployees)
                 {
                 }
             }
         }
-
-        actions
-        {
-        }
     }
 
-    labels
-    {
-    }
+   
 
     trigger OnPreReport()
     begin
-        CompanyInfo.Get;
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
+        PeriodName := Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3));
+        if CompanyInfo.get() then begin
+            CompanyInfo.CalcFields(Picture);
+            UserSetup.Get(UserId);
+            FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
+        end;
     end;
 
+    trigger OnInitReport()
+    var
+        PayrollPeriods: Record "Payroll Periods";
+    begin
+        PayrollPeriods.Reset();
+        PayrollPeriods.SetCurrentKey("Start Date");
+        PayrollPeriods.SetRange(Closed, false);
+        if PayrollPeriods.FindFirst() then
+            PayrollPeriod := PayrollPeriods."Start Date";
+    end;
     var
         CompanyInfo: Record "Company Information";
+        ResponsibilityCenter: Record "Responsibility Center";
+        CompanyAddr: array[8] of Text[100];
+        FormatAddr: Codeunit "Format Address";
+        RespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
         EmpName: Text;
         HrEmp: Record Employee;
         SNo: Integer;
@@ -169,5 +174,6 @@ report 52203528 "NITA Report"
         NetPay: Decimal;
         SHIFAmount: Decimal;
         IncludeInactiveEmployees: Boolean;
+        NITALevy: Decimal;
 }
 

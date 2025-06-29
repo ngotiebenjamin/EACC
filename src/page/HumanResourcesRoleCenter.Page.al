@@ -1648,19 +1648,36 @@ page 52203621 "HR Role Center"
                     {
                         ApplicationArea = all;
                         Caption = 'Gratuity Report';
-
-
                         RunObject = report "Gratuity Report";
-                        
+                    }
+                    action("Gratuity Contribution")
+                    {
+                        ApplicationArea = all;  
+                        RunObject = Report "Gratuity Contribution";
+                    }
+                    action("NITA Report")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'NITA Report';
+                        RunObject = report "NITA Report";
                     }
                     action("Pension Report")
                     {
                         ApplicationArea = all;
                         Caption = 'Pension Report';
-
-
                         RunObject = report "Pension Report";
-                        
+                    }
+                    action("Pension Contribution")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Pension Contribution';
+                        RunObject = report "Pension Contribution";
+                    }
+                    action("Housing Levy")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Housing Levy';
+                        RunObject = report "Housing Levy";
                     }
                     action("Variance Report")
                     {
