@@ -23,6 +23,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         modify(Title)
         {
             TableRelation = Title;
+            
         }
         modify("Birth Date")
         {

@@ -263,6 +263,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Accrual Period - Field Starting Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 389983136 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active Directory Parameter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389983136 - Field 2000823813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Auth Token</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Auth Token - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389983136 - Field 3513784258 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base Url</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Base Url - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389983136 - Field 1543906425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domain Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Domain Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389983136 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389983136 - Field 720790368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Product Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Product Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3202914692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advert Channels</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25622,6 +25652,36 @@
           <source>Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Accrual Periods - Control Starting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3929705761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active Directory Parameters</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Active Directory Parameters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3929705761 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Active Directory Parameters - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3929705761 - Control 2000823813 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Auth Token field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Active Directory Parameters - Control Auth Token - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3929705761 - Control 3513784258 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Base Url field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Active Directory Parameters - Control Base Url - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3929705761 - Control 1543906425 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Domain Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Active Directory Parameters - Control Domain Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3929705761 - Control 720790368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Product Name field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Active Directory Parameters - Control Product Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1027735151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Employees</source>
