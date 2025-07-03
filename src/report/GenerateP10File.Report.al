@@ -40,7 +40,8 @@ report 52203487 "Generate P10 File"
 
         if PayrollPeriod = 0D then
             Error('Payroll Period Must Have a Value');
-            GenerateP10.CreateP10(PayrollPeriod);
+           // GenerateP10.CreateP10(PayrollPeriod);
+           GenerateP10.CreateSimplifiedP10(PayrollPeriod);
         /*CreateExcellFile.GenerateP10Header();
         Employee.Reset();
         Employee.SetRange(Status, Employee.Status::Active);

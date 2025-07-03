@@ -96,6 +96,7 @@ report 52203478 "Processing Only Report"
             end;
             trigger OnPreDataItem()
             begin
+                SetFilter("Transaction Code",'%1|%2','SS142')
             end;
         }
     }

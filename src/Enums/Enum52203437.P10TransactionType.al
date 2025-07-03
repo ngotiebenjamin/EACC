@@ -110,6 +110,10 @@ enum 52203437 "P10 Transaction Type"
     {
         
     }
+    value(27;NSSF)
+    {
+        Caption = 'NSSF';
+    }
 
     
    

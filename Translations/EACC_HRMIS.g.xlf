@@ -39383,6 +39383,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue Non-Cash Benefit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3153656159 - EnumValue 2298613956 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>NSSF</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum P10 Transaction Type - EnumValue NSSF - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 3153656159 - EnumValue 1366650568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Other Allowance</source>
           <note from="Developer" annotates="general" priority="2"></note>
