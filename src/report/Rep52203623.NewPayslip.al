@@ -129,6 +129,27 @@ report 52203623 "New Payslip"
                 {
                 }
             }
+            dataitem(Taxcomputations; "Payroll Period Transaction")
+            {
+                DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
+                DataItemTableView = SORTING("Employee Code", "Group Order", "Sub Group Order") WHERE("Group Text" = filter('TAX CALCULATIONS'));
+
+                column(TaxComputationTransactionCode; "Transaction Code")
+                {
+                }
+                column(TaxComputationTransactionName; "Transaction Name")
+                {
+                }
+                column(TaxComputationAmount; Amount)
+                {
+                }
+                column(TaxComputationGroupText; "Group Text")
+                {
+                }
+                column(TaxComputationGroupOrder; "Group Order")
+                {
+                }
+            }
             dataitem(Deductions; "Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
@@ -165,6 +186,27 @@ report 52203623 "New Payslip"
                 {
                 }
                 
+            }
+            dataitem(Balances; "Payroll Period Transaction")
+            {
+                DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
+                DataItemTableView = SORTING("Employee Code", "Group Order", "Sub Group Order") WHERE(Balance = filter(<> 0));
+
+                column(BalanceTransactionCode; "Transaction Code")
+                {
+                }
+                column(BalanceTransactionName; "Transaction Name")
+                {
+                }
+                column(BalanceAmount; Balance)
+                {
+                }
+                column(BalanceGroupText; "Group Text")
+                {
+                }
+                column(BalanceGroupOrder; "Group Order")
+                {
+                }
             }
 
           
