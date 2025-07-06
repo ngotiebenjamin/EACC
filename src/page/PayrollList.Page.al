@@ -181,6 +181,22 @@ AthirdCount := 0;
                 RunObject = Page "Employee Earning & Deductions";
                 RunPageLink = "Employee Code" = FIELD("No.");
             }
+            action("New Payslip")
+            {
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    Emp: Record Employee;
+                begin
+                    Emp.Reset();
+                    Emp.SetFilter("No.", Rec."No.");
+                    REPORT.Run(Report::"New Payslip", true, false, Emp);
+                end;
+            }
             action(Payslip)
             {
                 Image = "Report";
@@ -215,6 +231,7 @@ AthirdCount := 0;
                     REPORT.Run(Report::TablePayslip, true, false, Emp);
                 end;
             }
+
             action("Process Current")
             {
                 Caption = 'Process Current';

@@ -116,10 +116,6 @@ codeunit 52203510 "Active Directory"
         ADParam: Record "Active Directory Parameter";
     begin
         // Configuration constants
-        AuthToken := '0cd198bf-316a-486e-a4f9-7e27224f280b';
-        DomainName := 'integrity.go.ke';
-        ProductName := 'Dynamics365';
-        BaseUrl := 'https://maadili-kikoa.integrity.go.ke:8443/RestAPI/DisableUser';
         AuthToken := ADParam."Auth Token";
         DomainName := ADParam."Domain Name";
         ProductName := ADParam."Product Name";

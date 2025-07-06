@@ -283,6 +283,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Domain Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 389983136 - Field 3463563051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Help Desk E-Mail</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Active Directory Parameter - Field Help Desk E-Mail - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 389983136 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Primary Key</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -36362,6 +36367,26 @@
           <source>Show Details</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Less than a third - Control Showdetails - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 35725518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Payslip</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 35725518 - Control 2485928540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip - Control Payroll Period - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 35725518 - Control 2421760510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the payroll period for which to generate the payslip.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip - Control PayrollPeriodField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 35725518 - Control 2421760510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip - Control PayrollPeriodField - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3999017888 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>

@@ -1,0 +1,273 @@
+report 52203623 "New Payslip"
+{
+    Caption = 'New Payslip';
+    UsageCategory = ReportsAndAnalysis;
+    ApplicationArea = All;
+    RDLCLayout = './ssrs/NewPayslip.rdl';
+    UseRequestPage = true;
+    PreviewMode = PrintLayout;
+    WordMergeDataItem = Employee;
+
+    dataset
+    {
+        dataitem(Employee; Employee)
+        {
+            DataItemTableView = SORTING("No.");
+            PrintOnlyIfDetail = true;
+            RequestFilterFields = "No.";
+
+            // Company Information
+            column(CompanyName; CompanyInfo.Name)
+            {
+            }
+            column(CompanyAddress; CompanyInfo.Address)
+            {
+            }
+            column(CompanyCity; CompanyInfo.City)
+            {
+            }
+            column(CompanyPhoneNo; CompanyInfo."Phone No.")
+            {
+            }
+            column(CompanyPicture; CompanyInfo.Picture)
+            {
+            }
+
+            // Period Information
+            column(PeriodName; PeriodName)
+            {
+            }
+            column(PayrollPeriod; PayrollPeriod)
+            {
+            }
+
+            // Personal Information
+            column(EmployeeNo; Employee."No.")
+            {
+            }
+            column(StaffName; Employee.FullName())
+            {
+            }
+            column(Department; DepartmentName)
+            {
+            }
+            column(Position; Employee."Job Description")
+            {
+            }
+            column(Grade; Employee.Grade)
+            {
+            }
+
+            // Employment Details
+            column(Age; CalculateAge(Employee."Birth Date"))
+            {
+            }
+            column(YearsToRetire; CalculateYearsToRetire(Employee."Birth Date"))
+            {
+            }
+            column(PayPeriod; Format(PayrollPeriod, 0, '<Month Text> <Year4>'))
+            {
+            }
+            column(StaffNo; Employee."No.")
+            {
+            }
+
+            // Identification
+            column(NationalID; Employee."National ID")
+            {
+            }
+            column(NSSFNo; Employee."NSSF Number")
+            {
+            }
+            column(SHIFNo; Employee."SHIF Number")
+            {
+            }
+            column(KRAPINNo; Employee."KRA Number")
+            {
+            }
+
+            // Bank Details
+            column(BankName; Employee."Bank Name")
+            {
+            }
+            column(BankBranch; Employee."Branch Name")
+            {
+            }
+            column(BankAccountNo; Employee."Bank Account No.")
+            {
+            }
+            column(Gross_Pay;"Gross Pay")
+            {
+            }
+            column(Basic_Pay;"Basic Pay")
+            {
+            }
+            column(Net_Pay;"Net Pay")
+            {
+            }
+            column(Regular_Pay;"Regular Pay")
+            {
+            }
+            dataitem(Allowances; "Payroll Period Transaction")
+            {
+                DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
+                DataItemTableView = SORTING("Employee Code", "Group Order", "Sub Group Order") WHERE("Group Text"=filter('ALLOWANCE'));
+
+                column(AllowanceTransactionCode; "Transaction Code")
+                {
+                }
+                column(AllowanceTransactionName; "Transaction Name")
+                {
+                }
+                column(AllowanceAmount; Amount)
+                {
+                }
+                column(AllowanceGroupText; "Group Text")
+                {
+                }
+                column(AllowanceGroupOrder; "Group Order")
+                {
+                }
+            }
+            dataitem(Deductions; "Payroll Period Transaction")
+            {
+                DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
+                DataItemTableView = SORTING("Employee Code", "Group Order", "Sub Group Order") WHERE("Group Text"=filter('DEDUCTION'));
+
+                column(DeductionTransactionCode; "Transaction Code")
+                {
+                }
+                column(DeductionTransactionName; "Transaction Name")
+                {
+                }
+                column(DeductionAmount; Amount)
+                {
+                }
+                column(DeductionGroupText; "Group Text")
+                {
+                }
+                column(DeductionGroupOrder; "Group Order")
+                {
+                }
+            }
+            dataitem(employerdeductions;"Payroll Employer Transaction")
+            {
+                DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
+                
+
+                column(EmployerDeductionTransactionCode; "Transaction Code")
+                {
+                }
+                column(EmployerDeductionTransactionName; "Transaction Name")
+                {
+                }
+                column(EmployerDeductionAmount; Amount)
+                {
+                }
+                
+            }
+
+          
+
+           
+
+            trigger OnAfterGetRecord()
+            begin
+               
+
+                // Get department name
+                if DimensionValue.Get('DEPARTMENT', Employee."Global Dimension 2 Code") then
+                    DepartmentName := DimensionValue.Name
+                else
+                    DepartmentName := Employee."Global Dimension 1 Code";
+
+               CalcFields("Gross Pay", "Basic Pay", "Net Pay", "Regular Pay");
+                if DimensionValue.Get('DEPARTMENT', Employee."Global Dimension 2 Code") then
+                    DepartmentName := DimensionValue.Name
+                else
+                    DepartmentName := Employee."Global Dimension 1 Code";
+                
+            end;
+
+            trigger OnPreDataItem()
+            begin
+   
+                if PayrollPeriod = 0D then
+                    Error('Please select a payroll period.');
+                Employee.SetRange("Pay Period Filter", PayrollPeriod);
+
+                CompanyInfo.Get();
+                CompanyInfo.CalcFields(Picture);
+
+                if PayrollPeriods.Get(PayrollPeriod) then
+                    PeriodName := PayrollPeriods."Period Name"
+                else
+                    PeriodName := Format(PayrollPeriod, 0, '<Month Text> <Year4>');
+            end;
+        }
+    }
+
+    requestpage
+    {
+        layout
+        {
+            area(Content)
+            {
+                group("Payroll Period")
+                {
+                    Caption = 'Payroll Period';
+                    field(PayrollPeriodField; PayrollPeriod)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Payroll Period';
+                        TableRelation = "Payroll Periods"."Start Date";
+                        ToolTip = 'Select the payroll period for which to generate the payslip.';
+                    }
+                }
+            }
+        }
+    }
+    trigger OnInitReport()
+    var
+    PayrollPeriods: Record "Payroll Periods";
+    begin
+         PayrollPeriods.Reset();
+            PayrollPeriods.SetCurrentKey("Start Date");
+            PayrollPeriods.SetRange(Closed, false);
+            if PayrollPeriods.FindFirst() then 
+                PayrollPeriod := PayrollPeriods."Start Date";
+    end;
+
+    var
+        CompanyInfo: Record "Company Information";
+        PayrollPeriods: Record "Payroll Periods";
+        DimensionValue: Record "Dimension Value";
+        
+        PayrollPeriod: Date;
+        PeriodName: Text[50];
+        DepartmentName: Text[100];
+        
+       
+        
+    local procedure CalculateAge(BirthDate: Date): Integer
+    begin
+        if BirthDate = 0D then
+            exit(0);
+        
+        exit(Date2DMY(Today, 3) - Date2DMY(BirthDate, 3));
+    end;
+
+    local procedure CalculateYearsToRetire(BirthDate: Date): Integer
+    var
+        Age: Integer;
+        RetirementAge: Integer;
+    begin
+        RetirementAge := 60; // Standard retirement age in Kenya
+        Age := CalculateAge(BirthDate);
+        
+        if Age >= RetirementAge then
+            exit(0)
+        else
+            exit(RetirementAge - Age);
+    end;
+}
