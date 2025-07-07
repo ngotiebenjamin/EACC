@@ -57,6 +57,10 @@ report 52203623 "New Payslip"
             column(Grade; Employee.Grade)
             {
             }
+              column(DepartmentLabel;DepartmentLabel)
+            {
+                
+            }
 
             // Employment Details
             column(Age; CalculateAge(Employee."Birth Date"))
@@ -226,10 +230,17 @@ report 52203623 "New Payslip"
                 end;
 
                 // Get department name
-                if DimensionValue.Get('DEPARTMENT', Employee."Global Dimension 2 Code") then
-                    DepartmentName := DimensionValue.Name
-                else
-                    DepartmentName := Employee."Global Dimension 2 Code";
+                if DimensionValue.Get('DEPARTMENT', Employee."Global Dimension 2 Code") then begin
+                    DepartmentName := DimensionValue.Name;
+                    DepartmentLabel := 'Department';
+                end
+                else begin
+                    if DimensionValue.Get('DIRECTORATE', Employee."Global Dimension 1 Code") then begin
+                        DepartmentName := DimensionValue.Name;
+                        DepartmentLabel := 'Directorate';
+                end;
+                end;
+                    
 
                CalcFields("Gross Pay", "Basic Pay", "Net Pay", "Regular Pay","Total Deduction");   
             end;
@@ -292,6 +303,7 @@ report 52203623 "New Payslip"
         PeriodName: Text[50];
         DepartmentName: Text[100];
         LoanBalancesExist:Boolean;
+        DepartmentLabel: Text[100];
         LoanBalance: Record "Payroll Period Transaction";
         
        

@@ -11,202 +11,6 @@
       <rd:DataSourceID>4ffc6cd9-5981-4318-a8f3-a5132062c896</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="CompanyAddress">
-          <DataField>CompanyAddress</DataField>
-        </Field>
-        <Field Name="CompanyCity">
-          <DataField>CompanyCity</DataField>
-        </Field>
-        <Field Name="CompanyPhoneNo">
-          <DataField>CompanyPhoneNo</DataField>
-        </Field>
-        <Field Name="CompanyPicture">
-          <DataField>CompanyPicture</DataField>
-        </Field>
-        <Field Name="PeriodName">
-          <DataField>PeriodName</DataField>
-        </Field>
-        <Field Name="PayrollPeriod">
-          <DataField>PayrollPeriod</DataField>
-        </Field>
-        <Field Name="EmployeeNo">
-          <DataField>EmployeeNo</DataField>
-        </Field>
-        <Field Name="StaffName">
-          <DataField>StaffName</DataField>
-        </Field>
-        <Field Name="Department">
-          <DataField>Department</DataField>
-        </Field>
-        <Field Name="Position">
-          <DataField>Position</DataField>
-        </Field>
-        <Field Name="Grade">
-          <DataField>Grade</DataField>
-        </Field>
-        <Field Name="Age">
-          <DataField>Age</DataField>
-        </Field>
-        <Field Name="YearsToRetire">
-          <DataField>YearsToRetire</DataField>
-        </Field>
-        <Field Name="PayPeriod">
-          <DataField>PayPeriod</DataField>
-        </Field>
-        <Field Name="StaffNo">
-          <DataField>StaffNo</DataField>
-        </Field>
-        <Field Name="NationalID">
-          <DataField>NationalID</DataField>
-        </Field>
-        <Field Name="NSSFNo">
-          <DataField>NSSFNo</DataField>
-        </Field>
-        <Field Name="SHIFNo">
-          <DataField>SHIFNo</DataField>
-        </Field>
-        <Field Name="KRAPINNo">
-          <DataField>KRAPINNo</DataField>
-        </Field>
-        <Field Name="BankName">
-          <DataField>BankName</DataField>
-        </Field>
-        <Field Name="BankBranch">
-          <DataField>BankBranch</DataField>
-        </Field>
-        <Field Name="BankAccountNo">
-          <DataField>BankAccountNo</DataField>
-        </Field>
-        <Field Name="Gross_Pay">
-          <DataField>Gross_Pay</DataField>
-        </Field>
-        <Field Name="Gross_PayFormat">
-          <DataField>Gross_PayFormat</DataField>
-        </Field>
-        <Field Name="Basic_Pay">
-          <DataField>Basic_Pay</DataField>
-        </Field>
-        <Field Name="Basic_PayFormat">
-          <DataField>Basic_PayFormat</DataField>
-        </Field>
-        <Field Name="Net_Pay">
-          <DataField>Net_Pay</DataField>
-        </Field>
-        <Field Name="Net_PayFormat">
-          <DataField>Net_PayFormat</DataField>
-        </Field>
-        <Field Name="Regular_Pay">
-          <DataField>Regular_Pay</DataField>
-        </Field>
-        <Field Name="Regular_PayFormat">
-          <DataField>Regular_PayFormat</DataField>
-        </Field>
-        <Field Name="Total_Deduction">
-          <DataField>Total_Deduction</DataField>
-        </Field>
-        <Field Name="Total_DeductionFormat">
-          <DataField>Total_DeductionFormat</DataField>
-        </Field>
-        <Field Name="LoanBalancesExist">
-          <DataField>LoanBalancesExist</DataField>
-        </Field>
-        <Field Name="AllowanceTransactionCode">
-          <DataField>AllowanceTransactionCode</DataField>
-        </Field>
-        <Field Name="AllowanceTransactionName">
-          <DataField>AllowanceTransactionName</DataField>
-        </Field>
-        <Field Name="AllowanceAmount">
-          <DataField>AllowanceAmount</DataField>
-        </Field>
-        <Field Name="AllowanceAmountFormat">
-          <DataField>AllowanceAmountFormat</DataField>
-        </Field>
-        <Field Name="AllowanceGroupText">
-          <DataField>AllowanceGroupText</DataField>
-        </Field>
-        <Field Name="AllowanceGroupOrder">
-          <DataField>AllowanceGroupOrder</DataField>
-        </Field>
-        <Field Name="TaxComputationTransactionCode">
-          <DataField>TaxComputationTransactionCode</DataField>
-        </Field>
-        <Field Name="TaxComputationTransactionName">
-          <DataField>TaxComputationTransactionName</DataField>
-        </Field>
-        <Field Name="TaxComputationAmount">
-          <DataField>TaxComputationAmount</DataField>
-        </Field>
-        <Field Name="TaxComputationAmountFormat">
-          <DataField>TaxComputationAmountFormat</DataField>
-        </Field>
-        <Field Name="TaxComputationGroupText">
-          <DataField>TaxComputationGroupText</DataField>
-        </Field>
-        <Field Name="TaxComputationGroupOrder">
-          <DataField>TaxComputationGroupOrder</DataField>
-        </Field>
-        <Field Name="DeductionTransactionCode">
-          <DataField>DeductionTransactionCode</DataField>
-        </Field>
-        <Field Name="DeductionTransactionName">
-          <DataField>DeductionTransactionName</DataField>
-        </Field>
-        <Field Name="DeductionAmount">
-          <DataField>DeductionAmount</DataField>
-        </Field>
-        <Field Name="DeductionAmountFormat">
-          <DataField>DeductionAmountFormat</DataField>
-        </Field>
-        <Field Name="DeductionGroupText">
-          <DataField>DeductionGroupText</DataField>
-        </Field>
-        <Field Name="DeductionGroupOrder">
-          <DataField>DeductionGroupOrder</DataField>
-        </Field>
-        <Field Name="EmployerDeductionTransactionCode">
-          <DataField>EmployerDeductionTransactionCode</DataField>
-        </Field>
-        <Field Name="EmployerDeductionTransactionName">
-          <DataField>EmployerDeductionTransactionName</DataField>
-        </Field>
-        <Field Name="EmployerDeductionAmount">
-          <DataField>EmployerDeductionAmount</DataField>
-        </Field>
-        <Field Name="EmployerDeductionAmountFormat">
-          <DataField>EmployerDeductionAmountFormat</DataField>
-        </Field>
-        <Field Name="BalanceTransactionCode">
-          <DataField>BalanceTransactionCode</DataField>
-        </Field>
-        <Field Name="BalanceTransactionName">
-          <DataField>BalanceTransactionName</DataField>
-        </Field>
-        <Field Name="BalanceAmount">
-          <DataField>BalanceAmount</DataField>
-        </Field>
-        <Field Name="BalanceAmountFormat">
-          <DataField>BalanceAmountFormat</DataField>
-        </Field>
-        <Field Name="BalanceGroupText">
-          <DataField>BalanceGroupText</DataField>
-        </Field>
-        <Field Name="BalanceGroupOrder">
-          <DataField>BalanceGroupOrder</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -414,7 +218,7 @@
                                         <Paragraph>
                                           <TextRuns>
                                             <TextRun>
-                                              <Value>Department:</Value>
+                                              <Value>=Fields!DepartmentLabel.Value + ":"</Value>
                                               <Style />
                                             </TextRun>
                                           </TextRuns>
@@ -3180,12 +2984,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -3225,4 +3023,203 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyCity">
+          <DataField>CompanyCity</DataField>
+        </Field>
+        <Field Name="CompanyPhoneNo">
+          <DataField>CompanyPhoneNo</DataField>
+        </Field>
+        <Field Name="CompanyPicture">
+          <DataField>CompanyPicture</DataField>
+        </Field>
+        <Field Name="PeriodName">
+          <DataField>PeriodName</DataField>
+        </Field>
+        <Field Name="PayrollPeriod">
+          <DataField>PayrollPeriod</DataField>
+        </Field>
+        <Field Name="EmployeeNo">
+          <DataField>EmployeeNo</DataField>
+        </Field>
+        <Field Name="StaffName">
+          <DataField>StaffName</DataField>
+        </Field>
+        <Field Name="Department">
+          <DataField>Department</DataField>
+        </Field>
+        <Field Name="Position">
+          <DataField>Position</DataField>
+        </Field>
+        <Field Name="Grade">
+          <DataField>Grade</DataField>
+        </Field>
+        <Field Name="DepartmentLabel">
+          <DataField>DepartmentLabel</DataField>
+        </Field>
+        <Field Name="Age">
+          <DataField>Age</DataField>
+        </Field>
+        <Field Name="YearsToRetire">
+          <DataField>YearsToRetire</DataField>
+        </Field>
+        <Field Name="PayPeriod">
+          <DataField>PayPeriod</DataField>
+        </Field>
+        <Field Name="StaffNo">
+          <DataField>StaffNo</DataField>
+        </Field>
+        <Field Name="NationalID">
+          <DataField>NationalID</DataField>
+        </Field>
+        <Field Name="NSSFNo">
+          <DataField>NSSFNo</DataField>
+        </Field>
+        <Field Name="SHIFNo">
+          <DataField>SHIFNo</DataField>
+        </Field>
+        <Field Name="KRAPINNo">
+          <DataField>KRAPINNo</DataField>
+        </Field>
+        <Field Name="BankName">
+          <DataField>BankName</DataField>
+        </Field>
+        <Field Name="BankBranch">
+          <DataField>BankBranch</DataField>
+        </Field>
+        <Field Name="BankAccountNo">
+          <DataField>BankAccountNo</DataField>
+        </Field>
+        <Field Name="Gross_Pay">
+          <DataField>Gross_Pay</DataField>
+        </Field>
+        <Field Name="Gross_PayFormat">
+          <DataField>Gross_PayFormat</DataField>
+        </Field>
+        <Field Name="Basic_Pay">
+          <DataField>Basic_Pay</DataField>
+        </Field>
+        <Field Name="Basic_PayFormat">
+          <DataField>Basic_PayFormat</DataField>
+        </Field>
+        <Field Name="Net_Pay">
+          <DataField>Net_Pay</DataField>
+        </Field>
+        <Field Name="Net_PayFormat">
+          <DataField>Net_PayFormat</DataField>
+        </Field>
+        <Field Name="Regular_Pay">
+          <DataField>Regular_Pay</DataField>
+        </Field>
+        <Field Name="Regular_PayFormat">
+          <DataField>Regular_PayFormat</DataField>
+        </Field>
+        <Field Name="Total_Deduction">
+          <DataField>Total_Deduction</DataField>
+        </Field>
+        <Field Name="Total_DeductionFormat">
+          <DataField>Total_DeductionFormat</DataField>
+        </Field>
+        <Field Name="LoanBalancesExist">
+          <DataField>LoanBalancesExist</DataField>
+        </Field>
+        <Field Name="AllowanceTransactionCode">
+          <DataField>AllowanceTransactionCode</DataField>
+        </Field>
+        <Field Name="AllowanceTransactionName">
+          <DataField>AllowanceTransactionName</DataField>
+        </Field>
+        <Field Name="AllowanceAmount">
+          <DataField>AllowanceAmount</DataField>
+        </Field>
+        <Field Name="AllowanceAmountFormat">
+          <DataField>AllowanceAmountFormat</DataField>
+        </Field>
+        <Field Name="AllowanceGroupText">
+          <DataField>AllowanceGroupText</DataField>
+        </Field>
+        <Field Name="AllowanceGroupOrder">
+          <DataField>AllowanceGroupOrder</DataField>
+        </Field>
+        <Field Name="TaxComputationTransactionCode">
+          <DataField>TaxComputationTransactionCode</DataField>
+        </Field>
+        <Field Name="TaxComputationTransactionName">
+          <DataField>TaxComputationTransactionName</DataField>
+        </Field>
+        <Field Name="TaxComputationAmount">
+          <DataField>TaxComputationAmount</DataField>
+        </Field>
+        <Field Name="TaxComputationAmountFormat">
+          <DataField>TaxComputationAmountFormat</DataField>
+        </Field>
+        <Field Name="TaxComputationGroupText">
+          <DataField>TaxComputationGroupText</DataField>
+        </Field>
+        <Field Name="TaxComputationGroupOrder">
+          <DataField>TaxComputationGroupOrder</DataField>
+        </Field>
+        <Field Name="DeductionTransactionCode">
+          <DataField>DeductionTransactionCode</DataField>
+        </Field>
+        <Field Name="DeductionTransactionName">
+          <DataField>DeductionTransactionName</DataField>
+        </Field>
+        <Field Name="DeductionAmount">
+          <DataField>DeductionAmount</DataField>
+        </Field>
+        <Field Name="DeductionAmountFormat">
+          <DataField>DeductionAmountFormat</DataField>
+        </Field>
+        <Field Name="DeductionGroupText">
+          <DataField>DeductionGroupText</DataField>
+        </Field>
+        <Field Name="DeductionGroupOrder">
+          <DataField>DeductionGroupOrder</DataField>
+        </Field>
+        <Field Name="EmployerDeductionTransactionCode">
+          <DataField>EmployerDeductionTransactionCode</DataField>
+        </Field>
+        <Field Name="EmployerDeductionTransactionName">
+          <DataField>EmployerDeductionTransactionName</DataField>
+        </Field>
+        <Field Name="EmployerDeductionAmount">
+          <DataField>EmployerDeductionAmount</DataField>
+        </Field>
+        <Field Name="EmployerDeductionAmountFormat">
+          <DataField>EmployerDeductionAmountFormat</DataField>
+        </Field>
+        <Field Name="BalanceTransactionCode">
+          <DataField>BalanceTransactionCode</DataField>
+        </Field>
+        <Field Name="BalanceTransactionName">
+          <DataField>BalanceTransactionName</DataField>
+        </Field>
+        <Field Name="BalanceAmount">
+          <DataField>BalanceAmount</DataField>
+        </Field>
+        <Field Name="BalanceAmountFormat">
+          <DataField>BalanceAmountFormat</DataField>
+        </Field>
+        <Field Name="BalanceGroupText">
+          <DataField>BalanceGroupText</DataField>
+        </Field>
+        <Field Name="BalanceGroupOrder">
+          <DataField>BalanceGroupOrder</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

@@ -54,6 +54,9 @@
         <Field Name="Grade">
           <DataField>Grade</DataField>
         </Field>
+        <Field Name="DepartmentLabel">
+          <DataField>DepartmentLabel</DataField>
+        </Field>
         <Field Name="Age">
           <DataField>Age</DataField>
         </Field>
@@ -414,7 +417,7 @@
                                         <Paragraph>
                                           <TextRuns>
                                             <TextRun>
-                                              <Value>Department:</Value>
+                                              <Value>=Fields!DepartmentLabel.Value+ ":"</Value>
                                               <Style />
                                             </TextRun>
                                           </TextRuns>
