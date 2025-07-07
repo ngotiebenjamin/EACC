@@ -36369,7 +36369,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report Less than a third - Control Showdetails - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 35725518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Payslip</source>
+          <source>Payslip</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip - Property Caption</note>
         </trans-unit>
@@ -36387,6 +36387,26 @@
           <source>Payroll Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip - Control PayrollPeriodField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3261097834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payslip</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip Portal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3261097834 - Control 2485928540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip Portal - Control Payroll Period - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3261097834 - Control 2421760510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the payroll period for which to generate the payslip.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip Portal - Control PayrollPeriodField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 3261097834 - Control 2421760510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report New Payslip Portal - Control PayrollPeriodField - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3999017888 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Period</source>
@@ -38252,6 +38272,11 @@
           <source>Terminal Leave Balance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Terminal Leave Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 2581228303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Total Deduction</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Total Deduction - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 2957630933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Total Leave Days Taken</source>

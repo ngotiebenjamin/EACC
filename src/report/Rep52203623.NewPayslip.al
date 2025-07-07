@@ -1,6 +1,6 @@
 report 52203623 "New Payslip"
 {
-    Caption = 'New Payslip';
+    Caption = 'Payslip';
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
     RDLCLayout = './ssrs/NewPayslip.rdl';
@@ -108,6 +108,12 @@ report 52203623 "New Payslip"
             column(Regular_Pay;"Regular Pay")
             {
             }
+            column(Total_Deduction; "Total Deduction")
+            {
+            }
+            column(LoanBalancesExist; LoanBalancesExist)
+            {
+            }
             dataitem(Allowances; "Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
@@ -208,27 +214,24 @@ report 52203623 "New Payslip"
                 {
                 }
             }
-
-          
-
-           
-
             trigger OnAfterGetRecord()
             begin
-               
+               LoanBalancesExist := false;
+               LoanBalance.Reset();
+                LoanBalance.SetRange("Employee Code", Employee."No.");
+                LoanBalance.SetRange("Payroll Period", PayrollPeriod);
+                LoanBalance.SetFilter(Balance,'<>%1', 0);
+                if LoanBalance.FindFirst() then begin
+                    LoanBalancesExist := true;
+                end;
 
                 // Get department name
                 if DimensionValue.Get('DEPARTMENT', Employee."Global Dimension 2 Code") then
                     DepartmentName := DimensionValue.Name
                 else
-                    DepartmentName := Employee."Global Dimension 1 Code";
+                    DepartmentName := Employee."Global Dimension 2 Code";
 
-               CalcFields("Gross Pay", "Basic Pay", "Net Pay", "Regular Pay");
-                if DimensionValue.Get('DEPARTMENT', Employee."Global Dimension 2 Code") then
-                    DepartmentName := DimensionValue.Name
-                else
-                    DepartmentName := Employee."Global Dimension 1 Code";
-                
+               CalcFields("Gross Pay", "Basic Pay", "Net Pay", "Regular Pay","Total Deduction");   
             end;
 
             trigger OnPreDataItem()
@@ -288,6 +291,8 @@ report 52203623 "New Payslip"
         PayrollPeriod: Date;
         PeriodName: Text[50];
         DepartmentName: Text[100];
+        LoanBalancesExist:Boolean;
+        LoanBalance: Record "Payroll Period Transaction";
         
        
         

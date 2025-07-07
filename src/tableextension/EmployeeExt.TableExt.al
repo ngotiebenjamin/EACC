@@ -1488,6 +1488,13 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                      Closed = CONST(false),
                                                                      "Leave Action"= FILTER(Commutted)));
         }
+        field(71064;"Total Deduction";Decimal)
+        {
+            CalcFormula = Sum("Payroll Period Transaction".Amount WHERE("Employee Code" = FIELD("No."),
+                                                                      "Transaction Code" = FILTER('TOT-DED'),
+                                                                      "Payroll Period" = field("Pay Period Filter")));
+            FieldClass = FlowField;
+        }
            
 
     }

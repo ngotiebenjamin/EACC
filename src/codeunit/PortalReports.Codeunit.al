@@ -179,21 +179,21 @@ codeunit 52203478 "Portal Reports"
     end;
      procedure GeneratePayslip(EmpNo: Code[20]; SelectedPeriod: Date): Text
     var
-        Payslip: Report "Employee Payslip Portal 2";
+        Payslip: Report "New Payslip Portal";
         Employee: Record Employee;
         FilePath: Text;
         FileName: Text;
         CreatedDir: Text;
         Base64: Text;
-        SalaryCard: Record "Payroll Salary Card";
+        SalaryCard: Record Employee;
         Mail: Codeunit "Email Message";
         Email: Codeunit Email;
     begin
         CreatedDir := IanCreatePath;
         Employee.Get(EmpNo);
         SalaryCard.Reset();
-        SalaryCard.SetRange("Employee Code", EmpNo);
-        SalaryCard.SetRange("Period Filter", SelectedPeriod);
+        SalaryCard.SetRange("No.", EmpNo);
+        SalaryCard.SetRange("Pay Period Filter", SelectedPeriod);
         Clear(Payslip);
         Payslip.SetTableView(Employee);
         Payslip.InitPeriod(SelectedPeriod, EmpNo);
@@ -206,6 +206,35 @@ codeunit 52203478 "Portal Reports"
         exit(Base64);
         // end;
     end;
+    //  procedure GeneratePayslip(EmpNo: Code[20]; SelectedPeriod: Date): Text
+    // var
+    //     Payslip: Report "Employee Payslip Portal 2";
+    //     Employee: Record Employee;
+    //     FilePath: Text;
+    //     FileName: Text;
+    //     CreatedDir: Text;
+    //     Base64: Text;
+    //     SalaryCard: Record "Payroll Salary Card";
+    //     Mail: Codeunit "Email Message";
+    //     Email: Codeunit Email;
+    // begin
+    //     CreatedDir := IanCreatePath;
+    //     Employee.Get(EmpNo);
+    //     SalaryCard.Reset();
+    //     SalaryCard.SetRange("Employee Code", EmpNo);
+    //     SalaryCard.SetRange("Period Filter", SelectedPeriod);
+    //     Clear(Payslip);
+    //     Payslip.SetTableView(Employee);
+    //     Payslip.InitPeriod(SelectedPeriod, EmpNo);
+    //     RecRef.GetTable(SalaryCard);
+    //     TempBlob.CreateOutStream(outStreamReport);
+    //     Payslip.SaveAs('', ReportFormat::Pdf, outStreamReport,RecRef);
+    //     //Report.SaveAs(Report::"Employee Payslip Portal", '', ReportFormat::Pdf, outStreamReport,RecRef);
+    //     TempBlob.CreateInStream(inStreamReport);
+    //     Base64 := Base64Convert.ToBase64(inStreamReport);
+    //     exit(Base64);
+    //     // end;
+    // end;
 
 
     //[Scope('Personalization')]
