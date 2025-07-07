@@ -218,7 +218,7 @@
                                         <Paragraph>
                                           <TextRuns>
                                             <TextRun>
-                                              <Value>=Fields!DepartmentLabel.Value + ":"</Value>
+                                              <Value>=Fields!DepartmentLabel.Value+ ":"</Value>
                                               <Style />
                                             </TextRun>
                                           </TextRuns>
@@ -2155,10 +2155,9 @@
                                           <Border>
                                             <Color>DarkSlateBlue</Color>
                                             <Style>Solid</Style>
-                                            <Width>3pt</Width>
                                           </Border>
                                           <BackgroundColor>DarkSlateBlue</BackgroundColor>
-                                          <PaddingTop>15pt</PaddingTop>
+                                          <PaddingTop>2pt</PaddingTop>
                                         </Style>
                                       </Textbox>
                                     </ReportItems>
@@ -2454,8 +2453,8 @@
                                 </Style>
                               </Rectangle>
                             </ReportItems>
-                            <Top>0.54194in</Top>
-                            <Left>0.01944in</Left>
+                            <Top>0.44167in</Top>
+                            <Left>0.03889in</Left>
                             <Height>3.59862in</Height>
                             <Width>6.70974in</Width>
                             <ZIndex>1</ZIndex>
@@ -2616,7 +2615,7 @@
                         </ReportItems>
                         <Top>1.10279in</Top>
                         <Height>4.17666in</Height>
-                        <Width>6.72918in</Width>
+                        <Width>6.74863in</Width>
                         <ZIndex>2</ZIndex>
                         <Style>
                           <Border>
@@ -2626,7 +2625,7 @@
                       </Rectangle>
                     </ReportItems>
                     <Height>5.27945in</Height>
-                    <Width>6.72918in</Width>
+                    <Width>6.74863in</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2908,7 +2907,7 @@
                 </ReportItems>
                 <Top>2.24305in</Top>
                 <Height>5.27945in</Height>
-                <Width>6.74169in</Width>
+                <Width>6.74863in</Width>
                 <ZIndex>2</ZIndex>
                 <Style>
                   <Border>

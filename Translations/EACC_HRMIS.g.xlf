@@ -33083,6 +33083,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Property PromotedActionCategories</note>
         </trans-unit>
+        <trans-unit id="Page 1438520385 - Action 35725518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payslip</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Action New Payslip - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1438520385 - Action 1586237706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Payroll</source>
           <note from="Developer" annotates="general" priority="2"></note>

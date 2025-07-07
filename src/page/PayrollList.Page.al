@@ -140,7 +140,8 @@ AthirdCount := 0;
                    // if PRSalaryCard.Get(Rec."No.") then begin
                         Employee.Reset;
                         Employee.SetFilter("Employee Status", '=%1|=%2', Employee."Employee Status"::Active, Employee."Employee Status"::OnLeave);
-                        Employee.SetFilter("Nature Of Employment", '<>%1', Employee."Nature Of Employment"::board);
+                        Employee.SetFilter("Type of Employee", '<>%1|<>%2', Employee."Type of Employee"::"Short Term",Employee."Type of Employee"::Casual);
+                        Employee.SetFilter("Nature Of Employment",'<>%1', Employee."Nature Of Employment"::Board);
                         if Employee.Find('-') then begin
                             ProgressWindow.Open('Processing Salary #1#################################################################');
                             repeat
@@ -187,6 +188,7 @@ AthirdCount := 0;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                Caption = 'Payslip';
 
                 trigger OnAction()
                 var
@@ -203,6 +205,7 @@ AthirdCount := 0;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                Visible = false;
 
                 trigger OnAction()
                 var
@@ -221,6 +224,7 @@ AthirdCount := 0;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Caption ='Payroll Payslip';
+                Visible = false;
 
                 trigger OnAction()
                 var
@@ -255,6 +259,12 @@ AthirdCount := 0;
                     end else begin
                         Error('No Payroll period found');
                     end;
+                    if Rec."Nature Of Employment" = Rec."Nature Of Employment"::Board then
+                        Error('Board Members cannot be processed using this payroll');
+                    if Rec."Type of Employee" = Rec."Type of Employee"::"Short Term" then
+                        Error('Short Term Employees cannot be processed using this payroll');
+                    if Rec."Type of Employee" = Rec."Type of Employee"::Casual then
+                        Error('Casual Employees cannot be processed using this payroll');
 
                     PayrollPeriodTrans.Reset;
                     PayrollPeriodTrans.SetRange("Payroll Period", SelectedPeriod);
