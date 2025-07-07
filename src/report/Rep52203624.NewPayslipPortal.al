@@ -163,7 +163,7 @@ report 52203624 "New Payslip Portal"
             dataitem(Deductions; "Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = FIELD("No."), "Payroll Period" = FIELD("Pay Period Filter");
-                DataItemTableView = SORTING("Employee Code", "Group Order", "Sub Group Order") WHERE("Group Text"=filter('DEDUCTION'));
+                DataItemTableView = SORTING("Employee Code", "Group Order", "Sub Group Order") WHERE("Group Text"=filter('DEDUCTION|STATUTORIES'));
 
                 column(DeductionTransactionCode; "Transaction Code")
                 {

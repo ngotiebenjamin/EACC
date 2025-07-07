@@ -1184,7 +1184,7 @@ codeunit 52203476 "Payroll Processing"
                     curTransBalance := curTransBalance;
                     strTransDescription := prTransactionCodes."Transaction Name";
 
-                    TGroup := 'DEDUCTIONS';
+                    TGroup := 'DEDUCTION';
                     TGroupOrder := 8;
                     TSubGroupOrder := 0;
                     prTransactionCodeB.Get(prEmployeeTransactions."Transaction Code");
@@ -1234,7 +1234,7 @@ codeunit 52203476 "Payroll Processing"
             curTransBalance := 0;
             strTransCode := 'TOT-DED';
             strTransDescription := 'TOTAL DEDUCTION';
-            TGroup := 'DEDUCTIONS';
+            TGroup := 'DEDUCTION';
             TGroupOrder := 8;
             TSubGroupOrder := 9;
             fnUpdatePeriodTrans(strEmpCode, strTransCode, TGroup, TGroupOrder, TSubGroupOrder,

@@ -2142,7 +2142,7 @@
                                               </TextRun>
                                             </TextRuns>
                                             <Style>
-                                              <TextAlign>Center</TextAlign>
+                                              <TextAlign>Right</TextAlign>
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
@@ -2157,6 +2157,7 @@
                                             <Style>Solid</Style>
                                           </Border>
                                           <BackgroundColor>DarkSlateBlue</BackgroundColor>
+                                          <PaddingRight>5pt</PaddingRight>
                                           <PaddingTop>2pt</PaddingTop>
                                         </Style>
                                       </Textbox>

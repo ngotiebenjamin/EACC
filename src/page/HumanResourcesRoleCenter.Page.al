@@ -71,6 +71,7 @@ page 52203621 "HR Role Center"
         }
         area(Embedding)
         {
+           
             action(DimensionsList)
                     {
                          ApplicationArea = all;

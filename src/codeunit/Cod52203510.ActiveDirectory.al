@@ -2,10 +2,10 @@ codeunit 52203510 "Active Directory"
 {
     trigger OnRun()
     begin
-        
+        SearchUser('TESTUSER1');
     end;
 
-    procedure CreateUser(GivenName: Text; Surname: Text; DisplayName: Text; SAMAccountName: Text; UserPrincipalName: Text; Password: Text; ContainerName: Text): Boolean
+    procedure CreateUser(GivenName: Text;MiddleName:Text; Surname: Text): Boolean
     var
         Client: HttpClient;
         Request: HttpRequestMessage;
@@ -22,18 +22,30 @@ codeunit 52203510 "Active Directory"
         BaseUrl: Text;
         ADParam: Record "Active Directory Parameter";
         HelpDeskMail:Text;
+        SAMAccountName: Text;
+        UserPrincipalName: Text;
+        Password: Text;
+        ContainerName: Text;
+        DisplayName: Text;
     begin
         // Configuration constants
+        DisplayName := GivenName + ' ' + Surname;
+        ContainerName := 'CN=Users,DC=integrity,DC=go,DC=ke';
+        GetPrincipalUserName(GivenName,MiddleName,Surname,DomainName);
         AuthToken := '0cd198bf-316a-486e-a4f9-7e27224f280b';
         DomainName := 'integrity.go.ke';
         ProductName := 'Dynamics365';
         BaseUrl := 'https://maadili-kikoa.integrity.go.ke:8443/RestAPI/CreateUser';
         ADParam.Get();
+        
         AuthToken := ADParam."Auth Token";
         DomainName := ADParam."Domain Name";
         ProductName := ADParam."Product Name";
         BaseUrl := ADParam."Base Url" +'CreateUser';
         HelpDeskMail:= ADParam."Help Desk E-Mail";
+        SAMAccountName:= GetPrincipalUserName(GivenName,MiddleName,Surname,DomainName);
+        UserPrincipalName := SAMAccountName + '@' + DomainName;
+        Password := GenerateRandomPassword(12);
 
         // Build JSON object for the user
         JsonObject.Add('givenName', GivenName);
@@ -159,7 +171,7 @@ codeunit 52203510 "Active Directory"
         exit(false);
     end;
 
-    procedure CreateUserWithDefaults(GivenName: Text; Surname: Text; SAMAccountName: Text): Boolean
+    procedure CreateUserWithDefaults(GivenName: Text;MiddleName:Text; Surname: Text; SAMAccountName: Text): Boolean
     var
         DisplayName: Text;
         UserPrincipalName: Text;
@@ -171,7 +183,7 @@ codeunit 52203510 "Active Directory"
         Password := GenerateRandomPassword(12);
         ContainerName := 'CN=Users,DC=integrity,DC=go,DC=ke';
 
-        exit(CreateUser(GivenName, Surname, DisplayName, SAMAccountName, UserPrincipalName, Password, ContainerName));
+        exit(CreateUser(GivenName, MiddleName,Surname));
     end;
 
     procedure GenerateRandomPassword(Length: Integer): Text
@@ -227,6 +239,142 @@ codeunit 52203510 "Active Directory"
         RandomIndex := Random(StrLen(Mystring)) + 1;
 
         exit(RandomIndex);
+    end;
+
+    procedure SearchUser(SearchText: Text): Boolean
+    var
+        Client: HttpClient;
+        Request: HttpRequestMessage;
+        Response: HttpResponseMessage;
+        ResponseText: Text;
+        AuthToken: Text;
+        DomainName: Text;
+        ProductName: Text;
+        BaseUrl: Text;
+        FullUrl: Text;
+        ADParam: Record "Active Directory Parameter";
+    begin
+        // Get configuration from parameters
+        ADParam.Get();
+        AuthToken := ADParam."Auth Token";
+        DomainName := ADParam."Domain Name";
+        ProductName := ADParam."Product Name";
+        BaseUrl := ADParam."Base Url" + 'SearchUser';
+
+        // Build URL with query parameters (GET request with URL parameters)
+        FullUrl := BaseUrl + '?' +
+                  'AuthToken=' + AuthToken +
+                  '&searchText=' + SearchText +
+                  '&domainName=' + DomainName +
+                  '&PRODUCT_NAME=' + ProductName;
+
+        // Set up HTTP request (GET without request body)
+        Request.Method := 'GET';
+        Request.SetRequestUri(FullUrl);
+
+        // Send request
+        if Client.Send(Request, Response) then begin
+            Response.Content().ReadAs(ResponseText);
+            if Response.IsSuccessStatusCode() then begin
+                Message('Search completed successfully.');
+                exit(true);
+            end else begin
+                Error('Failed to search user. Status: %1. Response: %2', Response.HttpStatusCode(), ResponseText);
+            end;
+        end else begin
+            Error('Failed to connect to Active Directory service for user search.');
+        end;
+
+        exit(false);
+    end;
+
+    procedure ModifyUser(SAMAccountName: Text; Mobile: Text; Department: Text): Boolean
+    var
+        Client: HttpClient;
+        Request: HttpRequestMessage;
+        Response: HttpResponseMessage;
+        Content: HttpContent;
+        Headers: HttpHeaders;
+        ResponseText: Text;
+        JsonArray: JsonArray;
+        JsonObject: JsonObject;
+        RequestBody: Text;
+        AuthToken: Text;
+        DomainName: Text;
+        ProductName: Text;
+        BaseUrl: Text;
+        ADParam: Record "Active Directory Parameter";
+    begin
+        // Get configuration from parameters
+        ADParam.Get();
+        AuthToken := ADParam."Auth Token";
+        DomainName := ADParam."Domain Name";
+        ProductName := ADParam."Product Name";
+        BaseUrl := ADParam."Base Url" + 'ModifyUser';
+
+        // Build JSON object for the user modification
+        JsonObject.Add('sAMAccountName', SAMAccountName);
+        JsonObject.Add('mobile', Mobile);
+        JsonObject.Add('department', Department);
+
+        // Add to JSON array
+        JsonArray.Add(JsonObject);
+
+        // Build request body in form-urlencoded format
+        RequestBody := 'AuthToken=' + AuthToken +
+                      '&domainName=' + DomainName +
+                      '&PRODUCT_NAME=' + ProductName +
+                      '&inputFormat=' + Format(JsonArray);
+
+        // Set up HTTP content
+        Content.WriteFrom(RequestBody);
+        Content.GetHeaders(Headers);
+        Headers.Clear();
+        Headers.Add('Content-Type', 'application/x-www-form-urlencoded');
+
+        // Set up HTTP request
+        Request.Method := 'POST';
+        Request.SetRequestUri(BaseUrl);
+        Request.Content := Content;
+
+        // Send request
+        if Client.Send(Request, Response) then begin
+            Response.Content().ReadAs(ResponseText);
+            if Response.IsSuccessStatusCode() then begin
+                Message('User %1 modified successfully in Active Directory.', SAMAccountName);
+                exit(true);
+            end else begin
+                Error('Failed to modify user %1. Status: %2. Response: %3', SAMAccountName, Response.HttpStatusCode(), ResponseText);
+            end;
+        end else begin
+            Error('Failed to connect to Active Directory service for user modification.');
+        end;
+
+        exit(false);
+    end;
+    Local Procedure GetPrincipalUserName(FirstName:Text[50];MiddleName:Text[50]; LastName:Text[50];Domain:Text): Text
+    var
+        PrincipalUserName: Text;
+        Factory: Codeunit IanSoftFactory;
+    begin
+        // Generate Principal User Name based on the provided names
+        PrincipalUserName := Copystr(FirstName,1,1) +    LowerCase(LastName);
+        if not SearchUser(PrincipalUserName)then begin
+            exit(PrincipalUserName);
+        end else begin
+            // If the principal user name already exists, append a random number to make it unique
+            PrincipalUserName := Copystr(FirstName,1,1)+ CopyStr(MiddleName,1,1) + LowerCase(LastName);
+            if not SearchUser(PrincipalUserName) then
+            exit(PrincipalUserName)
+            else begin
+                PrincipalUserName := LowerCase(FirstName) + LowerCase(LastName);
+                exit(PrincipalUserName);
+            end;
+            if SearchUser(PrincipalUserName) then
+                exit(PrincipalUserName)
+            else
+                Error('Failed to generate a unique principal user name for %1 %2', FirstName, LastName);
+        end;
     end;
 
     procedure ShuffleString(Input: Text): Text

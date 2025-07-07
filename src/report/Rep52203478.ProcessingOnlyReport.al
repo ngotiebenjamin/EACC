@@ -8,95 +8,20 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "G/L Account" =RMID;
     dataset
     {
-        dataitem("Payroll Period Transaction"; "Payroll Period Transaction")
+        dataitem(Employee; Employee)
         {
             trigger OnAfterGetRecord()
             var
-            Factory: Codeunit IanSoftFactory;
+                PayrollSalaryCard: Record "Payroll Salary Card";
             begin
-                Case "Transaction Code" of
-                    'PRECALC':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Precalc Paye";
-                            modify();
-                        end;
-                    'TXBP':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Taxable Pay";
-                            modify();
-                        end;
-                    'TXCHRG':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Tax Charged";
-                            modify();
-                        end;
-                    'PSNR':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Personal Relief";
-                            modify();
-                        end;
-                    'SS083':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::PAYE;
-                            modify();
-                        end;
-                    'GRAT',
-                    'ED31':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Lump Sum Payment";
-                            modify();
-                        end;
-                    'BPAY':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::Basic;
-                            modify();
-                        end;
-                    'GPAY':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Gross Pay";
-                            modify();
-                        end;
-                    'DEFCON':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Pension Contribution";
-                            modify();
-                        end;
-                    'MORG-RL',
-                    'ED306':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Mortgage Interest";
-                            modify();
-                        end;
-                    'INSR',
-                    'ED444':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Insurance Relief";
-                            modify();
-                        end;
-                    'OOI':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Owner Occupier";
-                            modify();
-                        end;
-                    'HOSP':
-                        begin
-                            "P10 Allowance Type" := "P10 Allowance Type"::"Home Ownership";
-                            modify();
-                        end;
-                    else begin
-                        if PayrollTransactionCode.Get("Transaction Code") then begin
-                            if PayrollTransactionCode."P10 Allowance Type" <> PayrollTransactionCode."P10 Allowance Type"::" " then begin
-                                "P10 Allowance Type" := PayrollTransactionCode."P10 Allowance Type";
-                                Modify();
-                            end;
-                        end;
-                    end;
-                end;
-
+                if "Employment Date" = 0D then
+                    "Employment Date" := DMY2Date(01, 06, 2025);
+                Modify();
             end;
+
             trigger OnPreDataItem()
             begin
-                SetFilter("Transaction Code",'%1|%2','SS142')
+                setrange("Type of Employee", "Type of Employee"::Seconded);
             end;
         }
     }
