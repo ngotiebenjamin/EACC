@@ -528,6 +528,10 @@ tableextension 52203432 "Human Resources Setup Ext" extends "Human Resources Set
         {
            Caption = 'Employee Agreement Period';
         }
+        field(500155;"Maximum Commissioner Sittings"; Integer)
+        {
+           Caption = 'Maximum Commissioner Sittings';
+        }
     }
     var
         AppraisalRatings: Record "Appraisal Ratings";

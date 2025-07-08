@@ -2,7 +2,6 @@ codeunit 52203510 "Active Directory"
 {
     trigger OnRun()
     begin
-        SearchUser('TESTUSER1');
     end;
 
     procedure CreateUser(GivenName: Text;MiddleName:Text; Surname: Text): Boolean
@@ -246,14 +245,23 @@ codeunit 52203510 "Active Directory"
         Client: HttpClient;
         Request: HttpRequestMessage;
         Response: HttpResponseMessage;
+        Content: HttpContent;
+        Headers: HttpHeaders;
         ResponseText: Text;
+        RequestBody: Text;
         AuthToken: Text;
         DomainName: Text;
         ProductName: Text;
         BaseUrl: Text;
-        FullUrl: Text;
         ADParam: Record "Active Directory Parameter";
+        ResultToken:JsonToken;
+        ResultArray: JsonArray;
+        ResultObject: JsonObject;
+        SearchCount: Integer;
+        Range: Integer; StartIndex: Integer;
     begin
+        Range := 1; // Default range
+        StartIndex := 1; // Default start index
         // Get configuration from parameters
         ADParam.Get();
         AuthToken := ADParam."Auth Token";
@@ -261,23 +269,42 @@ codeunit 52203510 "Active Directory"
         ProductName := ADParam."Product Name";
         BaseUrl := ADParam."Base Url" + 'SearchUser';
 
-        // Build URL with query parameters (GET request with URL parameters)
-        FullUrl := BaseUrl + '?' +
-                  'AuthToken=' + AuthToken +
-                  '&searchText=' + SearchText +
-                  '&domainName=' + DomainName +
-                  '&PRODUCT_NAME=' + ProductName;
+        // Build request body in form-urlencoded format
+        RequestBody := 'AuthToken=' + AuthToken +
+                      '&domainName=' + DomainName +
+                      '&PRODUCT_NAME=' + ProductName +
+                      '&range=' + Format(Range) +
+                      '&startIndex=' + Format(StartIndex) +
+                      '&searchText=' + SearchText;
 
-        // Set up HTTP request (GET without request body)
-        Request.Method := 'GET';
-        Request.SetRequestUri(FullUrl);
+        // Set up HTTP content
+        Content.WriteFrom(RequestBody);
+        Content.GetHeaders(Headers);
+        Headers.Clear();
+        Headers.Add('Content-Type', 'application/x-www-form-urlencoded');
+
+        // Set up HTTP request (POST with form data)
+        Request.Method := 'POST';
+        Request.SetRequestUri(BaseUrl);
+        Request.Content := Content;
 
         // Send request
         if Client.Send(Request, Response) then begin
             Response.Content().ReadAs(ResponseText);
             if Response.IsSuccessStatusCode() then begin
-                Message('Search completed successfully.');
-                exit(true);
+                // Parse the JSON response
+                ResultObject.ReadFrom(ResponseText);
+                if ResultObject.Get('count',ResultToken) then begin
+                    SearchCount := ResultToken.AsValue().AsDecimal();
+                    if SearchCount > 0 then
+                    exit(true)
+                    else
+                        exit(false);
+                end else begin
+                    SearchCount := 0;
+                    exit(false);
+                end;
+                exit(false);
             end else begin
                 Error('Failed to search user. Status: %1. Response: %2', Response.HttpStatusCode(), ResponseText);
             end;
@@ -359,7 +386,7 @@ codeunit 52203510 "Active Directory"
     begin
         // Generate Principal User Name based on the provided names
         PrincipalUserName := Copystr(FirstName,1,1) +    LowerCase(LastName);
-        if not SearchUser(PrincipalUserName)then begin
+        if not SearchUser(PrincipalUserName) then begin
             exit(PrincipalUserName);
         end else begin
             // If the principal user name already exists, append a random number to make it unique

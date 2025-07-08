@@ -2,7 +2,7 @@ page 52203959 "Allowance Tax Set Up"
 {
    PageType = List;
     SourceTable = "Allowance Tax Set Up";
-
+    Caption = 'Allowance Deduction Set Up';
     layout
     {
         area(content)
@@ -10,6 +10,10 @@ page 52203959 "Allowance Tax Set Up"
             repeater(Group)
             {
                 field("Tax Code"; Rec."Tax Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("Description"; Rec.Description)
                 {
                     ApplicationArea = All;
                 }

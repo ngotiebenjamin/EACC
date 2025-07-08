@@ -2,6 +2,7 @@ page 52203961 "Allowance Request Subform"
 {
      PageType = ListPart;
     SourceTable = "Request Lines";
+    DeleteAllowed =false;
 
     layout
     {
@@ -152,6 +153,21 @@ page 52203961 "Allowance Request Subform"
     actions{
         area(processing)
         {
+            group(Del)
+            {
+                Caption = 'Delete';
+                action(Delete)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Delete';
+                    Image = Delete;
+                    ToolTip = 'Delete the selected record.';
+                    trigger OnAction()
+                    begin
+                        Rec.DeleteRequestLine(Rec);
+                    end;
+                }
+            }
             group("Related")
             {
             action("Allowance Related Transactions")

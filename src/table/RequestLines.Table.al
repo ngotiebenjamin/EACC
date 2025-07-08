@@ -235,8 +235,8 @@ table 52203679 "Request Lines"
         }
         field(25; "Employee No"; Code[50])
         {
-            
-            TableRelation = Employee."No.";
+
+            TableRelation = Employee."No." where("Type of Employee" = filter(casual | Intern | "Short Term" | Board));
 
             trigger OnValidate()
             begin
@@ -419,7 +419,18 @@ table 52203679 "Request Lines"
             
 
             trigger OnValidate()
+            var
+                Emp: Record Employee;
+                HumanResSetup: Record "Human Resources Setup";
             begin
+                HumanResSetup.Get();
+                if Emp.Get("Employee No") then begin
+                    if Emp."Type of Employee" = Emp."Type of Employee"::Board then begin
+                        HumanResSetup.TestField("Maximum Commissioner Sittings");
+                        if "No Days" > HumanResSetup."Maximum Commissioner Sittings" then
+                            Error('Board Members cannot claim for more than 8 days');
+                    end;
+                end;
                 PerDiemRates.Reset();
                 PerDiemRates.SetRange("Transaction Code", "PD Transaction Code");
                 if PerDiemRates.FindFirst() then begin
@@ -532,6 +543,19 @@ table 52203679 "Request Lines"
             RequestLines.CalcSums("Amount (LCY)");
             exit(RequestLines."Amount (LCY)");
         end;
+    end;
+
+    Procedure DeleteRequestLine(ReqLine: Record "Request Lines")
+    var
+        AllowanceDeduction: Record "Allowance Deduction";
+    begin
+        AllowanceDeduction.Reset();
+        AllowanceDeduction.SetRange("Request No.", ReqLine."Request No");
+        AllowanceDeduction.SetRange("PD Transaction Code", ReqLine."PD Transaction Code");
+        AllowanceDeduction.SetRange("Employee No", ReqLine."Employee No");
+        if AllowanceDeduction.FindSet() then
+            AllowanceDeduction.DeleteAll();
+        ReqLine.Delete(true);
     end;
 }
 

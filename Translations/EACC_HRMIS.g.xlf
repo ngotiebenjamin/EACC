@@ -24483,6 +24483,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Type of Complaint - Field Complaint - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1474709573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type of Employee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Type of Employee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1474709573 - Field 2501416078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No series</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Type of Employee - Field No series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1474709573 - Field 1474709573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type of Employee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Type of Employee - Field Type of Employee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1474709573 - Field 1474709573 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Permanent,Contract,Secondnment,Attachment,Intern,Casual,Short Term,Commissioner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Type of Employee - Field Type of Employee - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 3807398402 - Field 2444778289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Support</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25977,6 +25997,21 @@
           <source>Transaction Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Subform - Control PD Transaction Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3594784365 - Action 3481476095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Subform - Action Del - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3594784365 - Action 2477294019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete the selected record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Subform - Action Delete - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3594784365 - Action 2477294019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Subform - Action Delete - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3594784365 - Action 3910659860 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allowance Related Transactions</source>
@@ -35883,6 +35918,21 @@
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Training plans pend Approval - Control Total Cost - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3293062436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Types of Employee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Types of Employee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3293062436 - Control 2501416078 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the No series field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Types of Employee - Control No series - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3293062436 - Control 1474709573 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Type of Employee field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Types of Employee - Control Type of Employee - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1241355016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Underwriter Policy Types</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -37049,7 +37099,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - NamedType Text0001</note>
         </trans-unit>
         <trans-unit id="PageExtension 735251833 - NamedType 2982235937" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 735251833">
-          <source>Permanent,Contract,Attached,Intern,Casual,Short Term</source>
+          <source>Permanent,Contract,Secondnment,Attachment,Intern,Casual,Short Term</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - NamedType Text0002</note>
         </trans-unit>
@@ -38294,7 +38344,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Type of Employee - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 1474709573 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
-          <source>Permanent,Contract,Secondnment,Attachment,Intern,Casual,Short Term</source>
+          <source>Permanent,Contract,Secondnment,Attachment,Intern,Casual,Short Term,Commissioner</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Type of Employee - Property OptionCaption</note>
         </trans-unit>
@@ -38767,6 +38817,11 @@
           <source>Mail Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Mail Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 945640172 - Field 2927583245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
+          <source>Maximum Commissioner Sittings</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Human Resources Setup Ext - Field Maximum Commissioner Sittings - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 945640172 - Field 2496706263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 520017643">
           <source>Maximum No. of Trainings</source>
@@ -39404,7 +39459,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum Nature Of Employment - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1317749308 - EnumValue 745999102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Board</source>
+          <source>Commissioner</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Nature Of Employment - EnumValue Board - Property Caption</note>
         </trans-unit>

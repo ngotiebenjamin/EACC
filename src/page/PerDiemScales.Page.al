@@ -4,6 +4,7 @@ page 52203772 "Per Diem Scales"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = "Per Diem Rates";
+    DeleteAllowed = false;
     Caption = 'Staff & Commissioner Allowance Rates';
     layout
     {

@@ -27,6 +27,13 @@ page 52203956 "Allowance Request Card"
                     Caption = 'Created By Employee Name';
                     Editable = false;
                 }
+                field("Payroll Period";Rec."Payroll Period")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Payroll Period';
+                    Editable = GeneralTabEditable;
+                    ShowMandatory = true;
+                }
                 field(Purpose; Rec.Purpose)
                 {
                     ApplicationArea = All;
@@ -51,6 +58,7 @@ page 52203956 "Allowance Request Card"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
                 field(Status; Rec.Status)
                 {
@@ -129,10 +137,7 @@ page 52203956 "Allowance Request Card"
                         end;
                     end;
                 }
-                field("Payroll Period"; Rec."Payroll Period")
-                {
-                    ApplicationArea = All;
-                }
+                
                 group("Cheque Details")
                 {
 

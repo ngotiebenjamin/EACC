@@ -236,6 +236,7 @@ trigger OnRun()
         AllowanceDeductions: Record "Allowance Deduction";
         AllowanceDeductionsb: Record "Allowance Deduction";
     begin
+        RequestHeader.TestField("Payroll Period");
         RequestLines.RESET;
         RequestLines.SETRANGE("Request No", RequestHeader."No.");
         IF RequestLines.FINDSET THEN BEGIN
@@ -289,7 +290,10 @@ trigger OnRun()
                         AllowanceDeductionsb."Reduces Tax" := AllowanceDeductionSetup."Reduces Tax";
                         AllowanceDeductionsb."Transaction Code" := AllowanceDeductionSetup."Transaction Code";
                         AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines."Taxable Amount", AllowanceDeductionSetup);
-                        AllowanceDeductionsb.Amount := AllowanceDeductionsb."Amount" -2400 ;
+                        // AllowanceDeductionsb.Amount := AllowanceDeductionsb."Amount" -2400 ;
+                        if AllowanceDeductionsb."Amount" < 0 then
+                            AllowanceDeductionsb."Amount" := 0;
+                        if AllowanceDeductionsb."Amount" > 0 then
                         AllowanceDeductionsb.Insert(true);
                         TotalDeductions += AllowanceDeductionsb."Amount";
                         TaxAmount += AllowanceDeductionsb."Amount";
@@ -301,6 +305,147 @@ trigger OnRun()
                 RequestLines.Modify();
             UNTIL RequestLines.NEXT = 0;
         END;
+    end;
+
+    local Procedure ConsolidatePayroll(var RequestHeader: Record "Request Header")
+    var
+        RequestLines: Record "Request Lines";
+        RequestLinesCopy: Record "Request Lines";
+        NetAmount: Decimal;
+        TaxAmount: Decimal;
+        TotalAmount: Decimal;
+        TotalRelief: Decimal;
+        TaxableAmount: Decimal;
+        GrossPay: Decimal;
+        TaxablePay: Decimal;
+        TotalDeductions: Decimal;
+        PersonalRelief: Decimal;
+        CasualPayrollEntries: Record "Casual Payroll Entries";
+        CasualPayrollEntriesCopy: Record "Casual Payroll Entries";
+        TaxCharged: Decimal;
+        PerDiemRates: Record "Per Diem Rates";
+        TransactionName: Text[100];
+        PAYE: Decimal;
+    begin
+        //Group Request Lines by Employee No
+        RequestLines.RESET;
+        RequestLines.SETRANGE("Request No", RequestHeader."No.");
+        IF RequestLines.FINDSET() THEN BEGIN
+            REPEAT
+                NetAmount := 0;
+                TaxAmount := 0;
+                TotalAmount := 0;
+                TotalRelief := 0;
+                TaxableAmount := 0;
+                TotalDeductions := 0;
+                PersonalRelief := 0;
+                GrossPay := 0;
+                TaxablePay := 0;
+                TaxCharged := 0;
+                PAYE := 0;
+
+                IF NOT PayrollEntriesExist(RequestHeader."No.", RequestLines."Employee No") then begin
+                    RequestLinesCopy.RESET;
+                    RequestLinesCopy.SETRANGE("Request No", RequestHeader."No.");
+                    RequestLinesCopy.SETRANGE("Employee No", RequestLines."Employee No");
+                    IF RequestLinesCopy.FINDSET() THEN BEGIN
+                        repeat
+                            PerDiemRates.Reset();
+                            PerDiemRates.SetRange("Transaction Code", RequestLinesCopy."PD Transaction Code");
+                            if PerDiemRates.FindFirst() then
+                                TransactionName := PerDiemRates."Transaction Name";
+                            UpdateCasualPayrollEntries(RequestHeader."No.", RequestLinesCopy."Employee No", RequestLinesCopy."PD Transaction Code", RequestLinesCopy.Amount, RequestHeader."Payroll Period", 'ALLOWANCE', 1, 1, TransactionName);
+                            GrossPay += RequestLinesCopy.Amount;
+                            UpdateDeductons(RequestLinesCopy, RequestHeader, TaxCharged, TotalDeductions);
+                            TaxableAmount += RequestLinesCopy."Taxable Amount";
+                        until RequestLinesCopy.Next() = 0;
+                    END;
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'GPAY', GrossPay, RequestHeader."Payroll Period", 'ALLOWANCE', 1, 5, 'Gross Pay');
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TXBP', TaxableAmount, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 1, 'Taxable Pay');
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TXCH', TaxCharged, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 2, 'Tax Charged');
+                    PersonalRelief := 2400; //Assuming a fixed personal relief of 2400
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'PR', PersonalRelief, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 3, 'Personal Relief');
+                    PAYE := TaxCharged - PersonalRelief;
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'PAYE', PAYE, RequestHeader."Payroll Period", 'DEDUCTION', 3, 4, 'PAYE');
+                    TotalDeductions += PAYE;
+                    NetAmount := GrossPay - TotalDeductions;
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'NPAY', NetAmount, RequestHeader."Payroll Period", 'DEDUCTION', 4, 5, 'Net Pay');
+                end;
+            UNTIL RequestLines.NEXT = 0;
+        END;
+    end;
+
+    local Procedure UpdateDeductons(RequestLine: Record "Request Lines"; RequestHeader: Record "Request Header"; var TaxCharged: Decimal; var TotalDeductions: Decimal)
+    var
+        AllowanceDeduction: Record "Allowance Deduction";
+        AllowanceDeductionB: Record "Allowance Deduction";
+        AllowanceDeductionSetup: Record "Allowance Tax Set Up";
+        TransactionName: Text[100];
+    begin
+        AllowanceDeduction.Reset();
+        AllowanceDeduction.SETRANGE("Request No.", RequestHeader."No.");
+        AllowanceDeduction.SETRANGE("Employee No", RequestLine."Employee No");
+        AllowanceDeduction.SETRANGE("PD Transaction Code", RequestLine."PD Transaction Code");
+        if AllowanceDeduction.FindSet() then begin
+            repeat
+                if AllowanceDeduction.Tax then
+                    TaxCharged += AllowanceDeduction.Amount
+                else begin
+                    AllowanceDeductionSetup.Reset();
+                    AllowanceDeductionSetup.SetRange("Tax Code", AllowanceDeduction."Transaction Code");
+                    if AllowanceDeductionSetup.FindFirst() then
+                        TransactionName := AllowanceDeductionSetup.Description
+                    else
+                        TransactionName := AllowanceDeduction."Transaction Code";
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLine."Employee No", AllowanceDeduction."Transaction Code", AllowanceDeduction.Amount, RequestHeader."Payroll Period", 'DEDUCTION', 3, 1, TransactionName);
+                    TotalDeductions += AllowanceDeduction.Amount;
+                end;
+            until AllowanceDeduction.Next() = 0;
+        end;
+    end;
+
+    local Procedure PayrollEntriesExist(RequestNo: Code[20]; EmployeeNo: Code[20]): Boolean
+    var
+        CasualPayrollEntries: Record "Casual Payroll Entries";
+    begin
+        CasualPayrollEntries.RESET;
+        CasualPayrollEntries.SETRANGE("Request No.", RequestNo);
+        CasualPayrollEntries.SETRANGE("Employee No.", EmployeeNo);
+        if CasualPayrollEntries.FindFirst() then
+            exit(true);
+        exit(false);
+    end;
+
+    local Procedure UpdateCasualPayrollEntries(RequestNo: Code[20]; EmployeeNo: Code[20]; TransactionCode: Code[20]; TransAmount: Decimal; PayrollPeriod: Date; GroupText: Text[30]; GroupOrder: Integer; SubGroupOrder: Integer; TransactionName: Text[100])
+    var
+        CasualPayrollEntries: Record "Casual Payroll Entries";
+        CasualPayrollEntriesCopy: Record "Casual Payroll Entries";
+    begin
+        if TransAmount = 0 then
+            exit;
+        CasualPayrollEntries.RESET;
+        CasualPayrollEntries.SETRANGE("Request No.", RequestNo);
+        CasualPayrollEntries.SETRANGE("Employee No.", EmployeeNo);
+        CasualPayrollEntries.SETRANGE("Transaction Code", TransactionCode);
+        if CasualPayrollEntries.FindFirst() then begin
+            CasualPayrollEntries."Payroll Period" := PayrollPeriod;
+            CasualPayrollEntries."Group Text" := GroupText;
+            CasualPayrollEntries."Group Order" := GroupOrder;
+            CasualPayrollEntries."Sub Group Order" := SubGroupOrder;
+            CasualPayrollEntries."Amount" += TransAmount;
+            CasualPayrollEntries.Modify(true);
+        end else begin
+            CasualPayrollEntries.INIT;
+            CasualPayrollEntries."Request No." := RequestNo;
+            CasualPayrollEntries."Employee No." := EmployeeNo;
+            CasualPayrollEntries."Transaction Code" := TransactionCode;
+            CasualPayrollEntries."Payroll Period" := PayrollPeriod;
+            CasualPayrollEntries."Group Text" := GroupText;
+            CasualPayrollEntries."Group Order" := GroupOrder;
+            CasualPayrollEntries."Sub Group Order" := SubGroupOrder;
+            CasualPayrollEntries."Amount" := TransAmount;
+            CasualPayrollEntries.INSERT(true);
+        end;
     end;
 
     local Procedure GetDeductionAmount(BaseAmount:Decimal;AllowanceDeductionSetup: Record "Allowance Deduction Setup"):Decimal

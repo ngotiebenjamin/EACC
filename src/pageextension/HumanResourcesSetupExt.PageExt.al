@@ -159,6 +159,10 @@ pageextension 52203430 "Human Resources Setup Ext" extends "Human Resources Setu
                 {
                     ApplicationArea = All;
                 }
+                field("Maximum Commissioner Sittings";Rec."Maximum Commissioner Sittings")
+                {
+                    ApplicationArea = All;
+                }
             }
             group(Training)
             {

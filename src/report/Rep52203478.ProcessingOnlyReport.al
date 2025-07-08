@@ -14,14 +14,13 @@ report 52203478 "Processing Only Report"
             var
                 PayrollSalaryCard: Record "Payroll Salary Card";
             begin
-                if "Employment Date" = 0D then
-                    "Employment Date" := DMY2Date(01, 06, 2025);
-                Modify();
+                IF "First Name" ='' then
+                Delete();
             end;
 
             trigger OnPreDataItem()
             begin
-                setrange("Type of Employee", "Type of Employee"::Seconded);
+                setrange("Employee Status", "Employee Status"::New);
             end;
         }
     }

@@ -307,11 +307,12 @@ tableextension 52203427 "Employee Ext" extends Employee
                                 end;
                 case Rec."Nature Of Employment" of
                     Rec."Nature Of Employment"::Contract:
+                    if Rec."Nature Of Employment" = Rec."Nature Of Employment"::" " then
                     Rec."Type of Employee" := Rec."Type of Employee"::Contract;
                     Rec."Nature Of Employment"::Permanent:
                     Rec."Type of Employee" := Rec."Type of Employee"::Permanent;
                     Rec."Nature Of Employment"::Board:
-                    Rec."Type of Employee" := Rec."Type of Employee"::Contract;
+                    Rec."Type of Employee" := Rec."Type of Employee"::Board;
                     Rec."Nature Of Employment"::Secondary:
                     Rec."Type of Employee" := Rec."Type of Employee"::Seconded;
                 end;
@@ -747,7 +748,7 @@ tableextension 52203427 "Employee Ext" extends Employee
                 end;
 
                 if "Probation Status" in ["Probation Status"::Confirmed] then begin
-                    EmployeePayrollScales.Get(Grade);
+                   if EmployeePayrollScales.Get(Grade) then
                     "Notice Period" := EmployeePayrollScales."Notice Period";
                 end;
             end;
@@ -1031,8 +1032,8 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71006; "Type of Employee"; Option)
         {
 
-            OptionCaption = 'Permanent,Contract,Secondnment,Attachment,Intern,Casual,Short Term';
-            OptionMembers = Permanent,Contract,Secondment,Seconded,Intern,Casual,"Short Term";
+            OptionCaption = 'Permanent,Contract,Secondnment,Attachment,Intern,Casual,Short Term,Commissioner';
+            OptionMembers = Permanent,Contract,Secondment,Seconded,Intern,Casual,"Short Term",Board;
             trigger OnValidate()
             begin
                 case Rec."Type of Employee" of
@@ -1047,6 +1048,8 @@ tableextension 52203427 "Employee Ext" extends Employee
                         Rec."Nature Of Employment" := Rec."Nature Of Employment"::Contract;
                     Rec."Type of Employee"::Seconded:
                         Rec."Nature Of Employment" := Rec."Nature Of Employment"::Secondary;
+                    Rec."Type of Employee"::Board:
+                        Rec."Nature Of Employment" := Rec."Nature Of Employment"::Board;
                 end;
             end;
         }
@@ -1536,28 +1539,13 @@ tableextension 52203427 "Employee Ext" extends Employee
     trigger OnInsert()
     var
         HumanResSetup: Record "Human Resources Setup";
-        NoSeriesMgts: Codeunit "No. Series";
+       
         DimMgts: Codeunit DimensionManagement;
+        
     begin
         "Last Modified Date Time" := CurrentDateTime;
         "Created By" := UserId;
-        if "No." = '' then begin
-
-            //    BEGIN
-            HumanResSetup.Get;
-            HumanResSetup.TestField("New Employee Nos.");
-            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."New Employee Nos.", Today, true);
-            Status := Status::Active;
-            if "Type of Employee" in ["Type of Employee"::Contract] then
-                "Probation Status" := "Probation Status"::"On Probation";
-        end;
-
-
-        IF "Type of Employee" IN ["Type of Employee"::Seconded] THEN BEGIN
-            HumanResSetup.GET;
-            HumanResSetup.TESTFIELD("Seconded Nos.");
-            "No." := NoSeriesMgts.GetNextNo(HumanResSetup."Seconded Nos.", Today, true);
-        end;
+        
     End;
 
     trigger OnModify()

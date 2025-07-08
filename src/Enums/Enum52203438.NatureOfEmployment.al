@@ -16,7 +16,7 @@ enum 52203438 "Nature Of Employment"
     }
     value(3; Board)
     {
-        Caption = 'Board';
+        Caption = 'Commissioner';
     }
     value(4; Secondary)
     {

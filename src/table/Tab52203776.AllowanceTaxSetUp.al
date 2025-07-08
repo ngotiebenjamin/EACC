@@ -2,21 +2,22 @@ table 52203776 "Allowance Tax Set Up"
 {
      DrillDownPageID = "Allowance Tax Set Up";
     LookupPageID = "Allowance Tax Set Up";
-
+    Caption = 'Allowance Deduction Set Up';
     fields
     {
         field(1; "Tax Code"; Code[20])
         {
-
+            Caption ='Deduction Code';
         }
         field(2; "Tax Percentage"; Decimal)
         {
-
+            Caption = 'Deduction Percentage';
         }
         field(3; "Tax Account"; Code[30])
         {
 
             TableRelation = "G/L Account"."No.";
+            Caption = 'Deduction Account';
         }
         field(4; "AHL Expense Account"; Code[20])
         {
@@ -60,6 +61,10 @@ table 52203776 "Allowance Tax Set Up"
                     "Reduces Tax" := false;
                 end;
             end;
+        }
+        field(10;Description; Text[100])
+        {
+            Caption = 'Description';
         }
 
     }

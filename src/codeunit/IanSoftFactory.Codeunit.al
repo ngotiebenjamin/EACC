@@ -2372,5 +2372,40 @@ codeunit 52203472 IanSoftFactory
                 end;
                 exit(CamelCaseText);
                 end;
+    [EventSubscriber(ObjectType::Table, Database::Employee, OnBeforeOnInsert, '', false,false)]
+    local procedure OnBeforeOnInsert(var Employee: Record Employee; var xEmployee: Record Employee; var IsHandled: Boolean)
+    var
+    TypeOfEmployee: Record "Type of Employee";
+     NoSeriesMgts: Codeunit "No. Series";
+      HumanResSetup: Record "Human Resources Setup";
+    begin
+        if Employee."No." = '' then begin
+            Employee.Status := Employee.Status::Active;
+            Case Employee."Type of Employee" of
+                Employee."Type of Employee"::Casual,
+                Employee."Type of Employee"::Intern,
+                Employee."Type of Employee"::Seconded,
+                Employee."Type of Employee"::"Short Term":
+                    begin
+                        TypeOfEmployee.Reset();
+                        TypeOfEmployee.SetRange("Type of Employee", Employee."Type of Employee");
+                        if TypeOfEmployee.FindFirst() then begin
+                            TypeOfEmployee.TestField("No series");
+                            Employee."No." := NoSeriesMgts.GetNextNo(TypeOfEmployee."No series", Today, true);
+                        end else
+                            Error('Type of Employee %1 is not setup');
+                    end;
+                Employee."Type of Employee"::Permanent,
+                Employee."Type of Employee"::Contract:
+                    begin
+                        Employee."Probation Status" := Employee."Probation Status"::"On Probation";
+                        HumanResSetup.Get();
+                        HumanResSetup.TestField("Employee Nos.");
+                        Employee."No." := NoSeriesMgts.GetNextNo(HumanResSetup."Employee Nos.", Today, true);
+                    end;
+            End;
+        end;
+
+    end;
 }
 
