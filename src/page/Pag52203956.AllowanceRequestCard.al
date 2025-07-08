@@ -454,6 +454,23 @@ page 52203956 "Allowance Request Card"
                     REPORT.Run(Report::"Allowance Payment Schedule", true, false, RequestHeader);
                 end;
             }
+            action(Summary)
+            {
+                ApplicationArea = All;
+                Image = Payment;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    RequestHeader: Record "Request Header";
+                begin
+                    RequestHeader.Reset;
+                    RequestHeader.SetRange("No.", Rec."No.");
+                    REPORT.Run(Report::"Allowance Summary", true, false, RequestHeader);
+                end;
+            }
             action(Reopen)
             {
                 ApplicationArea = All;

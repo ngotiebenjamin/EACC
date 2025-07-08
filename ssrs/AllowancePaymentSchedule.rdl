@@ -319,7 +319,7 @@
                 <TablixMember>
                   <Group Name="TransactionCode">
                     <GroupExpressions>
-                      <GroupExpression>=Fields!TransactionCode.Value</GroupExpression>
+                      <GroupExpression>=Fields!TransactionName.Value</GroupExpression>
                     </GroupExpressions>
                   </Group>
                   <SortExpressions>
@@ -810,7 +810,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
             <Top>0.25in</Top>
-            <Left>4.3476in</Left>
+            <Left>3.59797in</Left>
             <Height>0.25in</Height>
             <Width>2.13988in</Width>
             <ZIndex>2</ZIndex>
@@ -842,7 +842,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
             <Top>0.51389in</Top>
-            <Left>4.3476in</Left>
+            <Left>3.59797in</Left>
             <Height>0.25in</Height>
             <Width>2.13988in</Width>
             <ZIndex>3</ZIndex>
@@ -874,7 +874,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
             <Top>0.76389in</Top>
-            <Left>4.3476in</Left>
+            <Left>3.59797in</Left>
             <Height>0.25in</Height>
             <Width>2.13988in</Width>
             <ZIndex>4</ZIndex>
@@ -906,7 +906,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
             <Top>1.01389in</Top>
-            <Left>4.3476in</Left>
+            <Left>3.59797in</Left>
             <Height>0.25in</Height>
             <Width>2.13988in</Width>
             <ZIndex>5</ZIndex>
@@ -938,7 +938,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
             <Top>1.26389in</Top>
-            <Left>4.3476in</Left>
+            <Left>3.59797in</Left>
             <Height>0.25in</Height>
             <Width>2.13988in</Width>
             <ZIndex>6</ZIndex>
@@ -971,7 +971,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
-            <Left>4.3476in</Left>
+            <Left>3.59797in</Left>
             <Height>0.25in</Height>
             <Width>2.13988in</Width>
             <ZIndex>7</ZIndex>
@@ -1010,10 +1010,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox5</rd:DefaultName>
-            <Top>2.01647cm</Top>
-            <Left>3.80117cm</Left>
+            <Top>3.38045cm</Top>
+            <Left>0.85548cm</Left>
             <Height>0.6cm</Height>
-            <Width>7.20646cm</Width>
+            <Width>6.55286cm</Width>
             <ZIndex>8</ZIndex>
             <Style>
               <Border>
@@ -1029,7 +1029,7 @@
         <Height>2.83794in</Height>
         <Style />
       </Body>
-      <Width>6.50869in</Width>
+      <Width>5.73785in</Width>
       <Page>
         <PageFooter>
           <Height>0.39583in</Height>

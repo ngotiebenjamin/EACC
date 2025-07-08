@@ -102,6 +102,7 @@ report 52203626 "Allowance Payment Schedule"
                     RequestLines.SetCurrentKey("No Days");
                     RequestLines.SetAscending("No Days",false);
                     RequestLines.SetRange("Request No", "Request Header"."No.");
+                    RequestLines.SetRange("Employee No", "Employee No.");
                     if RequestLines.FindFirst() then
                     NoDaysWorked := RequestLines."No Days";
                 end;
