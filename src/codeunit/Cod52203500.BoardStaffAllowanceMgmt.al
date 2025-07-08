@@ -235,7 +235,12 @@ trigger OnRun()
         AllowanceDeductionSetup: Record "Allowance Deduction Setup";
         AllowanceDeductions: Record "Allowance Deduction";
         AllowanceDeductionsb: Record "Allowance Deduction";
+        CasualPayrollEntries: Record "Casual Payroll Entries";
     begin
+        CasualPayrollEntries.Reset();
+        CasualPayrollEntries.SETRANGE("Request No.", RequestHeader."No.");
+        if CasualPayrollEntries.FindSet() then
+            CasualPayrollEntries.DELETEALL;
         RequestHeader.TestField("Payroll Period");
         RequestLines.RESET;
         RequestLines.SETRANGE("Request No", RequestHeader."No.");
@@ -305,6 +310,8 @@ trigger OnRun()
                 RequestLines.Modify();
             UNTIL RequestLines.NEXT = 0;
         END;
+        Commit();
+        ConsolidatePayroll(RequestHeader);
     end;
 
     local Procedure ConsolidatePayroll(var RequestHeader: Record "Request Header")
@@ -326,6 +333,7 @@ trigger OnRun()
         PerDiemRates: Record "Per Diem Rates";
         TransactionName: Text[100];
         PAYE: Decimal;
+        Emp: Record Employee;   
     begin
         //Group Request Lines by Employee No
         RequestLines.RESET;
@@ -360,16 +368,23 @@ trigger OnRun()
                             TaxableAmount += RequestLinesCopy."Taxable Amount";
                         until RequestLinesCopy.Next() = 0;
                     END;
-                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'GPAY', GrossPay, RequestHeader."Payroll Period", 'ALLOWANCE', 1, 5, 'Gross Pay');
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'GPAY', GrossPay, RequestHeader."Payroll Period", 'GPAY', 1, 5, 'Gross Pay');
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TXBP', TaxableAmount, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 1, 'Taxable Pay');
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TXCH', TaxCharged, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 2, 'Tax Charged');
-                    PersonalRelief := 2400; //Assuming a fixed personal relief of 2400
+                   Emp.Get(RequestLines."Employee No");
+                   if Emp."Type of Employee" <> Emp."Type of Employee"::Board then
+                    PersonalRelief := 2400
+                    else
+                    PersonalRelief := 0;
+                    
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'PR', PersonalRelief, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 3, 'Personal Relief');
                     PAYE := TaxCharged - PersonalRelief;
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'PAYE', PAYE, RequestHeader."Payroll Period", 'DEDUCTION', 3, 4, 'PAYE');
                     TotalDeductions += PAYE;
                     NetAmount := GrossPay - TotalDeductions;
-                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'NPAY', NetAmount, RequestHeader."Payroll Period", 'DEDUCTION', 4, 5, 'Net Pay');
+                    NetAmount := Round(NetAmount, 1,'>'); // Ensure rounding to 2 decimal places
+                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TOT-DED',TotalDeductions , RequestHeader."Payroll Period", 'TOT-DED', 3, 5, 'Total Deductions');
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'NPAY', NetAmount, RequestHeader."Payroll Period", 'NPAY', 4, 5, 'Net Pay');
                 end;
             UNTIL RequestLines.NEXT = 0;
         END;
@@ -433,17 +448,20 @@ trigger OnRun()
             CasualPayrollEntries."Group Order" := GroupOrder;
             CasualPayrollEntries."Sub Group Order" := SubGroupOrder;
             CasualPayrollEntries."Amount" += TransAmount;
+            CasualPayrollEntries."Transaction Name" := TransactionName;
+            CasualPayrollEntries.Validate("Employee No.", EmployeeNo);
             CasualPayrollEntries.Modify(true);
         end else begin
             CasualPayrollEntries.INIT;
             CasualPayrollEntries."Request No." := RequestNo;
-            CasualPayrollEntries."Employee No." := EmployeeNo;
+            CasualPayrollEntries.Validate("Employee No.", EmployeeNo);
             CasualPayrollEntries."Transaction Code" := TransactionCode;
             CasualPayrollEntries."Payroll Period" := PayrollPeriod;
             CasualPayrollEntries."Group Text" := GroupText;
             CasualPayrollEntries."Group Order" := GroupOrder;
             CasualPayrollEntries."Sub Group Order" := SubGroupOrder;
             CasualPayrollEntries."Amount" := TransAmount;
+            CasualPayrollEntries."Transaction Name" := TransactionName;
             CasualPayrollEntries.INSERT(true);
         end;
     end;

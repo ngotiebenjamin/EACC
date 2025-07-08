@@ -163,7 +163,12 @@ page 52203961 "Allowance Request Subform"
                     Image = Delete;
                     ToolTip = 'Delete the selected record.';
                     trigger OnAction()
+                    var
+                        RequestHeader: Record "Request Header";
                     begin
+                        RequestHeader.Get(Rec."Request No");
+                        if RequestHeader.Status <> RequestHeader.Status::New then
+                            Error('You can only delete request lines from a request that is in New status.');
                         Rec.DeleteRequestLine(Rec);
                     end;
                 }
@@ -178,6 +183,39 @@ page 52203961 "Allowance Request Subform"
                 RunPageLink = "Request No." = field("Request No"),"PD Transaction Code" = field("PD Transaction Code"),"Employee No" = field("Employee No");
             }
         }
+            group(Print)
+            {
+                Caption = 'Print';
+                action("Allowance Request")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Payslip';
+                    Image = Print;
+                    ToolTip = 'Print the allowance request.';
+                    trigger OnAction()
+                    var
+
+                        Emp: Record Employee;
+                        PerdayPayslip: Report "Per Day Payslip";
+                        RequestHeader: Record "Request Header";
+                    begin
+                        RequestHeader.Get(Rec."Request No");
+                        if Rec."Request No" = '' then
+                            Error('Please select a request to print.');
+
+                        // Set filters on Employee record before passing to report
+                        Emp.Reset();
+                        Emp.SetRange("No.", Rec."Employee No");
+                        Emp.SetRange("Pay Period Filter", RequestHeader."Payroll Period");
+                        if Emp.FindFirst() then begin
+                            PerdayPayslip.SetTableView(Emp);
+                            PerdayPayslip.InitPayslip(RequestHeader."Payroll Period");
+                            PerdayPayslip.Run();
+                        end else
+                            Error('Employee %1 not found.', Rec."Employee No");
+                    end;
+                }
+            }
         }
     }
 

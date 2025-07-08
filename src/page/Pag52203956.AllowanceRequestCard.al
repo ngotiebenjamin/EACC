@@ -316,6 +316,25 @@ page 52203956 "Allowance Request Card"
                    
                 end;
             }
+            action(Payslip)
+            {
+                ApplicationArea = All;
+                Caption = 'Payslip';
+                Image = Payment;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'View the payslip for the allowance request.';
+
+                trigger OnAction()
+                var
+                Emp: Record Employee;
+                PerdayPayslip: Report "Per Day Payslip";
+                begin
+                  PerdayPayslip.InitPayslip(Rec."Payroll Period");
+                  PerdayPayslip.Run();
+                end;
+            }
             action(Approve)
             {
                 ApplicationArea = All;
