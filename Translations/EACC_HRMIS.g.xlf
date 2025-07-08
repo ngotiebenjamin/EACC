@@ -36123,6 +36123,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Workflow User Group Members ES - Action Get From Employee Data - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Report 1617177457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allowance Payment Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Allowance Payment Schedule - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 266928969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Applicant Profile</source>
           <note from="Developer" annotates="general" priority="2"></note>

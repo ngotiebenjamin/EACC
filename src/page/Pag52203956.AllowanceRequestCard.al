@@ -421,7 +421,7 @@ page 52203956 "Allowance Request Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
+                Visible =false;
                 trigger OnAction()
                 begin
                     RequestLines.Reset;
@@ -435,6 +435,23 @@ page 52203956 "Allowance Request Card"
                     Rec.Reset;
                     Rec.SetRange("No.", Rec."No.");
                     REPORT.Run(Report::"Allowance Print Out", true, false, Rec);
+                end;
+            }
+            action("Payment Schedule")
+            {
+                ApplicationArea = All;
+                Image = Payment;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                RequestHeader: Record "Request Header";
+                begin
+                    RequestHeader.Reset;
+                    RequestHeader.SetRange("No.", Rec."No.");
+                    REPORT.Run(Report::"Allowance Payment Schedule", true, false, RequestHeader);
                 end;
             }
             action(Reopen)

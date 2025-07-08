@@ -35,6 +35,7 @@ report 52203622 "Housing Levy"
             column(CompanyAddress8; CompanyAddr[8])
             {
             }
+           
             column(No; "No.")
             {
             }

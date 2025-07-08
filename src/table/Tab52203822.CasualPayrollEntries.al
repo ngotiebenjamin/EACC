@@ -66,5 +66,8 @@ table 52203822 "Casual Payroll Entries"
         {
             Clustered = true;
         }
+        key(Key1; "Group Order","Sub group Order")
+        {
+        }
     }
 }
