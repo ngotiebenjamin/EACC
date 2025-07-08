@@ -32,11 +32,13 @@ page 52203961 "Allowance Request Subform"
                 field("Account No"; Rec."Account No")
                 {
                     ApplicationArea = All;
+                    Visible = false;
                 }
                 field("Account Name"; Rec."Account Name")
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
@@ -57,6 +59,7 @@ page 52203961 "Allowance Request Subform"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    Visible = false;
                 }
                 field("No Days"; Rec."No Days")
                 {

@@ -2,6 +2,7 @@ page 52203955 "Allowance Request List"
 {
     CardPageID = "Allowance Request Card";
     PageType = List;
+    Caption = 'Allowance Payments';
     SourceTable = "Request Header";
     SourceTableView = WHERE("Request Type" = CONST("Staff_Board Allowance"),
                             Status = CONST(New),
@@ -26,6 +27,10 @@ page 52203955 "Allowance Request List"
                     ApplicationArea = All;
                 }
                 field(Purpose; Rec.Purpose)
+                {
+                    ApplicationArea = All;
+                }
+                field("Payroll Period"; Rec."Payroll Period")
                 {
                     ApplicationArea = All;
                 }

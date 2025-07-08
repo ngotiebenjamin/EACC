@@ -19,7 +19,7 @@ page 52203956 "Allowance Request Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Created By Emp No.';
-                    Editable = RequestForOtherEditable;
+                 Editable = RequestForOtherEditable;
                 }
                 field("Employee Name"; Rec."Employee Name")
                 {

@@ -26063,6 +26063,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request Card - Action Reopen - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1336722621 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allowance Payments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Allowance Request List - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1336722621 - NamedType 2344539320" size-unit="char" translate="yes" xml:space="preserve">
           <source>Self,Other</source>
           <note from="Developer" annotates="general" priority="2"></note>
