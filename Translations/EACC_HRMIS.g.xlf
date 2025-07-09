@@ -21303,6 +21303,66 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Saccos - Field Sacco - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3908229526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sage HRMIS Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 1163558850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Auto Send Payroll Data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Auto Send Payroll Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 2345168718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Connection Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 2043757855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection Timeout (seconds)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Connection Timeout - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 3149170790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Database Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Database Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 2043533606 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Database Password</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Database Password - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 3515129596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Database Server</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Database Server - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 880943629 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Database Username</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Database Username - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 2173404625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enable Integration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Enable Integration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 3623135238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Connection Test</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Last Connection Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3908229526 - Field 1055049328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Windows Authentication</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sage HRMIS Setup - Field Use Windows Authentication - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 799285982 - Field 329134311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Entry No</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33653,6 +33713,106 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Reserved Applicants - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3908229526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sage HRMIS Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 3023265380 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection Info</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Connection Info - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 2345168718 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status of last connection attempt</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Connection Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 3623135238 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date and time of last connection test</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Last Connection Test - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 3706001149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Database Connection</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Database Connection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 2043757855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection timeout in seconds</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Connection Timeout - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 3149170790 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name of the Sage HRMIS database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Database Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 2043533606 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Password for SQL Server Authentication</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Database Password - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 3515129596 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IP address or server name of the Sage HRMIS database server</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Database Server - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 880943629 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Username for SQL Server Authentication</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Database Username - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 1055049328 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Windows Authentication instead of SQL Server Authentication</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Use Windows Authentication - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 1163558850 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Automatically send payroll data when posting payroll</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Auto Send Payroll Data - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Control 2173404625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enable integration with Sage HRMIS database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Control Enable Integration - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Action 307156968 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create the PayrollIntegration table in Sage HRMIS database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Action Create Integration Table - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Action 307156968 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Integration Table</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Action Create Integration Table - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Action 1290988750 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send test payroll data to verify the integration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Action Send Test Data - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Action 1290988750 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send Test Data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Action Send Test Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Action 1092037148 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test the connection to Sage HRMIS database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Action Test Connection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3908229526 - Action 1092037148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test Connection</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sage HRMIS Setup - Action Test Connection - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3416273734 - NamedType 2344539320" size-unit="char" translate="yes" xml:space="preserve">
           <source>Self,Other</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -34317,6 +34477,111 @@
           <source>Q&amp;ualifications</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Seconded Employee List - Action Q&amp;ualifications - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send Payroll to Sage HRMIS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 2345168718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control Connection Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1620301654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current connection status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control ConnectionStatus - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1620301654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control ConnectionStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send Payroll Data to Sage HRMIS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1421107765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Identifier for the payroll batch (auto-generated)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control Identifier - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1421107765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Identifier</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control Identifier - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the payroll period to send to Sage HRMIS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1736541834 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of payroll records that will be sent</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control RecordCount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1736541834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Records to Send</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control RecordCount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1787337866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of records currently in Sage HRMIS for this identifier</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control SageRecordCount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Control 1787337866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Records in Sage HRMIS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Control SageRecordCount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 337082253 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Sage HRMIS setup page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Open Setup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 337082253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Sage HRMIS Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Open Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 648085367 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh record counts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Refresh Counts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 648085367 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh Counts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Refresh Counts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 3247475817 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send payroll data to Sage HRMIS database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Send to Sage - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 3247475817 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send to Sage HRMIS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Send to Sage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 1092037148 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test connection to Sage HRMIS database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Test Connection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 987960790 - Action 1092037148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test Connection</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Send to Sage HRMIS - Action Test Connection - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 561647814 - NamedType 2551532488" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Via Mail,Preview,Cancel</source>

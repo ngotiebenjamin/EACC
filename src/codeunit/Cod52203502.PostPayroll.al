@@ -49,6 +49,9 @@ codeunit 52203502 "Post Payroll"
         // PostEmployerAmounts(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo);
         PostNetPay(PayrollPeriod,JournalTemplate,JournalBatch,PostingDate,Dim1,Dim2,LineNo,IDENTIFIER);
 
+        // Send data to Sage HRMIS if integration is enabled
+        SendToSage(IDENTIFIER,PayrollPeriod, JournalTemplate, JournalBatch, PostingDate, Dim1, Dim2);
+
 
         GenJnlLine.RESET();
         GenJnlLine.SETRANGE("Journal Template Name",JournalTemplate);
@@ -348,8 +351,33 @@ codeunit 52203502 "Post Payroll"
         end;
     end;
 
-    local Procedure SendToSage(PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20];Var LineNo:Integer);
+    Procedure SendToSage(IDENTIFIER: Code[50];PayrollPeriod:Date;JournalTemplate: Code[10];JournalBatch: Code[10];PostingDate:Date;Dim1:Code[20];Dim2:Code[20]);
     var
-    begin
+        SageConnector: Codeunit "Sage HRMIS Connector";
+        SageSetup: Record "Sage HRMIS Setup";
+        LineNo:Integer;
+        ConfirmManagement: Codeunit "Confirm Management";
+    begin     
+        // Check if Sage integration is enabled
+        SageSetup.Reset();
+        if SageSetup.FindFirst() then begin
+            if SageSetup."Enable Integration" then begin
+                if SageSetup."Auto Send Payroll Data" then begin
+                    // Automatically send data
+                    if SageConnector.SendPayrollData(PayrollPeriod, IDENTIFIER) then
+                        Message('Payroll data successfully sent to Sage HRMIS database.')
+                    else
+                        Message('Failed to send payroll data to Sage HRMIS. You can manually send it later from the Sage HRMIS Setup page.');
+                end else begin
+                    // Ask user if they want to send data
+                    if ConfirmManagement.GetResponseOrDefault('Do you want to send payroll data to Sage HRMIS database?', false) then begin
+                        if SageConnector.SendPayrollData(PayrollPeriod, IDENTIFIER) then
+                            Message('Payroll data successfully sent to Sage HRMIS database.')
+                        else
+                            Error('Failed to send payroll data to Sage HRMIS database.');
+                    end;
+                end;
+            end;
+        end;
     end;
 }
