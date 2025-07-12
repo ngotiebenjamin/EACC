@@ -452,14 +452,17 @@ codeunit 52203458 "HR Leave Jnl Management"
         Emp.Get(LeaveApplication."Employee No");
         Subject := 'Leave Recall Notification';
         Body := 'Dear ' + Emp.FullName() + ',<br>' +
-                'Your leave application for <b>' + LeaveType.Description + '</b> has been recalled by your manager.<br><br>';
+                'Your leave application for <b>' + LeaveType.Description + '</b> has been recalled by '+LeaveRecall."Supervisor Name" +'.<br><br>';
         Body += '<b> Leave Details:</b><br>';
-        Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '<br>' +
+        Body := Body + 'Leave  No: ' + LeaveApplication."Reference No." + '<br>' +
                 'Leave Type: ' + LeaveType.Description + '<br>' +
                 'Leave Start Date: ' + Format(LeaveApplication."Start Date") + '<br>' +
                 'Leave Days: ' + Format(LeaveApplication."Days Applied") + '<br>' +
                 'Leave End Date: ' + Format(LeaveApplication."End Date") + '<br>' +
                 'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '<br><br>'+
+                'Return to work date: ' + Format(LeaveRecall."Recall From") + '<br><br>' +
+                'Days Recalled: ' + Format(LeaveRecall."Days To Recall") + '<br>' +
+                'Recalled To: ' + format(LeaveRecall."Recall To") + '<br><br>' +
         Factory.GetHRMailFooter(true);
         ToRecipients.Add(Emp."Company E-Mail");
         CCRecipients.Add(Supervisor."Company E-Mail");
@@ -501,7 +504,7 @@ codeunit 52203458 "HR Leave Jnl Management"
         Emp2.Get(LeaveApplication."Employee No");
         Subject := 'Leave Recall Notification';
         Body := 'Dear ' + Emp.FullName() + ',<br>' +
-                'leave application  ' + LeaveType.Description + 'for '+ Emp2.FullName() +  ' has been recalled.<br>';
+                'leave application  ' + LeaveType.Description + 'for '+ Emp2.FullName() +  ' has been recalled by '+ LeaveRecall."Supervisor Name"+'.<br>';
         Body += '<b> Leave Details:</b><br>';
         Body := Body + 'Leave Application No: ' + LeaveApplication."Application No" + '<br>' +
                 'Leave Type: ' + LeaveType.Description + '<br>' +
@@ -509,6 +512,9 @@ codeunit 52203458 "HR Leave Jnl Management"
                 'Leave Days: ' + Format(LeaveApplication."Days Applied") + '<br>' +
                 'Leave End Date: ' + Format(LeaveApplication."End Date") + '<br>' +
                 'Reliever: ' + Format(LeaveApplication."Reliever Name") + '(' + LeaveApplication.Reliever + ')' + '<br><br>'+
+                'Return to work date: ' + Format(LeaveRecall."Recall From") + '<br>' +
+                'Days Recalled: ' + Format(LeaveRecall."Days To Recall") + '<br>' +
+                'Recalled To: ' + format(LeaveRecall."Recall To") + '<br><br>'+
         Factory.GetHRMailFooter(true);
         ToRecipients.Add(Emp."Company E-Mail");
         // CCRecipients.Add(Supervisor."Company E-Mail");
@@ -555,6 +561,24 @@ codeunit 52203458 "HR Leave Jnl Management"
         end
         else
             Error('Leave Application %1 could not be created', LeaveApplicationb."Reference No.");
+    end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", OnbeforeSendLeavePlanForApproval, '', false,false)]
+   
+     local procedure OnbeforeSendLeavePlanForApproval(var LeavePlan: Record "Leave Plan")
+     var
+     LeavePlanLine: Record "Leave Plan Lines";
+    begin
+        LeavePlanLine.Reset();
+        LeavePlanLine.SetRange("Plan No.", LeavePlan."Plan No.");
+        if  LeavePlanLine.FindSet() then begin
+            repeat
+                if LeavePlanLine."Start Date" <> 0D then
+                if LeavePlanLine."End Date" = 0D then
+                    Error('End Date cannot be blank for Leave Plan Line %1 starting %2', LeavePlanLine."Line No",LeavePlanLine."Start Date");
+            until LeavePlanLine.Next() = 0;
+        end
+        else
+            Error('No Leave Plan Lines found for Leave Plan %1', LeavePlan."Plan No.");
     end;
 }
 

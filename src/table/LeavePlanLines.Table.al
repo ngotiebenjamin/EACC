@@ -46,7 +46,20 @@ table 52203611 "Leave Plan Lines"
             
 
             trigger OnValidate()
+            var
+            LeavePlan: Record "Leave Plan";
             begin
+
+                LeavePlan.Reset();
+                LeavePlan.SetRange("Plan No.", Rec."Plan No.");
+                if LeavePlan.FindFirst() then begin
+                    if Rec."Start Date" <> 0D then
+                    if LeavePlan."Leave Calendar Start Date" > Rec."Start Date" then
+                        Error('Start Date %2 cannot be before the Leave Calendar Start Date %1', Format(LeavePlan."Leave Calendar Start Date"),format(Rec."Start Date"));
+                    if Rec."Start Date" <> 0D then
+                    if LeavePlan."Leave Calendar End Date" < "Start Date" then
+                        Error('Start Date %2 cannot be after the Leave Calendar End Date %1', Format(LeavePlan."Leave Calendar End Date"),format(Rec."Start Date"));
+                end;
                 if xRec."Start Date" <> Rec."Start Date" then begin
                     if "Start Date" = 0D then begin
                         "End Date" := 0D;
@@ -82,9 +95,18 @@ table 52203611 "Leave Plan Lines"
                 TempDate: Date;
                 CurrDate: Date;
                 Factory: Codeunit IanSoftFactory;
+                LeavePlan: Record "Leave Plan";
             begin
                 if "End Date" = 0D then
                     exit;
+                      LeavePlan.Reset();
+                LeavePlan.SetRange("Plan No.", Rec."Plan No.");
+                if LeavePlan.FindFirst() then begin
+                    if LeavePlan."Leave Calendar Start Date" > "End Date" then
+                        Error('End Date cannot be before the Leave Calendar Start Date %1', Format(LeavePlan."Leave Calendar Start Date"));
+                    if LeavePlan."Leave Calendar End Date" < "End Date" then
+                        Error('End Date cannot be after the Leave Calendar End Date %1', Format(LeavePlan."Leave Calendar End Date"));
+                end;
 
                 TestField("Start Date");
 

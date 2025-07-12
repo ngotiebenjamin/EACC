@@ -128,6 +128,9 @@ var
         ApprovalEntry: Record "Approval Entry";
         Factory: Codeunit IanSoftFactory;
         RequestsToApprove: Page "Requests To Approve";
+        SenderName:Text;
+        ApproverName:Text;
+
     begin
         Res := '';
         ApprovalsCount := 0;
@@ -143,10 +146,10 @@ var
                 JObj.Add('Document No.', ApprovalEntry."Document No.");
                 JObj.Add('Details', ApprovalEntry.RecordDetails);
                 Jobj.Add('Record Id', format(ApprovalEntry."Record ID to Approve"));
-                JObj.Add('Sender Id', ApprovalEntry."Sender ID");
+                JObj.Add('Sender Id',GetName(ApprovalEntry."Sender ID"));
                 JObj.Add('Due Date', ApprovalEntry."Due Date");
                 Jobj.Add('Amount', ApprovalEntry.Amount);
-                JObj.Add('Approver Id', ApprovalEntry."Approver ID");
+                JObj.Add('Approver Id',GetName(ApprovalEntry."Approver ID"));
                 JObj.Add('Employee No.', EmployeeNo);
                 JArr.Add(JObj);
             until ApprovalEntry.Next() = 0;
@@ -158,6 +161,23 @@ var
             JObj.WriteTo(Res);
         end;
         exit(Res);
+    end;
+    local procedure GetName(UserName:Code[50]): Text
+    var
+    UserSetup: Record "User Setup";
+    Emp: Record Employee;
+    begin
+        UserSetup.Reset();
+        UserSetup.SetRange("User ID", UserName);
+        if UserSetup.FindFirst() then begin
+            if Emp.Get(UserSetup."Employee No.") then begin
+                exit(Emp."Full Name");
+            end else begin
+                exit(UserSetup."User ID");
+            end;
+        end
+        else
+            exit(UserName);
     end;
 
     Procedure Approve(EntryNo: Integer; EmployeeNo: Code[20]; Comments: Text[80]) status: Text
@@ -610,7 +630,39 @@ var
         exit(MonthlyPayment);
     end;
 
-    // Procedure GetApplicantProfile(ApplicantNo: Code[20])ResponseMessage: BigText
-    // var
-    // ApplicantProfile: Record job appl;
+    procedure UpdateAppraisalComment(AppraisalNo:Code[20];EmpNo:Code[20];Comment:Text[300];goalsettingstatus:Option New,"Supervisor Level","Supervisor Two",Closed,Nullified;mystatus:Option " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified;eystatus:Option " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified):Text
+    var
+        AppraisalComment: Record "Appraisal Comment";
+        AppraisalHeader: Record "Appraisal Header";
+        IanSoftFactory: Codeunit IanSoftFactory;
+        PortalUser: Code[50];
+        begin
+            AppraisalComment.Init();
+            AppraisalComment."Appraisal No" := AppraisalNo;
+            AppraisalComment.Validate("Employee No", EmpNo);
+            AppraisalComment.Validate(Comments, Comment);
+            AppraisalComment."Appraisal Status" := GetAppraisalStatus(goalsettingstatus, mystatus, eystatus);
+            AppraisalComment.Insert(true);
+        end;
+
+        local procedure GetAppraisalStatus(goalsettingstatus: Option New,"Supervisor Level","Supervisor Two",Closed,Nullified; mystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified; eystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified): Text
+        var
+        StatusText:Text;
+        begin
+            StatusText:='';
+            if goalsettingstatus <> goalsettingstatus::Closed then begin
+                StatusText := 'Goal Setting - ' + format(goalsettingstatus);
+                exit(StatusText);
+            end;
+            if mystatus <> mystatus::Closed then begin
+                StatusText += 'Mid year - ' + format(mystatus);
+                exit(StatusText);
+            end;
+            if eystatus <> eystatus::Closed then begin
+                StatusText += 'End year - ' + format(eystatus);
+                exit(StatusText);
+            end;
+            statusText := 'Closed';
+            exit(StatusText);
+        end;
 }

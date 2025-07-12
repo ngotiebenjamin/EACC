@@ -455,6 +455,7 @@
                           <PaddingBottom>2pt</PaddingBottom>
                         </Style>
                       </Textbox>
+                      <rd:Selected>true</rd:Selected>
                     </CellContents>
                   </TablixHeader>
                   <TablixMembers>
@@ -489,7 +490,7 @@
                           <Paragraph>
                             <TextRuns>
                               <TextRun>
-                                <Value>=RowNumber("DataSet_Result")</Value>
+                                <Value>=Fields!SNo.Value</Value>
                                 <Style>
                                   <FontWeight>Normal</FontWeight>
                                 </Style>
@@ -727,7 +728,7 @@
                                   <TablixMembers>
                                     <TablixMember>
                                       <TablixHeader>
-                                        <Size>0.72917in</Size>
+                                        <Size>0.77085in</Size>
                                         <CellContents>
                                           <Textbox Name="Textbox9">
                                             <CanGrow>true</CanGrow>
@@ -919,7 +920,7 @@
             <DataSetName>DataSet_Result</DataSetName>
             <Top>1.7175in</Top>
             <Height>0.5in</Height>
-            <Width>7.21527in</Width>
+            <Width>7.25695in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1244,9 +1245,12 @@
             </Border>
           </Style>
         </PageFooter>
-        <PageHeight>8.27in</PageHeight>
-        <PageWidth>11.69in</PageWidth>
-        <TopMargin>0.5in</TopMargin>
+        <PageHeight>11.69in</PageHeight>
+        <PageWidth>8.27in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.25in</TopMargin>
+        <BottomMargin>0.25in</BottomMargin>
         <Style />
       </Page>
     </ReportSection>
@@ -1364,6 +1368,9 @@ End Function
         </Field>
         <Field Name="AthirdFormat">
           <DataField>AthirdFormat</DataField>
+        </Field>
+        <Field Name="SNo">
+          <DataField>SNo</DataField>
         </Field>
         <Field Name="Department">
           <DataField>Department</DataField>

@@ -23,7 +23,7 @@ table 52203736 "Weakness Development Plan"
         field(7; "Training Category"; Text[100])
         {
             Caption = 'Support Category';
-            TableRelation = "Training Category"."Category Code";
+            TableRelation = "Type Of Support";
             ValidateTableRelation = false;
             
             //This property is currently not supported

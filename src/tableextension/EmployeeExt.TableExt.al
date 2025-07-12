@@ -1391,6 +1391,23 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             InitValue = New;
             OptionMembers = Active,Inactive,Terminated,OnLeave,New,"Pending Approval","Pending Final Payment";
+            trigger OnValidate()
+            var
+            PayrollSalaryCard: Record "Payroll Salary Card";
+            begin
+                if Rec."Employee Status" = Rec."Employee Status"::Active then begin
+                    if not PayrollSalaryCard.Get("No.") then begin
+                        PayrollSalaryCard.Init;
+                        PayrollSalaryCard.Validate("Employee Code", "No.");
+                        PayrollSalaryCard."Basic Pay" := 0;
+                        PayrollSalaryCard."Pays SHIF" := true;
+                        if Rec."Nature Of Employment" = Rec."Nature Of Employment"::Permanent then                        PayrollSalaryCard."Pays NSSF" := false;
+                        PayrollSalaryCard."Pays NSSF" := true;
+                        PayrollSalaryCard."Pays PAYE" := true;
+                        PayrollSalaryCard.Insert(true);
+                    end;
+                end
+            end;
         }
         field(71049; "Branch Code"; Code[20])
         {

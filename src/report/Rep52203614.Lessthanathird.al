@@ -66,6 +66,10 @@ report 52203614 "Less than a third"
             column(Athird; Athird)
             {
             }
+            column(SNo;SNo)
+            {
+
+            }
         dataitem(PayrollPeriodTransaction; "Payroll Period Transaction")
         {
             DataItemLink = "Payroll Period" = field("Pay Period Filter"),
@@ -118,6 +122,7 @@ report 52203614 "Less than a third"
             Athird :=(1/3)*"Basic Pay";
             if "Net Pay" < Athird then begin
                 Difference := Athird - "Net Pay";
+                SNo := SNo + 1;
             end
             else begin
                 Difference := 0;
@@ -153,6 +158,7 @@ report 52203614 "Less than a third"
         Showdetails: Boolean;
         Difference: Decimal;
         Athird: Decimal;
+        SNo:Integer;
 
        trigger OnPreReport()
     begin

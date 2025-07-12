@@ -1,6 +1,5 @@
 // DotNet assemblies for Sage HRMIS integration
-// Currently using simplified approach without external DLLs
-// These can be uncommented when implementing full database connectivity
+// Database connector assembly for direct database integration
 
 dotnet
 {
@@ -35,6 +34,24 @@ dotnet
         }
         
         type("System.Boolean"; "System.Boolean")
+        {
+        }
+
+        type("System.Collections.Generic.List`1"; "System.Collections.Generic.List`1")
+        {
+        }
+    }
+
+    assembly("SageHRMIS.DatabaseConnector")
+    {
+        Version = '1.0.0.0';
+        Culture = 'neutral';
+
+        type("SageHRMIS.DatabaseConnector.DatabaseConnector"; "SageHRMIS.DatabaseConnector")
+        {
+        }
+
+        type("SageHRMIS.DatabaseConnector.PayrollData"; "SageHRMIS.PayrollData")
         {
         }
     }

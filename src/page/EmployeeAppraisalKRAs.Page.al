@@ -79,7 +79,7 @@ page 52203516 "Employee Appraisal KRAs"
                 {
                     Image = Comment;
                     ApplicationArea = all;
-                    RunObject = Page "Supervisor[2] Comments";
+                    RunObject = Page "Appraisal Comments";
                     RunPageLink = "Employee No" = FIELD("Employee No"),
                                   "Appraisal No" = FIELD("Appraisal No");
                 }

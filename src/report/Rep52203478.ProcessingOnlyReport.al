@@ -5,23 +5,25 @@ report 52203478 "Processing Only Report"
      UsageCategory = ReportsAndAnalysis;
     ProcessingOnly = true;
     
-    Permissions =tabledata "G/L Account" =RMID;
+    Permissions =tabledata "KRA List" =RMID;
     dataset
     {
-        dataitem(Employee; Employee)
+        dataitem(Employee;Employee)
         {
-            trigger OnAfterGetRecord()
-            var
-                PayrollSalaryCard: Record "Payroll Salary Card";
-            begin
-                IF "First Name" ='' then
-                Delete();
+           trigger OnAfterGetRecord()
+           var
+           PayrollSalaryCard: Record "Payroll Salary Card";
+           begin
+            if Not PayrollSalaryCard.Get(Employee."No.") then begin
+                PayrollSalaryCard.Init();
+                PayrollSalaryCard."Employee Code":= Employee."No.";
+                PayrollSalaryCard."Pays SHIF" := true;
+                if Employee."Nature Of Employment" = Employee."Nature Of Employment"::Permanent then
+                PayrollSalaryCard."Pays NSSF" := true;
+                PayrollSalaryCard."Pays PAYE" := true;
+                PayrollSalaryCard.Insert(true);
             end;
-
-            trigger OnPreDataItem()
-            begin
-                setrange("Employee Status", "Employee Status"::New);
-            end;
+           end; 
         }
     }
     
@@ -48,7 +50,8 @@ report 52203478 "Processing Only Report"
         Yesterday: Date;
     Mystep: Text[20];
         Emp: Record Employee;
-        PayrollEmployeeTransaction: Record "Payroll Period Transaction";
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollEmployeeTransactionb: Record "Payroll Employee Transaction";
         PayrollTransactionCode: Record "Payroll Transaction Code";
         Bal: Decimal;
      local Procedure GetEmployeeNo("User Id": Code[50]):code[20]

@@ -322,9 +322,10 @@ codeunit 52203476 "Payroll Processing"
             ProcessEmployeeOvertime(strEmpCode, SelectedPeriod);
             curTransAmount := curBasicPay;
             strTransDescription := 'Basic Pay';
-            TGroup := 'BASIC SALARY';
+            TGroup := 'ALLOWANCE';
             TGroupOrder := 1;
             TSubGroupOrder := 1;
+            curBPAYBal :=0;
             fnUpdatePeriodTrans(strEmpCode, 'BPAY', TGroup, TGroupOrder,
                                TSubGroupOrder, strTransDescription, curTransAmount, curBPAYBal,
                                intMonth, intYear, Membership, ReferenceNo, SelectedPeriod, Dept,

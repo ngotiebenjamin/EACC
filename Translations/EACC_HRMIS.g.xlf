@@ -1033,6 +1033,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Calender Lines - Field Start Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778312490 - Field 453662376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Appraisal No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Comment - Field Appraisal No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778312490 - Field 148741643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Appraisal Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Comment - Field Appraisal Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778312490 - Field 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Comment - Field Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778312490 - Field 1480804031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Comment - Field Employee Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778312490 - Field 665443949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Comment - Field Employee No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778312490 - Field 3123372377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Appraisal Comment - Field Line No - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2612061366 - Field 1574208165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Action Taken</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23007,26 +23037,6 @@
           <source>Upper Limit</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Succession Recomendations - Field Upper Limit - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2560450128 - Field 453662376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Appraisal No</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Supervisor[2] Comments - Field Appraisal No - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2560450128 - Field 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Comments</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Supervisor[2] Comments - Field Comments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2560450128 - Field 665443949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee No</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Supervisor[2] Comments - Field Employee No - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2560450128 - Field 3123372377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line No</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Supervisor[2] Comments - Field Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2366869967 - Field 3123372377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line No</source>

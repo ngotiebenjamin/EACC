@@ -2,9 +2,9 @@ page 52203771 "Payroll Transaction Codes"
 {
     CardPageID = "Payroll Transaction Code Card";
     DeleteAllowed = false;
-    Editable = false;
+    //Editable = false;
     InsertAllowed = false;
-    ModifyAllowed = false;
+   // ModifyAllowed = false;
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
@@ -41,6 +41,10 @@ page 52203771 "Payroll Transaction Codes"
                     Applicationarea = all;
                 }
                 field("GL Account"; Rec."GL Account")
+                {
+                    Applicationarea = all;
+                }
+                field(Blocked;Rec.Blocked)
                 {
                     Applicationarea = all;
                 }

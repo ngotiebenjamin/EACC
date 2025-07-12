@@ -251,6 +251,7 @@ codeunit 52203428 "Appraisal Status Change"
         Subject: Text;
         AppraisalCalendar: Record "Appraisal Calender";
         MidYearAvailable: Boolean;
+        SupervisorName: Text;
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
@@ -288,7 +289,10 @@ codeunit 52203428 "Appraisal Status Change"
                             Subject := 'Probation Objective Setting Approval';
                         if AppraisalHeader."Is Perfomance Improvement" then
                             Subject := 'Perfomance Improvement Objective Setting Approval';
-                        Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
+                        SupervisorName := Format(AppraisalHeader."Supervisor[2] Name");
+                        if SupervisorName = '' then
+                            SupervisorName := Format(AppraisalHeader."Supervisor Name");
+                        Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + SupervisorName +
                               ' has approved your appraisal goal setting for period : ' + Format(AppraisalHeader."Appraisal Period") +
                               ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         GlobalFunctions.IanSendEmailWithoutAttachement(Recepient, Subject, Body);
@@ -958,6 +962,7 @@ codeunit 52203428 "Appraisal Status Change"
         EmployeeAppraisalKRAs: Record "Employee Appraisal KRAs";
         AppraisalCalender, AppraisalCalender2 : Record "Appraisal Calender";
         AppraisalCalenderCopy: Record "Appraisal Calender";
+        SupervisorName: Text;
     begin
         SendEmail := true;
         if AppraisalHeader.Get(AppraisalNo, EmployeeNo) then begin
@@ -974,6 +979,9 @@ codeunit 52203428 "Appraisal Status Change"
             end;
             AppraisalHeader.TestField("Supervisor Two Comments");
             if AppraisalHeader.Modify(true) then begin
+                SupervisorName := AppraisalHeader."Supervisor[2] Name";
+                            if SupervisorName = '' then
+                                SupervisorName := AppraisalHeader."Supervisor Name";
                 if SendEmail then begin
                     if EmployeesHR.Get(AppraisalHeader."Employee No") then begin
 
@@ -981,13 +989,14 @@ codeunit 52203428 "Appraisal Status Change"
 
                         if AppraisalHeader."Is Long Term" then begin
                             Subject := 'End Year Appraisal Approval';
-                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
+                            
+                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + SupervisorName +
                                   ' has approved your End Year appraisal for period : ' + Format(AppraisalHeader."Appraisal Period") +
                                   ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;
                         if AppraisalHeader."Is Short Term" then begin
                             Subject := ' Appraisal Approval';
-                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + Format(AppraisalHeader."Supervisor[2] Name") +
+                            Body := 'Dear ' + Format(AppraisalHeader."Employee Name") + ' <br><br>' + SupervisorName +
                                   ' has approved your short term appraisal for period : ' + Format(AppraisalHeader."Appraisal Period") +
                                   ' <br><br>This is a system generated E-mail, do not reply to it<br> Kind Regards';
                         end;

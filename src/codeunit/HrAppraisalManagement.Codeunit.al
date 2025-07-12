@@ -41,6 +41,7 @@ codeunit 52203454 "Hr Appraisal Management"
         Employee.Reset();
         Employee.SetFilter("Employee Status", '=%1', Employee."Employee Status"::Active);
         Employee.SetRange("Probation Status", Employee."Probation Status"::Confirmed);
+        Employee.SetFilter("Global Dimension 2 Code",'%1|%2','ICT','HRM');
         Employee.Setfilter("Manager No.",'<>%1','');
 
         if Employee.FindSet then begin

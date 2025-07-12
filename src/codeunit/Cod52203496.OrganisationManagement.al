@@ -437,15 +437,15 @@ codeunit 52203496 "Organisation Management"
                     Clear(Supervisor);
                     //for i := 1 to ArrayLen(GetEmployeeSupervisors(Emp."No.")) do begin
                     for i := 1 to 3 do begin
-                        Supervisor[i] := GetEmployeeSupervisors(LeaveRecall."Employee No") [i];
+                        Supervisor[i] := GetEmployeeSupervisors(LeaveRecall."Supervisor Code") [i];
                     end;
                     if Supervisor[1] <> '' then begin
                         ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
                     end;
-                    HumanResourcesSetup.Get();
-                    if HumanResourcesSetup."Leave HRO" <> '' then begin
-                        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
-                    end;
+                    // HumanResourcesSetup.Get();
+                    // if HumanResourcesSetup."Leave HRO" <> '' then begin
+                    //     ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
+                    // end;
                 end;
             Database::"Leave Plan":
                 begin
@@ -463,10 +463,10 @@ codeunit 52203496 "Organisation Management"
                     if Supervisor[1] <> '' then begin
                         ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 1, Supervisor[1], WorkflowStepArgument);
                     end;
-                    HumanResourcesSetup.Get();
-                    if HumanResourcesSetup."Leave HRO" <> '' then begin
-                        ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
-                    end;
+                    // HumanResourcesSetup.Get();
+                    // if HumanResourcesSetup."Leave HRO" <> '' then begin
+                    //     ApprovalsMgt.MakeApprovalEntry(ApprovalEntryArgument, 2, Factory.GetUserId(HumanResourcesSetup."Leave HRO"), WorkflowStepArgument);
+                    // end;
 
                 end;
             else begin

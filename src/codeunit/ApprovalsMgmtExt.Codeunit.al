@@ -1313,7 +1313,7 @@ codeunit 52203430 "Approvals Mgmt. Ext"
      EmpNo := Factory.GetEmployeeNoFromTable(ApprovalEntry."Table ID", ApprovalEntry."Document No.");
      if EmpNo <> '' then begin
         NewUserId :=Factory.GetUserId(EmpNo);
-        ApprovalEntry.Validate("Sender ID",NewUserId);
+        ApprovalEntry."Sender ID" := NewUserId;
      end;
      ApprovalEntry.Validate("Approver No",GetEmployeeNo(ApproverId));
      

@@ -439,6 +439,12 @@ page 52203439 "Appraisal Card"
                         REPORT.Run(Report::"Appraisal Summary", true, false, Rec);
                 end;
             }
+            action("Appraisal Comments")
+            {
+                ApplicationArea = All;
+                RunObject = Page "Appraisal Comments";
+                RunPageLink =  "Appraisal No" = field("Appraisal No");
+            }
         }
     }
 

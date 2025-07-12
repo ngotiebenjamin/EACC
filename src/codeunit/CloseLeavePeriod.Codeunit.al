@@ -135,7 +135,7 @@ codeunit 52203434 "Close Leave Period"
                                 LineNo := LineNo + 1;
                                 if NoOfFDaysCarryFoward > 0 then
                                     IanSoftFactory.IanBuildLeaveJournal(LeaveJournalTemplate, LeaveJournalBatch, LineNo, Format(Date2DMY(CalcDate('1D', LeaveCalendar."End Date"), 3)), EmployeesHR."No.",
-                                                                        Today, LeaveJournalLine."Leave Action"::"Opening Balance", 'OPENBAL', NoOfFDaysCarryFoward,
+                                                                        Today, LeaveJournalLine."Leave Action"::"Balance Brought Forward", 'OPENBAL', NoOfFDaysCarryFoward,
                                                                         'Balance from ' + Format(LeaveCalendar."Calendar Code") + ' brought foward',
                                                                         EmployeesHR."Global Dimension 1 Code", EmployeesHR."Global Dimension 2 Code",
                                                                         LeaveTypes.Code, 0D, 0D, 'OPENBAL');
@@ -274,7 +274,6 @@ codeunit 52203434 "Close Leave Period"
         LeaveTypes.Get(LeaveType);
         Emp.Reset();
         Emp.SetRange(Status, Emp.Status::Active);
-        Emp.Setfilter("No.",'<>%1','2015151');
         if Emp.FindSet() then begin
             Name := StrSubstNo('%1 for %2 %3', LeaveType, LeaveCalendar, EMp.FullName());
             Window.Open('Assigning #1#################################################################');
@@ -292,6 +291,7 @@ codeunit 52203434 "Close Leave Period"
             Window.Close();
         end;
     end;
+
 
     Procedure AssignmentAdjustment(DocNo: Code[20]; EmpNo: Code[20]; LeaveCode: Code[30]; Leaveaction: Enum "Leave Action"; NoOfDays: Decimal; LeaveCalendar: Code[30]; Description: Text[250])
     var

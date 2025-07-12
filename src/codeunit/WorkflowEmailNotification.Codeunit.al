@@ -107,19 +107,45 @@ codeunit 52203487 "Workflow Email Notification"
             Recipients.Add(EmployeesHR."Company E-Mail");
             Subject := 'Leave Approval';
             Body := 'Dear ' + EmployeesHR.FullName + ' <BR> Your Leave application of  <b>' + Format(LeaveApp."Leave Type Decription") +
-            '</b> Has been approved <br>' ;
+            '</b> Has been approved and your reliever is <b>'+Format(LeaveApp."Reliever Name")+'</b> <br>' ;
              Body += '<b> Leave Details:</b><br>';
-                   Body := Body + 'Leave Application No: ' + LeaveApp."Application No" + '<br>' +
+                   Body := Body + 'Leave Reference No: ' + LeaveApp."Reference No." + '<br>' +
                 'Leave Type: ' + LeaveApp."Leave Type Decription" + '<br>' +
                 'Leave Start Date: ' + Format(LeaveApp."Start Date") + '<br>' +
                 'Leave Days: ' + Format(LeaveApp."Days Applied") + '<br>' +
                 'Leave End Date: ' + Format(LeaveApp."End Date") + '<br>' +
-                'Reliever: ' + Format(LeaveApp."Reliever Name") + '(' + LeaveApp.Reliever + ')' + '<br><br>'+
+                'Return Date: ' + format(LeaveApp."Return Date") + '<br><br>'+
+            IanSoftFactory.GetHRMailFooter(true);
+            IanSoftFactory.IanSendEmailWithoutAttachement(Recipients, Subject, Body);
+        end;
+        IanSendEmailToRelieveronLeaveApproval(LeaveApp);
+    end;
+
+    local procedure IanSendEmailToRelieveronLeaveApproval(var LeaveApp: Record "leave Application")
+    var
+        ApprovalEntryVar: array[3] of Record "Approval Entry";
+        SequenceNo: Integer;
+        SenderName: Text;
+        SenderAddress: Text;
+        Recipients: list of [Text];
+        Subject: Text;
+        Body: Text;
+        ReceiverName: Text;
+        Employee: Record Employee;
+    begin
+        if EmployeesHR.Get(LeaveApp.Reliever) then begin
+            ReceiverName := EmployeesHR."Full Name";
+            Recipients.Add(EmployeesHR."Company E-Mail");
+            Subject := 'Leave Approval';
+            Body := 'Dear ' + EmployeesHR.FullName + ' <BR> You have been assigned as a reliever for <b>' + Format(LeaveApp."Employee Name") +
+            '</b> who is on leave from <b>' + Format(LeaveApp."Start Date") + '</b> to <b>' + Format(LeaveApp."End Date") + '</b> <br>' +
+            'Kindly ensure that you handle the assigned duties of the employee during this period as per the hand over notes below.<br>' +
+            '<b> Handover Notes:</b><br>' + LeaveApp.Comments + '<br><br>' +
+
             IanSoftFactory.GetHRMailFooter(true);
             IanSoftFactory.IanSendEmailWithoutAttachement(Recipients, Subject, Body);
         end;
     end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnAfterCreateApprReqForApprTypeWorkflowUserGroup', '', false, false)]
     local procedure IanSendEmailToFirstApprover(WorkflowStepArgument: record "Workflow Step Argument"; ApprovalEntryArgument: Record "Approval Entry")
     var

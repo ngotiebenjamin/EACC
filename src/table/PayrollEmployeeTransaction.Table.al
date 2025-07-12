@@ -9,7 +9,7 @@ table 52203652 "Payroll Employee Transaction"
         }
         field(2; "Transaction Code"; Code[30])
         {
-            TableRelation = "Payroll Transaction Code"."Transaction Code";
+            TableRelation = "Payroll Transaction Code"."Transaction Code" where(Blocked = const(false));
 
             trigger OnValidate()
             var

@@ -1,9 +1,9 @@
-page 52203753 "Supervisor[2] Comments"
+page 52203753 "Appraisal Comments"
 {
     PageType = list;
     UsageCategory = Lists;
     Applicationarea = all;
-    SourceTable = "Supervisor[2] Comments";
+    SourceTable = "Appraisal Comment";
 
     layout
     {

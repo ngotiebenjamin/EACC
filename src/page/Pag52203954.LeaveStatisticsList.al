@@ -47,6 +47,10 @@ page 52203954 "Leave Statistics List"
             {
                 Applicationarea = all;
             }
+             field("Balance Brought Forward";Rec."Leave Balance Brought Forward")
+            {
+                Applicationarea = all;
+            }
             field("Sick Leave Balance"; Rec."Sick Leave Balance")
             {
                 Applicationarea = all;
