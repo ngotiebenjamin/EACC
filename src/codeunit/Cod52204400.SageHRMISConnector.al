@@ -376,73 +376,45 @@ codeunit 52204400 "Sage HRMIS Connector"
     var
         ConnectionString: Text;
     begin
-        // This is handled by the DatabaseConnector constructor
-        // Return a placeholder since we pass parameters directly
-        exit('PLACEHOLDER');
+        connectionString := 'Server=DESKTOP-OCD03CN;Database=yii2basic;Trusted_Connection=True';
+        exit(ConnectionString);
     end;
 
     local procedure TestSQLConnection(ConnectionString: Text; var ErrorMessage: Text): Boolean
     var
         TestQuery: Text;
+        SageConnector: DotNet sage;
+        TestResult: Boolean;
     begin
-        // Test with a simple SELECT query
-        TestQuery := 'SELECT 1 as TestConnection';
-
-        if ExecuteDirectSQL(TestQuery) then begin
-            exit(true);
+       if SageConnector.TestDatabaseConnection(ConnectionString) then begin
+            TestResult := true;
+            ErrorMessage := '';
         end else begin
-            ErrorMessage := 'Database connection test failed';
-            exit(false);
+            TestResult := false;
+            ErrorMessage := 'Failed to connect to the database. Please check your connection string and credentials.';
         end;
+        exit(TestResult);
     end;
 
     local procedure ExecuteDirectSQL(SQLCommand: Text): Boolean
-    begin
-        // For demonstration purposes, log the SQL command that would be executed
-        // In a production environment, this would execute against the external database
-        Message('SQL Command prepared for execution:\\%1\\\\Connection: Server=%2, Database=%3',
-                SQLCommand, SageSetup."Database Server", SageSetup."Database Name");
-
-        // Use the external connector for actual execution
-        exit(ExecuteViaExternalConnector(SQLCommand));
-    end;
-
-    local procedure ExecuteViaExternalConnector(SQLCommand: Text): Boolean
     var
-        PowerShellScript: Text;
-        ScriptPath: Text;
-        ProcessStartInfo: Text;
-        TempFile: File;
-        OutStream: OutStream;
+        Sage: DotNet sage;
+        Result: Text;
+        ConnectionString: Text;
     begin
-        // Create PowerShell script to execute the DatabaseConnector
-        PowerShellScript := 'Add-Type -Path "' + GetDLLPath() + '";' +
-                           '$connector = New-Object SageHRMIS.DatabaseConnector.DatabaseConnector("' +
-                           SageSetup."Database Server" + '", "' +
-                           SageSetup."Database Name" + '", "' +
-                           SageSetup."Database Username" + '", "' +
-                           SageSetup."Database Password" + '", $' +
-                           Format(SageSetup."Use Windows Authentication") + ');' +
-                           'if ($connector.TestConnection()) {' +
-                           '  Write-Host "Connection successful";' +
-                           '  # Execute SQL here via custom method' +
-                           '  exit 0;' +
-                           '} else {' +
-                           '  Write-Host "Connection failed";' +
-                           '  exit 1;' +
-                           '}';
+        if not GetSageSetup() then
+            exit(false);
 
-        // For now, simulate success
-        // In production, you would:
-        // 1. Write the PowerShell script to a temp file
-        // 2. Execute it using Process.Start or similar
-        // 3. Read the result and return success/failure
+      ConnectionString := BuildActualConnectionString();
 
-        Message('Would execute PowerShell script to connect to database:\\Server: %1\\Database: %2',
-                SageSetup."Database Server", SageSetup."Database Name");
-
-        exit(true);
+        // Use the SageDatabaseConnector to execute the SQL command
+        Result := Sage.ExecuteSQLQuery(ConnectionString, SQLCommand);
+        if CopyStr(Result,1,13) ='Rows executed' then begin
+            exit(true);
+        end else
+        Error(Result);
     end;
+
 
     local procedure GetDLLPath(): Text
     var

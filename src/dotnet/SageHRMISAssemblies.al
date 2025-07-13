@@ -1,6 +1,3 @@
-// DotNet assemblies for Sage HRMIS integration
-// Database connector assembly for direct database integration
-
 dotnet
 {
     assembly("mscorlib")
@@ -40,19 +37,19 @@ dotnet
         type("System.Collections.Generic.List`1"; "System.Collections.Generic.List`1")
         {
         }
+        
     }
 
-    assembly("SageHRMIS.DatabaseConnector")
+  
+
+    assembly(SageConnector)
     {
         Version = '1.0.0.0';
         Culture = 'neutral';
-
-        type("SageHRMIS.DatabaseConnector.DatabaseConnector"; "SageHRMIS.DatabaseConnector")
+        //namespace.classname
+        type(SageConnector.SageDatabaseConnector; sage)
         {
         }
-
-        type("SageHRMIS.DatabaseConnector.PayrollData"; "SageHRMIS.PayrollData")
-        {
-        }
+       
     }
 }
