@@ -47,9 +47,17 @@ dotnet
         Version = '1.0.0.0';
         Culture = 'neutral';
         //namespace.classname
-        type(SageConnector.SageDatabaseConnector; sage)
+        type("SageConnector.SageDatabaseConnector"; "SageConnector.SageDatabaseConnector")
         {
         }
-       
+      
+    }
+    assembly(Microsoft.Data.SqlClient)
+    {
+       // Version = '5.22.24240.6';
+        Culture = 'neutral';
+        type("Microsoft.Data.SqlClient.SqlConnection"; "Microsoft.Data.SqlClient.SqlConnection")
+        {
+        }
     }
 }

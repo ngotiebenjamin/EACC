@@ -55,6 +55,22 @@ page 52203676 "Leave Application List"
                 {
                     Applicationarea = all;
                 }
+                field("Supervisor Code"; Rec."Supervisor Code")
+                {
+                    Applicationarea = all;
+                }
+                field("Supervisor Name"; Rec."Supervisor Name")
+                {
+                    Applicationarea = all;
+                }
+                field("Remaining Days";Rec."Balance After")
+                {
+                    Applicationarea = all;
+                }
+                field("Return Date";Rec."Return Date")
+                {
+                    Applicationarea = all;
+                }
             }
         }
     }

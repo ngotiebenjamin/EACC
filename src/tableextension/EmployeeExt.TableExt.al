@@ -1529,6 +1529,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         ConfidentialInformation: Record "Confidential Information";
         HumanResComment: Record "Human Resource Comment Line";
     begin
+        Error('You cannot delete an employee record. Instead, you can set the Employee Status to Inactive or Terminated.');
         AlternativeAddr.SetRange("Employee No.", "No.");
         AlternativeAddr.DeleteAll;
 

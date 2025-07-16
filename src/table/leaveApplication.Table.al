@@ -321,7 +321,7 @@ table 52203602 "leave Application"
                 if "End Date" = 0D then
                     exit;
 
-                "Return Date" := "Reporting Date";
+               // "Return Date" := "Reporting Date";
 
                 Holidays := 0;
                 LeaveTypes.Get("Leave Code");
@@ -401,7 +401,7 @@ table 52203602 "leave Application"
                 "Days Applied" := "Total No Of Days" - ("Weekend Days" + Rec.Holidays);
                 Days := "Total No Of Days" - ("Weekend Days" + Rec.Holidays);
                 "End Date" := CalcDate(Format("Total No Of Days") + 'D', "Start Date");
-                "Return Date" := CalcDate(Format("Total No Of Days" + 1) + 'D', "Start Date");
+               // "Return Date" := CalcDate(Format("Total No Of Days" + 1) + 'D', "Start Date");
                 if Date.Get(Date."Period Type"::Date, "End Date") then begin
                     if (Date."Period Name" = 'Sunday') then
                         "End Date" := CalcDate('-1D', "End Date");
@@ -417,12 +417,12 @@ table 52203602 "leave Application"
                         "Reporting Date" := CalcDate('-2D', "Reporting Date");
                 end;
 
-                if Date.Get(Date."Period Type"::Date, "Return Date") then begin
-                    if (Date."Period Name" = 'Sunday') then
-                        "Return Date" := CalcDate('1D', "Return Date");
-                    if (Date."Period Name" = 'Saturday') then
-                        "Return Date" := CalcDate('2D', "Return Date");
-                end;
+                // if Date.Get(Date."Period Type"::Date, "Return Date") then begin
+                //     if (Date."Period Name" = 'Sunday') then
+                //         "Return Date" := CalcDate('1D', "Return Date");
+                //     if (Date."Period Name" = 'Saturday') then
+                //         "Return Date" := CalcDate('2D', "Return Date");
+                // end;
                 LeaveTypes.Get("Leave Code");
                 if LeaveTypes."Check Leave Balance" then
                     if Days > "Leave balance" then

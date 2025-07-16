@@ -29,6 +29,24 @@ codeunit 52203495 "Leave Calendar"
         
         exit(ToDate);
     end;
+    procedure SubtractDates(StartDate:Date;EndDate:Date; IncludesNonWorkingDays:Boolean): Decimal
+    var
+        NoOfDays: Decimal;
+        CurrentDate: Date;
+    begin
+        NoOfDays := 0;
+        if  IncludesNonWorkingDays then begin
+         NoOfDays := EndDate - StartDate + 1;
+            exit(NoOfDays);
+        end;
+        CurrentDate := StartDate;
+        while CurrentDate <= EndDate do begin
+            if not IsNonWorkingDay(CurrentDate, false,false,false) then
+                NoOfDays := NoOfDays + 1;
+            CurrentDate := CurrentDate + 1;
+        end;
+        exit(NoOfDays);
+    end;
    Procedure CheckIfEndDateIsNonWorking("End Date": Date)EndDate: Date
     var
     NoOfDays: Decimal;

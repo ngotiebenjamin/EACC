@@ -21,6 +21,14 @@ page 52203686 "Leave Recall List"
                 {
                     Applicationarea = all;
                 }
+                field("Supervisor Code"; Rec."Supervisor Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("Supervisor Name"; Rec."Supervisor Name")
+                {
+                    ApplicationArea = All;
+                }
                 field("Recall No"; Rec."Recall No")
                 {
                     Applicationarea = all;

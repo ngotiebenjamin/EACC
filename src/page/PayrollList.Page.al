@@ -9,7 +9,7 @@ page 52203765 "Payroll List"
     UsageCategory = Lists;
     Applicationarea = all;
     SourceTable = Employee;
-    PromotedActionCategories ='New,Process,Reports,Process';
+    PromotedActionCategories = 'New,Process,Reports,Process,Batch';
     SourceTableView = WHERE("Employee Status" = FILTER(Active | OnLeave | "Pending Final Payment"),
                             "Board Member" = CONST(false));
 
@@ -331,6 +331,45 @@ AthirdCount := 0;
                 PromotedIsBig = true;
                 RunObject = Page "Employee Contract Details";
                 RunPageLink = "Employee No" = FIELD("No.");
+            }
+            action("Import Payroll Employee Transaction")
+            {
+                Image = Import;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    DataShare: Codeunit "Data Share";
+                    PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                begin
+                    if GuiAllowed then
+                        if ConfirmManagement.GetResponseOrDefault('Are you sure to import the data in your excel sheet? Please confirm the accuracy of the data before proceeding', false) then begin
+                            Datashare.ReadExcelSheet();
+                            DataShare.ImportPayrollEmployeeTransaction(PayrollEmployeeTransaction);
+                        end else
+                            exit;
+                    CurrPage.Update();
+
+                end;
+            }
+            action("Export Payroll Employee Transaction")
+            {
+                Image = Export;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+                Caption = 'Export Template';
+
+                trigger OnAction()
+                var
+                    DataShare: Codeunit "Data Share";
+                    PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+                begin
+                    DataShare.ExportPayrollEmployeeTransactionTemplate();
+                end;
             }
         }
     }

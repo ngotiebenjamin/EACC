@@ -166,11 +166,25 @@ page 52203621 "HR Role Center"
                 action("Employee Change Request")
                 {
                     ApplicationArea = all;
-                    Caption = 'Employee Change Requests';
-
-
+                    Caption = 'New Employee Change Requests';
                     RunObject = Page "Employee Change Request";
                     RunPageLink = "Approval Status" = const(New);
+                    ToolTip = 'Record Employee Bio Data Changes';
+                }
+                action("Employee Change Requests Pending Approval")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Employee Change Requests Pending Approval';
+                    RunObject = Page "Employee Change Request";
+                    RunPageLink = "Approval Status" = const("Pending Approval");
+                    ToolTip = 'Record Employee Bio Data Changes';
+                }
+                action("Employee Change Requests Approved")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Employee Change Requests Approved';
+                    RunObject = Page "Employee Change Request";
+                    RunPageLink = "Approval Status" = const(Approved);
                     ToolTip = 'Record Employee Bio Data Changes';
                 }
                 group("Employee Reports")

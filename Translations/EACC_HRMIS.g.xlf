@@ -4893,6 +4893,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Employee No - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2983019831 - Field 2743298303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Posting Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Employee Posting Group - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2983019831 - Field 2393253273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Date Modified</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18453,6 +18458,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Period Transaction - Field Lumpsumitems - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2765275688 - Field 1828614282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Market Rate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Period Transaction - Field Market Rate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2765275688 - Field 3255572686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Membership</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24998,6 +25008,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create NetPay File - Method FnOpenExcelFile - NamedType Text001</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2444067455 - NamedType 2219800383" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Batch name is blank</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Data Share - NamedType BatchISBlankMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2444067455 - NamedType 3726724574" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel is successfully imported.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Data Share - NamedType ExcelImportSucess</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2444067455 - NamedType 511806700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Excel file found!</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Data Share - NamedType NoFileFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2444067455 - NamedType 4273853447" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please Choose the Excel file.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Data Share - NamedType UploadExcelMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 310744878 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>Leave</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -29719,9 +29749,29 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employee Change Request - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 2983019831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Employee Change Requests</source>
+          <source>New Employee Change Requests</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employee Change Request - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2907306111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record Employee Bio Data Changes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employee Change Requests Approved - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2907306111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Change Requests Approved</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employee Change Requests Approved - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 1141538378 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record Employee Bio Data Changes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employee Change Requests Pending Approval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 1141538378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee Change Requests Pending Approval</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Employee Change Requests Pending Approval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2066736455 - Action 653913913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.</source>
@@ -32238,6 +32288,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Leave Application Header - Control &lt;Global Dimension 1 Code&gt; - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2198423514 - Control 1527328359 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supervisor Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Leave Application Header - Control Supervisor Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2198423514 - Action 803889193 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approve the requested changes.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -33288,10 +33343,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Approval Card - Action Reject - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2621762099 - Action 3006184550 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Current</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Card - Action Process Current - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2621762099 - Action 3006184550 - Method 1377591017 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>@1@@@@@@@@@@@@@@@@@@@@@</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Card - Action Process Current - Method OnAction - NamedType Text000</note>
+        </trans-unit>
         <trans-unit id="Page 1438520385 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Reports,Process</source>
+          <source>New,Process,Reports,Process,Batch</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Property PromotedActionCategories</note>
+        </trans-unit>
+        <trans-unit id="Page 1438520385 - Action 2507223137 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Template</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll List - Action Export Payroll Employee Transaction - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1438520385 - Action 35725518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payslip</source>
@@ -36687,6 +36757,16 @@
           <source> - </source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Employee Payslip2 - NamedType Spacer</note>
+        </trans-unit>
+        <trans-unit id="Report 2669590245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fringe Benefit Tax</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fringe Benefit Tax - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2669590245 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fringe Benefit Tax - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 451625025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gratuity Contribution</source>

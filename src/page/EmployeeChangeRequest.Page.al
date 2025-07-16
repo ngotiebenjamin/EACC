@@ -33,6 +33,10 @@ page 52203525 "Employee Change Request"
                 {
                     Applicationarea = all;
                 }
+                field("Effective Date";Rec."Effective Date")
+                {
+                    Applicationarea = all;
+                }
                 field("Approval Status"; Rec."Approval Status")
                 {
                     Applicationarea = all;

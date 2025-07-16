@@ -35,6 +35,16 @@ page 52203675 "Leave Application Header"
                     Applicationarea = all;
                     Editable = false;
                 }
+                field("Supervisor Code";Rec."Supervisor Code")
+                {
+                    Applicationarea = all;
+                    Caption = 'Supervisor Code';
+                }
+                field("Supervisor Name"; Rec."Supervisor Name")
+                {
+                    Applicationarea = all;
+                    Editable = false;
+                }
                 field("Application No"; Rec."Application No")
                 {
                     Applicationarea = all;

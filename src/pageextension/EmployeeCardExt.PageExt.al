@@ -1,7 +1,7 @@
 pageextension 52203425 "Employee Card Ext" extends "Employee Card"
 {
     PromotedActionCategories = 'New,Process,Report,Employee,Navigate,Request Approval,Workflow,Attachments';
-
+   // DeleteAllowed = false;
     layout
     {
         //Add changes to page layout here

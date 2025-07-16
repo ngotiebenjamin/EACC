@@ -877,9 +877,16 @@ table 52203612 "leave Recall"
         field(103; "Recall To"; Date)
         {
             trigger OnValidate()
+            var
+            LeaveCalendarcu: Codeunit "Leave Calendar";
+            LeaveTypes: Record "Leave Types";
             begin
+                LeaveTypes.Get(Rec."Leave Code");
                 if Rec."Recall From" > Rec."End Date" then
                     Error('Recall To date cannot be greater than the end date of the leave application');
+                if Rec."Days To Recall" =0 then begin
+                    Rec."Days To Recall" :=  LeaveCalendarcu.SubtractDates(Rec."Recall From", Rec."End Date", LeaveTypes."Inclusive of Non Working Days");
+                end;
             end;
         }
         

@@ -217,7 +217,8 @@ table 52203490 "Employee Change Request"
             trigger OnValidate()
             begin
                 if Employee.Get("Employee No") then begin
-                    "Employee Name" := Employee.FullName();
+                    Rec."Employee Name" := Employee.FullName();
+                    Rec."Employee Posting Group" := Employee."Employee Posting Group";
                     if "Nature of Change" in ["Nature of Change"::"Employment Terms"] then begin
                         "Current Grade" := Employee.Grade;
                         "Current Step" := Employee.Pointer;
@@ -699,6 +700,10 @@ table 52203490 "Employee Change Request"
             //     if "Effective Date" < Today then
             //         Error('Effective date cannot be less than today.');
             // end;
+        }
+        field(34;"Employee Posting Group"; Code[20])
+        {
+            TableRelation = "Employee Posting Group".Code;
         }
     }
 

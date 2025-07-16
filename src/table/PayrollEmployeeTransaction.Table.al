@@ -72,6 +72,15 @@ table 52203652 "Payroll Employee Transaction"
         }
         field(4; Amount; Decimal)
         {
+            trigger OnValidate()
+            var
+                PayrollTransactionCode: Record "Payroll Transaction Code";
+                PayrollProcessing: Codeunit "Payroll Processing";
+            begin
+                if PayrollTransactionCode.Get("Transaction Code") then
+                    if PayrollTransactionCode."Transaction Type" = PayrollTransactionCode."Transaction Type"::Deduction then
+                        PayrollProcessing.MockPayroll("Employee Code", "Payroll Period");
+            end;
         }
         field(5; Balance; Decimal)
         {
@@ -93,6 +102,11 @@ table 52203652 "Payroll Employee Transaction"
         field(9; "Payroll Period"; Date)
         {
             TableRelation = "Payroll Periods"."Start Date";
+            trigger OnValidate()
+            begin
+                Rec."Period Month" := Date2DMY("Payroll Period", 2);
+                Rec."Period Year" := Date2DMY("Payroll Period", 3);
+            end;
         }
         field(10; "#of Repayments"; Integer)
         {

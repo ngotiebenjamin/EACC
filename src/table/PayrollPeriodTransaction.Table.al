@@ -22,6 +22,7 @@ table 52203662 "Payroll Period Transaction"
         field(2; "Transaction Code"; Text[30])
         {
             TableRelation = "Payroll Transaction Code"."Transaction Code";
+            ValidateTableRelation = false;
         }
         field(3; "Group Text"; Text[30])
         {
@@ -259,6 +260,10 @@ table 52203662 "Payroll Period Transaction"
         field(39003914; "Show in Summary"; Boolean)
         {
 
+        }
+        field(39003915; "Market Rate"; Decimal)
+        {
+            
         }
     }
 

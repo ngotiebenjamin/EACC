@@ -342,7 +342,7 @@ codeunit 52203476 "Payroll Processing"
             prEmployeeTransactions.SetRange(prEmployeeTransactions."Period Year", intYear);
             prEmployeeTransactions.SetRange("Payroll Period", SelectedPeriod);
             prEmployeeTransactions.SetRange(prEmployeeTransactions.Stopped, false);
-            if prEmployeeTransactions.Find('-') then begin
+            if prEmployeeTransactions.FindSet() then begin
                 curTotAllowances := 0;
                 NonregularPay := 0;
                 repeat
@@ -418,7 +418,7 @@ codeunit 52203476 "Payroll Processing"
 
                         //Added to ensure special transaction that are not taxable are not inlcuded in list of Allowances
                         if (not prTransactionCodes.Taxable) and (prTransactionCodes."Special Transactions" <>
-                        prTransactionCodes."Special Transactions"::None) then
+                        prTransactionCodes."Special Transactions"::Gratuity) then
                             curTransAmount := 0;
 
                         curTotAllowances := curTotAllowances + curTransAmount;
@@ -1301,7 +1301,7 @@ codeunit 52203476 "Payroll Processing"
             exit;
         if (StartDate > EndMonth) then
             exit;
-        if (StartDate <= PayPeriod) and (EndDate >= PayPeriod) then
+        if (StartDate <= PayPeriod) and (EndDate >= EndMonth) then
             exit(allowanceAmount);
         if (StartDate > PayPeriod) and (EndDate < PayPeriod) then begin
             EligibleDays := (EndDate - StartDate) + 1;
@@ -1311,6 +1311,7 @@ codeunit 52203476 "Payroll Processing"
         end;
         if (StartDate <= PayPeriod) and (EndDate < EndMonth) then begin
             EligibleDays := (EndDate - PayPeriod) + 1;
+            EligibleDays := EligibleDays - 1;
             ProratedAmt := ((EligibleDays / DaysInMonth) * AllowanceAmount);
             ProratedAmt := PayrollRounding(ProratedAmt);
         end;
@@ -1434,6 +1435,9 @@ codeunit 52203476 "Payroll Processing"
         if PRTransCode.FindFirst() then begin
             PRPeriodTransactions."Transaction Type" := PRTransCode."Transaction Type";
             PRPeriodTransactions."Show in Summary" := PRTransCode."Show on Payroll Summary";
+        end;
+        if Tcode = 'FRBEN' then begin
+            PRPeriodTransactions."Market Rate" := curLoanMarketRate;
         end;
         IF PRPeriodTransactionsB.Get(EmpCode, Tcode, Month, Year, '', '') then begin
             
@@ -2961,7 +2965,8 @@ codeunit 52203476 "Payroll Processing"
         CurrTransAmount: Decimal;
         TransAmount: Decimal;
         Earnings: Record "Payroll Transaction Code";
-
+        NewBasicProrated: Decimal;
+        PrevBasicProrated: Decimal;
     begin
         EndMonth := CalcDate('<CM>', PayPeriod);
         EmployeeChangeRequest.Reset();
@@ -2975,9 +2980,12 @@ codeunit 52203476 "Payroll Processing"
             Emp.Get(EmployeeChangeRequest."Employee No");
             //Effect Basic Pay
             PrevBasic := GetBasicSalary(EmployeeChangeRequest."Current Grade", EmployeeChangeRequest."Current Step", Emp."Employee Posting Group");
-            NewBasic := GetBasicSalary(EmployeeChangeRequest."New Grade", EmployeeChangeRequest."Current Step", Emp."Employee Posting Group");
+            NewBasic := GetBasicSalary(EmployeeChangeRequest."New Grade", EmployeeChangeRequest."New Step", Emp."Employee Posting Group");
             //Prorate Current & previous Basic
-            BasicPay := ProratePay(PayPeriod, NewBasic, EffectiveDate, EndMonth) + ProratePay(PayPeriod, PrevBasic, PayPeriod, EffectiveDate);
+            //BasicPay := ProratePay(PayPeriod, NewBasic, EffectiveDate, EndMonth) + ProratePay(PayPeriod, PrevBasic, PayPeriod, EffectiveDate);
+            NewBasicProrated := ProratePay(PayPeriod, NewBasic, EffectiveDate, EndMonth);
+            PrevBasicProrated := ProratePay(PayPeriod, PrevBasic, PayPeriod, EffectiveDate);
+            BasicPay := NewBasicProrated + PrevBasicProrated;
             PayrollPeriodTransaction.Reset();
             PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
             PayrollPeriodTransaction.SetRange("Employee Code", EmpNo);
@@ -2989,6 +2997,7 @@ codeunit 52203476 "Payroll Processing"
                 PayrollPeriodTransaction.Init();
                 PayrollPeriodTransaction.Validate("Employee Code", EmpNo);
                 PayrollPeriodTransaction.Validate("Transaction Code", 'BPAY');
+                PayrollPeriodTransaction.Validate("Transaction Name", 'Basic Pay');
                 PayrollPeriodTransaction.Validate(Amount, BasicPay);
                 PayrollPeriodTransaction.Validate("Payroll Period", PayPeriod);
                 PayrollPeriodTransaction.Insert(true);
@@ -2999,6 +3008,8 @@ codeunit 52203476 "Payroll Processing"
             PayrollEmployeeTransaction.SetRange("Payroll Period", PayPeriod);
             if PayrollEmployeeTransaction.FindSet() then begin
                 repeat
+                CurrTransAmount := 0;
+                PrevTransAmount := 0;
                     Earnings.Reset();
                     Earnings.SetRange("Transaction Code", PayrollEmployeeTransaction."Transaction Code");
                     Earnings.SetRange("Transaction Type", Earnings."Transaction Type"::Income);
@@ -3017,14 +3028,13 @@ codeunit 52203476 "Payroll Processing"
                         if IncomeDeductionConfiguration.FindFirst() then begin
                             PrevTransAmount := IncomeDeductionConfiguration.Amount;
                         end;
-
+                        TransAmount := 0;
                         TransAmount := ProratePay(PayPeriod, CurrTransAmount, EffectiveDate, EndMonth) + ProratePay(PayPeriod, PrevTransAmount, PayPeriod, EffectiveDate);
                         PayrollEmployeeTransaction.Amount := TransAmount;
                         PayrollEmployeeTransaction.Modify();
                     end;
                 until PayrollEmployeeTransaction.Next() = 0;
             end;
-
         end;
     end;
 
@@ -3060,24 +3070,77 @@ codeunit 52203476 "Payroll Processing"
 
     procedure IsIncrementMonth(PayPeriod: Date; EmpNo: Code[20]): Boolean
     var
+        Emp: Record Employee;
+        IncrementMonth: Integer;
+        PayMonth: Integer;
+    begin
+        Emp.Get(EmpNo);
+        if Emp."Employment Date" = 0D then
+            exit(false);
+        If Emp."Nature Of Employment" <> Emp."Nature Of Employment"::Permanent then
+            exit(false);
+        IncrementMonth := Date2DMY(Emp."Employment Date", 2);
+        PayMonth := Date2DMY(PayPeriod, 2);
+        if IncrementMonth = PayMonth then begin
+           // CheckIfChangeRequestExists(EmpNo, PayPeriod);
+            exit(true);
+        end;
+        exit(false);
+    end;
+
+    local Procedure CheckIfChangeRequestExists(EmpNo: Code[20]; PayPeriod: Date): Boolean
+    var
+        Emp: Record Employee;
+        NextPointer: Code[20];
         EmployeeChangeRequest: Record "Employee Change Request";
         EmployeeChangeRequestb: Record "Employee Change Request";
+        NatureOfChange: Option " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","Payment Terms","Contract Change Condition","Employment Terms";
     begin
+        Emp.Get(EmpNo);
         EmployeeChangeRequest.Reset();
-        EmployeeChangeRequest.SetCurrentKey("Effective Date");
-        EmployeeChangeRequest.SetAscending("Effective Date", false);
         EmployeeChangeRequest.SetRange("Employee No", EmpNo);
         EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::"Employment Terms");
-        EmployeeChangeRequest.SetRange("Effective Date", PayPeriod);
-        EmployeeChangeRequest.SetRange("Approval Status", EmployeeChangeRequest."Approval Status"::Approved);
-        if EmployeeChangeRequest.FindLast() then begin
-            if (Date2DMY(EmployeeChangeRequest."Effective Date", 2) = Date2DMY(PayPeriod, 2)) and (Date2DMY(EmployeeChangeRequest."Effective Date", 3) = Date2DMY(PayPeriod, 3)) then begin
-                exit(true);
-            end else begin
-                exit(false);
-            end;
-        end else
+        if EmployeeChangeRequest.FindSet() then begin
+            repeat
+                if (Date2DMY(EmployeeChangeRequest."Effective Date", 2) = Date2DMY(PayPeriod, 2)) and (Date2DMY(EmployeeChangeRequest."Effective Date", 3) = Date2DMY(PayPeriod, 3)) then begin
+                    exit(true);
+                end;
+            until EmployeeChangeRequest.Next() = 0;
+        end;
+        NextPointer := GetNextPointer(Emp.Grade, Emp."Employee Posting Group", Emp.Pointer);
+        if NextPointer = '' then
             exit(false);
+        EmployeeChangeRequestb.Init();
+        EmployeeChangeRequestb.Validate("Nature of Change", EmployeeChangeRequestb."Nature of Change"::"Employment Terms");
+        EmployeeChangeRequestb.Validate("Employee No", EmpNo);
+        EmployeeChangeRequestb.Validate("Effective Date",DMY2Date(Date2DMY(Emp."Employment Date",1),Date2DMY(Emp."Employment Date",2),Date2DMY(PayPeriod,3)));
+        EmployeeChangeRequestb.Validate("New Grade", Emp.Grade);
+        EmployeeChangeRequestb.Validate("New Step", NextPointer);
+        EmployeeChangeRequestb."Approval Status" := EmployeeChangeRequestb."Approval Status"::Approved;
+        EmployeeChangeRequestb.Insert(true);
+    end;
+
+    local Procedure GetNextPointer(Grade: Code[20]; EmpPostingGroup: Code[20]; CurrentPointer: Code[20]): Code[20]
+    var
+        SalaryScalePointers: Record "Salary Scale Pointers";
+        SalaryScalePointersb: Record "Salary Scale Pointers";
+    begin
+        SalaryScalePointers.Reset();
+        SalaryScalePointers.SetCurrentKey(Sequence);
+        SalaryScalePointers.SetRange(Scale, Grade);
+        SalaryScalePointers.SetRange("Employee Posting Group", EmpPostingGroup);
+        SalaryScalePointers.SetRange(Step, CurrentPointer);
+        if SalaryScalePointers.FindFirst() then begin
+            SalaryScalePointersb.Reset();
+            SalaryScalePointersb.SetCurrentKey(Sequence);
+            SalaryScalePointersb.SetRange(Scale, Grade);
+            SalaryScalePointersb.SetRange("Employee Posting Group", EmpPostingGroup);
+            SalaryScalePointersb.SetRange(Sequence, SalaryScalePointers.Sequence + 1);
+            if SalaryScalePointersb.FindFirst() then
+                exit(SalaryScalePointersb.Step);
+        end else begin
+            exit('');
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Event Handling Ext", OnBeforesendEmployeeChangeRequestForApproval, '', false, false)]
@@ -3274,14 +3337,14 @@ codeunit 52203476 "Payroll Processing"
                     PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
                     PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
                     if PayrollEmployeeTransaction.FindFirst() then begin
-                        PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                        PayrollEmployeeTransaction.Amount := IncomeDeductionConfiguration.Amount;
                         PayrollEmployeeTransaction.Modify();
                     end else begin
                         PayrollEmployeeTransaction.Init();
                         PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
                         PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
                         PayrollEmployeeTransaction.Validate("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
-                        PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                        PayrollEmployeeTransaction.Amount := IncomeDeductionConfiguration.Amount;
                         PayrollEmployeeTransaction.Insert(true);
                     end;
                 end;
@@ -3291,14 +3354,14 @@ codeunit 52203476 "Payroll Processing"
                 PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
                 PayrollEmployeeTransaction.SetRange("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
                 if PayrollEmployeeTransaction.FindFirst() then begin
-                    PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                    PayrollEmployeeTransaction.Amount:=IncomeDeductionConfiguration.Amount;
                     PayrollEmployeeTransaction.Modify();
                 end else begin
                     PayrollEmployeeTransaction.Init();
                     PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
                     PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
                     PayrollEmployeeTransaction.Validate("Transaction Code", IncomeDeductionConfiguration."Transaction Code");
-                    PayrollEmployeeTransaction.Validate(Amount, IncomeDeductionConfiguration.Amount);
+                    PayrollEmployeeTransaction.Amount := IncomeDeductionConfiguration.Amount;
                     PayrollEmployeeTransaction.Insert(true);
                 end;
             end;
@@ -3426,6 +3489,41 @@ codeunit 52203476 "Payroll Processing"
                     until DimensionValue.Next() = 0;
                 end;
             until Dimension.Next() = 0;
+        end;
+    end;
+
+    Procedure MockPayroll(EmpNo: Code[20]; PayrollPeriod: Date)
+    var
+        BasicPay: Decimal;
+        NetPay: Decimal;
+        GrossPay: Decimal;
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollSalaryCard: Record "Payroll Salary Card";
+        Summation: Decimal;
+        PayrollTransactionCode: Record "Payroll Transaction Code";
+    begin
+        PayrollSalaryCard.Reset();
+        PayrollSalaryCard.SetRange("Employee Code", EmpNo);
+        if PayrollSalaryCard.FindFirst() then
+            BasicPay := PayrollSalaryCard."Basic Pay";
+        PayrollEmployeeTransaction.Reset();
+        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+        if PayrollEmployeeTransaction.FindSet() then begin
+            PayrollEmployeeTransaction.CalcSums(Amount);
+            NetPay := BasicPay + (PayrollEmployeeTransaction.Amount);
+        end else
+            NetPay := BasicPay;
+        if BasicPay = 0 then begin
+            PayrollEmployeeTransaction.Reset();
+            PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+            if PayrollEmployeeTransaction.FindSet() then begin
+                IF PayrollTransactionCode.Get(PayrollEmployeeTransaction."Transaction Code") THEN BEGIN
+                    if PayrollTransactionCode."Transaction Type" = PayrollTransactionCode."Transaction Type"::Income then
+                        BasicPay += PayrollEmployeeTransaction.Amount;
+                end;
+            end;
+            if NetPay < ((1 / 3) * BasicPay) then
+                error('Employee net pay exceeds a third of Basic Pay');
         end;
     end;
 }

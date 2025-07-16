@@ -383,10 +383,14 @@ codeunit 52204400 "Sage HRMIS Connector"
     local procedure TestSQLConnection(ConnectionString: Text; var ErrorMessage: Text): Boolean
     var
         TestQuery: Text;
-        SageConnector: DotNet sage;
+        SageConnector: DotNet "SageConnector.SageDatabaseConnector";
         TestResult: Boolean;
     begin
-       if SageConnector.TestDatabaseConnection(ConnectionString) then begin
+        // Create instance of the DotNet object
+       // SageConnector := SageConnector.SageDatabaseConnector();
+       SageConnector.SageDatabaseConnector().TestDatabaseConnection(ConnectionString);
+        ConnectionString := BuildActualConnectionString();
+        if SageConnector.TestDatabaseConnection(ConnectionString) then begin
             TestResult := true;
             ErrorMessage := '';
         end else begin
@@ -395,24 +399,32 @@ codeunit 52204400 "Sage HRMIS Connector"
         end;
         exit(TestResult);
     end;
-
-    local procedure ExecuteDirectSQL(SQLCommand: Text): Boolean
+    
+    procedure ExecuteDirectSQL(SQLCommand: Text): Boolean
     var
-        Sage: DotNet sage;
+        Sage: DotNet "SageConnector.SageDatabaseConnector";
         Result: Text;
         ConnectionString: Text;
     begin
         if not GetSageSetup() then
             exit(false);
 
-      ConnectionString := BuildActualConnectionString();
+        ConnectionString := 'Server=10.10.100.6;Database=portal;Database=sage;User Id=portal;Password=portal@123;Encrypt=True;TrustServerCertificate=True;';
+
+        // Create instance of the DotNet object
+    
+        Sage := Sage.SageDatabaseConnector();
+        
+        Sage.TestDatabaseConnection(ConnectionString);
+        
+
 
         // Use the SageDatabaseConnector to execute the SQL command
-        Result := Sage.ExecuteSQLQuery(ConnectionString, SQLCommand);
-        if CopyStr(Result,1,13) ='Rows executed' then begin
-            exit(true);
-        end else
-        Error(Result);
+        // Result := Sage.ExecuteSQLQuery(ConnectionString, SQLCommand);
+        // if CopyStr(Result,1,13) ='Rows executed' then begin
+        //     exit(true);
+        // end else
+        // Error(Result);
     end;
 
 
@@ -457,6 +469,7 @@ codeunit 52204400 "Sage HRMIS Connector"
     var
         ConnectionString: Text;
     begin
+        exit('Server=DESKTOP-OCD03CN;Database=yii2basic;Trusted_Connection=True;');
         if SageSetup."Use Windows Authentication" then begin
             ConnectionString := 'Data Source=' + SageSetup."Database Server" + ';' +
                               'Initial Catalog=' + SageSetup."Database Name" + ';' +
