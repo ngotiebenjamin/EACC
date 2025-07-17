@@ -12,8 +12,8 @@ table 52203490 "Employee Change Request"
         field(2; "Nature of Change"; Option)
         {
             
-            OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,Payment Terms,Contract Change Condition,Employment Terms';
-            OptionMembers = " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","Payment Terms","Contract Change Condition","Employment Terms";
+            OptionCaption = ' ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,Payment Terms,Contract Change Condition,Employment Terms,Transfer';
+            OptionMembers = " ","Bio Data","Next Of Kin","Asset Assignment","Emergency Contacts",Beneficiaries,"Medical Dependants",Qualifications,"Proffesional Bodies","Work History","Contract Renewal","New Contract","Payment Terms","Contract Change Condition","Employment Terms",Transfer;
 
             trigger OnValidate()
             begin
@@ -219,6 +219,7 @@ table 52203490 "Employee Change Request"
                 if Employee.Get("Employee No") then begin
                     Rec."Employee Name" := Employee.FullName();
                     Rec."Employee Posting Group" := Employee."Employee Posting Group";
+                    Rec.Validate("Current Department", Employee."Global Dimension 2 Code");
                     if "Nature of Change" in ["Nature of Change"::"Employment Terms"] then begin
                         "Current Grade" := Employee.Grade;
                         "Current Step" := Employee.Pointer;
@@ -570,9 +571,18 @@ table 52203490 "Employee Change Request"
         }
         field(11; "Current Department"; Code[20])
         {
-            
             Editable = false;
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            trigger OnValidate()
+            var
+            DimensionValue: Record "Dimension Value";
+            begin
+                if DimensionValue.Get('DEPARTMENT', "Current Department") then begin
+                    "Current Department Name" := DimensionValue.Name;
+                end else begin
+                    "Current Department Name" := '';
+                end;
+            end;
         }
         field(12; "Current Basic Pay"; Decimal)
         {
@@ -605,6 +615,16 @@ table 52203490 "Employee Change Request"
         {
             
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            trigger OnValidate()
+            var
+            DimensionValue: Record "Dimension Value";
+            begin
+                if DimensionValue.Get('DEPARTMENT', "New Department") then begin
+                    "New Department Name" := DimensionValue.Name;
+                end else begin
+                    "New Department Name" := '';
+                end;
+            end;
         }
         field(19; "Current Project"; Code[20])
         {
@@ -705,6 +725,13 @@ table 52203490 "Employee Change Request"
         {
             TableRelation = "Employee Posting Group".Code;
         }
+        field(35;"Current Department Name"; Text[100])
+        {
+        }
+        field(36;"New Department Name"; Text[100])
+        {
+        }
+      
     }
 
     keys

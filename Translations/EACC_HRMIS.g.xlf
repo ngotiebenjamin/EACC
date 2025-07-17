@@ -4848,6 +4848,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Current Department - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2983019831 - Field 348981342 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Department Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Current Department Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2983019831 - Field 3990630184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Grade</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4914,7 +4919,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Nature of Change - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2983019831 - Field 3741327130 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,Payment Terms,Contract Change Condition,Employment Terms</source>
+          <source> ,Bio Data,Next Of Kin,Asset Assignment,Emergency Contacts,Beneficiaries,Medical Dependants,Qualifications,Proffesional Bodies,Work History,Contract Renewal,New Contract,Payment Terms,Contract Change Condition,Employment Terms,Transfer</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field Nature of Change - Property OptionCaption</note>
         </trans-unit>
@@ -4932,6 +4937,11 @@
           <source>New Department</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field New Department - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2983019831 - Field 1477400321 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Department Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Employee Change Request - Field New Department Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2983019831 - Field 3523721283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Grade</source>

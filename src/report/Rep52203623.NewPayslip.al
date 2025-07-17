@@ -241,7 +241,6 @@ report 52203623 "New Payslip"
                 end;
                 end;
                     
-
                CalcFields("Gross Pay", "Basic Pay", "Net Pay", "Regular Pay","Total Deduction");   
             end;
 

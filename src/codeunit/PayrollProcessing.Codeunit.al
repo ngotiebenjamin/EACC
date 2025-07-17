@@ -948,8 +948,6 @@ codeunit 52203476 "Payroll Processing"
                     //******************************************************************************************************************************************
                 end;
             end;
-            /// ProcessStatutoryDeductions(SelectedPeriod,strEmpCode);
-
 
             //Added for auto PAYE calculation
             if (curGrossPay - curNSSF) <= currMinRelief then begin
@@ -1044,8 +1042,6 @@ codeunit 52203476 "Payroll Processing"
         if prEmployeeTransactions.FindSet() then begin
             curTotalDeductions := 0;
             repeat
-
-
                 prTransactionCodes.Reset;
                 prTransactionCodes.SetRange(prTransactionCodes."Transaction Code", prEmployeeTransactions."Transaction Code");
                 prTransactionCodes.SetRange(prTransactionCodes."Transaction Type", prTransactionCodes."Transaction Type"::Deduction);
@@ -1066,27 +1062,15 @@ codeunit 52203476 "Payroll Processing"
                     end else begin
                         curTransAmount := prEmployeeTransactions.Amount;
                     end;
-
-                    // if prTransactionCodes."Special Transactions" in [prTransactionCodes."Special Transactions"::"Imprest Recovery"] then
-                    //     prEmployeeTransactions.TestField("Imprest No");
-
-                    //**************************If "deduct Premium" is not ticked and the type is insurance- Dennis*****
-                    // if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::"Life Insurance") then begin
-                    //     curTransAmount := 0;
-                    // end;
-
                     //**************************If "deduct Premium" is not ticked and the type is mortgage- Dennis*****
                     if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::Mortgage) then begin
                         curTransAmount := 0;
                     end;
-
-
                     //**************************If "deduct Premium" is not ticked and the type is mortgage- Dennis*****
                     if (prTransactionCodes."Special Transactions" = prTransactionCodes."Special Transactions"::Pension)
                      and (prTransactionCodes.Welfare = false) then begin
                         curTransAmount := 0;
                     end;
-
                     //Get the posting Details
                     JournalPostingType := JournalPostingType::" ";
                     JournalAc := '';
@@ -1449,7 +1433,7 @@ codeunit 52203476 "Payroll Processing"
 
         PRPeriodTransactions.Insert;
         //Update the prEmployee Transactions  with the Amount
-        fnUpdateEmployeeTrans(PRPeriodTransactions."Employee Code", PRPeriodTransactions."Transaction Code", PRPeriodTransactions.Amount, PRPeriodTransactions."Period Month", PRPeriodTransactions."Period Year", PRPeriodTransactions."Payroll Period");
+       fnUpdateEmployeeTrans(PRPeriodTransactions."Employee Code", PRPeriodTransactions."Transaction Code", PRPeriodTransactions.Amount, PRPeriodTransactions."Period Month", PRPeriodTransactions."Period Year", PRPeriodTransactions."Payroll Period");
     end;
 
     [Scope('Onprem')]
@@ -2001,7 +1985,12 @@ codeunit 52203476 "Payroll Processing"
     procedure fnUpdateEmployeeTrans(EmpCode: Code[20]; TransCode: Code[20]; Amount: Decimal; Month: Integer; Year: Integer; PayrollPeriod: Date)
     var
         prEmployeeTrans: Record "Payroll Employee Transaction";
+        PayrollTransactionCode: Record "Payroll Transaction Code";
     begin
+        if PayrollTransactionCode.Get(TransCode) then
+            if not PayrollTransactionCode.Statutory then
+            if not PayrollTransactionCode."Is Formula" then
+                exit; //Do not update Statutory Transactions
         prEmployeeTrans.Reset;
         prEmployeeTrans.SetRange(prEmployeeTrans."Employee Code", EmpCode);
         prEmployeeTrans.SetRange(prEmployeeTrans."Transaction Code", TransCode);
@@ -3077,7 +3066,9 @@ codeunit 52203476 "Payroll Processing"
         Emp.Get(EmpNo);
         if Emp."Employment Date" = 0D then
             exit(false);
-        If Emp."Nature Of Employment" <> Emp."Nature Of Employment"::Permanent then
+        if Date2DMY(Emp."Employment Date", 3) = Date2DMY(Payperiod,3)  then
+            exit(false);
+        If Emp."Type of Employee" <> Emp."Type of Employee"::Permanent then
             exit(false);
         IncrementMonth := Date2DMY(Emp."Employment Date", 2);
         PayMonth := Date2DMY(PayPeriod, 2);
@@ -3088,7 +3079,7 @@ codeunit 52203476 "Payroll Processing"
         exit(false);
     end;
 
-    local Procedure CheckIfChangeRequestExists(EmpNo: Code[20]; PayPeriod: Date): Boolean
+     Procedure CheckIfChangeRequestExists(EmpNo: Code[20]; PayPeriod: Date): Boolean
     var
         Emp: Record Employee;
         NextPointer: Code[20];
@@ -3118,6 +3109,7 @@ codeunit 52203476 "Payroll Processing"
         EmployeeChangeRequestb.Validate("New Step", NextPointer);
         EmployeeChangeRequestb."Approval Status" := EmployeeChangeRequestb."Approval Status"::Approved;
         EmployeeChangeRequestb.Insert(true);
+        exit(true);
     end;
 
     local Procedure GetNextPointer(Grade: Code[20]; EmpPostingGroup: Code[20]; CurrentPointer: Code[20]): Code[20]
@@ -3490,6 +3482,36 @@ codeunit 52203476 "Payroll Processing"
                 end;
             until Dimension.Next() = 0;
         end;
+    end;
+
+    local Procedure ProrateAllowanceIFTransferExists(EmpNo: Code[20]; PayrollPeriod: Date)
+    var
+    TransferDate: Date;
+        EmployeeChangeRequest: Record "Employee Change Request";
+        RequestNo: Code[20];
+    begin
+        if TransferExists(EmpNo, PayrollPeriod, TransferDate) then begin
+           
+        end;
+    end;
+    local Procedure TransferExists(EmpNo: Code[20]; PayrollPeriod: Date;var TransferDate: Date): Boolean
+    var
+        EmployeeChangeRequest: Record "Employee Change Request";
+    begin
+        EmployeeChangeRequest.Reset();
+        EmployeeChangeRequest.SetRange("Employee No", EmpNo);
+        EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::Transfer);
+        if EmployeeChangeRequest.FindSet() then begin
+            repeat
+                if (Date2DMY(EmployeeChangeRequest."Effective Date", 2) = Date2DMY(PayrollPeriod, 2)) and (Date2DMY(EmployeeChangeRequest."Effective Date", 3) = Date2DMY(PayrollPeriod, 3)) then begin
+                    TransferDate := EmployeeChangeRequest."Effective Date";
+                    exit(true);
+                end;
+                    
+            until EmployeeChangeRequest.Next() = 0;
+        end
+        else
+            exit(false);
     end;
 
     Procedure MockPayroll(EmpNo: Code[20]; PayrollPeriod: Date)

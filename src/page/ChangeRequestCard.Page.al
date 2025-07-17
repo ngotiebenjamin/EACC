@@ -65,6 +65,30 @@ page 52203468 "Change Request Card"
                     ApplicationArea = all;
                 }
                 }
+                group(Station)
+                {
+                    ShowCaption =false;
+                    Visible = StationVisible;
+                    field("Current Department"; Rec."Current Department")
+                    {
+                        ApplicationArea = all;
+                    }
+                    field("Current Department Name"; Rec."Current Department Name")
+                    {
+                        ApplicationArea = all;
+                        Editable = false;
+                    }
+                    field("New Department"; Rec."New Department")
+                    {
+                        ApplicationArea = all;
+                    }
+                    field("New Department Name"; Rec."New Department Name")
+                    {
+                        ApplicationArea = all;
+                        Editable = false;
+                    }
+
+                }
                 field("Current Job"; Rec."Current Job")
                 {
                     Editable = false;
@@ -213,6 +237,7 @@ page 52203468 "Change Request Card"
         EmployeeChangeRequest: Codeunit "Change Request Management";
         ApprovalsMgmtCust: Codeunit "Approvals Mgmt. Ext";
         IncrementVisible: Boolean;
+        StationVisible: Boolean;
 
     local procedure IanControlAppearance()
     begin
@@ -262,6 +287,10 @@ page 52203468 "Change Request Card"
             IncrementVisible := true
         else
             IncrementVisible := false;
+        if Rec."Nature of Change" in [Rec."Nature of Change"::Transfer] then
+            StationVisible := true
+        else
+            StationVisible := false;
     end;
 }
 

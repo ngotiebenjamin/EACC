@@ -8,26 +8,23 @@ report 52203478 "Processing Only Report"
     Permissions =tabledata "KRA List" =RMID;
     dataset
     {
-        dataitem("Payroll Period Transaction";"Payroll Period Transaction")
+        dataitem(Employee;Employee)
         {
            trigger OnAfterGetRecord()
            var
-           PayrollSalaryCard: Record "Payroll Salary Card";
+          
            begin
-            PayrollEmployeeTransaction.Reset();
-            PayrollEmployeeTransaction.SetRange("Employee Code", "Payroll Period Transaction"."Employee Code");
-            PayrollEmployeeTransaction.SetRange("Transaction Code", "Payroll Period Transaction"."Transaction Code");
-            if PayrollEmployeeTransaction.FindFirst() then begin
-                 PayrollEmployeeTransaction.Delete();
-                 MyCount := MyCount + 1;
+            Payperiod := DMY2Date(01,07,2025);
+           if PayrollProcessing.IsIncrementMonth(Payperiod,"No.") then begin
+                if PayrollProcessing.CheckIfChangeRequestExists("No.",Payperiod) then begin
+                    MyPeople += "No." + ' ';
+                end;
             end;
-           
+            
            end; 
            trigger OnPreDataItem()
            begin
-           SetRange("Transaction Code",'ED12');
-           SetRange("Period Month",6);
-              SetRange("Period Year",2025);
+       
            end;
         }
         
@@ -52,10 +49,13 @@ report 52203478 "Processing Only Report"
         }
     }
     var
+    MyPeople:Text;
+    Payperiod: Date;
         ActTime: Time;
         Yesterday: Date;
         MyCount: Integer;
     Mystep: Text[20];
+    PayrollProcessing: Codeunit "Payroll Processing";
     CurrBasicPay: Decimal;
     PrevBasicPay: Decimal;
     CurrentGrade: Integer;
@@ -69,23 +69,11 @@ report 52203478 "Processing Only Report"
         Bal: Decimal;
         PPeriodTrans: Record "Payroll Period Transaction";
         SalaryScalePointers: Record "Salary Scale Pointers";
-     local Procedure GetEmployeeNo("User Id": Code[50]):code[20]
-    var
-    UserSetup: Record "User Setup";
-    begin
-        UserSetup.Get("User Id");
-        if UserSetup."Employee No." = '' then
-            Error('Employee No. is not defined for this User Id %1.', "User Id");
-        exit(UserSetup."Employee No.");
-    end;
+   
     trigger OnPostReport()
     begin
-        if MyCount > 0 then
-            Message('Deleted %1 records from Payroll Employee Transaction.', MyCount)
-        else
-            Message('No records were deleted from Payroll Employee Transaction.');
-        
-        // Additional logic can be added here if needed after report processing.
+        Message(MyPeople);
+
     end;
 
     
