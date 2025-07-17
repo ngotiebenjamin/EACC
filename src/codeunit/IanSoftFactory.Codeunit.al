@@ -2408,13 +2408,6 @@ codeunit 52203472 IanSoftFactory
 
     end;
 
-    procedure Test()
-    var
-    ActiveSession: Record "Active Session";
-    Session: Record Session;
-    SessionEvent: Record "Session Event";
-    ChangeLogentry: Record "Change Log Entry";
-    begin
-    end;
+  
 }
 

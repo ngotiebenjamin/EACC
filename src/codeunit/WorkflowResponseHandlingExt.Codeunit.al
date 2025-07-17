@@ -664,7 +664,7 @@ codeunit 52203489 "Workflow Response Handling Ext"
                     Field1Label := 'Leave Recall No.';
                     Field1Value := LeaveRecall."Recall No";
                     Field2Label := 'Details';
-                    Field2Value := StrSubstNo('Employee Name: %1; Start Date: %2; End Date: %3', LeaveRecall."Employee Name", format(LeaveRecall."Start Date", 0, 0), format(LeaveRecall."End Date", 0, 0));
+                    Field2Value := StrSubstNo('Employee Name: %1;Leave Start Date: %2; Leave End Date: %3; Recalled From %4; Days Recalled %5; Recalled To %6', LeaveRecall."Employee Name", format(LeaveRecall."Start Date", 0, 0), format(LeaveRecall."End Date", 0, 0), LeaveRecall."Recall From", format(LeaveRecall."Days To Recall"), LeaveRecall."Recall To");
                 end;
             Database::"Employee Overtime Application":
                 begin

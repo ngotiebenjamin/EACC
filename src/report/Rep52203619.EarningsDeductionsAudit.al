@@ -7,6 +7,7 @@ report 52203619 EarningsDeductionsAudit
     {
         dataitem(Employee; Employee)
         {
+            RequestFilterFields = "Type of Employee";
                  column(CompanyPicture; CompanyInfo.Picture)
             {
 
@@ -39,6 +40,13 @@ report 52203619 EarningsDeductionsAudit
             {
             }
             column(FullName;FullName)
+            {
+            }
+             column(Grade;Grade)
+            {
+
+            }
+            column(Step;Pointer)
             {
             }
             column(OtherEarnings;OtherEarnings)

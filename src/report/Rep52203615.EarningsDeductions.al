@@ -7,7 +7,8 @@ report 52203615 EarningsDeductions
     {
         dataitem(Employee; Employee)
         {
-                 column(CompanyPicture; CompanyInfo.Picture)
+            RequestFilterFields = "Type of Employee";
+            column(CompanyPicture; CompanyInfo.Picture)
             {
 
             }
@@ -41,9 +42,17 @@ report 52203615 EarningsDeductions
             column(FullName;FullName)
             {
             }
+            column(Grade;Grade)
+            {
+
+            }
+            column(Step;Pointer)
+            {
+            }
             column(KRA_Number;"KRA Number")
             {
             }
+
             column(PeriodName;PeriodName)
             {
             }
