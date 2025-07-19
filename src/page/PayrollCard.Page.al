@@ -8,6 +8,7 @@ page 52203760 "Payroll Card"
     UsageCategory = Documents;
     Applicationarea = all;
     SourceTable = Employee;
+    PromotedActionCategories = 'New,Process,Reports,Process';
 
 
     layout

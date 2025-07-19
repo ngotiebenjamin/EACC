@@ -295,12 +295,14 @@ codeunit 52203471 "Hr Training Management"
         IanSoftFactory: Codeunit IanSoftFactory;
         ESSFiles: Record "ESS Files";
         Attachements: Record Attachements;
+        ApprovalsMgmtCust: Codeunit "Approvals Mgmt. Ext";
     begin
         TrainingApplication.Reset();
         TrainingApplication.Get(ApplicationNo);
-
-        TrainingApplication.Status := TrainingApplication.Status::"Supervisor One";
-        TrainingApplication.Modify;
+                                if ApprovalsMgmtCust.CheckTrainingApplicationApprovalsWorkflowEnabled(TrainingApplication) then
+                            ApprovalsMgmtCust.OnSendTrainingApplicationForApproval(TrainingApplication);
+        //TrainingApplication.Status := TrainingApplication.Status::"Supervisor One";
+        // TrainingApplication.Modify;
 
         // Attachements.Reset();
         // Attachements.SetRange("Document No", ApplicationNo);

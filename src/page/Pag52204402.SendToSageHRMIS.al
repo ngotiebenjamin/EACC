@@ -114,7 +114,6 @@ page 52204402 "Send to Sage HRMIS"
                     ConfirmManagement: Codeunit "Confirm Management";
                     PostPayroll: Codeunit "Post Payroll";
                 begin
-                    PayrollPeriod := DMY2Date(01,06,2025); // Default to current month
                     PostPayroll.PostPayroll(PayrollPeriod,PayrollPeriod);
                 end;
             }

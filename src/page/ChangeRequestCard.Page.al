@@ -59,11 +59,7 @@ page 52203468 "Change Request Card"
                     //  Visible = IncrementVisible;
                     ApplicationArea = all;
                 }
-                field("Effective Date"; Rec."Effective Date")
-                {
-                    // Visible = IncrementVisible;
-                    ApplicationArea = all;
-                }
+               
                 }
                 group(Station)
                 {
@@ -88,6 +84,11 @@ page 52203468 "Change Request Card"
                         Editable = false;
                     }
 
+                }
+                 field("Effective Date"; Rec."Effective Date")
+                {
+                    // Visible = IncrementVisible;
+                    ApplicationArea = all;
                 }
                 field("Current Job"; Rec."Current Job")
                 {

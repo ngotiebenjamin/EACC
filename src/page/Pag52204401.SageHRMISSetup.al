@@ -39,6 +39,11 @@ page 52204401 "Sage HRMIS Setup"
                     ApplicationArea = All;
                     ToolTip = 'Name of the Sage HRMIS database';
                 }
+                field("Table Name"; Rec."Table Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Name of the table in the Sage HRMIS database';
+                }
                 field("Use Windows Authentication"; Rec."Use Windows Authentication")
                 {
                     ApplicationArea = All;
@@ -104,44 +109,8 @@ page 52204401 "Sage HRMIS Setup"
                     SetConnectionStatusStyle();
                 end;
             }
-            action("Create Integration Table")
-            {
-                ApplicationArea = All;
-                Caption = 'Create Integration Table';
-                ToolTip = 'Create the PayrollIntegration table in Sage HRMIS database';
-                Image = Database;
-                Promoted = true;
-                PromotedCategory = Process;
-
-                trigger OnAction()
-                var
-                    SageConnector: Codeunit "Sage HRMIS Connector";
-                begin
-                    if SageConnector.CreateIntegrationTable() then
-                        Message('Integration table created successfully.')
-                    else
-                        Error('Failed to create integration table. Please check your connection settings.');
-                end;
-            }
-            action("Send Test Data")
-            {
-                ApplicationArea = All;
-                Caption = 'Send Test Data';
-                ToolTip = 'Send test payroll data to verify the integration';
-                Image = TestReport;
-                Promoted = true;
-                PromotedCategory = Process;
-
-                trigger OnAction()
-                var
-                    SageConnector: Codeunit "Sage HRMIS Connector";
-                begin
-                    if SageConnector.SendTestData() then
-                        Message('Test data sent successfully.')
-                    else
-                        Error('Failed to send test data. Please check your connection and table setup.');
-                end;
-            }
+           
+          
         }
     }
 

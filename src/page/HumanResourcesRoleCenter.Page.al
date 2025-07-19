@@ -2260,7 +2260,7 @@ page 52203621 "HR Role Center"
                         Image = PostedOrder;
                         RunObject = Page "Training Applications PA";
                         ToolTip = 'Open the list of posted sales credit memos.';
-                        Visible =false;
+                        //Visible =false;
                     }
                     action("Approved Training Applications")
                     {
@@ -2269,7 +2269,7 @@ page 52203621 "HR Role Center"
                         Image = PostedOrder;
                         RunObject = Page "Approved Training Applications";
                         ToolTip = 'Open the list of posted sales credit memos.';
-                        Visible =false;
+                       // Visible =false;
                     }
                     action("Supervisor One Training Applications")
                     {
@@ -2278,9 +2278,11 @@ page 52203621 "HR Role Center"
                         Image = PostedOrder;
                         RunObject = Page "Line Man.Training Applications";
                         ToolTip = 'Open the list of posted sales credit memos.';
+                        Visible =false;
                     }
                     action("HRO Training Applications")
                     {
+                        Visible =false;
                         ApplicationArea = all;
                         Caption = 'HRO Training Applications';
                         Image = PostedOrder;

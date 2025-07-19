@@ -475,7 +475,8 @@ codeunit 52203476 "Payroll Processing"
             end;
             if IsIncrementMonth(SelectedPeriod,strEmpCode) then
             EffectNewEmploymentTerms(SelectedPeriod,strEmpCode);
-
+            curBasicPay :=  GetBasicPay(strEmpCode, SelectedPeriod);
+            curTotalDeductions := GetTotalAllowances(strEmpCode, SelectedPeriod);
             curGrossPay := (curBasicPay + curTotAllowances + curSalaryArrears + curIncludeGross) - (CurSalaryRecoveryAmount + NonCashBenefits);
             curTransAmount := PayrollRounding(curGrossPay);
             RegularGrossPay := curTransAmount - NonregularPay;
@@ -1163,7 +1164,7 @@ codeunit 52203476 "Payroll Processing"
                                 end;
                             end
                     end;
-
+                    if curTransAmount > 0 then
                     curTotalDeductions := curTotalDeductions + curTransAmount; //Sum-up all the deductions
                     curTransAmount := curTransAmount;
                     curTransBalance := curTransBalance;
@@ -1347,7 +1348,7 @@ codeunit 52203476 "Payroll Processing"
         BPayHeld: Decimal;
         ReasonForHold: Text;
     begin
-        if curAmount = 0 then exit;
+        if curAmount <= 0 then exit;
 
         PaymentSuspended := false;
         AmountHeld := 0;
@@ -2919,7 +2920,7 @@ codeunit 52203476 "Payroll Processing"
             PayrollEmployeeTransactionb.SetRange("Payroll Period", PayrollEmployeeTransaction."Payroll Period");
             PayrollEmployeeTransactionb.SetRange("Transaction Code", PayrollTransactionCodes."Interest Code");
             if PayrollEmployeeTransactionb.FindFirst() then begin
-                PayrollEmployeeTransactionb.Validate("Amount", PayrollEmployeeTransaction."Interest Amount");
+                PayrollEmployeeTransactionb.Validate("Amount", payrollRounding(PayrollEmployeeTransaction."Interest Amount"));
                 PayrollEmployeeTransactionb.Modify();
             end else begin
                 if PayrollEmployeeTransaction."Interest Amount" <= 0 then
@@ -2928,7 +2929,7 @@ codeunit 52203476 "Payroll Processing"
                 PayrollEmployeeTransactionC.Validate("Employee Code", PayrollEmployeeTransaction."Employee Code");
                 PayrollEmployeeTransactionC.Validate("Payroll Period", PayrollEmployeeTransaction."Payroll Period");
                 PayrollEmployeeTransactionC.Validate("Transaction Code", PayrollTransactionCodes."Interest Code");
-                PayrollEmployeeTransactionC.Validate("Amount", PayrollEmployeeTransaction."Interest Amount");
+                PayrollEmployeeTransactionC.Validate("Amount",PayrollRounding(PayrollEmployeeTransaction."Interest Amount"));
                 PayrollEmployeeTransactionC.Insert(true);
             end;
         end;
@@ -3450,6 +3451,7 @@ codeunit 52203476 "Payroll Processing"
                                         if PayrollEmployeeTransaction.FindFirst() then begin
                                             PayrollEmployeeTransaction.Validate(Amount, DimensionIncomeConfiguration.Amount);
                                             PayrollEmployeeTransaction.Modify();
+                                            Proratetransfer(EmpNo, PayrollPeriod, DimensionIncomeConfiguration."Transaction Code");
                                         end else begin
                                             PayrollEmployeeTransaction.Init();
                                             PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
@@ -3457,6 +3459,7 @@ codeunit 52203476 "Payroll Processing"
                                             PayrollEmployeeTransaction.Validate("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
                                             PayrollEmployeeTransaction.Validate(Amount, DimensionIncomeConfiguration.Amount);
                                             PayrollEmployeeTransaction.Insert(true);
+                                            Proratetransfer(EmpNo, PayrollPeriod, DimensionIncomeConfiguration."Transaction Code");
                                         end;
                                     end
                                 end else begin
@@ -3467,6 +3470,7 @@ codeunit 52203476 "Payroll Processing"
                                     if PayrollEmployeeTransactionb.FindFirst() then begin
                                         PayrollEmployeeTransactionb.Validate(Amount, DimensionIncomeConfiguration.Amount);
                                         PayrollEmployeeTransactionb.Modify();
+                                        Proratetransfer(EmpNo, PayrollPeriod, DimensionIncomeConfiguration."Transaction Code");
                                     end else begin
                                         PayrollEmployeeTransactionb.Init();
                                         PayrollEmployeeTransactionb.Validate("Employee Code", EmpNo);
@@ -3474,6 +3478,7 @@ codeunit 52203476 "Payroll Processing"
                                         PayrollEmployeeTransactionb.Validate("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
                                         PayrollEmployeeTransactionb.Validate(Amount, DimensionIncomeConfiguration.Amount);
                                         PayrollEmployeeTransactionb.Insert(true);
+                                        Proratetransfer(EmpNo, PayrollPeriod, DimensionIncomeConfiguration."Transaction Code");
                                     end;
                                 end;
                             until DimensionIncomeConfiguration.Next() = 0;
@@ -3482,29 +3487,168 @@ codeunit 52203476 "Payroll Processing"
                 end;
             until Dimension.Next() = 0;
         end;
+        ProcessPrevDimAllowances(EmpNo, PayrollPeriod);
     end;
-
-    local Procedure ProrateAllowanceIFTransferExists(EmpNo: Code[20]; PayrollPeriod: Date)
+    Local Procedure ProcessPrevDimAllowances(EmpNo: Code[20]; PayrollPeriod: Date)
     var
-    TransferDate: Date;
-        EmployeeChangeRequest: Record "Employee Change Request";
-        RequestNo: Code[20];
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        PayrollEmployeeTransactionb: Record "Payroll Employee Transaction";
+        Emp: Record Employee;
+        EndMonth: Date;
+        EffectiveDate: Date;
+        OldDim: Code[20];
+        NewDim: Code[20];
+        PreviousAllowance: Decimal;
+        CurrentAllowance: Decimal;
     begin
-        if TransferExists(EmpNo, PayrollPeriod, TransferDate) then begin
-           
+        CurrentAllowance := 0;
+        PreviousAllowance := 0;
+        Emp.Get(EmpNo);
+        if not TransferExists(EmpNo, PayrollPeriod, EffectiveDate, OldDim, NewDim) then
+            exit;
+        EndMonth := CalcDate('<CM>', PayrollPeriod);
+        PreviousAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', OldDim, 'ED12');
+        CurrentAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', NewDim, 'ED12');
+        if (PreviousAllowance = 0) and (CurrentAllowance =0) then
+            exit;
+        PayrollEmployeeTransaction.Reset();
+        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+        PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+        PayrollEmployeeTransaction.SetRange("Transaction Code", 'ED12');
+        if PayrollEmployeeTransaction.FindFirst() then begin
+            PayrollEmployeeTransaction.Amount := ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate-1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth);
+            PayrollEmployeeTransaction.Modify();
+        end else begin
+            PayrollEmployeeTransaction.Init();
+            PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
+            PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
+            PayrollEmployeeTransaction.Validate("Transaction Code", 'ED12');
+            PayrollEmployeeTransaction.Validate(Amount, ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate-1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth));
+            PayrollEmployeeTransaction.Insert(true);
         end;
     end;
-    local Procedure TransferExists(EmpNo: Code[20]; PayrollPeriod: Date;var TransferDate: Date): Boolean
+
+    Local Procedure Proratetransfer(EmpNo: Code[20]; PayrollPeriod: Date; TransactionCode: Code[20])
+    var
+        EffectiveDate: Date;
+        OldDim: Code[20];
+        NewDim: Code[20];
+        AllowanceAmount: Decimal;
+        PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        NewAllowanceAmount: Decimal;
+        PrevAllowanceAmount: Decimal;
+        EndMonth: Date;
+        PreviousAllowance: Decimal;
+        Emp: Record Employee;
+    begin
+        Emp.Get(EmpNo);
+        EndMonth := CalcDate('<CM>', PayrollPeriod);
+        if not TransferExists(EmpNo, PayrollPeriod, EffectiveDate, OldDim, NewDim) then
+            exit;
+        PayrollEmployeeTransaction.Reset();
+        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+        PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+        PayrollEmployeeTransaction.SetRange("Transaction Code", TransactionCode);
+        if PayrollEmployeeTransaction.FindFirst() then begin
+            AllowanceAmount := PayrollEmployeeTransaction.Amount;
+            NewAllowanceAmount := 0;
+            PrevAllowanceAmount := 0;
+            NewAllowanceAmount := ProratePay(PayrollPeriod, AllowanceAmount, EffectiveDate, EndMonth);
+            PreviousAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', OldDim, TransactionCode);
+            PrevAllowanceAmount := ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate);
+            PayrollEmployeeTransaction.Amount := NewAllowanceAmount + PrevAllowanceAmount;
+            PayrollEmployeeTransaction.Modify();
+        end;
+    end;
+    local Procedure GetBasicPay(EmpNo: Code[20]; PayrollPeriod: Date): Decimal
+    var
+    PayperiodTransaction: Record "Payroll Period Transaction";
+    begin
+        PayperiodTransaction.Reset();
+        PayperiodTransaction.SetRange("Employee Code", EmpNo);
+        PayperiodTransaction.SetRange("Payroll Period", PayrollPeriod);
+        PayperiodTransaction.SetRange("Transaction Code", 'BPAY');
+        if PayperiodTransaction.FindFirst() then begin
+            exit(PayperiodTransaction.Amount);
+        end else begin
+            exit(0);
+        end;
+    end;
+    local procedure GetTotalAllowances(EmpNo: Code[20]; PayrollPeriod: Date): Decimal
+    var
+    PayrollEmployeeTransaction: Record "Payroll Employee Transaction";
+        TotalAllowance: Decimal;
+        PayrollTransactionCode: Record "Payroll Transaction Code";
+        PayperiodTransaction: Record "Payroll Period Transaction";
+        begin
+        TotalAllowance := 0;
+        PayrollEmployeeTransaction.Reset();
+        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+        PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+        if PayrollEmployeeTransaction.FindSet() then begin
+            repeat
+               if PayrollTransactionCode.Get(PayrollEmployeeTransaction."Transaction Code") then begin
+                if PayrollTransactionCode."Transaction Type" =  PayrollTransactionCode."Transaction Type"::Income then begin
+                    PayperiodTransaction.Reset();
+                    PayperiodTransaction.SetRange("Employee Code", EmpNo);
+                    PayperiodTransaction.SetRange("Payroll Period", PayrollPeriod);
+                    PayperiodTransaction.SetRange("Transaction Code", PayrollEmployeeTransaction."Transaction Code");
+                    if PayperiodTransaction.FindFirst() then begin
+                        TotalAllowance += PayperiodTransaction.Amount;
+                    end else begin
+                        TotalAllowance += PayrollEmployeeTransaction.Amount;
+                    end;
+                end;
+               end;
+            until PayrollEmployeeTransaction.Next() = 0;
+        end;
+        end;
+
+    local Procedure GetDimensionAllowanceAmount(Grade: Code[20]; DimensionCode: Code[20]; DimensionValue: Code[20]; TransactionCode: Code[20]): Decimal
+    var
+        AllowanceAmount: Decimal;
+        DimensionIncomeConfiguration: Record "Dimension Income Configuration";
+    begin
+        AllowanceAmount := 0;
+        DimensionIncomeConfiguration.Reset();
+        DimensionIncomeConfiguration.SetRange(Grade, Grade);
+        DimensionIncomeConfiguration.SetRange("Dimension Code", DimensionCode);
+        DimensionIncomeConfiguration.SetRange("Dimension Value", DimensionValue);
+        DimensionIncomeConfiguration.SetRange("Transaction Code", TransactionCode);
+        if DimensionIncomeConfiguration.FindFirst() then begin
+            AllowanceAmount := DimensionIncomeConfiguration.Amount;
+            Exit(AllowanceAmount);
+        end;
+        DimensionIncomeConfiguration.Reset();
+        DimensionIncomeConfiguration.SetRange(Grade, '');
+        DimensionIncomeConfiguration.SetRange("Dimension Code", DimensionCode);
+        DimensionIncomeConfiguration.SetRange("Dimension Value", DimensionValue);
+        DimensionIncomeConfiguration.SetRange("Transaction Code", TransactionCode);
+        if DimensionIncomeConfiguration.FindFirst() then begin
+            AllowanceAmount := DimensionIncomeConfiguration.Amount;
+            Exit(AllowanceAmount);
+        end;
+        exit(0);
+    end;
+
+
+    local Procedure TransferExists(EmpNo: Code[20]; PayrollPeriod: Date; var EffectiveDate: Date; var OldDim: Code[20]; var NewDim: Code[20]): Boolean
     var
         EmployeeChangeRequest: Record "Employee Change Request";
     begin
+        EffectiveDate := 0D;
+        OldDim := '';
+        NewDim := '';
         EmployeeChangeRequest.Reset();
         EmployeeChangeRequest.SetRange("Employee No", EmpNo);
         EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::Transfer);
         if EmployeeChangeRequest.FindSet() then begin
             repeat
+            EmployeeChangeRequest.Testfield("Effective Date");
                 if (Date2DMY(EmployeeChangeRequest."Effective Date", 2) = Date2DMY(PayrollPeriod, 2)) and (Date2DMY(EmployeeChangeRequest."Effective Date", 3) = Date2DMY(PayrollPeriod, 3)) then begin
-                    TransferDate := EmployeeChangeRequest."Effective Date";
+                    EffectiveDate := EmployeeChangeRequest."Effective Date";
+                    OldDim := EmployeeChangeRequest."Current Department";
+                    NewDim := EmployeeChangeRequest."New Department";
                     exit(true);
                 end;
                     

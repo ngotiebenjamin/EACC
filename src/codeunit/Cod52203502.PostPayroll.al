@@ -364,20 +364,30 @@ codeunit 52203502 "Post Payroll"
             if SageSetup."Enable Integration" then begin
                 if SageSetup."Auto Send Payroll Data" then begin
                     // Automatically send data
-                    if SageConnector.SendPayrollData(PayrollPeriod, IDENTIFIER) then
-                        Message('Payroll data successfully sent to Sage HRMIS database.')
-                    else
+                    if not SageConnector.SendPayrollData(PayrollPeriod, IDENTIFIER) then
                         Message('Failed to send payroll data to Sage HRMIS. You can manually send it later from the Sage HRMIS Setup page.');
                 end else begin
                     // Ask user if they want to send data
                     if ConfirmManagement.GetResponseOrDefault('Do you want to send payroll data to Sage HRMIS database?', false) then begin
-                        if SageConnector.SendPayrollData(PayrollPeriod, IDENTIFIER) then
-                            Message('Payroll data successfully sent to Sage HRMIS database.')
-                        else
+                        if not SageConnector.SendPayrollData(PayrollPeriod, IDENTIFIER) then
                             Error('Failed to send payroll data to Sage HRMIS database.');
                     end;
                 end;
             end;
         end;
+    end;
+  
+
+
+     Procedure RemoveCommasFromAmount(Amount: Decimal): Text
+    var
+        TempAmount: Text;
+        CleanAmount:Decimal;
+    begin
+        CleanAmount :=0;
+        TempAmount := Format(Amount);
+        TempAmount := StrSubstNo(TempAmount, ',', '');
+    
+        exit(TempAmount);
     end;
 }

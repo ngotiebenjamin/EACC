@@ -45,6 +45,7 @@ table 52203713 "Training Application"
         }
         field(10; "Employee No"; Code[20])
         {
+            TableRelation = Employee."No.";
             trigger OnValidate()
             begin
                 if Employee.Get(Rec."Employee No") then begin

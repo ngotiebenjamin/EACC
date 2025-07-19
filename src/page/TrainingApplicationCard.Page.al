@@ -277,6 +277,19 @@ page 52203873 "Training Application Card"
                     CurrPage.Close();
                 end;
             }
+            action("&Approvals")
+                {
+                    ApplicationArea = Basic;
+                    Caption = '&Approvals';
+                    Image = Approvals;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    begin
+                        ApprovalsMgmt.OpenApprovalEntriesPage(Rec.RecordId);
+                    end;
+                }
             action(Attachments)
             {
                 ApplicationArea = All;

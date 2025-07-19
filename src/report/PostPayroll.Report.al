@@ -215,6 +215,7 @@ report 52203566 "Post Payroll"
         if PayrollPeriods.FINDFIRST() then begin
             SelectedPeriod := PayrollPeriods."Start Date";
             EndMonth := CalcDate('CM', SelectedPeriod);
+            PostingDate := EndMonth;
         end else begin
             SelectedPeriod := 0D;
         end;

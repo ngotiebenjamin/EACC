@@ -17,10 +17,7 @@ codeunit 52204400 "Sage HRMIS Connector"
             exit(false);
         end;
 
-        // Build connection string
-        ConnectionString := BuildConnectionString();
-
-        // Test the actual database connection using external SQL
+        ConnectionString := BuildActualConnectionString();
         ConnectionSuccessful := TestSQLConnection(ConnectionString, ErrorMessage);
         
         SageSetup."Last Connection Test" := CurrentDateTime;
@@ -61,7 +58,7 @@ codeunit 52204400 "Sage HRMIS Connector"
         PayrollDetails.SetRange(IDENTIFIER, Identifier);
         if not PayrollDetails.FindSet() then
             exit(false);
-
+        DeleteExistingRecordsInSage(Identifier);
         // Count total records
         TotalRecords := PayrollDetails.Count();
         ProcessedRecords := 0;
@@ -69,8 +66,8 @@ codeunit 52204400 "Sage HRMIS Connector"
         CurrentBatch := 0;
 
         // Build batch SQL INSERT statement
-        SQLBatch := 'INSERT INTO PayrollIntegration ' +
-                   '(Identifier, AccountNumber, Amount, Payee, PayrollPeriod, Description, TransactionType, Department, CostCenter, CreatedDate) VALUES ';
+        SQLBatch := 'INSERT INTO ' + SageSetup."Table Name" + ' ' +
+                   '(IDENTIFIER, ID, ACCOUNTNUMBER, AMOUNT, PAYEE) VALUES ';
 
         // Process each record and build batch INSERT
         repeat
@@ -78,15 +75,10 @@ codeunit 52204400 "Sage HRMIS Connector"
                 SQLBatch += ', ';
             SQLBatch += '(' +
                        QuotedStr(PayrollDetails.IDENTIFIER) + ', ' +
-                       QuotedStr(PayrollDetails.ACCOUNTNUMBER) + ', ' +
-                       Format(PayrollDetails.AMOUNT, 0, '<Precision,2><Standard Format,0>') + ', ' +
-                       QuotedStr(EscapeSQLString(PayrollDetails.PAYEE)) + ', ' +
-                       QuotedStr(Format(PayrollPeriod, 0, '<Year4>-<Month,2>-<Day,2>')) + ', ' +
-                       QuotedStr(EscapeSQLString(PayrollDetails.PAYEE)) + ', ' +
-                       QuotedStr(GetTransactionType(PayrollDetails.ACCOUNTNUMBER)) + ', ' +
-                       QuotedStr('HR') + ', ' +
-                       QuotedStr('PAYROLL') + ', ' +
-                       QuotedStr(Format(CurrentDateTime, 0, '<Year4>-<Month,2>-<Day,2> <Hours24>:<Minutes,2>:<Seconds,2>')) + ')';
+                          Format(PayrollDetails.ID, 0, '<Standard Format,0>') + ', ' +
+                          QuotedStr(PayrollDetails.ACCOUNTNUMBER) + ', ' +
+                          RemoveCommasFromAmount(PayrollDetails.AMOUNT) + ', ' +
+                          QuotedStr(EscapeSQLString(PayrollDetails.PAYEE)) + ')';
 
             CurrentBatch := CurrentBatch + 1;
 
@@ -99,8 +91,8 @@ codeunit 52204400 "Sage HRMIS Connector"
 
                 // Reset for next batch
                 CurrentBatch := 0;
-                SQLBatch := 'INSERT INTO PayrollIntegration ' +
-                           '(Identifier, AccountNumber, Amount, Payee, PayrollPeriod, Description, TransactionType, Department, CostCenter, CreatedDate) VALUES ';
+                SQLBatch := 'INSERT INTO ' + SageSetup."Table Name" + ' ' +
+                           '(IDENTIFIER, ID, ACCOUNTNUMBER, AMOUNT, PAYEE) VALUES ';
             end;
         until PayrollDetails.Next() = 0;
 
@@ -110,6 +102,23 @@ codeunit 52204400 "Sage HRMIS Connector"
         end else begin
             Error('Only %1 of %2 records were sent successfully to the database.', ProcessedRecords, TotalRecords);
             exit(false);
+        end;
+    end;
+      local Procedure DeleteExistingRecordsInSage(IDENTIFIER: Code[50]): Boolean
+    var
+        SQLQuery: Text;
+        RowsAffected: Integer;  
+        SageSetup: Record "Sage HRMIS Setup";
+    begin
+        if not GetSageSetup() then
+            exit(false);
+        SageSetup.Get();
+        // Build SQL DELETE statement
+        SQLQuery := 'DELETE FROM ' + SageSetup."Table Name" + ' WHERE Identifier = ' + QuotedStr(IDENTIFIER) + ';';
+        // Execute the SQL command
+        if ExecuteDirectSQL(SQLQuery) then begin
+           // Message('Successfully deleted existing records for Identifier: %1', IDENTIFIER);
+            exit(true);
         end;
     end;
 
@@ -372,62 +381,52 @@ codeunit 52204400 "Sage HRMIS Connector"
             exit('OTHER');
     end;
 
-    local procedure BuildConnectionString(): Text
-    var
-        ConnectionString: Text;
-    begin
-        connectionString := 'Server=DESKTOP-OCD03CN;Database=yii2basic;Trusted_Connection=True';
-        exit(ConnectionString);
-    end;
 
-    local procedure TestSQLConnection(ConnectionString: Text; var ErrorMessage: Text): Boolean
+    [TryFunction]
+    local procedure TestSQLConnection(ConnectionString: Text; var ErrorMessage: Text)
     var
-        TestQuery: Text;
-        SageConnector: DotNet "SageConnector.SageDatabaseConnector";
-        TestResult: Boolean;
+        Sqlconn: DotNet "Microsoft.Data.SqlClient.SqlConnection";
     begin
-        // Create instance of the DotNet object
-       // SageConnector := SageConnector.SageDatabaseConnector();
-       SageConnector.SageDatabaseConnector().TestDatabaseConnection(ConnectionString);
-        ConnectionString := BuildActualConnectionString();
-        if SageConnector.TestDatabaseConnection(ConnectionString) then begin
-            TestResult := true;
-            ErrorMessage := '';
-        end else begin
-            TestResult := false;
-            ErrorMessage := 'Failed to connect to the database. Please check your connection string and credentials.';
-        end;
-        exit(TestResult);
+        Sqlconn := Sqlconn.SqlConnection(ConnectionString);
+        Sqlconn.Open();
+        Sqlconn.Close();
+
     end;
-    
     procedure ExecuteDirectSQL(SQLCommand: Text): Boolean
     var
-        Sage: DotNet "SageConnector.SageDatabaseConnector";
         Result: Text;
         ConnectionString: Text;
+        Sqlconn: DotNet "Microsoft.Data.SqlClient.SqlConnection";
+        Sqlcmd: DotNet "Microsoft.Data.SqlClient.SqlCommand";
+        RowsAffected: Integer;
     begin
         if not GetSageSetup() then
             exit(false);
 
-        ConnectionString := 'Server=10.10.100.6;Database=portal;Database=sage;User Id=portal;Password=portal@123;Encrypt=True;TrustServerCertificate=True;';
+        //ConnectionString := 'Server=10.10.100.6;Database=portal;Database=sage;User Id=portal;Password=portal@123;Encrypt=True;TrustServerCertificate=True;';
+        ConnectionString := BuildActualConnectionString();
 
-        // Create instance of the DotNet object
-    
-        Sage := Sage.SageDatabaseConnector();
-        
-        Sage.TestDatabaseConnection(ConnectionString);
-        
-
-
-        // Use the SageDatabaseConnector to execute the SQL command
-        // Result := Sage.ExecuteSQLQuery(ConnectionString, SQLCommand);
-        // if CopyStr(Result,1,13) ='Rows executed' then begin
-        //     exit(true);
-        // end else
-        // Error(Result);
+        Sqlconn := Sqlconn.SqlConnection(ConnectionString);
+        Sqlcmd := Sqlcmd.SqlCommand(SQLCommand, Sqlconn);
+        Sqlconn.Open();
+        RowsAffected := Sqlcmd.ExecuteNonQuery();
+        Result := 'Rows executed: ' + Format(RowsAffected, 0, '<Standard Format,0>');
+        Sqlconn.Close();
+        if RowsAffected > 0 then
+            exit(true)
+        else
+            exit(false);
     end;
-
-
+    local Procedure RemoveCommasFromAmount(Amount: Decimal): Text
+    var
+        TempAmount: Text;
+        CleanAmount:Decimal;
+    begin
+        CleanAmount :=0;
+        TempAmount := Format(Amount, 0, '<Standard Format,0>');
+        TempAmount := TempAmount.Replace(',', '');
+        exit(TempAmount);
+    end;
     local procedure GetDLLPath(): Text
     var
         BCVersion: Text;
@@ -469,7 +468,6 @@ codeunit 52204400 "Sage HRMIS Connector"
     var
         ConnectionString: Text;
     begin
-        exit('Server=DESKTOP-OCD03CN;Database=yii2basic;Trusted_Connection=True;');
         if SageSetup."Use Windows Authentication" then begin
             ConnectionString := 'Data Source=' + SageSetup."Database Server" + ';' +
                               'Initial Catalog=' + SageSetup."Database Name" + ';' +

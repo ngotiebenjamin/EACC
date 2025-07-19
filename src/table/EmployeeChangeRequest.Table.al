@@ -220,11 +220,11 @@ table 52203490 "Employee Change Request"
                     Rec."Employee Name" := Employee.FullName();
                     Rec."Employee Posting Group" := Employee."Employee Posting Group";
                     Rec.Validate("Current Department", Employee."Global Dimension 2 Code");
-                    if "Nature of Change" in ["Nature of Change"::"Employment Terms"] then begin
+                    //if "Nature of Change" in ["Nature of Change"::"Employment Terms"] then begin
                         "Current Grade" := Employee.Grade;
                         "Current Step" := Employee.Pointer;
                         "Current Salary Grade" := Employee.Grade + '.' + Employee.Pointer;
-                    end;
+                    //end;
                 end else
                     "Employee Name" := '';
                 if xRec."Employee No" <> Rec."Employee No" then begin

@@ -1201,8 +1201,9 @@ codeunit 52203430 "Approvals Mgmt. Ext"
             DATABASE::"Training Application":
                 BEGIN
                     RecRef.SETTABLE(TrainingApplication);
-                    TrainingApplication.CALCFIELDS("CPD Approved Cost", "Total Cost");
-                    HRTrainers.Get(TrainingApplication.Trainer);
+                    TrainingApplication.CALCFIELDS("Total Cost");
+                    if HRTrainers.Get(TrainingApplication.Trainer) then;
+                    //bb
                     Details := STRSUBSTNO(
                              'Training application for [%1] : start date [%2] : End date [%3] : Trainer [%4] : Training name [%5] : Total cost [%6]',
                              TrainingApplication."Employee Name", FORMAT(TrainingApplication."Start Date"), FORMAT(TrainingApplication."End Date"),
