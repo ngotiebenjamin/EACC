@@ -47,6 +47,10 @@ page 52203765 "Payroll List"
                 {
                     Applicationarea = all;
                 }
+                field("Basic Salary"; Rec."Basic Salary")
+                {
+                    Applicationarea = all;
+                }
                 field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                 {
                     Applicationarea = all;

@@ -1280,6 +1280,8 @@ codeunit 52203476 "Payroll Processing"
         DaysInMonth: Decimal;
         EligibleDays: Decimal;
     begin
+        if AllowanceAmount <= 0 then
+            exit(0);
         EndMonth := CALCDATE('<CM>', PayPeriod);
         DaysInMonth := (EndMonth - Payperiod) + 1;
         if (StartDate < PayPeriod) and (EndDate < PayPeriod) then
@@ -1307,6 +1309,8 @@ codeunit 52203476 "Payroll Processing"
         end;
         ProratedAmt := ((EligibleDays / DaysInMonth) * AllowanceAmount);
         ProratedAmt := PayrollRounding(ProratedAmt);
+        if ProratedAmt < 0 then
+            ProratedAmt := 0;
         exit(ProratedAmt);
     end;
 
@@ -3092,6 +3096,7 @@ codeunit 52203476 "Payroll Processing"
         EmployeeChangeRequest.Reset();
         EmployeeChangeRequest.SetRange("Employee No", EmpNo);
         EmployeeChangeRequest.SetRange("Nature of Change", EmployeeChangeRequest."Nature of Change"::"Employment Terms");
+        EmployeeChangeRequest.SetRange("Approval Status", EmployeeChangeRequest."Approval Status"::Approved);
         if EmployeeChangeRequest.FindSet() then begin
             repeat
                 if (Date2DMY(EmployeeChangeRequest."Effective Date", 2) = Date2DMY(PayPeriod, 2)) and (Date2DMY(EmployeeChangeRequest."Effective Date", 3) = Date2DMY(PayPeriod, 3)) then begin
@@ -3144,12 +3149,14 @@ codeunit 52203476 "Payroll Processing"
         Case EmployeeChangeRequest."Nature of Change" of
             EmployeeChangeRequest."Nature of Change"::"Employment Terms":
                 begin
-                    UserSetup.get(UserId);
-                    if not UserSetup."Is Payroll Admin" then
-                        error('You are not allowed to send this request for approval. Please contact your Payroll Admin.');
                     EmployeeChangeRequest.Testfield("Effective Date");
                     EmployeeChangeRequest.TestField("New Step");
                     EmployeeChangeRequest.TestField("New Grade");
+                end;
+            EmployeeChangeRequest."Nature of Change"::Transfer:
+                begin
+                    EmployeeChangeRequest.Testfield("Effective Date");
+                    EmployeeChangeRequest.TestField("New Department");
                 end;
         end;
     end;
@@ -3500,6 +3507,8 @@ codeunit 52203476 "Payroll Processing"
         NewDim: Code[20];
         PreviousAllowance: Decimal;
         CurrentAllowance: Decimal;
+        DimensionIncomeConfiguration: Record "Dimension Income Configuration";
+        DimensionIncomeConfigurationb: Record "Dimension Income Configuration";
     begin
         CurrentAllowance := 0;
         PreviousAllowance := 0;
@@ -3507,24 +3516,62 @@ codeunit 52203476 "Payroll Processing"
         if not TransferExists(EmpNo, PayrollPeriod, EffectiveDate, OldDim, NewDim) then
             exit;
         EndMonth := CalcDate('<CM>', PayrollPeriod);
-        PreviousAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', OldDim, 'ED12');
-        CurrentAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', NewDim, 'ED12');
-        if (PreviousAllowance = 0) and (CurrentAllowance =0) then
-            exit;
-        PayrollEmployeeTransaction.Reset();
-        PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
-        PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
-        PayrollEmployeeTransaction.SetRange("Transaction Code", 'ED12');
-        if PayrollEmployeeTransaction.FindFirst() then begin
-            PayrollEmployeeTransaction.Amount := ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate-1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth);
-            PayrollEmployeeTransaction.Modify();
+        DimensionIncomeConfiguration.Reset();
+        DimensionIncomeConfiguration.SetRange("Dimension Code", 'DEPARTMENT');
+        DimensionIncomeConfiguration.SetRange("Dimension Value", OldDim);
+        DimensionIncomeConfiguration.SetRange(Grade, Emp.Grade);
+        DimensionIncomeConfiguration.SetRange("Employee Posting Group", Emp."Employee Posting Group");
+        if DimensionIncomeConfiguration.FindSet() then begin
+            repeat
+                PreviousAllowance := 0;
+                CurrentAllowance := 0;
+                PreviousAllowance := DimensionIncomeConfiguration.Amount;
+                CurrentAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', NewDim, DimensionIncomeConfiguration."Transaction Code", Emp."Employee Posting Group");
+                PayrollEmployeeTransaction.Reset();
+                PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+                PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+                PayrollEmployeeTransaction.SetRange("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                if PayrollEmployeeTransaction.FindFirst() then begin
+                    PayrollEmployeeTransaction.Amount := ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate - 1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth);
+                    PayrollEmployeeTransaction.Modify();
+                end else begin
+                    PayrollEmployeeTransaction.Init();
+                    PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
+                    PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
+                    PayrollEmployeeTransaction.Validate("Transaction Code", DimensionIncomeConfiguration."Transaction Code");
+                    PayrollEmployeeTransaction.Validate(Amount, ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate - 1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth));
+                    PayrollEmployeeTransaction.Insert(true);
+                end;
+            until DimensionIncomeConfiguration.Next() = 0;
         end else begin
-            PayrollEmployeeTransaction.Init();
-            PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
-            PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
-            PayrollEmployeeTransaction.Validate("Transaction Code", 'ED12');
-            PayrollEmployeeTransaction.Validate(Amount, ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate-1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth));
-            PayrollEmployeeTransaction.Insert(true);
+            DimensionIncomeConfigurationb.Reset();
+            DimensionIncomeConfigurationb.SetRange("Dimension Code", 'DEPARTMENT');
+            DimensionIncomeConfigurationb.SetRange("Dimension Value", NewDim);
+            DimensionIncomeConfigurationb.SetRange(Grade, Emp.Grade);
+            DimensionIncomeConfigurationb.SetRange("Employee Posting Group", Emp."Employee Posting Group");
+            if DimensionIncomeConfigurationb.FindSet() then begin
+                repeat
+                    PreviousAllowance := 0;
+                    CurrentAllowance := 0;
+                    PreviousAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', OldDim, DimensionIncomeConfigurationb."Transaction Code", Emp."Employee Posting Group");
+                    CurrentAllowance :=  DimensionIncomeConfigurationb.Amount;
+                    PayrollEmployeeTransaction.Reset();
+                    PayrollEmployeeTransaction.SetRange("Employee Code", EmpNo);
+                    PayrollEmployeeTransaction.SetRange("Payroll Period", PayrollPeriod);
+                    PayrollEmployeeTransaction.SetRange("Transaction Code", DimensionIncomeConfigurationb."Transaction Code");
+                    if PayrollEmployeeTransaction.FindFirst() then begin
+                        PayrollEmployeeTransaction.Amount := ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate - 1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth);
+                        PayrollEmployeeTransaction.Modify();
+                    end else begin
+                        PayrollEmployeeTransaction.Init();
+                        PayrollEmployeeTransaction.Validate("Employee Code", EmpNo);
+                        PayrollEmployeeTransaction.Validate("Payroll Period", PayrollPeriod);
+                        PayrollEmployeeTransaction.Validate("Transaction Code", DimensionIncomeConfigurationb."Transaction Code");
+                        PayrollEmployeeTransaction.Validate(Amount, ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate - 1) + ProratePay(PayrollPeriod, CurrentAllowance, EffectiveDate, EndMonth));
+                        PayrollEmployeeTransaction.Insert(true);
+                    end;
+                until DimensionIncomeConfigurationb.Next() = 0;
+            end;
         end;
     end;
 
@@ -3554,7 +3601,7 @@ codeunit 52203476 "Payroll Processing"
             NewAllowanceAmount := 0;
             PrevAllowanceAmount := 0;
             NewAllowanceAmount := ProratePay(PayrollPeriod, AllowanceAmount, EffectiveDate, EndMonth);
-            PreviousAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', OldDim, TransactionCode);
+            PreviousAllowance := GetDimensionAllowanceAmount(Emp.Grade, 'DEPARTMENT', OldDim, TransactionCode, Emp."Employee Posting Group");
             PrevAllowanceAmount := ProratePay(PayrollPeriod, PreviousAllowance, PayrollPeriod, EffectiveDate);
             PayrollEmployeeTransaction.Amount := NewAllowanceAmount + PrevAllowanceAmount;
             PayrollEmployeeTransaction.Modify();
@@ -3604,7 +3651,7 @@ codeunit 52203476 "Payroll Processing"
         end;
         end;
 
-    local Procedure GetDimensionAllowanceAmount(Grade: Code[20]; DimensionCode: Code[20]; DimensionValue: Code[20]; TransactionCode: Code[20]): Decimal
+    local Procedure GetDimensionAllowanceAmount(Grade: Code[20]; DimensionCode: Code[20]; DimensionValue: Code[20]; TransactionCode: Code[20]; PostingGroup: Code[20]): Decimal
     var
         AllowanceAmount: Decimal;
         DimensionIncomeConfiguration: Record "Dimension Income Configuration";
@@ -3615,6 +3662,7 @@ codeunit 52203476 "Payroll Processing"
         DimensionIncomeConfiguration.SetRange("Dimension Code", DimensionCode);
         DimensionIncomeConfiguration.SetRange("Dimension Value", DimensionValue);
         DimensionIncomeConfiguration.SetRange("Transaction Code", TransactionCode);
+        DimensionIncomeConfiguration.SetRange("Employee Posting Group",PostingGroup);
         if DimensionIncomeConfiguration.FindFirst() then begin
             AllowanceAmount := DimensionIncomeConfiguration.Amount;
             Exit(AllowanceAmount);

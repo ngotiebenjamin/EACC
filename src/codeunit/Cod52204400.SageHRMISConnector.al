@@ -127,10 +127,13 @@ codeunit 52204400 "Sage HRMIS Connector"
         SQLQuery: Text;
         ConnectionString: Text;
         InsertSuccess: Boolean;
+        PayrollVitalSetup: Record "Payroll Vital Setup";
+        DimExt:Text;
     begin
         if not GetSageSetup() then
             exit(false);
-
+            PayrollVitalSetup.Get();
+        DimExt := '-' + PayrollVitalSetup."Payroll Dimension 1 Code" + '-' + PayrollVitalSetup."Payroll Dimension 2 Code";
         if not SageSetup."Enable Integration" then
             exit(false);
 
@@ -139,7 +142,7 @@ codeunit 52204400 "Sage HRMIS Connector"
                    '(Identifier, AccountNumber, Amount, Payee, PayrollPeriod, Description, TransactionType, Department, CostCenter, CreatedDate) ' +
                    'VALUES (' +
                    QuotedStr(Identifier) + ', ' +
-                   QuotedStr(AccountNumber) + ', ' +
+                   QuotedStr(AccountNumber + DimExt) + ', ' +
                    Format(Amount, 0, '<Precision,2><Standard Format,0>') + ', ' +
                    QuotedStr(EscapeSQLString(Payee)) + ', ' +
                    QuotedStr(Format(PayrollPeriod, 0, '<Year4>-<Month,2>-<Day,2>')) + ', ' +

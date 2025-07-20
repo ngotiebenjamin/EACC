@@ -1515,6 +1515,11 @@ tableextension 52203427 "Employee Ext" extends Employee
                                                                       "Payroll Period" = field("Pay Period Filter")));
             FieldClass = FlowField;
         }
+        field(71065;"Basic Salary";Decimal)
+        {
+            FieldClass = FlowField;
+            CalcFormula = lookup("Payroll Salary Card"."Basic Pay" WHERE("Employee Code" = FIELD("No.")));
+        }
            
 
     }

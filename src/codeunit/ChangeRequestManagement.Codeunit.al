@@ -34,6 +34,27 @@ codeunit 52203433 "Change Request Management"
 
         if EmpChangeReq."Nature of Change" in [EmpChangeReq."Nature of Change"::"Asset Assignment"] then
             IanChangeAssignAssets(EmpChangeReq);
+        if EmpChangeReq."Nature of Change" in [EmpChangeReq."Nature of Change"::"Employment Terms"] then
+            IanChangeEmploymentTerms(EmpChangeReq);
+        if EmpChangeReq."Nature of Change" in [EmpChangeReq."Nature of Change"::"Transfer"] then
+            IanEffectTransfer(EmpChangeReq);
+    end;
+    local procedure IanChangeEmploymentTerms(EmployeeChangeRequest: Record "Employee Change Request")
+    var
+        Emp: Record Employee;
+    begin
+        Emp.Get(EmployeeChangeRequest."Employee No");
+        Emp.Validate(Grade,EmployeeChangeRequest."New Grade");
+        Emp.Validate(Pointer,EmployeeChangeRequest."New Step");
+        Emp.Modify();
+    end;
+    local procedure IanEffectTransfer(EmployeeChangeRequest: Record "Employee Change Request")
+    var
+        Emp: Record Employee;
+    begin
+        Emp.Get(EmployeeChangeRequest."Employee No");
+        Emp.Validate("Global Dimension 2 Code", EmployeeChangeRequest."New Department");
+        Emp.Modify();
     end;
 
     local procedure IanChangeQualification(EmployeeChangeRequest: Record "Employee Change Request")
