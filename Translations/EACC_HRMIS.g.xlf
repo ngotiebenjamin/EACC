@@ -30538,6 +30538,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Posted Allowances List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 991521678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Payroll Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Attachment Payroll Report - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 4203808991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Remmitance</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -36542,6 +36547,21 @@
           <source>Appraisal Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Appraisal Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 991521678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attachment Payroll Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Attachment Payroll Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 991521678 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the payroll period for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Attachment Payroll Report - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 991521678 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Attachment Payroll Report - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4203808991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Remmitance</source>

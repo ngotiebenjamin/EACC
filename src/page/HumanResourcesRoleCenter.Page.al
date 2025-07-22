@@ -1524,6 +1524,12 @@ page 52203621 "HR Role Center"
                         Caption = 'Earnings & Deductions Audit';
                         RunObject = report EarningsDeductionsAudit;
                     }
+                    action("Attachment Payroll Report")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Attachment Payroll Report';
+                        RunObject = report "Attachment Payroll Report";
+                    }
                     action("Per Item Listing")
                     {
                         ApplicationArea = all;
