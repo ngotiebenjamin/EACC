@@ -2543,7 +2543,6 @@
                                                     <PaddingTop>3pt</PaddingTop>
                                                   </Style>
                                                 </Textbox>
-                                                <rd:Selected>true</rd:Selected>
                                               </CellContents>
                                             </TablixCell>
                                           </TablixCells>
@@ -2582,6 +2581,13 @@
                                         <Operator>Equal</Operator>
                                         <FilterValues>
                                           <FilterValue>TAX CALCULATIONS</FilterValue>
+                                        </FilterValues>
+                                      </Filter>
+                                      <Filter>
+                                        <FilterExpression>=Fields!TaxComputationTransactionCode.Value</FilterExpression>
+                                        <Operator>NotEqual</Operator>
+                                        <FilterValues>
+                                          <FilterValue>FRBEN</FilterValue>
                                         </FilterValues>
                                       </Filter>
                                     </Filters>

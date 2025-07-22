@@ -159,6 +159,7 @@ report 52203623 "New Payslip"
                 column(TaxComputationGroupOrder; "Group Order")
                 {
                 }
+                
             }
             dataitem(Deductions; "Payroll Period Transaction")
             {

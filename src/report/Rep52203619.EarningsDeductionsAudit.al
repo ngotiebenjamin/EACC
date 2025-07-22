@@ -77,6 +77,18 @@ report 52203619 EarningsDeductionsAudit
             column(Net_Pay;"Net Pay")
             {
             }
+            column(OtherDeductionsTotal;OtherDeductionsTotal)
+            {
+            }
+            column(OtherEarningsTotal;OtherEarningsTotal)
+            {
+            }
+            column(TotalDeductionsTotal;TotalDeductionsTotal)
+            {
+            }
+            column(NetPayTotal;NetPayTotal)
+            {
+            }
             dataitem(Earnings;"Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
@@ -120,12 +132,13 @@ report 52203619 EarningsDeductionsAudit
             }
             trigger OnAfterGetRecord()
             begin
-                CalcFields("Basic Pay","Net Pay");
-                if "Basic Pay" <= 0 then
+                CalcFields("Basic Pay", "Net Pay");
+                if "Net Pay" <= 0 then
                 CurrReport.Skip();
                 SNo += 1;
                 OtherEarnings := 0;
                 OtherDeductions := 0;
+                TotalDeductions := 0;
                 PayrollPeriodTransaction.Reset();
                 PayrollPeriodTransaction.SetRange("Employee Code", Employee."No.");
                 PayrollPeriodTransaction.SetRange("Payroll Period", PayrollPeriod);
@@ -155,11 +168,17 @@ report 52203619 EarningsDeductionsAudit
                 end else begin
                     TotalDeductions := 0;
                 end;
-                    
+                OtherEarningsTotal := OtherEarningsTotal + OtherEarnings;
+                OtherDeductionsTotal := OtherDeductionsTotal + OtherDeductions;
+                TotalDeductionsTotal := TotalDeductionsTotal + TotalDeductions;
+                NetPayTotal := NetPayTotal + "Net Pay";
+
             end;
             trigger OnPreDataItem()
             begin
+               
                 SetRange("Pay Period Filter", PayrollPeriod);
+               // Setfilter("Type of Employee", '=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
             end;
         }
     }
@@ -189,6 +208,10 @@ report 52203619 EarningsDeductionsAudit
             UserSetup.Get(UserId);
             FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
         end;
+         OtherEarningsTotal := 0;
+                OtherDeductionsTotal := 0;
+                TotalDeductionsTotal := 0;
+                NetPayTotal := 0;
     end;
     trigger OnInitReport()
         var
@@ -215,5 +238,14 @@ report 52203619 EarningsDeductionsAudit
         OtherEarnings: Decimal;
         OtherDeductions: Decimal;
         TotalDeductions: Decimal;
+        OtherEarningsTotal: Decimal;
+        OtherDeductionsTotal: Decimal;
+        TotalDeductionsTotal: Decimal;
+        NetPayTotal: Decimal;
         SNo: Integer;
+
+    procedure InitPeriod(var Payperiod: Date)
+    begin
+        PayrollPeriod := Payperiod;
+    end;
 }

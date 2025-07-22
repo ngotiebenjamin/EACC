@@ -74,6 +74,36 @@ table 52203661 "Payroll Periods"
         {
             
         }
+        field(15;"Gross Pay"; Decimal)
+        {
+            Caption = 'Gross Pay';
+            FieldClass = FlowField;
+            CalcFormula = sum("Payroll Period Transaction".Amount where("Period Month" = field("Period Month"), "Period Year" = field("Period Year"),"Transaction Code"= FILTER('GPAY')));
+            Editable = false;
+
+        }
+        field(16;"Net Pay"; Decimal)
+        {
+            Caption = 'Net Pay';
+            FieldClass = FlowField;
+            CalcFormula = sum("Payroll Period Transaction".Amount where("Period Month" = field("Period Month"), "Period Year" = field("Period Year"),"Transaction Code"= FILTER('NPAY')));
+            Editable = false;
+
+        }
+        field(17;"Basic Pay"; Decimal)
+        {
+            Caption = 'Basic Pay';
+            FieldClass = FlowField;
+            CalcFormula = sum("Payroll Period Transaction".Amount where("Period Month" = field("Period Month"), "Period Year" = field("Period Year"),"Transaction Code"= FILTER('BPAY')));
+            Editable = false;   
+        }
+        field(18;"Total Deductions"; Decimal)
+        {
+            Caption = 'Total Deductions';
+            FieldClass = FlowField;
+            CalcFormula = sum("Payroll Period Transaction".Amount where("Period Month" = field("Period Month"), "Period Year" = field("Period Year"),"Transaction Code"= FILTER('TOT-DED')));
+            Editable = false;
+        }
     }
 
     keys

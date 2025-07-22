@@ -32,6 +32,26 @@ page 52203758 "Payroll Approval Card"
                 {
                     Applicationarea = all;
                 }
+                field("Basic Pay";Rec."Basic Pay")
+                {
+                    Applicationarea = all;
+                    ToolTip = 'The total basic pay for the payroll period.';
+                }
+                field("Gross Pay"; Rec."Gross Pay")
+                {
+                    Applicationarea = all;
+                    ToolTip = 'The total gross pay for the payroll period.';
+                }
+                field("Net Pay"; Rec."Net Pay")
+                {
+                    Applicationarea = all;
+                    ToolTip = 'The total net pay for the payroll period.';
+                }
+                field("Total Deductions"; Rec."Total Deductions")
+                {
+                    Applicationarea = all;
+                    ToolTip = 'The total deductions for the payroll period.';
+                }
             }
             part(Control8; "Payroll Approval Entries")
             {

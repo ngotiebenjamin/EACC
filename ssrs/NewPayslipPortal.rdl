@@ -2580,6 +2580,13 @@
                                           <FilterValue>TAX CALCULATIONS</FilterValue>
                                         </FilterValues>
                                       </Filter>
+                                      <Filter>
+                                        <FilterExpression>=Fields!TaxComputationTransactionCode.Value</FilterExpression>
+                                        <Operator>NotEqual</Operator>
+                                        <FilterValues>
+                                          <FilterValue>FRBEN</FilterValue>
+                                        </FilterValues>
+                                      </Filter>
                                     </Filters>
                                     <Top>0.22778in</Top>
                                     <Left>0.14445in</Left>

@@ -161,4 +161,8 @@ report 52203617 "Per Item Listing"
         EmpName: Text;
         TransType: Enum "Payroll Transaction Type";
         PayrollTransactionCode: Record "Payroll Transaction Code";
+        procedure InitPeriod(var Payperiod: Date)
+    begin
+        PayrollPeriod := Payperiod;
+    end;
 }

@@ -7,7 +7,7 @@ report 52203615 EarningsDeductions
     {
         dataitem(Employee; Employee)
         {
-            RequestFilterFields = "Type of Employee";
+           RequestFilterFields = "Type of Employee";
             column(CompanyPicture; CompanyInfo.Picture)
             {
 
@@ -71,6 +71,7 @@ report 52203615 EarningsDeductions
             column(Net_Pay;"Net Pay")
             {
             }
+            
             dataitem(Earnings;"Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
@@ -115,7 +116,7 @@ report 52203615 EarningsDeductions
             trigger OnAfterGetRecord()
             begin
                 CalcFields("Basic Pay","Net Pay");
-                if "Basic Pay" <= 0 then
+                if "Net Pay" <= 0 then
                 CurrReport.Skip();
                 SNo += 1;
                 if PayrollPeriodTransactionB.Get("No.",'TOT-DED',Date2DMY(PayrollPeriod,2),Date2DMY(PayrollPeriod,3),'','') then begin
@@ -128,6 +129,7 @@ report 52203615 EarningsDeductions
             trigger OnPreDataItem()
             begin
                 SetRange("Pay Period Filter", PayrollPeriod);
+              //  Setfilter("Type of Employee",'=%1|=%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
             end;
         }
     }
@@ -182,4 +184,9 @@ report 52203615 EarningsDeductions
         PayrollPeriod: Date;
         TotalDeductions: Decimal;
         SNo: Integer;
+    
+    procedure InitPeriod(var Payperiod: Date)
+    begin
+        PayrollPeriod := Payperiod;
+    end;
 }

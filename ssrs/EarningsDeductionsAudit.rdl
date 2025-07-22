@@ -984,7 +984,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!OtherEarnings.Value)</Value>
+                                  <Value>=Fields!OtherEarningsTotal.Value</Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1093,7 +1093,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox10">
+                        <Textbox Name="Textbox49">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -1151,7 +1151,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox27">
+                        <Textbox Name="Textbox50">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -1216,7 +1216,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!Net_Pay.Value)</Value>
+                                  <Value>=Sum(Fields!NetPayTotal.Value)</Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1889,11 +1889,7 @@
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember>
-                  <Group Name="No">
-                    <GroupExpressions>
-                      <GroupExpression>=Fields!No.Value</GroupExpression>
-                    </GroupExpressions>
-                  </Group>
+                  <Group Name="No" />
                   <SortExpressions>
                     <SortExpression>
                       <Value>=Fields!No.Value</Value>
@@ -1955,6 +1951,7 @@
                           <PaddingBottom>2pt</PaddingBottom>
                         </Style>
                       </Textbox>
+                      <rd:Selected>true</rd:Selected>
                     </CellContents>
                   </TablixHeader>
                   <TablixMembers>
@@ -2195,7 +2192,6 @@
                                           <PaddingBottom>2pt</PaddingBottom>
                                         </Style>
                                       </Textbox>
-                                      <rd:Selected>true</rd:Selected>
                                     </CellContents>
                                   </TablixHeader>
                                   <TablixMembers>
@@ -3376,6 +3372,30 @@ End Function
         </Field>
         <Field Name="Net_PayFormat">
           <DataField>Net_PayFormat</DataField>
+        </Field>
+        <Field Name="OtherDeductionsTotal">
+          <DataField>OtherDeductionsTotal</DataField>
+        </Field>
+        <Field Name="OtherDeductionsTotalFormat">
+          <DataField>OtherDeductionsTotalFormat</DataField>
+        </Field>
+        <Field Name="OtherEarningsTotal">
+          <DataField>OtherEarningsTotal</DataField>
+        </Field>
+        <Field Name="OtherEarningsTotalFormat">
+          <DataField>OtherEarningsTotalFormat</DataField>
+        </Field>
+        <Field Name="TotalDeductionsTotal">
+          <DataField>TotalDeductionsTotal</DataField>
+        </Field>
+        <Field Name="TotalDeductionsTotalFormat">
+          <DataField>TotalDeductionsTotalFormat</DataField>
+        </Field>
+        <Field Name="NetPayTotal">
+          <DataField>NetPayTotal</DataField>
+        </Field>
+        <Field Name="NetPayTotalFormat">
+          <DataField>NetPayTotalFormat</DataField>
         </Field>
         <Field Name="Earning_Transaction_Code">
           <DataField>Earning_Transaction_Code</DataField>

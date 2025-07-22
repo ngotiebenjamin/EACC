@@ -94,6 +94,7 @@ report 52203616 "Bank Remmitance"
             end;
             trigger OnPreDataItem()
             begin
+                Setfilter("Type of Employee",'=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
                 SetRange("Pay Period Filter", PayrollPeriod);
                 if BankCode <> '' then
                     SetRange("Bank Code", BankCode);
@@ -165,4 +166,9 @@ report 52203616 "Bank Remmitance"
         BankCode: Code[10];
         BankName: Text[100];
         KBABankCode: Record "Kenya Bank Codes";
+
+        procedure InitPeriod(var Payperiod: Date)
+    begin
+        PayrollPeriod := Payperiod;
+    end;
 }

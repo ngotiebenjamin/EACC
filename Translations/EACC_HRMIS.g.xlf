@@ -18638,6 +18638,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Approval Opened - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 906825949 - Field 773010534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Basic Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Basic Pay - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 906825949 - Field 1778072510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closed</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18667,6 +18672,16 @@
           <source>End Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 906825949 - Field 2314996846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Gross Pay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 906825949 - Field 2174406897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Net Pay</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Net Pay - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 906825949 - Field 187570082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opened By</source>
@@ -18707,6 +18722,11 @@
           <source>New,Pending Approval,Approved</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 906825949 - Field 3129555354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Deductions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Payroll Periods - Field Total Deductions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4264116663 - Field 1522027813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Attachment Basic Pay</source>
@@ -25394,7 +25414,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Portal Functions - NamedType RejectOnlyOpenRequestsErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 380423211 - NamedType 2344539320" size-unit="char" translate="yes" xml:space="preserve">
-          <source>\\keklf-hrm52\cogri\My Reports\</source>
+          <source></source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Portal Reports - NamedType Text0001</note>
         </trans-unit>
@@ -33317,6 +33337,26 @@
           <source>Specifies the value of the Overtime Factor field.</source>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Overtime Matrix - Control Overtime Factor - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 553195962 - Control 773010534 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total basic pay for the payroll period.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Approval Card - Control Basic Pay - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 553195962 - Control 2314996846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total gross pay for the payroll period.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Approval Card - Control Gross Pay - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 553195962 - Control 2174406897 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total net pay for the payroll period.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Approval Card - Control Net Pay - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 553195962 - Control 3129555354 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total deductions for the payroll period.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Payroll Approval Card - Control Total Deductions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 553195962 - Action 803889193 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approve the requested changes.</source>

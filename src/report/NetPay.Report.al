@@ -172,5 +172,10 @@ report 52203525 "Net Pay"
         BranchName: Text;
         BankName: Text;
         IncludeInactiveEmployees: Boolean;
+
+        Procedure InitPeriod(var Payperiod: Date)
+    begin
+        PayrollPeriod := Payperiod;
+    end;
 }
 

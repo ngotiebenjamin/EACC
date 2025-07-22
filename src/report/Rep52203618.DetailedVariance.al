@@ -213,4 +213,9 @@ report 52203618 "Detailed Variance"
         PrevAmount: Decimal;
         PPTransaction: Record "Payroll Period Transaction";
         HideDetails: Boolean;
+
+        procedure InitPeriod(var Payperiod: Date)
+    begin
+        PayrollPeriod := Payperiod;
+    end;
 }

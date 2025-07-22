@@ -4,16 +4,11 @@ codeunit 52203478 "Portal Reports"
     trigger OnRun()
     begin
       //  Message(IanGeneratePayslip('50417', DMY2Date(01, 01, 2024)));
-        // Message(IanGeneratep9('51821', 2021));
-        // IanGenerateLeaveStatementReport('AAS-069');
-        //IanGenerateInduction('IN002');
-        //IanGenerateImprest('IMP-0008');
-        //IanGeneratePayslip('EMP00001');
-        // IanGenerateLeaveStatement('EMP-000016');
+        GeneratearningsDeductionReport(07,2025);
     end;
 
     var
-        Text0001: Label '\\keklf-hrm52\cogri\My Reports\';
+        Text0001: Label '';
         SearchDirectory: Text[250];
 
     //[Scope('Personalization')]
@@ -323,6 +318,87 @@ codeunit 52203478 "Portal Reports"
                 end;
             end;
         end;
+    end;
+
+    procedure GeneratearningsDeductionReport(PeriodMonth: Integer;PeriodYear: Integer)Base64: Text
+    var
+        EarningsDeductions: Report EarningsDeductions;
+        TempBlob: Codeunit "Temp Blob";
+        RecRef: RecordRef;
+        outStreamReport: OutStream;
+        inStreamReport: InStream;
+        PayrollPeriod: Date;
+        Emp: Record Employee;
+    begin
+        PayrollPeriod := DMY2Date(01, PeriodMonth, PeriodYear);
+        EarningsDeductions.InitPeriod(PayrollPeriod);
+        EarningsDeductions.SetTableView(Emp);
+        RecRef.GetTable(Emp);
+        TempBlob.CreateOutStream(outStreamReport);
+        EarningsDeductions.SaveAs('', ReportFormat::Pdf, outStreamReport, RecRef);
+        TempBlob.CreateInStream(inStreamReport);
+        Base64 := Base64Convert.ToBase64(inStreamReport);
+        exit(Base64);
+    end;
+    procedure GetPayrollVarianceReport(PeriodMonth: Integer; PeriodYear: Integer): Text
+    var
+        DetailedVariance: Report "Detailed Variance";
+        TempBlob: Codeunit "Temp Blob";
+        RecRef: RecordRef;
+        outStreamReport: OutStream;
+        inStreamReport: InStream;
+        PayrollPeriod: Date;
+        Emp: Record Employee;
+        Base64: Text;
+    begin
+        PayrollPeriod := DMY2Date(01, PeriodMonth, PeriodYear);
+        DetailedVariance.InitPeriod(PayrollPeriod);
+        TempBlob.CreateOutStream(outStreamReport);
+        DetailedVariance.SaveAs('', ReportFormat::Pdf, outStreamReport);
+        TempBlob.CreateInStream(inStreamReport);
+        Base64 := Base64Convert.ToBase64(inStreamReport);
+        exit(Base64);
+    end;
+    procedure GetPerItemListingReport(PeriodMonth: Integer; PeriodYear: Integer): Text
+    var
+        PerItemListing: Report "Per Item Listing";
+        TempBlob: Codeunit "Temp Blob";
+        RecRef: RecordRef;
+        outStreamReport: OutStream;
+        inStreamReport: InStream;
+        PayrollPeriod: Date;
+        Emp: Record Employee;
+        Base64: Text;
+    begin
+        PayrollPeriod := DMY2Date(01, PeriodMonth, PeriodYear);
+        PerItemListing.InitPeriod(PayrollPeriod);
+        PerItemListing.SetTableView(Emp);
+        RecRef.GetTable(Emp);
+        TempBlob.CreateOutStream(outStreamReport);
+        PerItemListing.SaveAs('', ReportFormat::Pdf, outStreamReport, RecRef);
+        TempBlob.CreateInStream(inStreamReport);
+        Base64 := Base64Convert.ToBase64(inStreamReport);
+        exit(Base64);
+    end;
+    Procedure GetNetPayReport(PeriodMonth: Integer; PeriodYear: Integer): Text
+    var
+        NetPayReport: Report "Net Pay";
+        TempBlob: Codeunit "Temp Blob";
+        RecRef: RecordRef;
+        outStreamReport: OutStream;
+        inStreamReport: InStream;
+        PayrollPeriod: Date;
+        Emp: Record Employee;
+        Base64: Text;
+    begin
+        PayrollPeriod := DMY2Date(01, PeriodMonth, PeriodYear);
+        NetPayReport.InitPeriod(PayrollPeriod);
+        NetPayReport.SetTableView(Emp);
+        TempBlob.CreateOutStream(outStreamReport);
+        NetPayReport.SaveAs('', ReportFormat::Pdf, outStreamReport);
+        TempBlob.CreateInStream(inStreamReport);
+        Base64 := Base64Convert.ToBase64(inStreamReport);
+        exit(Base64);
     end;
 
     procedure IanCreatePathWithVariable(FilePath: Text): Text[250]
