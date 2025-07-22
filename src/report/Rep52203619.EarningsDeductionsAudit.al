@@ -168,17 +168,60 @@ report 52203619 EarningsDeductionsAudit
                 end else begin
                     TotalDeductions := 0;
                 end;
-                OtherEarningsTotal := OtherEarningsTotal + OtherEarnings;
-                OtherDeductionsTotal := OtherDeductionsTotal + OtherDeductions;
-                TotalDeductionsTotal := TotalDeductionsTotal + TotalDeductions;
-                NetPayTotal := NetPayTotal + "Net Pay";
 
             end;
             trigger OnPreDataItem()
             begin
-               
+                OtherEarningsTotal := 0;
+                OtherDeductionsTotal := 0;
+                TotalDeductionsTotal := 0;
+                NetPayTotal := 0;
                 SetRange("Pay Period Filter", PayrollPeriod);
-               // Setfilter("Type of Employee", '=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
+                // Setfilter("Type of Employee", '=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
+                Emp.Reset();
+                Emp.CopyFilters(Employee);
+                Emp.SetRange("Pay Period Filter", PayrollPeriod);
+                if Emp.FindSet() then begin
+                    repeat
+                        Emp.CalcFields("Net Pay");
+                        NetPayTotal += Emp."Net Pay";
+                        PayrollPeriodTransaction1.Reset();
+                        PayrollPeriodTransaction1.SetRange("Payroll Period", PayrollPeriod);
+                        PayrollPeriodTransaction1.SetRange("Transaction Type", PayrollPeriodTransaction1."Transaction Type"::Income);
+                        PayrollPeriodTransaction1.SetRange("Show in Summary", false);
+                        PayrollPeriodTransaction1.SetRange("Employee Code", Emp."No.");
+                        if PayrollPeriodTransaction1.FindSet() then begin
+                            repeat
+                                if PayrollPeriodTransaction1."Transaction Code" <> 'GPAY' then
+                                    if PayrollPeriodTransaction1."Transaction Code" <> 'NPAY' then
+                                        if PayrollTransaction.Get(PayrollPeriodTransaction1."Transaction Code") then
+                                            OtherEarningsTotal += PayrollPeriodTransaction1.Amount;
+                            until PayrollPeriodTransaction1.Next() = 0;
+                        end;
+                        PayrollPeriodTransaction2.Reset();
+                        PayrollPeriodTransaction2.SetRange("Payroll Period", PayrollPeriod);
+                        PayrollPeriodTransaction2.SetRange("Transaction Type", PayrollPeriodTransaction2."Transaction Type"::Deduction);
+                        PayrollPeriodTransaction2.SetRange("Show in Summary", false);
+                        PayrollPeriodTransaction2.SetRange("Employee Code", Emp."No.");
+                        if PayrollPeriodTransaction2.FindSet() then begin
+                            repeat
+                                if PayrollTransaction.Get(PayrollPeriodTransaction2."Transaction Code") then
+                                    OtherDeductionsTotal += PayrollPeriodTransaction2.Amount;
+                            until PayrollPeriodTransaction2.Next() = 0;
+                        end;
+                        PayrollPeriodTransaction3.Reset();
+                        PayrollPeriodTransaction3.SetRange("Payroll Period", PayrollPeriod);
+                        PayrollPeriodTransaction3.SetRange("Employee Code", Emp."No.");
+                        PayrollPeriodTransaction3.SetRange("Transaction Code", 'TOT-DED');
+                        if PayrollPeriodTransaction3.FindSet() then begin
+                            repeat
+                                TotalDeductionsTotal += PayrollPeriodTransaction3.Amount;
+                            until PayrollPeriodTransaction3.Next() = 0;
+                        end;
+                    until Emp.Next() = 0;
+                end;
+                if NetPayTotal = 0 then
+                    CurrReport.Skip();
             end;
         }
     }
@@ -208,10 +251,6 @@ report 52203619 EarningsDeductionsAudit
             UserSetup.Get(UserId);
             FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
         end;
-         OtherEarningsTotal := 0;
-                OtherDeductionsTotal := 0;
-                TotalDeductionsTotal := 0;
-                NetPayTotal := 0;
     end;
     trigger OnInitReport()
         var
@@ -232,6 +271,9 @@ report 52203619 EarningsDeductionsAudit
         UserSetup: Record "User Setup";
         PayrollPeriodTransaction: Record "Payroll Period Transaction";
         PayrollPeriodTransactionB: Record "Payroll Period Transaction";
+        PayrollPeriodTransaction1: Record "Payroll Period Transaction";
+        PayrollPeriodTransaction2: Record "Payroll Period Transaction";
+        PayrollPeriodTransaction3: Record "Payroll Period Transaction";
         PayrollTransaction: Record "Payroll Transaction Code";
         PeriodName: Text;
         PayrollPeriod: Date;
@@ -243,6 +285,7 @@ report 52203619 EarningsDeductionsAudit
         TotalDeductionsTotal: Decimal;
         NetPayTotal: Decimal;
         SNo: Integer;
+        Emp: Record Employee;
 
     procedure InitPeriod(var Payperiod: Date)
     begin
