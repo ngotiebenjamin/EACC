@@ -1518,6 +1518,12 @@ page 52203621 "HR Role Center"
                         Caption = 'Earnings & Deductions';
                         RunObject = report EarningsDeductions;
                     }
+                    action(EarningsDeductionsSummary)
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Earnings & Deductions Summary';
+                        RunObject = report EarningsDeductionsSummary;
+                    }
                     action(EarningsDeductionsAudit)
                     {
                         ApplicationArea = all;
@@ -1728,6 +1734,12 @@ page 52203621 "HR Role Center"
 
                         RunObject = report "Payment Held";
                         
+                    }
+                    action("Fringe Benefit")
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Fringe Benefit';
+                        RunObject = report "Fringe Benefit Tax";
                     }
                     action("Grant payroll Report")
                     {

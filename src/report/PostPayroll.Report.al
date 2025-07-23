@@ -3,6 +3,61 @@ report 52203566 "Post Payroll"
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = all;
     ProcessingOnly = true;
+    dataset
+    {
+        dataitem(Emp; Employee)
+        {
+            RequestFilterFields = "Type of Employee";
+
+            trigger OnPreDataItem()
+            var
+                PayrollVitalSetup: Record "Payroll Vital Setup";
+                GenJnlLine: Record "Gen. Journal Line";
+                ConfirmManagement: Codeunit "Confirm Management";
+                GenJnlTemplate: Record "Gen. Journal Template";
+                PayrollDetails: Record "Payroll Details";
+            begin
+
+                PayrollPeriod := SelectedPeriod;
+                EmpType := Emp.GetFilter("Type of Employee");
+                PayrollVitalSetup.Get();
+                Typeofemployee := Emp."Type of Employee";
+                IDENTIFIER := Format(Date2DMY(PayrollPeriod, 3)) + '-' + Format(Date2DMY(PayrollPeriod, 2));
+                PayrollDetails.RESET();
+                PayrollDetails.SETRANGE(IDENTIFIER, IDENTIFIER);
+                if not PayrollDetails.IsEmpty() then
+                    PayrollDetails.DeleteAll();
+                PostPayroll.InitPayrollHeader(IDENTIFIER, PayrollPeriod);
+                Dim1 := PayrollVitalSetup."Payroll Dimension 1 Code";
+                Dim2 := PayrollVitalSetup."Payroll Dimension 2 Code";
+                PayrollVitalSetup.TestField("Payroll Journal");
+                PayrollVitalSetup.TestField("Payroll Journal Batch");
+                JournalBatch := PayrollVitalSetup."Payroll Journal Batch";
+                JournalTemplate := PayrollVitalSetup."Payroll Journal";
+                IanSoftFactory.IanDeleteGeneralJournalLines(JournalTemplate, JournalBatch);
+                DocNo := FORMAT(PayrollPeriod);
+               // PostPayroll.PostBasicSalary(EmpType, PayrollPeriod, JournalTemplate, JournalBatch, PostingDate, Dim1, Dim2, LineNo, IDENTIFIER);
+                PostPayroll.PostEarnings(EmpType, PayrollPeriod, JournalTemplate, JournalBatch, PostingDate, Dim1, Dim2, LineNo, IDENTIFIER);
+                PostPayroll.PostDeductions(EmpType, PayrollPeriod, JournalTemplate, JournalBatch, PostingDate, Dim1, Dim2, LineNo, IDENTIFIER);
+                PostPayroll.PostNetPay(EmpType, PayrollPeriod, JournalTemplate, JournalBatch, PostingDate, Dim1, Dim2, LineNo, IDENTIFIER);
+                PostPayroll.SendToSage(IDENTIFIER, PayrollPeriod, JournalTemplate, JournalBatch, PostingDate, Dim1, Dim2);
+
+
+                GenJnlLine.RESET();
+                GenJnlLine.SETRANGE("Journal Template Name", JournalTemplate);
+                GenJnlLine.SETRANGE("Journal Batch Name", JournalBatch);
+                if GenJnlLine.FindSet() then begin
+                    if ConfirmManagement.GetResponseOrDefault('Payroll journal for the period ' + format(PayrollPeriod, 0, '<month text> <year4>') + ' has been created. Do you want to open it?', true) then begin
+                        GenJnlTemplate.RESET();
+                        GenJnlTemplate.SETRANGE(Name, JournalTemplate);
+                        GenJnlTemplate.FindFirst();
+                        PostPayroll.RunTemplateJournalPage(GenJnlTemplate, GenJnlLine);
+                    end;
+                end;
+
+            end;
+        }
+    }
 
     requestpage
     {
@@ -20,6 +75,8 @@ report 52203566 "Post Payroll"
                 {
                     ApplicationArea = all;
                 }
+                
+               
             }
         }
 
@@ -31,6 +88,10 @@ report 52203566 "Post Payroll"
     labels
     {
     }
+    trigger OnPostReport()
+    begin
+
+    end;
 
     trigger OnPreReport()
     var
@@ -41,168 +102,11 @@ report 52203566 "Post Payroll"
 
         if PostingDate = 0D then
             Error('You must specify the posting date');
-            PostPayroll.PostPayroll(SelectedPeriod, PostingDate);
-            exit;
+
         JournalTemplate := 'GENERAL';
         JournalBatch := 'PAYROLL';
         IanSoftFactory.IanCreateGeneralJournalBatch(JournalTemplate, JournalBatch);
-        IanSoftFactory.IanDeleteGeneralJournalLines(JournalTemplate, JournalBatch);
 
-
-        GeneralLedgerSetup.Get;
-        //CurrentBudget := GeneralLedgerSetup.CU;
-        LineNo := 1;
-
-        PayrollPeriodTransaction.RESET;
-
-        PayrollPeriodTransaction.SETRANGE("Payroll Period", SelectedPeriod);
-        PayrollPeriodTransaction.SETFILTER("Group Text", '=%1|=%2|=%3|=%4|=%5', 'ALLOWANCE', 'DEDUCTIONS', 'BASIC SALARY', 'STATUTORIES');
-        PayrollPeriodTransaction.SETFILTER("Transaction Code", '<>%1&<>%2&<>%3', 'NPAY', 'TOT-DED', 'CAR BENEFIT');
-        PayrollPeriodTransaction.SETFILTER("Transaction Type", '=%1|=%2', PayrollPeriodTransaction."Transaction Type"::Income, PayrollPeriodTransaction."Transaction Type"::Deduction);
-        IF PayrollPeriodTransaction.FindSet() THEN BEGIN
-            REPEAT
-                IF NOT (PayrollPeriodTransaction."coop parameters" IN [PayrollPeriodTransaction."coop parameters"::loan,
-                                            PayrollPeriodTransaction."coop parameters"::"loan Interest",
-                                            PayrollPeriodTransaction."coop parameters"::shares]) THEN BEGIN
-                    IF PayrollPeriodTransaction.Subledger IN [PayrollPeriodTransaction.Subledger::"G/L Account"] THEN BEGIN
-                        LineNo := LineNo + 1;
-                        IF Employee.GET(PayrollPeriodTransaction."Employee Code") THEN BEGIN
-                            GlobalDim1 := Employee."Global Dimension 1 Code";
-                            GlobalDim2 := Employee."Global Dimension 2 Code";
-
-                            Employee.TESTFIELD("Employee Posting Group");
-                            IF EmployeePostingGroup.GET(Employee."Employee Posting Group") THEN BEGIN
-                                IF PayrollPeriodTransaction."Group Text" IN ['ALLOWANCE', 'BASIC SALARY'] THEN BEGIN
-                                    DebitAccount := EmployeePostingGroup."Salary Account";
-                                    AccountToCredit := EmployeePostingGroup."Net Salary Payable";
-                                END;
-                                IF PayrollPeriodTransaction."Group Text" IN ['DEDUCTIONS', 'STATUTORIES'] THEN BEGIN
-                                    AccountToCredit := PayrollPeriodTransaction."Journal Account Code";
-                                    DebitAccount := EmployeePostingGroup."Net Salary Payable";
-                                END;
-                                IanSoftFactory.FnCreateGnlJournalLineBalanced(JournalTemplate, JournalBatch,FORMAT(SelectedPeriod)
-                                , LineNo, PayrollPeriodTransaction.Subledger,
-                                                                              DebitAccount, PostingDate, 'Payroll Transaction ' + FORMAT(PayrollPeriodTransaction."Transaction Code")
-                                                                              + ' ' + FORMAT(PayrollPeriodTransaction."Employee Code") +
-                                                                              ' for period ' + FORMAT(SelectedPeriod), GenJournalLine."Account Type"::"G/L Account", AccountToCredit,
-                                                                              PayrollPeriodTransaction.Amount, Employee."Global Dimension 1 Code",
-                                                                              Employee."Global Dimension 2 Code", '', GenJournalLine."Applies-to Doc. Type"::" ",
-                                                                              '', 0, CurrentBudget);
-                            END;
-                        END;
-                    END;
-
-                    IF PayrollPeriodTransaction.Subledger IN [PayrollPeriodTransaction.Subledger::Employee] THEN BEGIN
-                        IF RequestHeader.GET(PayrollPeriodTransaction."Imprest No") THEN BEGIN
-                            LineNo := LineNo + 1;
-                            AccountToCredit := PayrollPeriodTransaction."Employee Code";
-                            AccountToCredit := PayrollPeriodTransaction."Journal Account Code";
-                            IanSoftFactory.FnCreateGnlJournalLineBalanced(JournalTemplate, JournalBatch, FORMAT(SelectedPeriod), LineNo, PayrollPeriodTransaction.Subledger,
-                                                                          PayrollPeriodTransaction."Employee Code", PostingDate, 'Payroll Transaction ' + FORMAT(PayrollPeriodTransaction."Transaction Code")
-                                                                          + ' ' + FORMAT(PayrollPeriodTransaction."Employee Code") +
-                                                                          ' for period ' + FORMAT(SelectedPeriod), RequestHeader."Account Type", RequestHeader."Paying Bank",
-                                                                          -PayrollPeriodTransaction.Amount, GlobalDim1,
-                                                                          GlobalDim2, '', GenJournalLine."Applies-to Doc. Type"::" ",
-                                                                          PayrollPeriodTransaction."Imprest No", 0, CurrentBudget);
-                        END;
-                    END;
-                END;
-            UNTIL PayrollPeriodTransaction.NEXT = 0;
-        END;
-
-
-        PayrollEmployerTransaction.RESET;
-        PayrollEmployerTransaction.SETRANGE("Payroll Period", SelectedPeriod);
-        //PayrollEmployerTransaction.SETRANGE("Employee Code",'KCL1244');
-        IF PayrollEmployerTransaction.FINDSET() THEN BEGIN
-            REPEAT
-                LineNo := LineNo + 1;
-                IF Employee.GET(PayrollEmployerTransaction."Employee Code") THEN BEGIN
-                    Employee.TESTFIELD("Employee Posting Group");
-                    IF EmployeePostingGroup.GET(Employee."Employee Posting Group") THEN BEGIN
-                        AccountToCredit := PayrollEmployerTransaction."Account To Credit";
-                        DebitAccount := EmployeePostingGroup."Salary Account";
-                        IanSoftFactory.FnCreateGnlJournalLineBalanced(JournalTemplate, JournalBatch, FORMAT(SelectedPeriod)
-                        , LineNo, GenJournalLine."Account Type"::"G/L Account",
-                                                                      DebitAccount, PostingDate, 'Employer Payroll Transaction ' + FORMAT(PayrollEmployerTransaction."Transaction Code")
-                                                                      + ' ' + FORMAT(PayrollEmployerTransaction."Employee Code") +
-                                                                      ' for period ' + FORMAT(SelectedPeriod), GenJournalLine."Account Type"::"G/L Account", AccountToCredit,
-                                                                      PayrollEmployerTransaction.Amount, Employee."Global Dimension 1 Code",
-                                                                      Employee."Global Dimension 2 Code", '', GenJournalLine."Applies-to Doc. Type"::" ",
-                                                                      '', 0, CurrentBudget);
-                    END;
-                END;
-            UNTIL PayrollEmployerTransaction.NEXT = 0
-        END;
-
-        IF LineNo > 1 THEN BEGIN
-            MESSAGE('%1 Records have been transfered to the journal', LineNo);
-        END;
-
-        IF LineNo = 0 THEN
-            MESSAGE('No records were transfered');
-
-
-
-        //IanSoftFactory.IanPostGeneralJournalLines(JournalTemplate,JournalBatch);
-
-        //     RowNo := 1;
-        //     SerialNo := 0;
-        //     PayrollPeriodTransaction.RESET;
-        //     PayrollPeriodTransaction.SETRANGE("Payroll Period", SelectedPeriod);
-        //     PayrollPeriodTransaction.SETFILTER("coop parameters", '=%1|=%2|=%3',
-        //                                       PayrollPeriodTransaction."coop parameters"::loan,
-        //                                       PayrollPeriodTransaction."coop parameters"::"loan Interest",
-        //                                       PayrollPeriodTransaction."coop parameters"::shares);
-        //     IF PayrollPeriodTransaction.FINDSET THEN BEGIN
-        //         IanSoftFactory.FnMakeExcelHeader();
-        //         REPEAT
-        //             InsertRecord := TRUE;
-        //             AmountToTransferToExcel := 0;
-        //             RowNo := RowNo + 1;
-        //             SerialNo := SerialNo + 1;
-        //             IF PayrollPeriodTransaction."Transaction Code" IN ['0024'] THEN BEGIN
-        //                 FileType := 'UBF';
-        //                 Remarks := 'wCont';
-        //                 AmountToTransferToExcel := PayrollPeriodTransaction.Amount;
-        //             END;
-        //             IF PayrollPeriodTransaction."coop parameters" IN [PayrollPeriodTransaction."coop parameters"::loan] THEN BEGIN
-        //                 FileType := 'LOANS';
-        //                 Remarks := 'sLoan';
-        //                 IF PayrollTransactionCode.GET(PayrollPeriodTransaction."Transaction Code") THEN
-        //                     IF PayrollTransactionCode."Repayment Method" IN [PayrollTransactionCode."Repayment Method"::Amortized] THEN
-        //                         AmountToTransferToExcel := PayrollPeriodTransaction.Amount + IanGetInterestAmount(PayrollPeriodTransaction."Loan Number",
-        //                                                                                                       PayrollPeriodTransaction."Employee Code",
-        //                                                                                                       PayrollPeriodTransaction."Payroll Period", PayrollPeriodTransaction."Transaction Code")
-        //                     ELSE
-        //                         AmountToTransferToExcel := PayrollPeriodTransaction.Amount;
-        //             END;
-        //             IF PayrollPeriodTransaction."coop parameters" IN [PayrollPeriodTransaction."coop parameters"::"loan Interest"] THEN BEGIN
-        //                 FileType := 'LOANS';
-        //                 Remarks := 'sInterest';
-        //                 IF PayrollTransactionCode.GET(PayrollPeriodTransaction."Transaction Code") THEN
-        //                     IF NOT (PayrollTransactionCode."Repayment Method" IN [PayrollTransactionCode."Repayment Method"::Amortized]) THEN
-        //                         AmountToTransferToExcel := PayrollPeriodTransaction.Amount
-        //                     ELSE BEGIN
-        //                         InsertRecord := FALSE;
-        //                         RowNo := RowNo - 1;
-        //                         SerialNo := SerialNo - 1;
-        //                     END;
-        //             END;
-        //             IF (PayrollPeriodTransaction."coop parameters" IN [PayrollPeriodTransaction."coop parameters"::shares]) and
-        //               not (PayrollPeriodTransaction."Transaction Code" IN ['0024']) THEN BEGIN
-        //                 FileType := 'BOSA';
-        //                 Remarks := 'sShare';
-        //                 AmountToTransferToExcel := PayrollPeriodTransaction.Amount;
-        //             END;
-        //             IF InsertRecord THEN
-        //                 IanSoftFactory.FnCreateExcelLines(FileType, FORMAT(SerialNo), PayrollPeriodTransaction."Employee Code",
-        //                                                        AmountToTransferToExcel,
-        //                                                        PayrollPeriodTransaction."Loan Number",
-        //                                                        Remarks, RowNo);
-        //         UNTIL PayrollPeriodTransaction.NEXT = 0;
-        //     END;
-        //     IanSoftFactory.FnOpenExcelFile(FORMAT(SelectedPeriod, 0, '<Month Text>/<Year4>'), 'Payroll Data For ' + FORMAT(SelectedPeriod));
     end;
 
     trigger OnInitReport()
@@ -251,7 +155,9 @@ report 52203566 "Post Payroll"
         DebitAccount: Code[30];
         PostingDate: Date;
         AccountToCredit: Code[30];
+        PostPayroll: Codeunit "Post Payroll";
         CurrentBudget: Code[100];
+        EmpType:Text;
         GeneralLedgerSetup: Record "General Ledger Setup";
         EmployeePostingGroup: Record "Employee Posting Group";
         Employee: Record Employee;
@@ -259,6 +165,7 @@ report 52203566 "Post Payroll"
         PayrollEmployerTransaction: Record "Payroll Employer Transaction";
         GeneralJournal: Page "General Journal";
         PayrollTransactionCode: Record "Payroll Transaction Code";
+        Typeofemployee: Option Permanent,Contract,Secondment,Seconded,Intern,Casual,"Short Term",Board;
         RowNo: Integer;
         SerialNo: Integer;
         FileType: Text;
@@ -271,5 +178,11 @@ report 52203566 "Post Payroll"
         RowNoNetPay: Integer;
         ExcelBuffer: Record 370;
         EmployeePostingGroup1: Record "Employee Posting Group";
+        Dim1: Code[20];
+        Dim2: Code[20];
+        IDENTIFIER: Code[20];
+        PayrollPeriod: Date;
+        DocNo: Text[20];
+
 }
 

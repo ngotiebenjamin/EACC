@@ -36,7 +36,7 @@ report 52203617 "Per Item Listing"
             column(CompanyAddress8; CompanyAddr[8])
             {
             }
-            column(TransactionCode; "Transaction Code")
+            column(TransactionCode; TransactionCode)
             {
             }
             column(TransactionName; "Transaction Name")
@@ -49,6 +49,9 @@ report 52203617 "Per Item Listing"
             {
             }
             column(EmployeeCode; "Employee Code")
+            {
+            }
+            column(ParentName; ParentName)
             {
             }
             column(EmpAmount; "Emp Amount")
@@ -74,16 +77,34 @@ report 52203617 "Per Item Listing"
             }
             trigger OnAfterGetRecord()
             begin
-                TransactionCode := "Transaction Code";
+                
                 if Emp.Get("Employee Code") then begin
                     EmpName := Emp.FullName();
                 end else
                     EmpName := '';
-                IF TransactionCode <> 'BPAY' then
-                if TransactionCode <> 'GPAY' then
-                if TransactionCode <> 'NPAY' then
-                if NOT PayrollTransactionCode.Get("Transaction Code") then
-                CurrReport.Skip();
+                // IF TransactionCode <> 'BPAY' then
+                // if TransactionCode <> 'GPAY' then
+                // if TransactionCode <> 'NPAY' then
+                //  If TransactionCode <> '' then begin
+                if TransactionCode <> '' then begin
+                    PayrollTransactionCode2.Reset();
+                    PayrollTransactionCode2.SetRange("Transaction Code",PayrollPeriodTransaction."Transaction Code");
+                    PayrollTransactionCode2.SetRange("Parent Transaction Code", TransactionCode);
+                    IF PayrollTransactionCode2.FindFirst() then begin
+                        ParentTransaction.Get(PayrollTransactionCode2."Parent Transaction Code");
+                        ParentName := ParentTransaction."Transaction Name";
+                    end else
+                        CurrReport.Skip();
+                end else begin
+                    PayrollTransactionCode2.Reset();
+                    PayrollTransactionCode2.SetRange("Transaction Code",PayrollPeriodTransaction."Transaction Code");
+                    PayrollTransactionCode2.SetRange("Parent Transaction Code", TransactionCode);
+                    IF PayrollTransactionCode2.FindFirst() then begin
+                        ParentTransaction.Get(PayrollTransactionCode2."Parent Transaction Code");
+                        ParentName := ParentTransaction."Transaction Name";
+                    end;   
+                end;
+               // end;
                 
             end;
             trigger OnPreDataItem()
@@ -91,8 +112,7 @@ report 52203617 "Per Item Listing"
                 if PayrollPeriod = 0D then
                     Error('Please Specify the payroll period');
                 SetRange("Payroll Period", PayrollPeriod);
-                If TransactionCode <> '' then
-                    SetRange("Transaction Code", TransactionCode);
+               
                // SetRange("Transaction Type", TransType);
             end;
         }
@@ -120,7 +140,7 @@ report 52203617 "Per Item Listing"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the transaction code for which the report is generated.';
-                    TableRelation = "Payroll Transaction Code";
+                    TableRelation = "Payroll Parent Transaction"."Transaction Code";
                     Caption = 'Transaction Code';
                 }
             }
@@ -149,6 +169,7 @@ report 52203617 "Per Item Listing"
         var
         CompanyInfo: Record "Company Information";
         ResponsibilityCenter: Record "Responsibility Center";
+        ParentTransaction: Record "Payroll Parent Transaction";
         CompanyAddr: array[8] of Text[100];
         FormatAddr: Codeunit "Format Address";
         RespCenter: Record "Responsibility Center";
@@ -157,10 +178,13 @@ report 52203617 "Per Item Listing"
          PeriodName: Text;
         PayrollPeriods: Record "Payroll Periods";
         TransactionCode: Code[20];
+        PayrollTransactionCode2: Record "Payroll Transaction Code";
         Emp: Record Employee;
         EmpName: Text;
         TransType: Enum "Payroll Transaction Type";
         PayrollTransactionCode: Record "Payroll Transaction Code";
+            PayrollTransactionCode1: Record "Payroll Transaction Code";
+            ParentName: Text;
         procedure InitPeriod(var Payperiod: Date)
     begin
         PayrollPeriod := Payperiod;

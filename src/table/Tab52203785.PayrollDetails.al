@@ -1,7 +1,7 @@
 table 52203785 "Payroll Details"
 {
     Caption = 'Payroll Details';
-    DataPerCompany = false;
+   // DataPerCompany = false;
   
     
     fields

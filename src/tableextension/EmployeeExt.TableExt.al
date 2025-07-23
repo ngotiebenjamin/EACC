@@ -1074,7 +1074,7 @@ tableextension 52203427 "Employee Ext" extends Employee
         field(71011; "Bank Code"; Code[10])
         {
 
-            TableRelation = "Kenya Bank Codes";
+            TableRelation = "Kenya Bank Codes"."Bank Code";
 
             trigger OnValidate()
             var
@@ -1395,6 +1395,18 @@ tableextension 52203427 "Employee Ext" extends Employee
             var
             PayrollSalaryCard: Record "Payroll Salary Card";
             begin
+                case Rec."Employee Status" of
+                    Rec."Employee Status"::Active:
+                        Rec."Status" := Rec."Status"::Active;
+                    Rec."Employee Status"::Inactive:
+                        Rec."Status" := Rec."Status"::Inactive;
+                    Rec."Employee Status"::Terminated:
+                        Rec."Status" := Rec."Status"::Terminated;
+                    Rec."Employee Status"::OnLeave:
+                        Rec."Status" := Rec."Status"::Active;
+                    Rec."Employee Status"::New:
+                        Rec."Status" := Rec."Status"::Inactive;
+                end;
                 if Rec."Employee Status" = Rec."Employee Status"::Active then begin
                     if not PayrollSalaryCard.Get("No.") then begin
                         PayrollSalaryCard.Init;
@@ -1519,6 +1531,10 @@ tableextension 52203427 "Employee Ext" extends Employee
         {
             FieldClass = FlowField;
             CalcFormula = lookup("Payroll Salary Card"."Basic Pay" WHERE("Employee Code" = FIELD("No.")));
+        }
+        field(71066;Station;Code[50])
+        {
+           TableRelation =Station; 
         }
            
 

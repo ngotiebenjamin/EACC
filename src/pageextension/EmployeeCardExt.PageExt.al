@@ -272,6 +272,12 @@ pageextension 52203425 "Employee Card Ext" extends "Employee Card"
                     Editable = false;
 
                 }
+                field(Station;Rec.Station)
+                {
+                    Applicationarea = all;
+                    Caption = 'Station';
+            
+                }
                 field("Global Dimension 4 Code"; Rec."Global Dimension 4 Code")
                 {
                     Applicationarea = all;

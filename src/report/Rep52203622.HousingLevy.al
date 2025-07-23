@@ -7,6 +7,7 @@ report 52203622 "Housing Levy"
     {
         dataitem(Employee; Employee)
         {
+            RequestFilterFields = "Type of Employee";
              column(CompanyPicture; CompanyInfo.Picture)
             {
 

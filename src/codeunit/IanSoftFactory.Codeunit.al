@@ -93,7 +93,7 @@ codeunit 52203472 IanSoftFactory
         GenJournalLine.RESET;
         GenJournalLine.SETRANGE("Journal Template Name", JournalTemplate);
         GenJournalLine.SETRANGE("Journal Batch Name", JournalBatch);
-        if GenJournalLine.FINDSET then
+        if not GenJournalLine.IsEmpty() then
             GenJournalLine.DELETEALL;
     end;
 

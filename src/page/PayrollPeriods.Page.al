@@ -140,6 +140,41 @@ page 52203767 "Payroll Periods"
                     PayrollSummary.Run();
                 end;
             }
+            action(EarningsDeductionsSummary)
+            {
+                ApplicationArea = All;
+                Image = Report;
+                Promoted = true;
+                PromotedCategory= Report;
+RunObject = Report EarningsDeductionsSummary;
+                }
+                action("Payroll Variance")
+                {
+                ApplicationArea = All;
+                Image = Report;
+                Promoted = true;
+                PromotedCategory= Report;
+                RunObject = Report "Payroll Variance";
+                }
+                action("Payroll Detailed Variance")
+                {
+                ApplicationArea = All;
+                Image = Report;
+
+                Promoted = true;
+                PromotedCategory= Report;
+                RunObject = Report "Detailed Payroll Variance";
+                }
+                action("Gratuity Contribution")
+                {
+                ApplicationArea = All;
+                Image = Report;
+                Promoted = true;
+                PromotedCategory= Report;
+                RunObject = Report "Gratuity Contribution";
+            }
+            
+
             action("Send Approval Request")
             {
                 Image = SendApprovalRequest;

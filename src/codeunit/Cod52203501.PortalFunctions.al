@@ -128,8 +128,8 @@ var
         ApprovalEntry: Record "Approval Entry";
         Factory: Codeunit IanSoftFactory;
         RequestsToApprove: Page "Requests To Approve";
-        SenderName:Text;
-        ApproverName:Text;
+        SenderName: Text;
+        ApproverName: Text;
 
     begin
         Res := '';
@@ -334,7 +334,7 @@ var
         end;
     end;
 
-    procedure EmployeeCard(EmpNo:Code[20])ResponseMessage: BigText
+    procedure EmployeeCard(EmpNo: Code[20]) ResponseMessage: BigText
     var
         Statistics: array[10] of Decimal;
         AccName: Text[100];

@@ -22108,6 +22108,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Staff on Leave - Field Supervisor No - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2866414926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Station</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Station - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2866414926 - Field 2866414926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Station</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Station - Field Station - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 472355227 - Field 2730530445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee no</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30563,6 +30573,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action EarningsDeductionsAudit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 2583864285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earnings &amp; Deductions Summary</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action EarningsDeductionsSummary - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2066736455 - Action 3239988762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fringe Benefit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HR Role Center - Action Fringe Benefit - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2066736455 - Action 644357069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Detailed Variance</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -35228,6 +35248,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sick Leave Application Card - Action Reject - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3965894043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Stations - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3965894043 - Control 2866414926 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Station field.</source>
+          <note from="Developer" annotates="general" priority="2">%</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Stations - Control Station - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1892648033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Strategic Plan</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -36718,6 +36748,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductionsAudit - Control PayrollPeriod - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2583864285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EarningsDeductions Summary</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductionsSummary - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2583864285 - Control 771882364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the payroll period for which the report is generated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductionsSummary - Control PayrollPeriod - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2583864285 - Control 771882364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report EarningsDeductionsSummary - Control PayrollPeriod - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 114811473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Employee Gender Analysis</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -37868,6 +37913,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Posting Group - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 735251833 - Control 2866414926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 866835530">
+          <source>Station</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Employee Card Ext - Control Station - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2365497659 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 272934828">
           <source>New,Process,Report,Employee,Navigate,Request Approval,Workflow,Attachments</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -38837,6 +38887,11 @@
           <source>Start of Notice</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Start of Notice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1028528413 - Field 2866414926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
+          <source>Station</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Employee Ext - Field Station - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1028528413 - Field 4106206238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1498446062">
           <source>Study Leave Balance</source>

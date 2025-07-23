@@ -83,7 +83,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=UCase(Fields!TransactionName.Value)</Value>
+                                  <Value>=UCase(Fields!ParentName.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontWeight>Bold</FontWeight>
@@ -109,6 +109,7 @@
                           </Style>
                         </Textbox>
                         <ColSpan>4</ColSpan>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell />
@@ -1408,6 +1409,9 @@ End Function
         </Field>
         <Field Name="EmployeeCode">
           <DataField>EmployeeCode</DataField>
+        </Field>
+        <Field Name="ParentName">
+          <DataField>ParentName</DataField>
         </Field>
         <Field Name="EmpAmount">
           <DataField>EmpAmount</DataField>

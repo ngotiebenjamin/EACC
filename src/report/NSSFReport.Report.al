@@ -9,7 +9,7 @@ report 52203529 "NSSF Report"
     {
         dataitem(Employee; Employee)
         {
-            RequestFilterFields = "No.";
+            RequestFilterFields = "Type of Employee";
               column(CompanyPicture; CompanyInfo.Picture)
             {
 

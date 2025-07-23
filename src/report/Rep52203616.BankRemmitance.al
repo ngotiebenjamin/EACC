@@ -7,6 +7,7 @@ report 52203616 "Bank Remmitance"
     {
         dataitem(Employee; Employee)
         {
+            RequestFilterFields = "Type of Employee","Bank Code";
             column(BankCodeFilter;BankCode)
 
             {
@@ -94,10 +95,9 @@ report 52203616 "Bank Remmitance"
             end;
             trigger OnPreDataItem()
             begin
-                Setfilter("Type of Employee",'=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
+                
+               // Setfilter("Type of Employee",'=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
                 SetRange("Pay Period Filter", PayrollPeriod);
-                if BankCode <> '' then
-                    SetRange("Bank Code", BankCode);
             end;
         }
     }
@@ -116,6 +116,7 @@ report 52203616 "Bank Remmitance"
                 }
                 field(BankCode;BankCode)
                 {
+                    Visible  = false;
                     ApplicationArea = All;
                     Caption = 'Bank Code';
                     ToolTip = 'Specifies the bank code for the report.';
