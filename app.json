@@ -1,0 +1,28 @@
+{
+  "id": "ee59951a-9ea1-4870-9dfb-8c258681ff77",
+  "name": "EACC_HRMIS",
+  "publisher": "ITL",
+  "brief": "EACC",
+  "description": "Ethics and Anti-Corruption Commission",
+  "version": "1.0.0.0",
+  "runtime": "13.0",
+  "target": "OnPrem",
+  "application": "24.0.0.0",
+  "platform": "24.0.18037.0",
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true,
+    "applyToDevExtension": false
+  },
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ],
+  "idRanges": [
+    {
+      "from": 52203423,
+      "to": 52204422
+    }
+  ]
+}

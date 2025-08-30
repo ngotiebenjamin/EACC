@@ -1,0 +1,15 @@
+## --- AL gitignore ---
+
+# Binary files
+.alpackages/
+*.json
+*.app
+*.log
+*.md
+# Temp files
+.vs/
+.vscode/
+
+# Others
+~$*
+*~
