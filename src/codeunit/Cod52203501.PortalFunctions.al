@@ -1,7 +1,7 @@
 codeunit 52203501 "Portal Functions"
 {
-    
-var
+
+    var
 
         NoReqToApproveErr: Label 'There is no approval request to approve.';
         DelegateOnlyOpenRequestsErr: Label 'You can only delegate open approval requests.';
@@ -49,12 +49,12 @@ var
                     Hours := TimeSheetDetail.Quantity;
                 NoOfColumns += 1;
                 Clear(JObj);
-                JObj.Add('Column No.',NoOfColumns);
+                JObj.Add('Column No.', NoOfColumns);
                 ColumnRecords[NoOfColumns]."Period Start" := Calendar."Period Start";
-                JObj.Add('Column Date',ColumnRecords[NoOfColumns]."Period Start");
+                JObj.Add('Column Date', ColumnRecords[NoOfColumns]."Period Start");
                 ColumnCaption[NoOfColumns] := TimeSheetMgt.FormatDate(Calendar."Period Start", 1);
-                Jobj.Add('Column Caption',ColumnCaption[NoOfColumns]);
-                JObj.Add('HoursWorked',Hours);
+                Jobj.Add('Column Caption', ColumnCaption[NoOfColumns]);
+                JObj.Add('HoursWorked', Hours);
                 JArr.Add(JObj);
             until Calendar.Next() = 0;
         JArr.WriteTo(Details);
@@ -142,14 +142,14 @@ var
             repeat
                 Clear(JObj);
                 JObj.Add('Entry No.', ApprovalEntry."Entry No.");
-                JObj.Add('Document Type',format(ApprovalEntry."Document Type"));
+                JObj.Add('Document Type', format(ApprovalEntry."Document Type"));
                 JObj.Add('Document No.', ApprovalEntry."Document No.");
                 JObj.Add('Details', ApprovalEntry.RecordDetails);
                 Jobj.Add('Record Id', format(ApprovalEntry."Record ID to Approve"));
-                JObj.Add('Sender Id',GetName(ApprovalEntry."Sender ID"));
+                JObj.Add('Sender Id', GetName(ApprovalEntry."Sender ID"));
                 JObj.Add('Due Date', ApprovalEntry."Due Date");
                 Jobj.Add('Amount', ApprovalEntry.Amount);
-                JObj.Add('Approver Id',GetName(ApprovalEntry."Approver ID"));
+                JObj.Add('Approver Id', GetName(ApprovalEntry."Approver ID"));
                 JObj.Add('Employee No.', EmployeeNo);
                 JArr.Add(JObj);
             until ApprovalEntry.Next() = 0;
@@ -162,10 +162,11 @@ var
         end;
         exit(Res);
     end;
-    local procedure GetName(UserName:Code[50]): Text
+
+    local procedure GetName(UserName: Code[50]): Text
     var
-    UserSetup: Record "User Setup";
-    Emp: Record Employee;
+        UserSetup: Record "User Setup";
+        Emp: Record Employee;
     begin
         UserSetup.Reset();
         UserSetup.SetRange("User ID", UserName);
@@ -293,10 +294,10 @@ var
         ApprovalEntry.SetRange("Table ID", RecordID.TableNo);
         ApprovalEntry.SetRange("Record ID to Approve", RecordID);
         ApprovalEntry.SetRange(Status, ApprovalEntry.Status::Open);
-       if not GuiAllowed then
+        if not GuiAllowed then
             ApprovalEntry.SetRange("Approver ID", "Portal User")
         else
-          ApprovalEntry.SetRange("Approver ID", UserId);
+            ApprovalEntry.SetRange("Approver ID", UserId);
         ApprovalEntry.SetRange("Related to Change", false);
         exit(ApprovalEntry.FindFirst);
     end;
@@ -329,6 +330,8 @@ var
                 exit(AppDocumenType::"Job Requisition");
             PortalDocumentType::"Training Application":
                 exit(AppDocumenType::"Training Application");
+            PortalDocumentType::"Leave Recall":
+                exit(AppDocumenType::"Leave Recall");
             else
                 exit(AppDocumenType::" ");
         end;
@@ -344,7 +347,7 @@ var
         TempResponse: BigText;
         EmployeeRelative: Record "Employee Relative";
         EmployeeQualification: Record "Employee Qualification";
-          ResponseCode: Code[10];
+        ResponseCode: Code[10];
     begin
         Clear(ResponseMessage);
         Clear(TempResponse);
@@ -599,26 +602,27 @@ var
         exit('success*The Leave Plan has been applied successfully');
     end;
 
-    Procedure GetLeavePlans(Calendar: Code[20]; EmpNo: Code[20])Res: Text
+    Procedure GetLeavePlans(Calendar: Code[20]; EmpNo: Code[20]) Res: Text
     var
-    OrganisationMgt: Codeunit "Organisation Management";
+        OrganisationMgt: Codeunit "Organisation Management";
     begin
         exit(OrganisationMgt.GetLeavePlans(Calendar, EmpNo));
     end;
-    Procedure GetLeaveApplications(Calendar: Code[20]; EmpNo: Code[20])Res: Text
+
+    Procedure GetLeaveApplications(Calendar: Code[20]; EmpNo: Code[20]) Res: Text
     var
         OrganisationMgt: Codeunit "Organisation Management";
     begin
         exit(OrganisationMgt.GetLeaveApplications(Calendar, EmpNo));
     end;
 
-      procedure CalculateMonthlyPayment(LoanAmount: Decimal; InterestRate: Decimal; MonthsToPay: Integer)MonthlyPayment: Decimal
+    procedure CalculateMonthlyPayment(LoanAmount: Decimal; InterestRate: Decimal; MonthsToPay: Integer) MonthlyPayment: Decimal
     var
         MonthlyRate: Decimal;
         NumberOfPayments: Integer;
-        
+
     begin
-        MonthlyRate := (InterestRate / 100 )/ 12;
+        MonthlyRate := (InterestRate / 100) / 12;
         NumberOfPayments := MonthsToPay;
 
         if MonthlyRate = 0 then
@@ -630,39 +634,115 @@ var
         exit(MonthlyPayment);
     end;
 
-    procedure UpdateAppraisalComment(AppraisalNo:Code[20];EmpNo:Code[20];Comment:Text[300];goalsettingstatus:Option New,"Supervisor Level","Supervisor Two",Closed,Nullified;mystatus:Option " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified;eystatus:Option " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified):Text
+    procedure UpdateAppraisalComment(AppraisalNo: Code[20]; EmpNo: Code[20]; Comment: Text[300]; goalsettingstatus: Option New,"Supervisor Level","Supervisor Two",Closed,Nullified; mystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified; eystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified): Text
     var
         AppraisalComment: Record "Appraisal Comment";
         AppraisalHeader: Record "Appraisal Header";
         IanSoftFactory: Codeunit IanSoftFactory;
         PortalUser: Code[50];
-        begin
-            AppraisalComment.Init();
-            AppraisalComment."Appraisal No" := AppraisalNo;
-            AppraisalComment.Validate("Employee No", EmpNo);
-            AppraisalComment.Validate(Comments, Comment);
-            AppraisalComment."Appraisal Status" := GetAppraisalStatus(goalsettingstatus, mystatus, eystatus);
-            AppraisalComment.Insert(true);
-        end;
+    begin
+        AppraisalComment.Init();
+        AppraisalComment."Appraisal No" := AppraisalNo;
+        AppraisalComment.Validate("Employee No", EmpNo);
+        AppraisalComment.Validate(Comments, Comment);
+        AppraisalComment."Appraisal Status" := GetAppraisalStatus(goalsettingstatus, mystatus, eystatus);
+        AppraisalComment.Insert(true);
+    end;
 
-        local procedure GetAppraisalStatus(goalsettingstatus: Option New,"Supervisor Level","Supervisor Two",Closed,Nullified; mystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified; eystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified): Text
-        var
-        StatusText:Text;
-        begin
-            StatusText:='';
-            if goalsettingstatus <> goalsettingstatus::Closed then begin
-                StatusText := 'Goal Setting - ' + format(goalsettingstatus);
-                exit(StatusText);
-            end;
-            if mystatus <> mystatus::Closed then begin
-                StatusText += 'Mid year - ' + format(mystatus);
-                exit(StatusText);
-            end;
-            if eystatus <> eystatus::Closed then begin
-                StatusText += 'End year - ' + format(eystatus);
-                exit(StatusText);
-            end;
-            statusText := 'Closed';
+    local procedure GetAppraisalStatus(goalsettingstatus: Option New,"Supervisor Level","Supervisor Two",Closed,Nullified; mystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two",Closed,"Agreement Level",Nullified; eystatus: Option " ","Appraisee Level","Supervisor Level","Supervisor Two","Agreement Level",Closed,Nullified): Text
+    var
+        StatusText: Text;
+    begin
+        StatusText := '';
+        if goalsettingstatus <> goalsettingstatus::Closed then begin
+            StatusText := 'Goal Setting - ' + format(goalsettingstatus);
             exit(StatusText);
         end;
+        if mystatus <> mystatus::Closed then begin
+            StatusText += 'Mid year - ' + format(mystatus);
+            exit(StatusText);
+        end;
+        if eystatus <> eystatus::Closed then begin
+            StatusText += 'End year - ' + format(eystatus);
+            exit(StatusText);
+        end;
+        statusText := 'Closed';
+        exit(StatusText);
+    end;
+
+    procedure UploadPortalDocument(DocID: code[100]; FilePath: text; DocType: text): Text
+    var
+        RecID: RecordId;
+        FileName: Text;
+        TempFile: File;
+        RecRef: RecordRef;
+        RecLink: Record "Record Link";
+        LineNo: Integer;
+        DocName: Text;
+        UploadFile: Text[250];
+        LeaveApplication: Record "Leave Application";
+        TrainingNeeds: Record "Training Need";
+        TrainingApplication: Record "Training Application";
+    begin
+        FilePath := FilePath;
+        RecLink.Reset();
+        if RecLink.FindLast() then
+            LineNo := RecLink."Link ID" + 1
+        else
+            LineNo := 1;
+        Commit();
+
+        //Leave Application
+        if (DocType = 'Leave') then begin
+            LeaveApplication.Reset();
+            LeaveApplication.SetRange("Application No", DocID);
+            if LeaveApplication.FindFirst() then
+                RecID := LeaveApplication.RecordId;
+        end;
+
+        //Training Needs
+        if (DocType = 'Training') then begin
+            TrainingNeeds.Reset();
+            TrainingNeeds.SetRange("Document No", DocID);
+            if TrainingNeeds.FindFirst() then
+                RecID := TrainingNeeds.RecordId;
+        end;
+
+        //Training Application
+        if (DocType = 'Training_Applications') then begin
+            TrainingApplication.Reset();
+            TrainingApplication.SetRange("Application No", DocID);
+            if TrainingApplication.FindFirst() then
+                RecID := TrainingApplication.RecordId;
+        end;
+
+
+        RecLink.Init();
+        RecLink."Link ID" := LineNo;
+        RecLink."Record ID" := RecID;
+        RecLink.URL1 := FilePath;// + '/' + FileName
+        RecLink.Description := FilePath;
+        RecLink.Type := RecLink.Type::Link;
+        RecLink.Created := CurrentDateTime;
+        RecLink.Company := CompanyName;
+        RecLink."User ID" := UserId;
+        RecLink.Insert();
+
+        exit(FileName);
+        FilePath := '';
+    end;
+
+    procedure GetDepartmentHead(Department: Code[20]; DepartmentCode: Code[20]; EmployeeNo: Code[20]): Boolean
+    var
+        DimensionValue: Record "Dimension Value";
+        IsHOD: Boolean;
+    begin
+        IsHOD := false;
+        if DimensionValue.Get('DEPARTMENT', DepartmentCode) then begin
+            DimensionValue.TestField("Headed By");
+            if EmployeeNo = DimensionValue."Headed By" then
+                IsHOD := true;
+        end;
+        exit(IsHOD);
+    end;
 }

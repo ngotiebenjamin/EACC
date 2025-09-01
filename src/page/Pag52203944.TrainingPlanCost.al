@@ -1,4 +1,4 @@
-page 52203944 "Training Plan Cost"
+page 52203943 "Training Plan Cost"
 {
     ApplicationArea = All;
     Caption = 'Training Plan Cost';

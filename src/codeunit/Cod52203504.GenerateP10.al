@@ -4,24 +4,25 @@ codeunit 52203504 "Generate P10"
     begin
 
     end;
+
     var
-    PayrollPeriod: Date;
+        PayrollPeriod: Date;
         CreateExcellFile: Codeunit "Create P10 Excell File";
         PayrollPeriodTransaction: Record "Payroll Period Transaction";
         PayrollEmployerTransaction: Record "Payroll Employer Transaction";
         ExcelBuf: Record "Excel Buffer" temporary;
-         CompanyInformation: Record "Company Information";
-         RowNo: Integer;
+        CompanyInformation: Record "Company Information";
+        RowNo: Integer;
         ColNo: Integer;
         LineNo: Integer;
         MaxRowNo: Integer;
         P10AllowanceType: Enum "P10 Transaction Type";
 
-        Procedure CreateP10(PayPeriod: Date)
-        var
+    Procedure CreateP10(PayPeriod: Date)
+    var
         ExcelFileName: Text[250];
-            PeriodName: Text[250];
-        begin
+        PeriodName: Text[250];
+    begin
         PeriodName := Format(PayPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayPeriod, 3));
         ExcelFileName := StrSubstNo('P10 Report %1', PeriodName);
         CreateBasicInfoSheet(PayPeriod);
@@ -41,11 +42,11 @@ codeunit 52203504 "Generate P10"
 
     end;
 
-        local Procedure CreateBasicInfoSheet(PayPeriod: Date)
-        var
+    local Procedure CreateBasicInfoSheet(PayPeriod: Date)
+    var
         EndMonth: Date;
-        begin
-        EndMonth := CalcDate('CM',PayPeriod);
+    begin
+        EndMonth := CalcDate('CM', PayPeriod);
         RowNo := 0;
         ColNo := 0;
         MaxRowNo := 0;
@@ -54,7 +55,7 @@ codeunit 52203504 "Generate P10"
         ExcelBuf.DeleteAll();
         ExcelBuf.AddColumn('Kenya Revenue Authority', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('PAYE Monthly Return', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-     
+
         ExcelBuf.NewRow();
         ExcelBuf.AddColumn('Section A: Return Information', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.NewRow();
@@ -73,112 +74,112 @@ codeunit 52203504 "Generate P10"
         ExcelBuf.AddColumn('Return Period To*', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn(Format(EndMonth), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         CreateExcelSheet('A_Basic_Info', true);
-        end;
+    end;
 
-        local Procedure CreateEmployeeDetailsSheet(PayPeriod: Date)
-        var
+    local Procedure CreateEmployeeDetailsSheet(PayPeriod: Date)
+    var
         EndMonth: Date;
         PayrollPeriodTransaction: Record "Payroll Period Transaction";
         Emp: Record Employee;
         PayrollSalary: Record "Payroll Salary Card";
         CellType: Option Number,Text,Date,Time;
-            CarBenefit: Decimal;
-            OtherNonCashBenefit: Decimal;
-            TotalNonCashBenefits: Decimal;
-            K: Decimal;
-            M: Decimal;
+        CarBenefit: Decimal;
+        OtherNonCashBenefit: Decimal;
+        TotalNonCashBenefits: Decimal;
+        K: Decimal;
+        M: Decimal;
     begin
-         EndMonth := CalcDate('CM',PayPeriod);
-         ExcelBuf.NewRow();
-         ExcelBuf.NewRow();
-         ExcelBuf.NewRow();
-         ExcelBuf.AddColumn('PIN of Employee',false,'',true,false,false,'', CellType::Text);
-         ExcelBuf.AddColumn('Name of Employee',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Resident Status',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Type of Employee',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Basic Salary',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Housing Allowance',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Transport Allowance',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Leave Pay',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Over Time Allowance',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn(StrSubstNo('Director''s Fee'),false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Lump Sum Payment if Any',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Other Allowance',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Total Cash Pay (A)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Value of Car Benefit ("Value of Car Benefit" from D_Computation_Of_Car_Benefit)(B)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Other Non Cash Benefits (C)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Total Non Cash Benefits (D)=(C + E)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Value of Meals (E)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Type of Housing',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Rent of House/Market Value',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Computed Rent of House (F)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Rent Recovered From Employee (G)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Net Value of Housing (Ksh) (H)= (F-G)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Total Gross Pay (Ksh) (I) =(A + D + E + H + B)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Social Health Insurance Fund (J)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Actual Pension Contribution (K)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Post Retirement Medical Fund (L)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Mortgage Interest (M)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Affordable Housing Levy (N)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Amount of Benefit (O) = (K + M)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Taxable Pay (Kshs) (P) = (I - J  - L  - N - O)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Tax Payable (Kshs) (Q) = (P)* Slab Rate',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Monthly Personal Relief (Ksh) (R)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('Amount of Insurance Relief (Total of "Amount of Insurance Relief" from E_Computation_Of_Insurance_Relief) (S)',false,'',true,false,false,'', CellType::Text);
-            ExcelBuf.AddColumn('PAYE Tax(Ksh)(T) = (Q - R - S-N)',false,'',true,false,false,'', CellType::Text);
+        EndMonth := CalcDate('CM', PayPeriod);
+        ExcelBuf.NewRow();
+        ExcelBuf.NewRow();
+        ExcelBuf.NewRow();
+        ExcelBuf.AddColumn('PIN of Employee', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Name of Employee', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Resident Status', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Type of Employee', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Basic Salary', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Housing Allowance', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Transport Allowance', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Leave Pay', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Over Time Allowance', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn(StrSubstNo('Director''s Fee'), false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Lump Sum Payment if Any', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Other Allowance', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Total Cash Pay (A)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Value of Car Benefit ("Value of Car Benefit" from D_Computation_Of_Car_Benefit)(B)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Other Non Cash Benefits (C)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Total Non Cash Benefits (D)=(C + E)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Value of Meals (E)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Type of Housing', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Rent of House/Market Value', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Computed Rent of House (F)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Rent Recovered From Employee (G)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Net Value of Housing (Ksh) (H)= (F-G)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Total Gross Pay (Ksh) (I) =(A + D + E + H + B)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Social Health Insurance Fund (J)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Actual Pension Contribution (K)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Post Retirement Medical Fund (L)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Mortgage Interest (M)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Affordable Housing Levy (N)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Amount of Benefit (O) = (K + M)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Taxable Pay (Kshs) (P) = (I - J  - L  - N - O)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Tax Payable (Kshs) (Q) = (P)* Slab Rate', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Monthly Personal Relief (Ksh) (R)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('Amount of Insurance Relief (Total of "Amount of Insurance Relief" from E_Computation_Of_Insurance_Relief) (S)', false, '', true, false, false, '', CellType::Text);
+        ExcelBuf.AddColumn('PAYE Tax(Ksh)(T) = (Q - R - S-N)', false, '', true, false, false, '', CellType::Text);
         ExcelBuf.AddColumn('Self Assessed PAYE Tax (Ksh)', false, '', true, false, false, '', CellType::Text);
-            Emp.Reset();
-            Emp.SetRange("Pay Period Filter",PayPeriod);
-            if Emp.FindSet() then begin
-                repeat
-                    Emp.CalcFields("Net Pay", "Basic Pay", "Gross Pay", "Taxable Pay");
-                    if Emp."Net Pay" <> 0 then begin
-                        K := 0;
-                        M := 0;
-                        ExcelBuf.NewRow();
-                        ExcelBuf.AddColumn(Emp."KRA Number", false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                        ExcelBuf.AddColumn(Emp.FullName(), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                        ExcelBuf.AddColumn('Resident', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                        ExcelBuf.AddColumn(Format(GetTypeofEmployee(Emp."Type of Employee")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                        ExcelBuf.AddColumn(Format(Emp."Basic Pay"), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::House)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::Transport)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::Leave)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Over Time")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Directors Fee")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Lump Sum Payment")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Other Allowance")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        CarBenefit := 0;
-                        OtherNonCashBenefit := 0;
-                        CarBenefit := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Car Benefit");
-                        OtherNonCashBenefit := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Non-Cash Benefit");
-                        TotalNonCashBenefits := CarBenefit + OtherNonCashBenefit;
-                        ExcelBuf.AddColumn(Format(Emp."Gross Pay" - TotalNonCashBenefits), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(CarBenefit), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(OtherNonCashBenefit), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(CarBenefit + OtherNonCashBenefit), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                        ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(Emp."Gross Pay"), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Health Insurance")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        K := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Pension Contribution");
-                        ExcelBuf.AddColumn(K, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Post Retirement Medical Scheme")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        M := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Mortgage Interest");
-                        ExcelBuf.AddColumn(M, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Housing Levy")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(K + M, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(Emp."Taxable Pay"), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Tax Charged")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Personal Relief")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Insurance Relief")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::PAYE)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                        ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::PAYE)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
-                    end;
+        Emp.Reset();
+        Emp.SetRange("Pay Period Filter", PayPeriod);
+        if Emp.FindSet() then begin
+            repeat
+                Emp.CalcFields("Net Pay", "Basic Pay", "Gross Pay", "Taxable Pay");
+                if Emp."Net Pay" <> 0 then begin
+                    K := 0;
+                    M := 0;
+                    ExcelBuf.NewRow();
+                    ExcelBuf.AddColumn(Emp."KRA Number", false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                    ExcelBuf.AddColumn(Emp.FullName(), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                    ExcelBuf.AddColumn('Resident', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                    ExcelBuf.AddColumn(Format(GetTypeofEmployee(Emp."Type of Employee")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                    ExcelBuf.AddColumn(Format(Emp."Basic Pay"), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::House)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::Transport)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::Leave)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Over Time")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Directors Fee")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Lump Sum Payment")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Other Allowance")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    CarBenefit := 0;
+                    OtherNonCashBenefit := 0;
+                    CarBenefit := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Car Benefit");
+                    OtherNonCashBenefit := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Non-Cash Benefit");
+                    TotalNonCashBenefits := CarBenefit + OtherNonCashBenefit;
+                    ExcelBuf.AddColumn(Format(Emp."Gross Pay" - TotalNonCashBenefits), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(CarBenefit), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(OtherNonCashBenefit), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(CarBenefit + OtherNonCashBenefit), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                    ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(Emp."Gross Pay"), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Health Insurance")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    K := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Pension Contribution");
+                    ExcelBuf.AddColumn(K, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Post Retirement Medical Scheme")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    M := GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Mortgage Interest");
+                    ExcelBuf.AddColumn(M, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Housing Levy")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(K + M, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(Emp."Taxable Pay"), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Tax Charged")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Personal Relief")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Insurance Relief")), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::PAYE)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                    ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::PAYE)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                end;
             until Emp.Next() = 0;
         end;
         CreateExcelSheet('B_Employee_Details', false);
@@ -311,7 +312,7 @@ codeunit 52203504 "Generate P10"
         ExcelBuf.AddColumn('CC Rating', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('Type of Car Cost', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('Cost of Hiring/Leasing (Ksh)', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-        ExcelBuf.AddColumn('Cost of Owned Car(Ksh)', false, '', true, false, false, '', ExcelBuf."Cell Type"::Date);
+        ExcelBuf.AddColumn('Cost of Owned Car(Ksh)', false, '', true, false, false, '', ExcelBuf."Cell Type"::Number);
         ExcelBuf.AddColumn('Value of Car Benefit (Ksh)', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
 
         PayrollPeriodTransaction.Reset();
@@ -408,29 +409,29 @@ codeunit 52203504 "Generate P10"
         ExcelBuf.AddColumn('PAYE Deducted on Revised Income (Ksh) D', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('PAYE Paid in Lump Sum Payment Due Year (Ksh)/Lumpsum Payment Due Month (Ksh) (E)', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('Amount of PAYE tax Payable (Ksh) (F) = (D - E)', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-        /*PayrollPeriodTransaction.Reset();
+        PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
         PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::"Lump Sum Payment");
         if PayrollPeriodTransaction.FindSet() then begin
             repeat
-            A := 0;
-            B := 0;
-            GratuityPaye := 0;
-            PayrollTransactionCode.Reset();
-            PayrollTransactionCode.SetRange("Special Transactions",PayrollTransactionCode."Special Transactions"::"PAYE on Gratuity");
-            if PayrollTransactionCode.FindSet() then begin
-                repeat
-                PayrollPeriodTransactionb.Reset();
-                PayrollPeriodTransactionb.SetRange("Payroll Period", PayPeriod);
-                PayrollPeriodTransactionb.SetRange("Employee Code", PayrollPeriodTransaction."Employee Code");
-                PayrollPeriodTransactionb.SetRange("Transaction Code", PayrollTransactionCode."Transaction Code");
-                if PayrollPeriodTransactionb.FindSet() then begin
+                A := 0;
+                B := 0;
+                GratuityPaye := 0;
+                PayrollTransactionCode.Reset();
+                PayrollTransactionCode.SetRange("Special Transactions", PayrollTransactionCode."Special Transactions"::"PAYE on Gratuity");
+                if PayrollTransactionCode.FindSet() then begin
                     repeat
-                        GratuityPaye += PayrollPeriodTransactionb.Amount;
-                    until PayrollPeriodTransactionb.Next() = 0;
+                        PayrollPeriodTransactionb.Reset();
+                        PayrollPeriodTransactionb.SetRange("Payroll Period", PayPeriod);
+                        PayrollPeriodTransactionb.SetRange("Employee Code", PayrollPeriodTransaction."Employee Code");
+                        PayrollPeriodTransactionb.SetRange("Transaction Code", PayrollTransactionCode."Transaction Code");
+                        if PayrollPeriodTransactionb.FindSet() then begin
+                            repeat
+                                GratuityPaye += PayrollPeriodTransactionb.Amount;
+                            until PayrollPeriodTransactionb.Next() = 0;
+                        end;
+                    until PayrollTransactionCode.Next() = 0;
                 end;
-                until PayrollTransactionCode.Next() = 0;
-            end;
                 Emp.Get(PayrollPeriodTransaction."Employee Code");
                 ExcelBuf.NewRow();
                 ExcelBuf.AddColumn(Emp."KRA Number", false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
@@ -440,15 +441,15 @@ codeunit 52203504 "Generate P10"
                 ExcelBuf.AddColumn(Format(Date2DMY(Today, 3)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
                 ExcelBuf.AddColumn(Format(Date2DMY(Today, 3)), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
                 A := PayrollPeriodTransaction.Amount;
-                ExcelBuf.AddColumn(A, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                ExcelBuf.AddColumn(A, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
                 B := 0;
-                ExcelBuf.AddColumn(B, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(A+B, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(GratuityPaye, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(GratuityPaye, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                ExcelBuf.AddColumn(B, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(A + B, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(GratuityPaye, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(GratuityPaye, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
             until PayrollPeriodTransaction.Next() = 0;
-        end;*/
+        end;
         CreateExcelSheet('F_Lump_Sum_Payment', false);
     end;
 
@@ -457,7 +458,7 @@ codeunit 52203504 "Generate P10"
         EndMonth: Date;
         PayrollPeriodTransaction: Record "Payroll Period Transaction";
         Emp: Record Employee;
-        begin
+    begin
         EndMonth := CalcDate('CM', PayPeriod);
         ExcelBuf.NewRow();
         ExcelBuf.AddColumn('PIN of Employee', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
@@ -504,13 +505,13 @@ codeunit 52203504 "Generate P10"
         Emp.SetRange(Disabled, false);
         if Emp.FindSet() then begin
             repeat
-              if Emp."Net Pay" <> 0 then begin
+                if Emp."Net Pay" <> 0 then begin
                     Emp.CalcFields("Gross Pay", "Net Pay", "Basic Pay", "Taxable Pay");
                     ExcelBuf.NewRow();
                     ExcelBuf.AddColumn(Emp."KRA Number", false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn(Emp.FullName(), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn('', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-                    ExcelBuf.AddColumn(Format(Date2DMY(Payperiod,3)), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
+                    ExcelBuf.AddColumn(Format(Date2DMY(Payperiod, 3)), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn('Resident', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn(Format(GetTypeofEmployee(Emp."Type of Employee")), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn(Format(Emp."Basic Pay"), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
@@ -647,7 +648,7 @@ codeunit 52203504 "Generate P10"
                     ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::"Insurance Relief")), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::PAYE)), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
                     ExcelBuf.AddColumn(Format(GetP10Allowance(PayPeriod, Emp."No.", P10AllowanceType::PAYE)), false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-              end;
+                end;
             until Emp.Next() = 0;
         end;
         CreateExcelSheet('G_Arrears_Dtls_DE', false);
@@ -743,7 +744,7 @@ codeunit 52203504 "Generate P10"
         MarketRate := PayrollVitalSetup."Loan Market Rate";
         PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
-        PayrollPeriodTransaction.SetRange("P10 Allowance Type", PayrollPeriodTransaction."P10 Allowance Type"::House);
+        PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::"Fringe Benefit");
         if PayrollPeriodTransaction.FindSet() then begin
             repeat
                 FringeBenefit := 0;
@@ -755,16 +756,16 @@ codeunit 52203504 "Generate P10"
                 ExcelBuf.AddColumn(Emp."KRA Number", false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
                 ExcelBuf.AddColumn(Emp.FullName(), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
                 ExcelBuf.AddColumn(Emp."Bank Account No.", false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                ExcelBuf.AddColumn(Format(0), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
                 Bal := FringeBenefit / 0.04;
-                ExcelBuf.AddColumn(Bal, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(4, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                ExcelBuf.AddColumn(Bal, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(4, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
                 InterestOnLoan := Bal * 0.04;
-                ExcelBuf.AddColumn(Format(InterestOnLoan), false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(MarketRate, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn((MarketRate / 100) * Bal, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(FringeBenefit, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-                ExcelBuf.AddColumn(0.3 * FringeBenefit, false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                ExcelBuf.AddColumn(Format(InterestOnLoan), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(MarketRate, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn((MarketRate / 100) * Bal, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(FringeBenefit, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+                ExcelBuf.AddColumn(0.3 * FringeBenefit, false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
             until PayrollPeriodTransaction.Next() = 0;
         end;
         CreateExcelSheet('J_FBT_Dtls', false);
@@ -790,17 +791,17 @@ codeunit 52203504 "Generate P10"
 
         // Add rows for advance payment data
         ExcelBuf.NewRow();
-        // PayrollPeriodTransaction.Reset();
-        // PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
-        // PayrollPeriodTransaction.SetRange("P10 Allowance Type", PayrollPeriodTransaction."P10 Allowance Type"::PAYE);
-        // if PayrollPeriodTransaction.FindSet() then begin
-        //     repeat
-        //         ExcelBuf.NewRow();
-        //         ExcelBuf.AddColumn('', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-        //         ExcelBuf.AddColumn('', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
-        //         ExcelBuf.AddColumn(Format(PayrollPeriodTransaction.Amount), false, '', true, false, false, '', ExcelBuf."Cell Type"::Number);
-        //     until PayrollPeriodTransaction.Next() = 0;
-        // end;
+        PayrollPeriodTransaction.Reset();
+        PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
+        PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::PAYE);
+        if PayrollPeriodTransaction.FindSet() then begin
+            repeat
+                ExcelBuf.NewRow();
+                ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
+                ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Date);
+                ExcelBuf.AddColumn(Format(PayrollPeriodTransaction.Amount), false, '', false, false, false, '', ExcelBuf."Cell Type"::Number);
+            until PayrollPeriodTransaction.Next() = 0;
+        end;
 
         // Add total row for Section K1
         ExcelBuf.NewRow();
@@ -822,7 +823,7 @@ codeunit 52203504 "Generate P10"
         TotalPAYE := 0;
         PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
-        PayrollPeriodTransaction.SetRange("P10 Allowance Type", PayrollPeriodTransaction."P10 Allowance Type"::PAYE);
+        PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::PAYE);
         if PayrollPeriodTransaction.FindSet() then begin
             PayrollPeriodTransaction.CalcSums(Amount);
             TotalPAYE := PayrollPeriodTransaction.Amount;
@@ -873,7 +874,7 @@ codeunit 52203504 "Generate P10"
         // Add employee data for housing levy
         PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
-        PayrollPeriodTransaction.SetRange("P10 Allowance Type", PayrollPeriodTransaction."P10 Allowance Type"::"Housing Levy");
+        PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::"Housing Levy");
         if PayrollPeriodTransaction.FindSet() then begin
             repeat
                 Emp.Reset();
@@ -1191,7 +1192,7 @@ codeunit 52203504 "Generate P10"
         TotalFringeBenefitTax := 0;
         PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
-        PayrollPeriodTransaction.SetRange("P10 Allowance Type", PayrollPeriodTransaction."P10 Allowance Type"::"Fringe Benefit");
+        PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::"Fringe Benefit");
         if PayrollPeriodTransaction.FindSet() then begin
             repeat
                 TotalFringeBenefitTax += PayrollPeriodTransaction.Amount;
@@ -1208,7 +1209,7 @@ codeunit 52203504 "Generate P10"
         TotalHousingLevy := 0;
         PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
-        PayrollPeriodTransaction.SetRange("P10 Allowance Type", PayrollPeriodTransaction."P10 Allowance Type"::"Housing Levy");
+        PayrollPeriodTransaction.SetRange("P10 Allowance Type", P10AllowanceType::"Housing Levy");
         if PayrollPeriodTransaction.FindSet() then begin
             repeat
                 ContributingMembersHousingLevy += 1;
@@ -1217,11 +1218,12 @@ codeunit 52203504 "Generate P10"
         end;
         exit(TotalHousingLevy);
     end;
+
     Local Procedure GetP10Allowance(Payperiod: Date; EmpNo: Code[20]; AllowanceType: Enum "P10 Transaction Type") AllowanceAmount: Decimal;
-        var
+    var
         PayrollTransactionCode: Record "Payroll Transaction Code";
         PayrollPeriodTransactionb: Record "Payroll Period Transaction";
-        begin
+    begin
         AllowanceAmount := 0;
 
         PayrollPeriodTransactionb.Reset();
@@ -1334,12 +1336,13 @@ codeunit 52203504 "Generate P10"
 
         CreateExcelSheet('Return_Information', true);
     end;
-    local Procedure GratuityExists(PayPeriod: Date):Boolean
+
+    local Procedure GratuityExists(PayPeriod: Date): Boolean
     var
-    PayrollTransactionCode: Record "Payroll Transaction Code";
-    PayrollPeriodTransaction: Record "Payroll Period Transaction";
-    GratuityCode: Code[20];
-    GratuityPayeCode: Code[20];
+        PayrollTransactionCode: Record "Payroll Transaction Code";
+        PayrollPeriodTransaction: Record "Payroll Period Transaction";
+        GratuityCode: Code[20];
+        GratuityPayeCode: Code[20];
     begin
         PayrollTransactionCode.Reset();
         PayrollTransactionCode.SetRange("Special Transactions", PayrollTransactionCode."Special Transactions"::Gratuity);
@@ -1347,13 +1350,13 @@ codeunit 52203504 "Generate P10"
             GratuityCode := PayrollTransactionCode."Transaction Code"
         else
             GratuityCode := '';
-            if GratuityCode = '' then
+        if GratuityCode = '' then
             exit(false);
         PayrollPeriodTransaction.Reset();
         PayrollPeriodTransaction.SetRange("Payroll Period", PayPeriod);
         PayrollPeriodTransaction.SetRange("Transaction Code", GratuityCode);
         if PayrollPeriodTransaction.FindSet() then
-        exit(true);
+            exit(true);
         exit(false);
     end;
 
@@ -1379,7 +1382,7 @@ codeunit 52203504 "Generate P10"
         TaxablePay: Decimal;
         MonthlyPersonalRelief: Decimal;
         InsuranceRelief: Decimal;
-        TaxCharged:Decimal;
+        TaxCharged: Decimal;
         PAYETax: Decimal;
     begin
         ExcelBuf.NewRow();
@@ -1423,7 +1426,7 @@ codeunit 52203504 "Generate P10"
             repeat
                 Emp.CalcFields("Net Pay");
                 if Emp."Net Pay" <> 0 then begin
-                    CalculateSimplifiedEmployeeValues(Emp."No.", PayPeriod, TotalCashPay, CarBenefitValue, MealsValue, NonCashBenefits, TypeOfHousing, HousingBenefit, OtherBenefits, TotalGrossPay, SHIF, NSSFContribution, OtherPensionContribution, PostRetirementMedical, MortgageInterest, AffordableHousingLevy, TaxablePay, MonthlyPersonalRelief, InsuranceRelief,TaxCharged, PAYETax);
+                    CalculateSimplifiedEmployeeValues(Emp."No.", PayPeriod, TotalCashPay, CarBenefitValue, MealsValue, NonCashBenefits, TypeOfHousing, HousingBenefit, OtherBenefits, TotalGrossPay, SHIF, NSSFContribution, OtherPensionContribution, PostRetirementMedical, MortgageInterest, AffordableHousingLevy, TaxablePay, MonthlyPersonalRelief, InsuranceRelief, TaxCharged, PAYETax);
 
                     ExcelBuf.NewRow();
                     ExcelBuf.AddColumn(Emp."KRA Number", false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
@@ -1463,7 +1466,7 @@ codeunit 52203504 "Generate P10"
         CreateExcelSheet('B_Employee_Dtls_Simplified', false);
     end;
 
-    local procedure CalculateSimplifiedEmployeeValues(EmployeeNo: Code[20]; PayPeriod: Date; var TotalCashPay: Decimal; var CarBenefitValue: Decimal; var MealsValue: Decimal; var NonCashBenefits: Decimal; var TypeOfHousing: Text[50]; var HousingBenefit: Decimal; var OtherBenefits: Decimal; var TotalGrossPay: Decimal; var SHIF: Decimal; var NSSFContribution: Decimal; var OtherPensionContribution: Decimal; var PostRetirementMedical: Decimal; var MortgageInterest: Decimal; var AffordableHousingLevy: Decimal; var TaxablePay: Decimal; var MonthlyPersonalRelief: Decimal; var InsuranceRelief: Decimal;var TaxCharged:Decimal; var PAYETax: Decimal)
+    local procedure CalculateSimplifiedEmployeeValues(EmployeeNo: Code[20]; PayPeriod: Date; var TotalCashPay: Decimal; var CarBenefitValue: Decimal; var MealsValue: Decimal; var NonCashBenefits: Decimal; var TypeOfHousing: Text[50]; var HousingBenefit: Decimal; var OtherBenefits: Decimal; var TotalGrossPay: Decimal; var SHIF: Decimal; var NSSFContribution: Decimal; var OtherPensionContribution: Decimal; var PostRetirementMedical: Decimal; var MortgageInterest: Decimal; var AffordableHousingLevy: Decimal; var TaxablePay: Decimal; var MonthlyPersonalRelief: Decimal; var InsuranceRelief: Decimal; var TaxCharged: Decimal; var PAYETax: Decimal)
     var
         PayrollPeriodTransaction: Record "Payroll Period Transaction";
         Emp: Record Employee;
@@ -1490,11 +1493,9 @@ codeunit 52203504 "Generate P10"
         OtherNonCashBenefit := 0;
 
         if Emp.Get(EmployeeNo) then begin
-            Emp.SetRange("Pay Period Filter", PayPeriod);
             Emp.CalcFields("Net Pay", "Gross Pay", "Taxable Pay", "Basic Pay");
 
             BasicPay := Emp."Basic Pay";
-            TotalGrossPay := Emp."Gross Pay";
 
             Allowances := GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::House);
             Allowances += GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::Transport);
@@ -1521,8 +1522,14 @@ codeunit 52203504 "Generate P10"
             InsuranceRelief := GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::"Insurance Relief");
             TaxCharged := GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::"Tax Charged");
             PAYETax := GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::PAYE);
-            TotalCashPay := Emp."Gross Pay" - (CarBenefitValue+ MealsValue + NonCashBenefits + HousingBenefit);
+            // TotalCashPay := Emp."Gross Pay" - (CarBenefitValue + MealsValue + NonCashBenefits + HousingBenefit);
+            TotalCashPay := GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::"Gross Pay");
+            TotalGrossPay := GetP10Allowance(PayPeriod, EmployeeNo, P10AllowanceType::"Gross Pay");
 
+            if OtherPensionContribution = 0 then begin
+                OtherPensionContribution := NSSFContribution;
+                NSSFContribution := 0;
+            end;
         end;
     end;
 
@@ -1538,10 +1545,10 @@ codeunit 52203504 "Generate P10"
         TotalPayable: Decimal;
         CompanyInfo: Record "Company Information";
         Emp: Record Employee;
-        ContributingMembersHousingLevy:Integer;
+        ContributingMembersHousingLevy: Integer;
     begin
         TotalEmployees := 0;
-         Emp.Reset();
+        Emp.Reset();
         Emp.SetRange("Pay Period Filter", PayPeriod);
         if Emp.FindSet() then begin
             repeat
@@ -1550,13 +1557,13 @@ codeunit 52203504 "Generate P10"
                     TotalEmployees += 1;
             until Emp.Next() = 0;
         end;
-        TotalPAYETax := GetTotalPAYEFromSection(PayPeriod, false); 
-        TotalLumpSumPAYE := GetTotalLumpSumPAYE(PayPeriod); 
-        TotalFringeBenefitTax := GetTotalFringeBenefitTax(PayPeriod); 
+        TotalPAYETax := GetTotalPAYEFromSection(PayPeriod, false);
+        TotalLumpSumPAYE := GetTotalLumpSumPAYE(PayPeriod);
+        TotalFringeBenefitTax := GetTotalFringeBenefitTax(PayPeriod);
         TotalHousingLevy := GetTotalHousingLevy(PayPeriod, ContributingMembersHousingLevy);
-        TotalNITALevy := TotalEmployees * 50; 
+        TotalNITALevy := TotalEmployees * 50;
         CompanyInfo.Get();
-        
+
         ExcelBuf.NewRow();
         ExcelBuf.AddColumn('Section E : Calculation of Tax Due', false, '', true, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
@@ -1585,7 +1592,7 @@ codeunit 52203504 "Generate P10"
         ExcelBuf.NewRow();
         ExcelBuf.AddColumn('5', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
         ExcelBuf.AddColumn('PAYE Tax deducted from the Employee(s) Without PIN', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
-        ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text); 
+        ExcelBuf.AddColumn('', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
         TotalTaxPayable := TotalPAYETax + TotalLumpSumPAYE + TotalFringeBenefitTax;
         ExcelBuf.NewRow();
         ExcelBuf.AddColumn('6', false, '', false, false, false, '', ExcelBuf."Cell Type"::Text);
@@ -1653,7 +1660,7 @@ codeunit 52203504 "Generate P10"
                 Emp.CalcFields("Net Pay");
                 if Emp."Net Pay" <> 0 then begin
                     // Calculate values for this employee
-                    CalculateSimplifiedEmployeeValues(Emp."No.", PayPeriod, TotalCashPay, CarBenefitValue, MealsValue, NonCashBenefits, TypeOfHousing, HousingBenefit, OtherBenefits, EmpTotalGrossPay, EmpSHIF, EmpNSSF, EmpOtherPension, PostRetirementMedical, MortgageInterest, EmpAffordableHousing, EmpTaxablePay, EmpPersonalRelief, EmpInsuranceRelief,EmpTaxCharged, EmpPAYETax);
+                    CalculateSimplifiedEmployeeValues(Emp."No.", PayPeriod, TotalCashPay, CarBenefitValue, MealsValue, NonCashBenefits, TypeOfHousing, HousingBenefit, OtherBenefits, EmpTotalGrossPay, EmpSHIF, EmpNSSF, EmpOtherPension, PostRetirementMedical, MortgageInterest, EmpAffordableHousing, EmpTaxablePay, EmpPersonalRelief, EmpInsuranceRelief, EmpTaxCharged, EmpPAYETax);
 
                     // Add to totals
                     TotalGrossPay += EmpTotalGrossPay;

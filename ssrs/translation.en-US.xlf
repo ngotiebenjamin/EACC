@@ -462884,12 +462884,12 @@
           <note from="Developer" annotates="general" priority="2">, Comment='%1 = User Name'</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Notification Email - NamedType Line1Lbl</note>
         </trans-unit>
-        <trans-unit id="Report 625709163 - NamedType 1289907146" size-unit="char" translate="yes" xml:space="preserve">
+        <!-- <-- <trans-unit id="Report 625709163 - NamedType 1289907146" size-unit="char" translate="yes" xml:space="preserve">
           <source>You are registered to receive notifications related to %1.</source>
           <target>You are registered to receive notifications related to %1.</target>
           <note from="Developer" annotates="general" priority="2">, Comment='%1 = Company Name'</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Notification Email - NamedType Line2Lbl</note>
-        </trans-unit>
+        </trans-unit> --> -->
         <trans-unit id="Report 625709163 - NamedType 1805266921" size-unit="char" translate="yes" xml:space="preserve">
           <source>This is a message to notify you that:</source>
           <target>This is a message to notify you that:</target>

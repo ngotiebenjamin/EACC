@@ -3,7 +3,8 @@ codeunit 52203495 "Leave Calendar"
     trigger OnRun()
     begin
     end;
-   Procedure BaseCalendarRemoveNonWorkingDays("Start Date": Date; "No. of Days": Decimal; "Includes Holidays": Boolean; "Includes Saturday": Boolean; "Includes Sunday": Boolean) "End Date": Date
+
+    Procedure BaseCalendarRemoveNonWorkingDays("Start Date": Date; "No. of Days": Decimal; "Includes Holidays": Boolean; "Includes Saturday": Boolean; "Includes Sunday": Boolean) "End Date": Date
     var
         HumanResSetup: Record "Human Resources Setup";
         Weekend: Decimal;
@@ -23,40 +24,89 @@ codeunit 52203495 "Leave Calendar"
                 "No. of Days" := "No. of Days" + 1;
             DaysCount := DaysCount + 1;
         end;
-        
-        ToDate := "Start Date" + ("No. of Days"-1);
-    
-        
+
+        ToDate := "Start Date" + ("No. of Days" - 1);
+
+
         exit(ToDate);
     end;
-    procedure SubtractDates(StartDate:Date;EndDate:Date; IncludesNonWorkingDays:Boolean): Decimal
+
+    procedure SubtractDates(StartDate: Date; EndDate: Date; IncludesNonWorkingDays: Boolean): Decimal
     var
         NoOfDays: Decimal;
         CurrentDate: Date;
     begin
         NoOfDays := 0;
-        if  IncludesNonWorkingDays then begin
-         NoOfDays := EndDate - StartDate + 1;
+        if IncludesNonWorkingDays then begin
+            NoOfDays := EndDate - StartDate + 1;
             exit(NoOfDays);
         end;
         CurrentDate := StartDate;
         while CurrentDate <= EndDate do begin
-            if not IsNonWorkingDay(CurrentDate, false,false,false) then
+            if not IsNonWorkingDay(CurrentDate, false, false, false) then
                 NoOfDays := NoOfDays + 1;
             CurrentDate := CurrentDate + 1;
         end;
         exit(NoOfDays);
     end;
-   Procedure CheckIfEndDateIsNonWorking("End Date": Date)EndDate: Date
+
+    procedure CountWorkingDaysLeaveRecall(StartDate: Date; EndDate: Date): Decimal
     var
-    NoOfDays: Decimal;
+        RecallDays: Decimal;
+        NonWorking: Decimal;
+        CurrentDate: Date;
+        LeaveCalendar: Record "Leave Calendar";
+        LeaveCalendarLines: Record "Leave Calendar Lines";
+    begin
+        // Validate dates
+        if (StartDate = 0D) or (EndDate = 0D) then
+            exit;
+        if EndDate < StartDate then
+            Error('End Date cannot be before Start Date.');
+
+        // Initialize variables
+        RecallDays := 0;
+        NonWorking := 0;
+        CurrentDate := StartDate;
+        Message(Format(CurrentDate));
+        Message(Format(EndDate));
+        // Find the current leave calendar
+        LeaveCalendar.SetRange("Current Leave Calendar", true);
+        if not LeaveCalendar.FindFirst() then
+            Error('No current leave calendar found.');
+
+        // Loop through each date in the range
+        while CurrentDate <= EndDate do begin
+            LeaveCalendar.Reset();
+            LeaveCalendar.SetRange("Current Leave Calendar", true);
+            IF LeaveCalendar.FindFirst() then begin
+                LeaveCalendarLines.Reset();
+                LeaveCalendarLines.SetRange(Code, LeaveCalendar."Calendar Code");
+                LeaveCalendarLines.SetRange("Date", CurrentDate);
+                if LeaveCalendarLines.FindFirst() then begin
+                    if not LeaveCalendarLines."Non Working" then
+                        RecallDays := RecallDays + 1;
+                    if LeaveCalendarLines."Non Working" then
+                        NonWorking := NonWorking + 1;
+                end; //else
+                     //RecallDays += 1; // Assume working day if not in calendar
+                CurrentDate := CalcDate('<+1D>', CurrentDate);
+            end;
+        end;
+        Message('Number of Working Days are %1 while Non-Working Days are %2', RecallDays, NonWorking);
+        exit(RecallDays);
+    end;
+
+    Procedure CheckIfEndDateIsNonWorking("End Date": Date) EndDate: Date
+    var
+        NoOfDays: Decimal;
     begin
         NoOfDays := 0;
         while IsNonWorkingDay("End Date", false, false, false) do begin
-                NoOfDays := NoOfDays + 1;
-                "End Date" := "End Date" + 1;
+            NoOfDays := NoOfDays + 1;
+            "End Date" := "End Date" + 1;
         end;
-        EndDate :="End Date";
+        EndDate := "End Date";
         exit(EndDate);
     end;
 
@@ -73,9 +123,9 @@ codeunit 52203495 "Leave Calendar"
         CalendarMgmt.SetSource(CompanyInformation, CustomizedCalendarChange);
         IsNonworking := CalendarMgmt.IsNonworkingDay(DateToCheck, CustomizedCalendarChange);
         if IsNonworking then begin
-            if (not "Includes Saturday") and (GetDay(DateToCheck)=6) then
+            if (not "Includes Saturday") and (GetDay(DateToCheck) = 6) then
                 exit(true);
-            if (not "Includes Sunday") and (GetDay(DateToCheck)=7) then
+            if (not "Includes Sunday") and (GetDay(DateToCheck) = 7) then
                 exit(true);
             if (not "Includes Holidays") then// and (TempCustomizedCalEntry."Recurring System" = TempCustomizedCalEntry."Recurring System"::"Annual Recurring") then
                 exit(true);
@@ -84,15 +134,16 @@ codeunit 52203495 "Leave Calendar"
     end;
 
 
-    procedure GetDay(DateToCheck:Date)Day:Integer
+    procedure GetDay(DateToCheck: Date) Day: Integer
     var
-    DateTable: Record Date;
+        DateTable: Record Date;
     begin
         DateTable.SetRange("Period Type", DateTable."Period Type"::Date);
-            DateTable.SetRange("Period Start", DateToCheck);
-            if DateTable.FindFirst() then
-                Day := DateTable."Period No.";
+        DateTable.SetRange("Period Start", DateToCheck);
+        if DateTable.FindFirst() then
+            Day := DateTable."Period No.";
     end;
+
     procedure CreateAndSend(var LeaveApplication: Record "Leave Application")
     var
         TempEmailItem: Record "Email Item" temporary;
@@ -105,8 +156,9 @@ codeunit 52203495 "Leave Calendar"
             TempEmailItem.Send(true, Enum::"Email Scenario"::Default);
         end;
     end;
-     var
-     procedure CreateRequest(var TempEmailItem: Record "Email Item" temporary; LeaveApplication: Record "Leave Application"): Boolean
+
+    var
+    procedure CreateRequest(var TempEmailItem: Record "Email Item" temporary; LeaveApplication: Record "Leave Application"): Boolean
     var
         Email: Text[80];
     begin
@@ -118,6 +170,7 @@ codeunit 52203495 "Leave Calendar"
             exit(true);
         end;
     end;
+
     local procedure GetHREmail(): Text[80]
     var
         HRSetup: Record "Human Resources Setup";
@@ -281,7 +334,7 @@ codeunit 52203495 "Leave Calendar"
         Evaluate(EndTime, '17:00');
         EndDateTime := Format(CreateDateTime(LeaveApplication."End Date", EndTime), 0, DateTimeFormatTxt);
     end;
- 
+
 
     var
         Employee: Record Employee;

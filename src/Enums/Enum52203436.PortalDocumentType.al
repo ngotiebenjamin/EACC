@@ -47,4 +47,8 @@ enum 52203436 "Portal Document Type"
         Caption ='Interviewing Committee';
 
     }
+    value(11;"Leave Recall")
+    {
+        Caption = 'Leave Recall';
+    }
 }

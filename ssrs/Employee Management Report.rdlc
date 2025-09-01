@@ -2182,11 +2182,20 @@ End Function
         <Field Name="CompanyPostCode">
           <DataField>CompanyPostCode</DataField>
         </Field>
-        <Field Name="Division">
-          <DataField>Division</DataField>
+        <Field Name="Directorate_Name">
+          <DataField>Directorate_Name</DataField>
         </Field>
         <Field Name="Department">
           <DataField>Department</DataField>
+        </Field>
+        <Field Name="Department_Name">
+          <DataField>Department_Name</DataField>
+        </Field>
+        <Field Name="Division">
+          <DataField>Division</DataField>
+        </Field>
+        <Field Name="Division_Name">
+          <DataField>Division_Name</DataField>
         </Field>
         <Field Name="Section">
           <DataField>Section</DataField>

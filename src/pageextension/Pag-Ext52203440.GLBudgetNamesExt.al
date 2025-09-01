@@ -1,6 +1,7 @@
 pageextension 52203440 "G/L Budget Names Ext" extends "G/L Budget Names"
 {
-    layout{
+    layout
+    {
         addafter(Description)
         {
             field("Start Date"; Rec."Start Date")

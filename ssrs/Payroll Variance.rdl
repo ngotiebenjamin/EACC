@@ -2126,6 +2126,36 @@ End Function
         <Field Name="CompanyAddress8">
           <DataField>CompanyAddress8</DataField>
         </Field>
+        <Field Name="Employee_Code">
+          <DataField>Employee_Code</DataField>
+        </Field>
+        <Field Name="Line_Amount">
+          <DataField>Line_Amount</DataField>
+        </Field>
+        <Field Name="Line_AmountFormat">
+          <DataField>Line_AmountFormat</DataField>
+        </Field>
+        <Field Name="EMployeeNames">
+          <DataField>EMployeeNames</DataField>
+        </Field>
+        <Field Name="PrevLineAmount">
+          <DataField>PrevLineAmount</DataField>
+        </Field>
+        <Field Name="PrevLineAmountFormat">
+          <DataField>PrevLineAmountFormat</DataField>
+        </Field>
+        <Field Name="CurrLineAmount">
+          <DataField>CurrLineAmount</DataField>
+        </Field>
+        <Field Name="CurrLineAmountFormat">
+          <DataField>CurrLineAmountFormat</DataField>
+        </Field>
+        <Field Name="LineVariance">
+          <DataField>LineVariance</DataField>
+        </Field>
+        <Field Name="LineVarianceFormat">
+          <DataField>LineVarianceFormat</DataField>
+        </Field>
       </Fields>
       <Query>
         <DataSourceName>DataSource</DataSourceName>

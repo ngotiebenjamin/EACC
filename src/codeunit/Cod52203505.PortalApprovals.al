@@ -12,6 +12,5 @@ codeunit 52203505 "Portal Approvals"
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         begin
             PortalUser := Factory.GetUserId(EmployeeNo);
-            
         end;
 }

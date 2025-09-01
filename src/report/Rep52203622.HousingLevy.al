@@ -8,7 +8,7 @@ report 52203622 "Housing Levy"
         dataitem(Employee; Employee)
         {
             RequestFilterFields = "Type of Employee";
-             column(CompanyPicture; CompanyInfo.Picture)
+            column(CompanyPicture; CompanyInfo.Picture)
             {
 
             }
@@ -36,9 +36,17 @@ report 52203622 "Housing Levy"
             column(CompanyAddress8; CompanyAddr[8])
             {
             }
-           
+
             column(No; "No.")
             {
+            }
+            column(FullName; FullName)
+            {
+            }
+
+            column(PeriodName; PeriodName)
+            {
+
             }
             column(NSSFNumber; "NSSF Number")
             {
@@ -58,7 +66,7 @@ report 52203622 "Housing Levy"
             column(NetPay; "Net Pay")
             {
             }
-            column(HousingLevyEMployee;HousingLevyEMployee)
+            column(HousingLevyEMployee; HousingLevyEMployee)
             {
             }
             column(HousingLevyEmployer; HousingLevyEmployer)
@@ -70,7 +78,7 @@ report 52203622 "Housing Levy"
                 PayrollPeriodTransaction.Reset();
                 PayrollPeriodTransaction.SetRange("Payroll Period", PayrollPeriod);
                 PayrollPeriodTransaction.SetRange("Employee Code", "No.");
-                PayrollPeriodTransaction.SetRange("Transaction Code",'SS144');
+                PayrollPeriodTransaction.SetRange("Transaction Code", 'SS144');
                 if PayrollPeriodTransaction.FindFirst() then begin
                     HousingLevyEMployee := PayrollPeriodTransaction.Amount;
                 end else
@@ -83,15 +91,18 @@ report 52203622 "Housing Levy"
                     HousingLevyEmployer := PayrollEmployerTransaction.Amount;
                 end else
                     HousingLevyEmployer := 0;
+                if HousingLevyEMployee + HousingLevyEmployer = 0 then
+                    CurrReport.Skip();
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange("Pay Period Filter", PayrollPeriod);
-                SetRange("Type of Employee", Employee."Type of Employee"::Permanent);
+                // SetRange("Type of Employee", Employee."Type of Employee"::Permanent);
             end;
         }
     }
-   requestpage
+    requestpage
     {
 
         layout
@@ -102,14 +113,14 @@ report 52203622 "Housing Levy"
                 {
                     Caption = 'Payroll Period';
                     TableRelation = "Payroll Periods";
-                    ApplicationArea =All;
+                    ApplicationArea = All;
                 }
-              
+
             }
         }
     }
 
-   
+
 
     trigger OnPreReport()
     begin
@@ -132,6 +143,7 @@ report 52203622 "Housing Levy"
         if PayrollPeriods.FindFirst() then
             PayrollPeriod := PayrollPeriods."Start Date";
     end;
+
     var
         CompanyInfo: Record "Company Information";
         ResponsibilityCenter: Record "Responsibility Center";

@@ -7,7 +7,7 @@ report 52203621 "Pension Contribution"
     {
         dataitem(Employee; Employee)
         {
-             column(CompanyPicture; CompanyInfo.Picture)
+            column(CompanyPicture; CompanyInfo.Picture)
             {
 
             }
@@ -38,6 +38,14 @@ report 52203621 "Pension Contribution"
             column(No; "No.")
             {
             }
+            column(FullName; FullName)
+            {
+            }
+
+            column(PeriodName; PeriodName)
+            {
+
+            }
             column(NSSFNumber; "NSSF Number")
             {
             }
@@ -56,7 +64,7 @@ report 52203621 "Pension Contribution"
             column(NetPay; "Net Pay")
             {
             }
-            column(PensionEMployee;PensionEMployee)
+            column(PensionEMployee; PensionEMployee)
             {
             }
             column(PensionEmployer; PensionEmployer)
@@ -68,7 +76,7 @@ report 52203621 "Pension Contribution"
                 PayrollPeriodTransaction.Reset();
                 PayrollPeriodTransaction.SetRange("Payroll Period", PayrollPeriod);
                 PayrollPeriodTransaction.SetRange("Employee Code", "No.");
-                PayrollPeriodTransaction.SetRange("Transaction Code",'SS085');
+                PayrollPeriodTransaction.SetRange("Transaction Code", 'SS085');
                 if PayrollPeriodTransaction.FindFirst() then begin
                     PensionEMployee := PayrollPeriodTransaction.Amount;
                 end else
@@ -81,7 +89,10 @@ report 52203621 "Pension Contribution"
                     PensionEmployer := PayrollEmployerTransaction.Amount;
                 end else
                     PensionEmployer := 0;
+                if PensionEMployee + PensionEmployer = 0 then
+                    CurrReport.Skip();
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange("Pay Period Filter", PayrollPeriod);
@@ -89,7 +100,7 @@ report 52203621 "Pension Contribution"
             end;
         }
     }
-   requestpage
+    requestpage
     {
 
         layout
@@ -100,14 +111,14 @@ report 52203621 "Pension Contribution"
                 {
                     Caption = 'Payroll Period';
                     TableRelation = "Payroll Periods";
-                    ApplicationArea =All;
+                    ApplicationArea = All;
                 }
-              
+
             }
         }
     }
 
-   
+
 
     trigger OnPreReport()
     begin
@@ -130,6 +141,7 @@ report 52203621 "Pension Contribution"
         if PayrollPeriods.FindFirst() then
             PayrollPeriod := PayrollPeriods."Start Date";
     end;
+
     var
         CompanyInfo: Record "Company Information";
         ResponsibilityCenter: Record "Responsibility Center";

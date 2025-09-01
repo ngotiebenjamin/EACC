@@ -1,10 +1,10 @@
-page 52203980 "Req Requirement Specifications"
+page 52203981 "Req Requirement Specifications"
 {
     ApplicationArea = All;
     Caption = 'Req Requirement Specifications';
     PageType = List;
     SourceTable = "Requisition Req Specification";
-    
+
     layout
     {
         area(content)
@@ -28,9 +28,9 @@ page 52203980 "Req Requirement Specifications"
                     //Visible = false;
                     Applicationarea = all;
                 }
-                field(Nature;Rec.Nature)
+                field(Nature; Rec.Nature)
                 {
-                     Applicationarea = all;
+                    Applicationarea = all;
                 }
                 field("Level/Examiner"; Rec."Level/Examiner")
                 {
@@ -39,10 +39,10 @@ page 52203980 "Req Requirement Specifications"
                 field("Education Level"; Rec."Education Level")
                 {
                     Applicationarea = all;
-                    Visible =false;
-                    
+                    Visible = false;
+
                 }
-                field("Qualification Sector";Rec."Qualification Sector")
+                field("Qualification Sector"; Rec."Qualification Sector")
                 {
                     Applicationarea = all;
                     Visible = (Rec.Nature = Rec.Nature::Academic);
@@ -50,14 +50,14 @@ page 52203980 "Req Requirement Specifications"
                 }
                 field("Level/Examiner Description"; Rec."Level/Examiner Description")
                 {
-                    
+
                     Caption = 'Qualification';
                     Applicationarea = all;
-                    Visible =false;
+                    Visible = false;
                     // Visible = (Rec.Nature = Rec.Nature::Academic);
                     // Enabled = (Rec.Nature = Rec.Nature::Academic);
                 }
-                field(Mandatory;Rec.Mandatory)
+                field(Mandatory; Rec.Mandatory)
                 {
                     Applicationarea = all;
                 }

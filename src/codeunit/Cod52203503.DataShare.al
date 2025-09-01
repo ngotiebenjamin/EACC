@@ -105,8 +105,8 @@ codeunit 52203503 "Data Share"
             PayrollEmployeeTransactionb.SetRange("Period Month", PeriodMonth);
             PayrollEmployeeTransactionb.SetRange("Period Year", PeriodYear);
             if PayrollEmployeeTransactionb.FindFirst() then begin
-                PayrollEmployeeTransactionb.Validate("Amount", GetValueAtCellAsNo(RowNo, 4));
-                PayrollEmployeeTransactionb.Validate(Balance, GetValueAtCellAsNo(RowNo, 5));
+                PayrollEmployeeTransactionb.Validate("Amount", GetValueAtCellAsNo(RowNo, 5));
+                PayrollEmployeeTransactionb.Validate(Balance, GetValueAtCellAsNo(RowNo, 6));
                 PayrollEmployeeTransactionb.Modify(true);
             end else begin
                 PayrollEmployeeTransactionb.Init();
@@ -114,11 +114,11 @@ codeunit 52203503 "Data Share"
                 PayrollEmployeeTransactionb.Validate("Employee Code", empCode);
                 PayrollEmployeeTransactionb.Validate("Period Month", PeriodMonth);
                 PayrollEmployeeTransactionb.Validate("Period Year", PeriodYear);
-                PayrollEmployeeTransactionb.Validate("Payroll Period",DMY2Date(01, PeriodMonth, PeriodYear));
-                PayrollEmployeeTransactionb.Validate("Amount", GetValueAtCellAsNo(RowNo, 4));
-                PayrollEmployeeTransactionb.Validate(Balance, GetValueAtCellAsNo(RowNo, 5));
+                PayrollEmployeeTransactionb.Validate("Payroll Period", DMY2Date(01, PeriodMonth, PeriodYear));
+                PayrollEmployeeTransactionb.Validate("Amount", GetValueAtCellAsNo(RowNo, 5));
+                PayrollEmployeeTransactionb.Validate(Balance, GetValueAtCellAsNo(RowNo, 6));
                 PayrollEmployeeTransactionb.Insert(true);
-            end;            
+            end;
         end;
         Message(ExcelImportSucess);
     end;
@@ -132,6 +132,7 @@ codeunit 52203503 "Data Share"
         else
             exit('');
     end;
+
     local procedure GetValueAtCellAsNo(RowNo: Integer; ColNo: Integer): Decimal
     var
         TempDecimal: Decimal;
@@ -145,6 +146,7 @@ codeunit 52203503 "Data Share"
         else
             exit(0);
     end;
+
     local procedure GetValueAtCellAsDate(RowNo: Integer; ColNo: Integer): Date
     var
         TempDate: Date;

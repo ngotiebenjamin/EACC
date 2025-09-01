@@ -8,11 +8,11 @@ report 52203626 "Allowance Payment Schedule"
     PreviewMode = PrintLayout;
     dataset
     {
-        dataitem("Request Header";"Request Header")
+        dataitem("Request Header"; "Request Header")
         {
             DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
-             column(CompanyPicture; CompanyInfo.Picture)
+            column(CompanyPicture; CompanyInfo.Picture)
             {
 
             }
@@ -40,77 +40,109 @@ report 52203626 "Allowance Payment Schedule"
             column(CompanyAddress8; CompanyAddr[8])
             {
             }
-             column(PeriodName; PeriodName)
+            column(PeriodName; PeriodName)
             {
-              
+
             }
-            column(No_;"No.")
+            column(No_; "No.")
             {
-          
+
             }
-            column(Purpose;Purpose)
-            {
-            }
-            column(PayrollPeriod;"Payroll Period")
-            {
-               
-            }
-        
-        dataitem(CasualPayrollEntries; "Casual Payroll Entries")
-        {
-            DataItemLink = "Request No." = field("No.");
-            DataItemTableView = sorting("Request No.", "Employee No.", "Group Order", "Sub group Order");
-            DataItemLinkReference = "Request Header";
-            
-            column(EmployeeNo; "Employee No.")
+            column(Purpose; Purpose)
             {
             }
-            column(EmployeeName; "Employee Name")
+            column(PayrollPeriod; "Payroll Period")
             {
+
             }
-            column(GroupOrder; "Group Order")
+
+            dataitem(CasualPayrollEntries; "Casual Payroll Entries")
             {
-            }
-            column(GroupText; "Group Text")
-            {
-            }
-           
-            column(RequestNo; "Request No.")
-            {
-            }
-            column(SubgroupOrder; "Sub group Order")
-            {
-            }
-            column(Amount; Amount)
-            {
-            }
-            column(TransactionCode; "Transaction Code")
-            {
-            }
-            column(TransactionName; "Transaction Name")
-            {
-            }
-            column(NoDaysWorked;NoDaysWorked)
-            {
-                
-            }
-            trigger OnAfterGetRecord()
-            var
+                DataItemLink = "Request No." = field("No.");
+                DataItemTableView = sorting("Request No.", "Employee No.", "Group Order", "Sub group Order");
+                DataItemLinkReference = "Request Header";
+
+                column(EmployeeNo; "Employee No.")
+                {
+                }
+                column(EmployeeName; "Employee Name")
+                {
+                }
+                column(GroupOrder; "Group Order")
+                {
+                }
+                column(GroupText; "Group Text")
+                {
+                }
+
+                column(RequestNo; "Request No.")
+                {
+                }
+                column(SubgroupOrder; "Sub group Order")
+                {
+                }
+                column(Amount; ActualAmount)
+                {
+                }
+                column(TransactionCode; "Transaction Code")
+                {
+                }
+                column(TransactionName; "Transaction Name")
+                {
+                }
+                column(NoDaysWorked; NoDaysWorked)
+                {
+
+                }
+                column(KRAPIN; KRAPIN)
+                {
+                }
+                column(NationalID; NationalID)
+                {
+                }
+                column(AccountNo; AccountNo)
+                {
+                }
+                column(BankBranch; BankBranch)
+                {
+                }
+                trigger OnAfterGetRecord()
+                var
                 begin
+                    Clear(ActualAmount);
+                    Clear(KRAPIN);
+                    Clear(NationalID);
+                    Clear(BankBranch);
+                    Clear(AccountNo);
+                    EmployeeRec.Reset();
+                    if EmployeeRec.Get("Employee No.") then begin
+                        EmployeeRec.CalcFields("Bank Name");
+                        KRAPIN := EmployeeRec."KRA Number";
+                        NationalID := EmployeeRec."National ID";
+                        AccountNo := EmployeeRec."Bank Account No.";
+                        BankBranch := EmployeeRec."Bank Name" + ',' + EmployeeRec."Branch Name";
+                    end;
                     NoDaysWorked := 0;
                     RequestLines.Reset();
                     RequestLines.SetCurrentKey("No Days");
-                    RequestLines.SetAscending("No Days",false);
+                    RequestLines.SetAscending("No Days", false);
                     RequestLines.SetRange("Request No", "Request Header"."No.");
                     RequestLines.SetRange("Employee No", "Employee No.");
                     if RequestLines.FindFirst() then
-                    NoDaysWorked := RequestLines."No Days";
+                        NoDaysWorked := RequestLines."No Days";
+
+                    Rates.Reset();
+                    Rates.SetRange("Transaction Code", "Transaction Code");
+                    if Rates.FindFirst() then
+                        ActualAmount := Rates."Daily Rate"
+                    else
+                        ActualAmount := Amount;
                 end;
-        }
-        trigger OnAfterGetRecord()
-        begin
-            PeriodName := Format("Payroll Period", 0, '<Month Text>') + ' ' + Format(Date2DMY("Payroll Period", 3));
-        end;
+            }
+            trigger OnAfterGetRecord()
+            begin
+                PeriodName := Format("Payroll Period", 0, '<Month Text>') + ' ' + Format(Date2DMY("Payroll Period", 3));
+            end;
         }
     }
     requestpage
@@ -119,12 +151,12 @@ report 52203626 "Allowance Payment Schedule"
         {
             area(Content)
             {
-                
+
             }
         }
-      
+
     }
-      trigger OnPreReport()
+    trigger OnPreReport()
     begin
         //if PayrollPeriod = 0D then Error('Please Specify the payroll period');
         //PeriodName := Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3));
@@ -134,7 +166,12 @@ report 52203626 "Allowance Payment Schedule"
             FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
         end;
     end;
+
     var
+        ActualAmount: Decimal;
+        Rates: Record "Per Diem Rates";
+        KRAPIN, NationalID, BankBranch, AccountNo : Text;
+        EmployeeRec: Record Employee;
         CompanyInfo: Record "Company Information";
         ResponsibilityCenter: Record "Responsibility Center";
         CompanyAddr: array[8] of Text[100];

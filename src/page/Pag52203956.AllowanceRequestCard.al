@@ -19,7 +19,7 @@ page 52203956 "Allowance Request Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Created By Emp No.';
-                 Editable = RequestForOtherEditable;
+                    Editable = RequestForOtherEditable;
                 }
                 field("Employee Name"; Rec."Employee Name")
                 {
@@ -27,7 +27,7 @@ page 52203956 "Allowance Request Card"
                     Caption = 'Created By Employee Name';
                     Editable = false;
                 }
-                field("Payroll Period";Rec."Payroll Period")
+                field("Payroll Period"; Rec."Payroll Period")
                 {
                     ApplicationArea = All;
                     Caption = 'Payroll Period';
@@ -72,6 +72,10 @@ page 52203956 "Allowance Request Card"
                 field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
                 {
                     ApplicationArea = All;
+                }
+                field("Payroll Type"; Rec."Payroll Type")
+                {
+                    ApplicationArea = all;
                 }
                 field("Expected Date of Surrender"; Rec."Expected Date of Surrender")
                 {
@@ -137,7 +141,7 @@ page 52203956 "Allowance Request Card"
                         end;
                     end;
                 }
-                
+
                 group("Cheque Details")
                 {
 
@@ -167,7 +171,7 @@ page 52203956 "Allowance Request Card"
         }
         area(factboxes)
         {
-            
+
             part(Attachments; "Document Attachment Factbox")
             {
                 ApplicationArea = All;
@@ -203,20 +207,20 @@ page 52203956 "Allowance Request Card"
                     RequestLines.SetRange("Request No", Rec."No.");
                     if RequestLines.FindSet then begin
                         repeat
-                        //    RequestLines.TestField("CBS Member Id");
+                            //    RequestLines.TestField("CBS Member Id");
                             RequestLines.TestField("PD Transaction Code");
                             RequestLines.TestField("Account No");
                             RequestLines.TestField(Description);
                             RequestLines.TestField("No Days");
                             RequestLines.TestField(Amount);
-                           // RequestLines.TestField("Net Allowance Amount");
+                            // RequestLines.TestField("Net Allowance Amount");
                             //RequestLines.TESTFIELD(Description);
                             if GLAccount.Get(RequestLines."Account No") then
-                               
-                                    //RequestLines.TESTFIELD(Unbudgeted,FALSE);
-                                    RequestLines.TestField(Description);
 
-                                
+                                //RequestLines.TESTFIELD(Unbudgeted,FALSE);
+                                RequestLines.TestField(Description);
+
+
                         until RequestLines.Next = 0;
                     end;
 
@@ -269,7 +273,7 @@ page 52203956 "Allowance Request Card"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 //Visible = PostVisible;
-                Visible =false;
+                Visible = false;
 
                 trigger OnAction()
                 begin
@@ -303,17 +307,12 @@ page 52203956 "Allowance Request Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
-
                 trigger OnAction()
                 begin
-                
-
                     if not Confirm('Are you sure you want to process the Allowance?') then
                         exit;
 
                     Board_StaffAllowanceMgmt.ProcessPayroll(Rec);
-                   
                 end;
             }
             action(Payslip)
@@ -328,11 +327,11 @@ page 52203956 "Allowance Request Card"
 
                 trigger OnAction()
                 var
-                Emp: Record Employee;
-                PerdayPayslip: Report "Per Day Payslip";
+                    Emp: Record Employee;
+                    PerdayPayslip: Report "Per Day Payslip";
                 begin
-                  PerdayPayslip.InitPayslip(Rec."Payroll Period");
-                  PerdayPayslip.Run();
+                    PerdayPayslip.InitPayslip(Rec."Payroll Period");
+                    PerdayPayslip.Run();
                 end;
             }
             action(Approve)
@@ -421,7 +420,7 @@ page 52203956 "Allowance Request Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                Visible =false;
+                Visible = false;
                 trigger OnAction()
                 begin
                     RequestLines.Reset;
@@ -447,11 +446,28 @@ page 52203956 "Allowance Request Card"
 
                 trigger OnAction()
                 var
-                RequestHeader: Record "Request Header";
+                    RequestHeader: Record "Request Header";
                 begin
                     RequestHeader.Reset;
                     RequestHeader.SetRange("No.", Rec."No.");
                     REPORT.Run(Report::"Allowance Payment Schedule", true, false, RequestHeader);
+                end;
+            }
+            action("General Journal")
+            {
+                ApplicationArea = All;
+                Image = Payment;
+                Promoted = true;
+                PromotedCategory = Report;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    RequestHeader: Record "Request Header";
+                begin
+                    RequestHeader.Reset;
+                    RequestHeader.SetRange("No.", Rec."No.");
+                    REPORT.Run(Report::"Commissioner General Journal", true, false, RequestHeader);
                 end;
             }
             action(Summary)

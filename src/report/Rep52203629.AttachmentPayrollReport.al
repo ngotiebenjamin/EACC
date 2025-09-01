@@ -103,7 +103,7 @@ report 52203629 "Attachment Payroll Report"
             trigger OnPreDataItem()
             begin
                 SetRange("Pay Period Filter", PayrollPeriod);
-                SetRange("Type of Employee", Employee."Type of Employee"::Secondment);
+                SetRange("Type of Employee", Employee."Type of Employee"::Seconded);
             end;
         }
     }

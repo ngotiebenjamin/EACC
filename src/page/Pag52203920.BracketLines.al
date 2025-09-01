@@ -1,10 +1,10 @@
-page 52203920 "Bracket Lines"
+page 52203919 "Bracket Lines"
 {
     ApplicationArea = All;
     Caption = 'Bracket Lines';
     PageType = ListPart;
     SourceTable = "Bracket Lines";
-    
+
     layout
     {
         area(Content)
@@ -37,7 +37,7 @@ page 52203920 "Bracket Lines"
                     ApplicationArea = Basic;
                     Visible = false;
                 }
-                field(Type;Rec.Type)
+                field(Type; Rec.Type)
                 {
                     ToolTip = 'Specifies the value of the Type field.', Comment = '%';
                     ApplicationArea = Basic;
@@ -47,7 +47,7 @@ page 52203920 "Bracket Lines"
                     ToolTip = 'Specifies the value of the Amount field.', Comment = '%';
                     ApplicationArea = Basic;
                 }
-                
+
             }
         }
     }

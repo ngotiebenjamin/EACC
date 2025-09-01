@@ -1,8 +1,8 @@
 table 52203810 "Interview Question Category"
 {
     Caption = 'Interview Question Category';
-    LookupPageId ="Interview Question Categories";
-    DrillDownPageId = "Interview Question Categories";
+    // LookupPageId ="Interview Question Categories";
+    // DrillDownPageId = "Interview Question Categories";
     fields
     {
         field(1; Category; Text[50])

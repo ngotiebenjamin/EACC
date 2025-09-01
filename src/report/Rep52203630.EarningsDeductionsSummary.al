@@ -7,8 +7,8 @@ report 52203630 EarningsDeductionsSummary
     {
         dataitem(Employee; Employee)
         {
-            RequestFilterFields = "Type of Employee";
-                 column(CompanyPicture; CompanyInfo.Picture)
+            RequestFilterFields = "Type of Employee", "Global Dimension 2 Code";
+            column(CompanyPicture; CompanyInfo.Picture)
             {
 
             }
@@ -39,97 +39,101 @@ report 52203630 EarningsDeductionsSummary
             column(No; "No.")
             {
             }
-            column(FullName;FullName)
-            {
-            }
-             column(Grade;Grade)
+            column(Global_Dimension_2_Code; "Global Dimension 2 Code")
             {
 
             }
-            column(Step;Pointer)
+            column(FullName; FullName)
             {
             }
-            column(OtherEarnings;OtherEarnings)
-            {
-         
-            }
-            column(OtherDeductions;OtherDeductions)
-            {
-            }
-            column(KRA_Number;"KRA Number")
-            {
-            }
-            column(PeriodName;PeriodName)
-            {
-            }
-            column(National_ID;"National ID")
-            {
-            }
-            column(Pay_Period_Filter;"Pay Period Filter")
-            {
-            }
-            column(SNo;SNo)
-            {
-            }
-            column(TotalDeductions;TotalDeductions)
-            {
-            }
-            column(Net_Pay;"Net Pay")
+            column(Grade; Grade)
             {
 
             }
-            column(Gross_Pay;"Gross Pay")
-            {
-                
-            }
-            column(GrossPayTotal;GrossPayTotal)
+            column(Step; Pointer)
             {
             }
-            column(OtherDeductionsTotal;OtherDeductionsTotal)
+            column(OtherEarnings; OtherEarnings)
+            {
+
+            }
+            column(OtherDeductions; OtherDeductions)
             {
             }
-            column(OtherEarningsTotal;OtherEarningsTotal)
+            column(KRA_Number; "KRA Number")
             {
             }
-            column(TotalDeductionsTotal;TotalDeductionsTotal)
+            column(PeriodName; PeriodName)
             {
             }
-            column(NetPayTotal;NetPayTotal)
+            column(National_ID; "National ID")
             {
             }
-            dataitem(Earnings;"Payroll Period Transaction")
+            column(Pay_Period_Filter; "Pay Period Filter")
+            {
+            }
+            column(SNo; SNo)
+            {
+            }
+            column(TotalDeductions; TotalDeductions)
+            {
+            }
+            column(Net_Pay; "Net Pay")
+            {
+
+            }
+            column(Gross_Pay; "Gross Pay")
+            {
+
+            }
+            column(GrossPayTotal; GrossPayTotal)
+            {
+            }
+            column(OtherDeductionsTotal; OtherDeductionsTotal)
+            {
+            }
+            column(OtherEarningsTotal; OtherEarningsTotal)
+            {
+            }
+            column(TotalDeductionsTotal; TotalDeductionsTotal)
+            {
+            }
+            column(NetPayTotal; NetPayTotal)
+            {
+            }
+            dataitem(Earnings; "Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
-                DataItemTableView =sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type"=const(Income),"Show in Summary"=const(true));
-                DataItemLinkReference =Employee;
-                column(Earning_Transaction_Code;"Transaction Code")
+                DataItemTableView = sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type" = const(Income), "Show in Summary" = const(true));
+                DataItemLinkReference = Employee;
+                column(Earning_Transaction_Code; "Transaction Code")
                 {
                 }
-                column(Earnin_TransactionName;"Transaction Name")
+                column(Earnin_TransactionName; "Transaction Name")
                 {
                 }
-                column(Earning_Amount;"Amount")
+                column(Earning_Amount; "Amount")
                 {
                 }
-                 trigger OnAfterGetRecord()
+                trigger OnAfterGetRecord()
                 begin
-                    if (Earnings."Transaction Code" <> 'BPAY')  THEN
-                    if not PayrollTransaction.Get(Earnings."Transaction Code") then
-                        CurrReport.Skip();
+                    if (Earnings."Transaction Code" <> 'BPAY') THEN
+                        if not PayrollTransaction.Get(Earnings."Transaction Code") then
+                            CurrReport.Skip();
                 end;
             }
-            dataitem(Deductions;"Payroll Period Transaction")
+            dataitem(Deductions; "Payroll Period Transaction")
             {
                 DataItemLink = "Employee Code" = field("No."), "Payroll Period" = field("Pay Period Filter");
-                DataItemTableView =sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type"=const(Deduction),"Show in Summary"=const(true));
-                DataItemLinkReference =Employee;
-                column(Deduction_Transaction_Code;"Transaction Code")
+                DataItemTableView = sorting("Payroll Period", "Group Order", "Sub Group Order") where("Transaction Type" = const(Deduction), "Show in Summary" = const(true));
+                DataItemLinkReference = Employee;
+                column(Deduction_Transaction_Code; "Transaction Code")
                 {
                 }
-                column(Deduction_TransactionName;"Transaction Name")
+                column(Deduction_TransactionName; "Transaction Name")
                 {
                 }
-                column(Deduction_Amount;"Amount")
+                column(Deduction_Amount; "Amount")
                 {
                 }
                 trigger OnAfterGetRecord()
@@ -140,9 +144,9 @@ report 52203630 EarningsDeductionsSummary
             }
             trigger OnAfterGetRecord()
             begin
-                CalcFields("Basic Pay","Gross Pay", "Net Pay");
+                CalcFields("Basic Pay", "Gross Pay", "Net Pay");
                 if "Net Pay" <= 0 then
-                CurrReport.Skip();
+                    CurrReport.Skip();
                 SNo += 1;
                 OtherEarnings := 0;
                 OtherDeductions := 0;
@@ -154,10 +158,10 @@ report 52203630 EarningsDeductionsSummary
                 PayrollPeriodTransaction.SetRange("Show in Summary", false);
                 if PayrollPeriodTransaction.FindSet() then begin
                     repeat
-                   if PayrollPeriodTransaction."Transaction Code" <> 'GPAY' then
-                    if PayrollPeriodTransaction."Transaction Code" <> 'NPAY'then
-                    if PayrollTransaction.Get(PayrollPeriodTransaction."Transaction Code") then
-                        OtherEarnings += PayrollPeriodTransaction.Amount;
+                        if PayrollPeriodTransaction."Transaction Code" <> 'GPAY' then
+                            if PayrollPeriodTransaction."Transaction Code" <> 'NPAY' then
+                                if PayrollTransaction.Get(PayrollPeriodTransaction."Transaction Code") then
+                                    OtherEarnings += PayrollPeriodTransaction.Amount;
                     until PayrollPeriodTransaction.Next() = 0;
                 end;
                 PayrollPeriodTransactionB.Reset();
@@ -167,24 +171,25 @@ report 52203630 EarningsDeductionsSummary
                 PayrollPeriodTransactionB.SetRange("Show in Summary", false);
                 if PayrollPeriodTransactionB.FindSet() then begin
                     repeat
-                    if PayrollTransaction.Get(PayrollPeriodTransactionB."Transaction Code") then
-                        OtherDeductions += PayrollPeriodTransactionB.Amount;
+                        if PayrollTransaction.Get(PayrollPeriodTransactionB."Transaction Code") then
+                            OtherDeductions += PayrollPeriodTransactionB.Amount;
                     until PayrollPeriodTransactionB.Next() = 0;
                 end;
-                if PayrollPeriodTransactionB.Get("No.",'TOT-DED',Date2DMY(PayrollPeriod,2),Date2DMY(PayrollPeriod,3),'','') then begin
+                if PayrollPeriodTransactionB.Get("No.", 'TOT-DED', Date2DMY(PayrollPeriod, 2), Date2DMY(PayrollPeriod, 3), '', '') then begin
                     TotalDeductions := PayrollPeriodTransactionB.Amount;
                 end else begin
                     TotalDeductions := 0;
                 end;
 
             end;
+
             trigger OnPreDataItem()
             begin
                 OtherEarningsTotal := 0;
                 OtherDeductionsTotal := 0;
                 TotalDeductionsTotal := 0;
                 NetPayTotal := 0;
-                 GrossPayTotal := 0;
+                GrossPayTotal := 0;
                 SetRange("Pay Period Filter", PayrollPeriod);
                 // Setfilter("Type of Employee", '=%1|%2', Employee."Type of Employee"::Permanent, Employee."Type of Employee"::Contract);
                 Emp.Reset();
@@ -258,31 +263,33 @@ report 52203630 EarningsDeductionsSummary
                 }
             }
         }
-     
+
     }
-     trigger OnPreReport()
+    trigger OnPreReport()
     begin
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
         PeriodName := Format(PayrollPeriod, 0, '<Month Text>') + ' ' + Format(Date2DMY(PayrollPeriod, 3));
-          if CompanyInfo.get() then begin
+        if CompanyInfo.get() then begin
             CompanyInfo.CalcFields(Picture);
             UserSetup.Get(UserId);
             FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
         end;
     end;
+
     trigger OnInitReport()
-        var
-        PayrollPeriods: Record "Payroll Periods";
-        begin
-            PayrollPeriods.Reset();
-            PayrollPeriods.SetCurrentKey("Start Date");
-            PayrollPeriods.SetRange(Closed, false);
-            if PayrollPeriods.FindFirst() then 
-                PayrollPeriod:= PayrollPeriods."Start Date";
-        end;
     var
-    CompanyInfo: Record "Company Information";
-     ResponsibilityCenter: Record "Responsibility Center";
+        PayrollPeriods: Record "Payroll Periods";
+    begin
+        PayrollPeriods.Reset();
+        PayrollPeriods.SetCurrentKey("Start Date");
+        PayrollPeriods.SetRange(Closed, false);
+        if PayrollPeriods.FindFirst() then
+            PayrollPeriod := PayrollPeriods."Start Date";
+    end;
+
+    var
+        CompanyInfo: Record "Company Information";
+        ResponsibilityCenter: Record "Responsibility Center";
         CompanyAddr: array[8] of Text[100];
         FormatAddr: Codeunit "Format Address";
         RespCenter: Record "Responsibility Center";

@@ -7,8 +7,8 @@ report 52203618 "Detailed Variance"
     {
         dataitem(PayrollPeriodTransaction; "Payroll Period Transaction")
         {
-           RequestFilterFields = "Transaction Type";
-           column(HideDetails; HideDetails)
+            RequestFilterFields = "Transaction Type";
+            column(HideDetails; HideDetails)
             {
             }
             column(CompanyPicture; CompanyInfo.Picture)
@@ -48,7 +48,7 @@ report 52203618 "Detailed Variance"
             column(TransactionType; "Transaction Type")
             {
             }
-            column(PeriodName;PeriodName)
+            column(PeriodName; PeriodName)
             {
             }
             column(EmployeeCode; "Employee Code")
@@ -63,10 +63,10 @@ report 52203618 "Detailed Variance"
             column(Amount; Amount)
             {
             }
-            column(PrevAmount;PrevAmount)
+            column(PrevAmount; PrevAmount)
             {
             }
-            column(PreviousPeriodName;PreviousPeriodName)
+            column(PreviousPeriodName; PreviousPeriodName)
             {
             }
             column(PayrollPeriod; "Payroll Period")
@@ -87,17 +87,19 @@ report 52203618 "Detailed Variance"
             column(VariancePercentage; VariancePercent)
             {
             }
-             trigger OnAfterGetRecord()
+            trigger OnAfterGetRecord()
             begin
                 if Emp.Get("Employee Code") then begin
                     EmpName := Emp.FullName();
                 end else
                     EmpName := '';
-                IF TransactionCode <> 'BPAY' then
-                if TransactionCode <> 'GPAY' then
-                if TransactionCode <> 'NPAY' then
-                if NOT PayrollTransactionCode.Get("Transaction Code") then
-                CurrReport.Skip();
+
+                // IF TransactionCode <> 'BPAY' then
+                if "Transaction Code" <> 'GPAY' then
+                    CurrReport.Skip();
+                // if TransactionCode <> 'NPAY' then
+                // if NOT PayrollTransactionCode.Get("Transaction Code") then
+                //     CurrReport.Skip();
                 Variance := 0;
                 PrevAmount := 0;
                 VariancePercent := 0;
@@ -115,6 +117,7 @@ report 52203618 "Detailed Variance"
                 else
                     VariancePercent := 100;
             end;
+
             trigger OnPreDataItem()
             begin
                 if PayrollPeriod = 0D then
@@ -122,7 +125,7 @@ report 52203618 "Detailed Variance"
                 SetRange("Payroll Period", PayrollPeriod);
                 If TransactionCode <> '' then
                     SetRange("Transaction Code", TransactionCode);
-               // SetRange("Transaction Type", TransType);
+                // SetRange("Transaction Type", TransType);
             end;
         }
     }
@@ -132,7 +135,7 @@ report 52203618 "Detailed Variance"
         {
             area(Content)
             {
-                 field(PayrollPeriod; PayrollPeriod)
+                field(PayrollPeriod; PayrollPeriod)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the payroll period for which the report is generated.';
@@ -146,7 +149,7 @@ report 52203618 "Detailed Variance"
                     TableRelation = "Payroll Periods";
                     Caption = 'Previous Payroll Period';
                 }
-                field(TransType;TransType)
+                field(TransType; TransType)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the type of transaction to be included in the report.';
@@ -168,7 +171,7 @@ report 52203618 "Detailed Variance"
             }
         }
     }
-     trigger OnPreReport()
+    trigger OnPreReport()
     begin
         if PayrollPeriod = 0D then Error('Please Specify the payroll period');
         if PreviousPeriod = 0D then Error('Please Specify the previous payroll period');
@@ -180,20 +183,21 @@ report 52203618 "Detailed Variance"
             FormatAddr.GetCompanyAddr(UserSetup."Sales Resp. Ctr. Filter", RespCenter, CompanyInfo, CompanyAddr);
         end;
     end;
-     trigger OnInitReport()
+
+    trigger OnInitReport()
     begin
-          PayrollPeriods.Reset();
-            PayrollPeriods.SetCurrentKey("Start Date");
-            PayrollPeriods.SetRange(Closed, false);
-            if PayrollPeriods.FindFirst() then 
-                PayrollPeriod:= PayrollPeriods."Start Date";
-                if PreviousPeriod = 0D then
-                PreviousPeriod := CalcDate('-1M', PayrollPeriod);
+        PayrollPeriods.Reset();
+        PayrollPeriods.SetCurrentKey("Start Date");
+        PayrollPeriods.SetRange(Closed, false);
+        if PayrollPeriods.FindFirst() then
+            PayrollPeriod := PayrollPeriods."Start Date";
+        if PreviousPeriod = 0D then
+            PreviousPeriod := CalcDate('-1M', PayrollPeriod);
     end;
 
     var
         CompanyInfo: Record "Company Information";
-         ResponsibilityCenter: Record "Responsibility Center";
+        ResponsibilityCenter: Record "Responsibility Center";
         CompanyAddr: array[8] of Text[100];
         FormatAddr: Codeunit "Format Address";
         RespCenter: Record "Responsibility Center";
@@ -203,7 +207,7 @@ report 52203618 "Detailed Variance"
         PayrollPeriods: Record "Payroll Periods";
         PreviousPeriodName: Text;
         PreviousPeriod: Date;
-         TransactionCode: Code[20];
+        TransactionCode: Code[20];
         Emp: Record Employee;
         EmpName: Text;
         TransType: Enum "Payroll Transaction Type";
@@ -214,7 +218,7 @@ report 52203618 "Detailed Variance"
         PPTransaction: Record "Payroll Period Transaction";
         HideDetails: Boolean;
 
-        procedure InitPeriod(var Payperiod: Date)
+    procedure InitPeriod(var Payperiod: Date)
     begin
         PayrollPeriod := Payperiod;
     end;

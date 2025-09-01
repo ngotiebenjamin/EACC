@@ -1,13 +1,13 @@
 codeunit 52203500 "Board_Staff Allowance Mgmt"
 {
-trigger OnRun()
+    trigger OnRun()
     begin
     end;
 
     var
         IanSoftFactory: Codeunit IanSoftFactory;
         GenJournalLine: Record "Gen. Journal Line";
-       // UserPostingBatches: Record "User Posting Batches";
+        // UserPostingBatches: Record "User Posting Batches";
         RequestLines: Record "Request Lines";
         TaxAccount: Code[30];
         AllowanceTaxSetUp: Record "Allowance Tax Set Up";
@@ -202,7 +202,7 @@ trigger OnRun()
                 RequestLinesCopy.SETRANGE("Request No", RequestHeader."No.");
                 RequestLinesCopy.SETRANGE("Employee No", AllowanceCBSBuffer."Employee No");
                 IF RequestLinesCopy.FINDSET THEN BEGIN
-                   // RequestLinesCopy.CALCSUMS("Tax Amount", "Net Allowance Amount", "Taxable Amount", "Amount (LCY)", "Tax Relief");
+                    // RequestLinesCopy.CALCSUMS("Tax Amount", "Net Allowance Amount", "Taxable Amount", "Amount (LCY)", "Tax Relief");
                     TaxableAmount := RequestLinesCopy."Taxable Amount";
                     TaxAmount := RequestLinesCopy."Tax Amount";
                     TotalAmount := RequestLinesCopy."Amount (LCY)";
@@ -246,9 +246,9 @@ trigger OnRun()
         RequestLines.SETRANGE("Request No", RequestHeader."No.");
         IF RequestLines.FINDSET THEN BEGIN
             REPEAT
-            AllowanceAmount := 0;
-            TotalDeductions := 0;
-            AllowanceAmount := RequestLines.Amount;
+                AllowanceAmount := 0;
+                TotalDeductions := 0;
+                AllowanceAmount := RequestLines.Amount;
                 AllowanceDeductions.Reset();
                 AllowanceDeductions.SETRANGE("Request No.", RequestHeader."No.");
                 AllowanceDeductions.SETRANGE("Employee No", RequestLines."Employee No");
@@ -261,7 +261,7 @@ trigger OnRun()
                 AllowanceDeductionSetup.SETRANGE("Reduces Tax", true);
                 AllowanceDeductionSetup.SETRANGE(Allowance, RequestLines."PD Transaction Code");
                 IF AllowanceDeductionSetup.FindSet() THEN BEGIN
-                TotalRelief := 0;
+                    TotalRelief := 0;
                     repeat
                         AllowanceDeductionsb.Init();
                         AllowanceDeductionsb."Request No." := RequestHeader."No.";
@@ -274,12 +274,12 @@ trigger OnRun()
                         AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines.Amount, AllowanceDeductionSetup);
                         AllowanceDeductionsb.Insert(true);
                         TotalDeductions += AllowanceDeductionsb."Amount";
-                      TotalRelief += AllowanceDeductionsb."Amount";
+                        TotalRelief += AllowanceDeductionsb."Amount";
                     until AllowanceDeductionSetup.NEXT() = 0;
                 END;
                 RequestLines."Taxable Amount" := RequestLines.Amount - TotalRelief;
-                TaxAmount:=0;
-                  Commit();
+                TaxAmount := 0;
+                Commit();
                 AllowanceDeductionSetup.RESET;
                 AllowanceDeductionSetup.SetCurrentKey(Tax);
                 AllowanceDeductionSetup.SETRANGE(Tax, true);
@@ -296,10 +296,13 @@ trigger OnRun()
                         AllowanceDeductionsb."Transaction Code" := AllowanceDeductionSetup."Transaction Code";
                         AllowanceDeductionsb."Amount" := GetDeductionAmount(RequestLines."Taxable Amount", AllowanceDeductionSetup);
                         // AllowanceDeductionsb.Amount := AllowanceDeductionsb."Amount" -2400 ;
+                        if RequestLines."Taxable Amount" < 24000 then begin
+                            AllowanceDeductionsb."Amount" := 0;
+                        end;
                         if AllowanceDeductionsb."Amount" < 0 then
                             AllowanceDeductionsb."Amount" := 0;
                         if AllowanceDeductionsb."Amount" > 0 then
-                        AllowanceDeductionsb.Insert(true);
+                            AllowanceDeductionsb.Insert(true);
                         TotalDeductions += AllowanceDeductionsb."Amount";
                         TaxAmount += AllowanceDeductionsb."Amount";
                         Commit();
@@ -333,7 +336,7 @@ trigger OnRun()
         PerDiemRates: Record "Per Diem Rates";
         TransactionName: Text[100];
         PAYE: Decimal;
-        Emp: Record Employee;   
+        Emp: Record Employee;
     begin
         //Group Request Lines by Employee No
         RequestLines.RESET;
@@ -371,19 +374,19 @@ trigger OnRun()
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'GPAY', GrossPay, RequestHeader."Payroll Period", 'GPAY', 1, 5, 'Gross Pay');
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TXBP', TaxableAmount, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 1, 'Taxable Pay');
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TXCH', TaxCharged, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 2, 'Tax Charged');
-                   Emp.Get(RequestLines."Employee No");
-                   if Emp."Type of Employee" <> Emp."Type of Employee"::Board then
-                    PersonalRelief := 2400
+                    Emp.Get(RequestLines."Employee No");
+                    if Emp."Type of Employee" <> Emp."Type of Employee"::Board then
+                        PersonalRelief := 2400
                     else
-                    PersonalRelief := 0;
-                    
+                        PersonalRelief := 0;
+
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'PR', PersonalRelief, RequestHeader."Payroll Period", 'TAX CALCULATION', 2, 3, 'Personal Relief');
                     PAYE := TaxCharged - PersonalRelief;
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'PAYE', PAYE, RequestHeader."Payroll Period", 'DEDUCTION', 3, 4, 'PAYE');
                     TotalDeductions += PAYE;
                     NetAmount := GrossPay - TotalDeductions;
-                    NetAmount := Round(NetAmount, 1,'>'); // Ensure rounding to 2 decimal places
-                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TOT-DED',TotalDeductions , RequestHeader."Payroll Period", 'TOT-DED', 3, 5, 'Total Deductions');
+                    NetAmount := Round(NetAmount, 1, '>'); // Ensure rounding to 2 decimal places
+                    UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'TOT-DED', TotalDeductions, RequestHeader."Payroll Period", 'TOT-DED', 3, 5, 'Total Deductions');
                     UpdateCasualPayrollEntries(RequestHeader."No.", RequestLines."Employee No", 'NPAY', NetAmount, RequestHeader."Payroll Period", 'NPAY', 4, 5, 'Net Pay');
                 end;
             UNTIL RequestLines.NEXT = 0;
@@ -466,9 +469,9 @@ trigger OnRun()
         end;
     end;
 
-    local Procedure GetDeductionAmount(BaseAmount:Decimal;AllowanceDeductionSetup: Record "Allowance Deduction Setup"):Decimal
+    local Procedure GetDeductionAmount(BaseAmount: Decimal; AllowanceDeductionSetup: Record "Allowance Deduction Setup"): Decimal
     var
-    PayrollProcessing: Codeunit "Payroll Processing";
+        PayrollProcessing: Codeunit "Payroll Processing";
     begin
         case AllowanceDeductionSetup."Calculation Method" of
             AllowanceDeductionSetup."Calculation Method"::"Flat Amount":
@@ -477,10 +480,10 @@ trigger OnRun()
                 exit(BaseAmount * (AllowanceDeductionSetup.Rate / 100));
             AllowanceDeductionSetup."Calculation Method"::"Bracket Table":
                 begin
-                   exit(PayrollProcessing.GetBracketTable(AllowanceDeductionSetup."Bracket Table", BaseAmount));
+                    exit(PayrollProcessing.GetBracketTable(AllowanceDeductionSetup."Bracket Table", BaseAmount));
                 end;
         end;
-        exit(0); 
+        exit(0);
     end;
 
 }

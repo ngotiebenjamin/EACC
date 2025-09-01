@@ -1,4 +1,4 @@
-page 52203976 Channels
+page 52203975 Channels
 {
     ApplicationArea = All;
     Caption = 'Channels';
